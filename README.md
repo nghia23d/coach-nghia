@@ -11,7 +11,7 @@ Web giới thiệu PT Lê Trọng Nghĩa (hơn 10 năm lập trình viên AI, gi
 npm install
 npm run dev          # http://localhost:4321
 npm run build        # ra dist/
-npm run deploy       # build + đẩy lên nhánh gh-pages (web cập nhật sau ~1 phút). Thường không cần: push main là GitHub Actions tự deploy
+npm run deploy       # build + đẩy lên nhánh gh-pages (web cập nhật sau ~1 phút). Sau khi sửa bằng CMS cũng phải chạy lệnh này (GitHub Actions đang bị khóa do vấn đề thanh toán tài khoản GitHub)
 npm run kiem-tra     # kiểm tra bài blog: số từ, ảnh, nguồn, link nội bộ
 npm run seo          # rà SEO mọi trang đã build: title, description, h1, canonical, alt, JSON-LD (chạy sau build)
 npm run anh          # tạo ảnh blog từ tools/anh/specs/*.json (thêm --force để tạo lại hết)
@@ -58,7 +58,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Hướng dẫn viết bài + **chuẩn SEO**, chấm điểm | | `docs/viet-blog.md`, mẫu bài `docs/mau-bai-viet.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
 
 ## Sửa nội dung bằng CMS (không cần code)
-Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit vào main = `.github/workflows/deploy.yml` tự deploy (~2 phút). Trang `/admin/` có lối tắt.
+Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit vào main; sau đó `git pull && npm run deploy` để lên web. Trang `/admin/` có lối tắt.
 - **Kết quả & chứng chỉ** (`src/data/ket-qua.json`): hành trình của Nghĩa, học viên trước/sau, chứng chỉ, giải thưởng. Học viên chỉ hiện khi tích "đã đồng ý". Có học viên đồng ý hoặc có giải thưởng thì trang chủ tự hiện mục "Kết quả thật" (`KetQua.astro`); chưa có thì ẩn, không dùng ảnh minh họa ở trang chủ.
 - **Hỏi đáp & cam kết** (`src/data/hoi-dap.json`): FAQ trang chủ (cũng là FAQPage cho SEO) và 3 dòng cam kết dưới gói tập.
 - **Bài viết blog**: như mục dưới.

@@ -31,7 +31,7 @@ import '../styles/tools.css';
       <ol>
         <li>Làm theo <code>integrations/google-sheets/README.md</code> để tạo Sheet và Apps Script.</li>
         <li>Trong Apps Script: Cài đặt dự án → Thuộc tính tập lệnh → thêm <code>ADMIN_KEY</code> (từ 12 ký tự, tự đặt, giữ bí mật).</li>
-        <li>Dán URL ứng dụng web vào <code>sheetEndpoint</code> trong <code>src/config.mjs</code>, rồi lưu (web tự cập nhật).</li>
+        <li>Dán URL ứng dụng web vào <code>sheetEndpoint</code> trong <code>src/config.mjs</code>, rồi <code>npm run deploy</code>.</li>
       </ol>
       <button class="btn btn-ghost" type="button" id="admDemo"><Icon name="eye" size={18} />Xem thử với dữ liệu mẫu</button>
     </div>
@@ -48,7 +48,7 @@ import '../styles/tools.css';
 
     <div class="card adm-cms">
       <h2>Nội dung web</h2>
-      <p class="muted">Sửa trong Pages CMS (đăng nhập GitHub). Bấm Lưu là web tự cập nhật sau khoảng 2 phút.</p>
+      <p class="muted">Sửa trong Pages CMS (đăng nhập GitHub). Lưu xong thì chạy lệnh deploy để đưa lên web.</p>
       <div class="adm-cms-grid">
         {[
           ['users', 'Kết quả học viên', 'Ảnh trước/sau, số đo, lời kể. Chỉ đăng khi học viên đồng ý.'],

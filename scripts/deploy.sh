@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build và đưa web lên GitHub Pages qua nhánh gh-pages. Chạy tay (npm run deploy) hoặc tự chạy bằng .github/workflows/deploy.yml khi push main.
+# Build và đưa web lên GitHub Pages qua nhánh gh-pages. Chạy: npm run deploy.
 # Chạy: npm run deploy   → đẩy bản build lên nhánh gh-pages (GitHub Pages)
 # Giữ lại file CSS/JS của các bản trước, để ai đang mở trang lúc deploy không bị mất giao diện.
 set -euo pipefail

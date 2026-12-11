@@ -22,6 +22,8 @@ export function initGiaoAn() {
     bar.style.width = `${((i + 1) / steps.length) * 100}%`; count.textContent = `${i + 1}/${steps.length}`;
     $('#gaBack').hidden = i === 0; $('#gaNext').hidden = i === steps.length - 1; $('#gaDone').hidden = i !== steps.length - 1;
     steps[i].querySelector('input')?.focus({ preventScroll: true });
+    // Đưa đầu form vào khung nhìn nếu đang bị cuộn khuất dưới menu
+    if (form.getBoundingClientRect().top < 80) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const valid = () => { const bad = [...steps[i].querySelectorAll('input')].find((x) => !x.checkValidity()); if (bad) { bad.reportValidity(); return false; } return true; };
   $('#gaNext').addEventListener('click', () => valid() && show(i + 1));
@@ -40,34 +42,51 @@ export function initGiaoAn() {
   show(0);
 }
 
-// Người mới (lv 1): chỉ chọn trong các bài easy nếu có; người đã tập: mọi bài hợp nơi tập
-function pick(slot, v, place, lv, beginner) {
+// Người mới: chỉ chọn trong các bài easy (nếu có). Bỏ qua bài đã có trong buổi (used) để không trùng.
+function pick(slot, v, place, lv, beginner, used) {
   const ok = EX[slot].filter((e) => e.place.includes(place) && (lv > 1 || e.lv === 1));
   const easy = ok.filter((e) => e.easy);
   const list = beginner && easy.length ? easy : ok;
-  return list[v % list.length] || EX[slot][0];
+  for (let i = 0; i < list.length; i++) { const e = list[(v + i) % list.length]; if (!used.has(e.img)) return e; }
+  return null;
 }
 
 function plan(d) {
-  const place = d.place === 'nha' ? 'h' : 'g', lv = d.level === 'moi' ? 1 : 2;
-  const sp = SPLITS[d.sessions], n = PER_SESSION[d.minutes] + (d.level === 'lau' ? 1 : 0);
-  // Người đang đau lưng hoặc mục tiêu khỏe lưng: tháng đầu tránh bài thanh đòn nặng
-  const safeLv = d.issues.includes('lung') || d.goal === 'lung' ? 1 : lv;
-  const days = sp.days.map((k, j) => ({ when: sp.when[j], name: DAYS[k].name, ex: DAYS[k].slots.slice(0, n).map(([s, v], q) => ({ ...pick(s, v, place, safeLv, d.level === 'moi'), slot: s, main: q < 2 })) }));
-  const fixes = [...new Map(d.issues.flatMap((x) => FIX[x] || []).map((x) => [x.n, x])).values()].slice(0, 4);
-  // Số hiệp mỗi nhóm cơ mỗi tuần, tính theo giai đoạn Tăng tiến (bài chính 4 hiệp, bài phụ 3 hiệp; nhóm cơ phụ tính nửa)
-  const vol = {};
-  days.forEach((day) => day.ex.forEach((e) => MUSCLE[e.slot].forEach((m, k) => (vol[m] = (vol[m] || 0) + (e.main ? 4 : 3) * (k ? 0.5 : 1)))));
+  const place = d.place === 'nha' ? 'h' : 'g';
+  // Chỉ người tập trên 1 năm mới được bài thanh đòn (lv 2); đau lưng hoặc mục tiêu khỏe lưng thì luôn lv 1
+  const lv = d.level === 'lau' && !d.issues.includes('lung') && d.goal !== 'lung' ? 2 : 1, beginner = d.level === 'moi';
+  const sp = SPLITS[d.sessions], n = Math.min(7, PER_SESSION[d.minutes] + (d.level === 'lau' ? 1 : 0));
+  // Đau gối: bỏ lunge/split squat/step-up, thay bằng bài đùi có ghế đỡ
+  const swap = (s) => (d.issues.includes('goi') && s === 'lunge' ? 'squat' : s);
+  const days = sp.days.map((k, j) => {
+    const used = new Set(), ex = [];
+    for (const [s0, v] of DAYS[k].slots) {
+      if (ex.length >= n) break;
+      const s = swap(s0), e = pick(s, s === s0 ? v : 1, place, lv, beginner, used);
+      if (!e) continue;
+      used.add(e.img); ex.push({ ...e, slot: s, main: ex.length < 2 });
+    }
+    return { when: sp.when[j], name: DAYS[k].name, ex };
+  });
+  // Bài sửa tư thế: lấy lần lượt mỗi vấn đề 1 bài trước, tối đa 4
+  const lists = d.issues.map((x) => FIX[x] || []), fixes = [], seen = new Set();
+  for (let r = 0; fixes.length < 4 && r < 2; r++) for (const l of lists) { const x = l[r]; if (x && !seen.has(x.n) && fixes.length < 4) { seen.add(x.n); fixes.push(x); } }
+  // Số hiệp mỗi nhóm cơ mỗi tuần theo tháng 1 (bài chính 3 hiệp, bài phụ 2 hiệp; nhóm cơ phụ tính nửa)
+  const [sm, sa] = PHASES[0].sets, vol = {};
+  days.forEach((day) => day.ex.forEach((e) => MUSCLE[e.slot].forEach((m, k) => (vol[m] = (vol[m] || 0) + (e.main ? sm : sa) * (k ? 0.5 : 1)))));
   return { sp, days, fixes, vol, phases: PHASES.filter((p) => p.months[0] <= d.months), t: targets(d) };
 }
 
 // Ước lượng thời gian một buổi: khởi động 10 phút, mỗi bài chính ~12 phút, bài phụ ~8 phút, giãn cơ 5 phút
-// Ước lượng: bài chính 3 hiệp × (45 giây tập + 2 phút nghỉ) + chuẩn bị ≈ 11 phút; bài phụ 2 hiệp × (40 giây + 90 giây) + đổi máy ≈ 7 phút
-const time = (min, n) => `<span>Khởi động 10'</span><span>2 bài chính ~22'</span><span>${Math.max(0, n - 2)} bài phụ ~${Math.max(0, n - 2) * 7}'</span><span>Giãn cơ 5'</span><span class="hot">≈ ${10 + 22 + Math.max(0, n - 2) * 7 + 5} phút</span>`;
+// Ước lượng thời gian một buổi: bài chính 3 hiệp × (45 giây tập + 2 phút nghỉ) + 1 phút chuẩn bị ≈ 9 phút;
+// bài phụ 2 hiệp × (45 giây + 80 giây) + 1 phút đổi máy ≈ 5 phút; buổi 90 phút thêm 20 phút cardio nhẹ
+const time = (min, n) => { const acc = Math.max(0, n - 2), cardio = min >= 90 ? 20 : 0; return `<span>Khởi động 10'</span><span>2 bài chính ~18'</span><span>${acc} bài phụ ~${acc * 5}'</span>${cardio ? `<span>Cardio nhẹ 20'</span>` : ''}<span>Giãn cơ 5'</span><span class="hot">≈ ${10 + 18 + acc * 5 + cardio + 5} phút</span>`; };
 
 function render(d) {
   const { sp, days, fixes, vol, phases, t } = plan(d), p1 = PHASES[0], b = bmi(d.kg, d.cm), [bc, bk] = bmiClass(b);
-  const menu = [...MENUS].reverse().find((m) => m.kcal <= t.kcal + 100) || MENUS[0];
+  // Thực đơn mẫu: trong các mức calo gần mục tiêu (±300), chọn mức có đạm sát nhất
+  const near = MENUS.filter((m) => Math.abs(m.kcal - t.kcal) <= 300);
+  const menu = (near.length ? near : MENUS).reduce((a, m) => (Math.abs(m.p - t.protein) + Math.abs(m.kcal - t.kcal) / 20 < Math.abs(a.p - t.protein) + Math.abs(a.kcal - t.kcal) / 20 ? m : a));
   const steps = d.goal === 'giam' ? '8.000–10.000 bước/ngày, thêm 2 buổi đi bộ nhanh 20–30 phút' : '7.000–8.000 bước/ngày, đứng dậy mỗi 45 phút';
   const out = $('#gaOut');
   out.innerHTML = `
@@ -90,12 +109,13 @@ function render(d) {
   <section class="go-sec"><h3>Lộ trình ${d.months} tháng</h3><div class="go-phases">
     ${phases.map((p) => `<article><p class="go-m">Tháng ${p.months.filter((m) => m <= d.months).join(', ')}</p><h4>${p.name}</h4><p>${p.goal}</p>
       <ul><li><b>Bài chính:</b> ${p.main}</li><li><b>Bài phụ:</b> ${p.acc}</li><li><b>Độ nặng:</b> ${p.rir}</li><li><b>Nghỉ:</b> ${p.rest}</li></ul></article>`).join('')}
-  </div><p class="go-note">Tuần thứ 4 của mỗi tháng là tuần giảm tải: bớt 1 hiệp mỗi bài, tạ nhẹ đi khoảng 10%, để cơ thể hồi phục.</p></section>
+  </div><p class="go-note">Không cần tuần giảm tải cố định. Khi mệt kéo dài, ngủ kém, tạ đi lùi 2 buổi liền, hoặc sau 8–10 tuần tập đều: làm 1 tuần nhẹ (bớt 1 hiệp, tạ nhẹ 10%).</p></section>
   <section class="go-sec"><h3>Khởi động mỗi buổi (8–10 phút)</h3><ul class="go-warm">
     <li>5 phút đi bộ nhanh hoặc đạp xe nhẹ.</li><li>2 hiệp nhẹ của bài đầu tiên với tạ khoảng 50%.</li>
     ${fixes.map((x) => `<li class="go-fix"><img src="${img(x.img)}" alt="" loading="lazy" width="120" height="80"><span><b>${x.n}</b> <small>${x.vi}</small> · ${x.d}</span></li>`).join('')}
   </ul></section>
   <section class="go-sec"><h3>Lịch tập mỗi tuần</h3>
+    <p class="go-gloss"><b>Hiệp</b>: 1 lượt làm liên tục · <b>Rep</b>: 1 lần nâng · <b>"Còn 2 rep"</b>: dừng khi vẫn còn sức làm thêm 2 lần, không cố tới kiệt</p>
     <div class="go-tabs" role="tablist" aria-label="Chọn ngày tập">${days.map((day, i) => `<button type="button" role="tab" id="gt${i}" aria-controls="gp${i}" aria-selected="${i === 0}"><b>${day.when}</b><span>${day.name}</span></button>`).join('')}</div>
     ${days.map((day, i) => `<article class="go-day" role="tabpanel" id="gp${i}" aria-labelledby="gt${i}" ${i ? 'hidden' : ''}>
       <header><h4>${day.when} · ${day.name}</h4><div class="go-chips">${time(d.minutes, day.ex.length)}</div></header>
@@ -106,13 +126,13 @@ function render(d) {
           <div class="go-chips"><span class="${e.main ? 'hot' : ''}">${e.main ? 'Bài chính' : 'Bài phụ'}</span><span>${e.main ? p1.main : p1.acc} rep</span><span>Nghỉ ${e.main ? p1.restMain : p1.restAcc}</span></div>
         </div></li>`).join('')}</ol>
     </article>`).join('')}
-  </div><p class="go-note">Số hiệp và rep ở trên là của tháng 1. Từ tháng 2, theo bảng lộ trình. Ngày không tập: ${steps}.</p>
+  </div><p class="go-note">Số hiệp và rep ở trên là của tháng 1. Từ tháng 2, theo bảng lộ trình. Ngày không tập: ${steps}.${d.sessions === 2 ? ' 2 buổi là mức tối thiểu để bắt đầu; quen nhịp rồi thì lên 3 buổi để tiến bộ nhanh hơn.' : ''}</p>
   <h3 class="go-sub">Mỗi nhóm cơ được tập bao nhiêu hiệp mỗi tuần</h3><div class="go-vol">
     ${Object.entries(vol).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<div><span>${m}</span><i style="--w:${Math.min(100, (v / 20) * 100)}%"></i><b>${Math.round(v)}</b></div>`).join('')}
-  </div><p class="go-note">Tính ở giai đoạn Tăng tiến. Nghiên cứu cho thấy khoảng 10–20 hiệp mỗi nhóm cơ mỗi tuần là vùng hiệu quả cho người tập phổ thông (Schoenfeld 2017; Baz-Valle 2022). Người mới bắt đầu ít hơn vẫn tiến bộ tốt.</p></section>
+  </div><p class="go-note">Tính theo tháng 1 (bài chính 3 hiệp, bài phụ 2 hiệp). Người mới tập khoảng 4–10 hiệp mỗi nhóm cơ mỗi tuần đã tiến bộ rõ; tập lâu năm mới cần 10–20 hiệp (Schoenfeld 2017; Baz-Valle 2022).</p></section>
   <section class="go-sec"><h3>Ăn một ngày mẫu (khoảng ${menu.kcal} kcal, ${menu.p} g đạm)</h3><table class="go-menu">
     ${menu.meals.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
-  </table><p class="go-note">Số liệu là ước lượng. Ăn ngoài thì giữ nguyên tắc: mỗi bữa có một phần đạm cỡ lòng bàn tay, nửa đĩa rau, cơm vừa phải. Mục tiêu calo của bạn: ${t.kcal} kcal.</p></section>
+  </table><p class="go-note">${(() => { const dk = t.kcal - menu.kcal, dp = t.protein - menu.p, por = Math.round(Math.abs(dp) / 25); return [Math.abs(dk) >= 150 ? `Mục tiêu của bạn ${dk > 0 ? 'nhiều' : 'ít'} hơn thực đơn này khoảng ${Math.round(Math.abs(dk) / 10) * 10} kcal: ${dk > 0 ? 'thêm' : 'bớt'} khoảng ${Math.max(1, Math.round(Math.abs(dk) / 200))} chén cơm hoặc phần tinh bột tương đương.` : '', por >= 1 ? `Đạm: ${dp > 0 ? 'thêm' : 'bớt'} ${por} phần thịt, cá (mỗi phần cỡ lòng bàn tay, khoảng 100 g) để sát mục tiêu ${t.protein} g.` : ''].filter(Boolean).join(' ') + ' '; })()}Số liệu là ước lượng. Ăn ngoài thì giữ nguyên tắc: mỗi bữa có một phần đạm cỡ lòng bàn tay, nửa đĩa rau, cơm vừa phải. Mục tiêu calo của bạn: ${t.kcal} kcal.</p></section>
   <section class="go-sec"><h3>Theo dõi tiến độ</h3><ul class="go-warm">
     <li>Cân mỗi sáng sau khi đi vệ sinh, nhìn trung bình 7 ngày, đừng nhìn từng ngày.</li>
     <li>Đo vòng eo ngang rốn mỗi 2 tuần. Chụp ảnh cùng góc, cùng ánh sáng mỗi tháng.</li>
@@ -126,5 +146,5 @@ function render(d) {
     out.querySelectorAll('.go-day').forEach((p) => (p.hidden = p.id !== b.getAttribute('aria-controls')));
   });
   $('#ga').hidden = true; out.hidden = false;
-  out.scrollIntoView({ behavior: 'smooth' });
+  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

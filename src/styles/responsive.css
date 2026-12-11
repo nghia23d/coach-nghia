@@ -51,3 +51,10 @@
 @media (max-width:560px){html .pain-grid{grid-template-columns:1fr 1fr;gap:10px}html .pain{padding:16px;gap:8px}html .pain-t{font-size:17px}html .pain-ic{width:40px;height:40px}html .pain-ck{top:12px;right:12px;width:24px;height:24px}}
 @media (max-width:560px){html .page-hd{padding-top:110px}html .page-hd h1{font-size:clamp(36px,10vw,48px)}}
 @media (max-width:1024px){html .tl-grid.all{grid-template-columns:1fr 1fr}}@media (max-width:560px){html .tl-grid.all{grid-template-columns:1fr}html .tl-grid.all .tool.main{grid-row:auto}}
+/* Hero: màn hình ≤ 1180px thì thẻ đồng hồ và terminal nằm dưới nhân vật, không đè mặt */
+@media (max-width:1180px){
+  html .hero-vis{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;width:100%;margin-inline:auto}
+  html .hero-peep{position:relative;right:auto;grid-column:1/-1;justify-self:center;width:min(360px,80%)}
+  html .sit,html .code{position:relative;left:auto;top:auto;bottom:auto;width:auto;min-width:0;animation:none}
+}
+@media (max-width:560px){html .hero-vis{grid-template-columns:1fr}html .code{font-size:12.5px}}

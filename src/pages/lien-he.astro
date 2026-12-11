@@ -32,7 +32,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       <a class="card c-item" href={`tel:${SITE.phone}`}><Icon name="phone" /><span><b>Gọi điện</b>{phone}</span></a>
       {SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" /><span><b>Facebook</b>Nghĩa PT</span></a>}
       {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" /><span><b>Instagram</b>Nghĩa PT</span></a>}
-      <div class="card c-item"><Icon name="map-pin" /><span><b>Khu vực</b>Kèm 1-1 tại {SITE.area}, online toàn quốc</span></div>
+      <div class="card c-item"><Icon name="map-pin" /><span><b>Khu vực</b>Kèm 1-1 tại {SITE.areas.join(", ")}. Online toàn quốc.</span></div>
     </aside>
   </section>
 </Base>

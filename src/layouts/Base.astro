@@ -20,6 +20,7 @@ const abs = (p) => new URL(B + p, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const trail = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Trang chủ', url: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })) };
 const site = page === 'home' && { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/'), inLanguage: 'vi' };
+const service = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Huấn luyện viên cá nhân (PT) kèm 1-1', name: `${SITE.name}: PT kèm 1-1 ${SITE.areas[0]} và online`, provider: { '@type': 'Person', name: 'Lê Trọng Nghĩa (Nghĩa PT)', telephone: '+84' + SITE.phone.slice(1) }, areaServed: [...SITE.areas.map((a) => ({ '@type': 'AdministrativeArea', name: `${a}, TP. Hồ Chí Minh` })), { '@type': 'Country', name: 'Việt Nam' }], availableChannel: { '@type': 'ServiceChannel', serviceUrl: abs('/lien-he/') } };
 const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'Lê Trọng Nghĩa (Nghĩa PT)', jobTitle: 'Huấn luyện viên cá nhân', url: abs('/'), telephone: '+84' + SITE.phone.slice(1), sameAs: [SITE.facebook, SITE.instagram].filter(Boolean) };
 ---
 <!DOCTYPE html>
@@ -50,6 +51,7 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'L
   <meta name="twitter:image" content={abs(image)}>
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
   {trail && <script type="application/ld+json" set:html={JSON.stringify(trail)} />}
+  {(page === 'home' || page === 'pt-phu-nhuan') && <script type="application/ld+json" set:html={JSON.stringify(service)} />}
   {site && <script type="application/ld+json" set:html={JSON.stringify(site)} />}
   <script is:inline>document.documentElement.classList.add('js')</script>
   <slot name="head" />

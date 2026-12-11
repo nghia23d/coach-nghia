@@ -1,0 +1,63 @@
+---
+// Trang SEO địa phương: PT kèm 1-1 tại Phú Nhuận và các quận giáp ranh (tên quận cũ, khách vẫn tìm theo tên này).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.mjs';
+import '../styles/pages.css';
+import '../styles/home/Faq.css';
+const NEAR = [
+  { d: 'Phú Nhuận', s: 'Khu chính. Quanh Phan Xích Long, Phan Đăng Lưu, Hoàng Văn Thụ, Nguyễn Văn Trỗi.' },
+  { d: 'Tân Bình', s: 'Giáp Phú Nhuận phía tây, gần khu văn phòng Cộng Hòa, Trường Sơn.' },
+  { d: 'Bình Thạnh', s: 'Giáp phía đông, khu Phan Đăng Lưu, Đinh Tiên Hoàng, Bạch Đằng.' },
+  { d: 'Gò Vấp', s: 'Giáp phía bắc, khu Nguyễn Kiệm, Nguyễn Thái Sơn.' },
+  { d: 'Quận 3', s: 'Giáp phía nam, khu Nam Kỳ Khởi Nghĩa, Lê Văn Sỹ.' },
+  { d: 'Quận 1', s: 'Khu Tân Định, Đa Kao, thuận cho dân văn phòng trung tâm.' },
+];
+const FAQ = [
+  { q: 'Thuê PT ở Phú Nhuận thì tập ở đâu?', a: 'Tập tại phòng gym trong khu Phú Nhuận hoặc gần nơi bạn làm việc, hai bên thống nhất khi tư vấn. Mình ưu tiên chỗ bạn đi lại tiện nhất, vì tiện mới tập đều được.' },
+  { q: 'Mình ở Tân Bình, Bình Thạnh, Gò Vấp, Quận 3 có kèm được không?', a: 'Được. Đây là các quận giáp Phú Nhuận, đi lại ngắn. Nhắn Zalo cho mình biết khu bạn ở và giờ rảnh để xếp lịch.' },
+  { q: 'Ở xa Phú Nhuận thì sao?', a: 'Chọn coaching online: giáo án theo tuần, gửi video để mình sửa kỹ thuật, check-in qua Zalo. Ở đâu cũng tập được.' },
+  { q: 'Một buổi kèm 1-1 kéo dài bao lâu?', a: 'Khoảng 60 phút: khởi động, bài chính, bài phụ, giãn cơ. Người mới tập 3 buổi mỗi tuần là đủ bắt đầu.' },
+  { q: 'Học phí PT 1-1 bao nhiêu?', a: 'Tùy số buổi và hình thức. Nhắn Zalo để mình báo giá theo lịch của bạn, không ép mua gói dài.' },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+---
+<Base page="pt-phu-nhuan" title="PT kèm 1-1 Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3" description="Thuê PT kèm 1-1 tại Phú Nhuận và quận lân cận: Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1. PT từng là dân văn phòng, giáo án theo giờ làm. Nhắn Zalo tư vấn." crumbs={[{ name: 'PT Phú Nhuận', url: '/pt-phu-nhuan/' }]}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+  <section class="page-hd page-ph wrap">
+    <p class="eyebrow">Kèm 1-1 · Phú Nhuận, TP.HCM</p>
+    <h1>PT kèm 1-1 <span class="hl">Phú Nhuận</span></h1>
+    <p class="lead">Dân văn phòng quanh Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3: tập sau giờ làm, có người đứng cạnh sửa từng động tác. Không áp lực, nhìn vào kết quả.</p>
+    <div class="hero-cta">
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
+      <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Thử giáo án miễn phí</a>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <p class="eyebrow">Khu vực</p>
+    <h2 class="h2">Phú Nhuận và <span class="hl">các quận giáp ranh</span></h2>
+    <div class="area-grid">
+      {NEAR.map((n) => <article class="card area"><Icon name="map-pin" /><h3>PT {n.d}</h3><p>{n.s}</p></article>)}
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <p class="eyebrow">Kèm 1-1 gồm gì</p>
+    <h2 class="h2">Một buổi <span class="hl">60 phút</span>, đi cùng từng tuần</h2>
+    <div class="area-grid">
+      <article class="card area"><Icon name="scan-search" /><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
+      <article class="card area"><Icon name="dumbbell" /><h3>Tập cùng tại phòng gym</h3><p>Sửa kỹ thuật từng rep, tăng tạ có kế hoạch.</p></article>
+      <article class="card area"><Icon name="utensils" /><h3>Thực đơn theo món bạn ăn</h3><p>Cơm văn phòng, ăn ngoài vẫn đủ đạm.</p></article>
+      <article class="card area"><Icon name="chart-line" /><h3>Xem kết quả mỗi tuần</h3><p>Số đo, mức tạ, giấc ngủ. Không đúng hướng thì chỉnh.</p></article>
+    </div>
+  </section>
+
+  <section class="sec faq">
+    <div class="wrap faq-grid">
+      <div><p class="eyebrow">Hỏi đáp</p><h2 class="h2">PT Phú Nhuận: hỏi nhanh</h2></div>
+      <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+</Base>

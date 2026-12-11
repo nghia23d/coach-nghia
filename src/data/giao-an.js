@@ -1,43 +1,45 @@
 // Dữ liệu cho công cụ "Giáo án miễn phí" (/cong-cu/giao-an/). Logic ở src/scripts/giao-an.js.
 // img = id bài tập trong free-exercise-db (ảnh tải về public/assets/bai-tap/<img>.webp bằng `npm run bai-tap`).
 // place: g = phòng gym, h = tại nhà (tạ đơn + ghế). lv: 1 = người mới tập được, 2 = cần nền tảng.
+// Thứ tự trong mỗi nhóm: bài thanh đòn (lv 2) đứng đầu để người tập lâu năm được bài chính nặng; người mới bị lọc bỏ nên không ảnh hưởng.
 // c = 1 câu nhắc kỹ thuật. easy = dễ nhất cho người mới (máy, tạ đơn, trọng lượng cơ thể): người mới được ưu tiên các bài này.
 
 export const EX = {
   squat: [
-    { n: 'Goblet Squat', vi: 'squat cầm tạ đơn trước ngực', img: 'Goblet_Squat', place: 'gh', lv: 1, c: 'Ngực mở, ngồi xuống giữa hai gót', easy: 1 },
     { n: 'Barbell Back Squat', vi: 'squat thanh đòn', img: 'Barbell_Squat', place: 'g', lv: 2, c: 'Tạ trên vai sau, gối theo mũi chân' },
+    { n: 'Goblet Squat', vi: 'squat cầm tạ đơn trước ngực', img: 'Goblet_Squat', place: 'gh', lv: 1, c: 'Ngực mở, ngồi xuống giữa hai gót', easy: 1 },
     { n: 'Leg Press', vi: 'đạp đùi trên máy', img: 'Leg_Press', place: 'g', lv: 1, c: 'Lưng áp ghế, không khóa gối', easy: 1 },
+    { n: 'Bodyweight Squat', vi: 'squat không tạ', img: 'Bodyweight_Squat', place: 'h', lv: 1, c: 'Ngồi xuống như ngồi ghế, gót bám sàn', easy: 1 },
     { n: 'Dumbbell Squat', vi: 'squat tạ đơn hai tay', img: 'Dumbbell_Squat', place: 'h', lv: 1, c: 'Tạ hai bên, đẩy sàn đứng lên', easy: 1 },
   ],
   hinge: [
-    { n: 'Dumbbell Romanian Deadlift', vi: 'RDL tạ đơn, gập hông', img: 'Stiff-Legged_Dumbbell_Deadlift', place: 'gh', lv: 1, c: 'Đẩy hông ra sau, lưng thẳng' },
     { n: 'Barbell Romanian Deadlift', vi: 'RDL thanh đòn', img: 'Romanian_Deadlift', place: 'g', lv: 2, c: 'Thanh sát đùi, hông lùi ra sau' },
+    { n: 'Dumbbell Romanian Deadlift', vi: 'RDL tạ đơn, gập hông', img: 'Stiff-Legged_Dumbbell_Deadlift', place: 'gh', lv: 1, c: 'Đẩy hông ra sau, lưng thẳng', easy: 1 },
     { n: 'Barbell Hip Thrust', vi: 'đẩy hông với thanh đòn', img: 'Barbell_Hip_Thrust', place: 'g', lv: 1, c: 'Siết mông ở đỉnh, cằm hơi cúi' },
     { n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', place: 'gh', lv: 1, c: 'Ép gót, nâng hông thành đường thẳng', easy: 1 },
   ],
   pushH: [
-    { n: 'Dumbbell Bench Press', vi: 'đẩy ngực tạ đơn', img: 'Dumbbell_Bench_Press', place: 'gh', lv: 1, c: 'Vai ép xuống ghế, khuỷu chếch 45°', easy: 1 },
     { n: 'Barbell Bench Press', vi: 'đẩy ngực thanh đòn', img: 'Barbell_Bench_Press_-_Medium_Grip', place: 'g', lv: 2, c: 'Hạ chạm ngực dưới, chân bám sàn' },
+    { n: 'Dumbbell Bench Press', vi: 'đẩy ngực tạ đơn', img: 'Dumbbell_Bench_Press', place: 'gh', lv: 1, c: 'Vai ép xuống ghế, khuỷu chếch 45°', easy: 1 },
     { n: 'Incline Dumbbell Press', vi: 'đẩy ngực dốc lên tạ đơn', img: 'Incline_Dumbbell_Press', place: 'gh', lv: 1, c: 'Ghế 30°, đẩy thẳng lên trên', easy: 1 },
     { n: 'Incline Push-Up', vi: 'hít đất dựa ghế', img: 'Incline_Push-Up', place: 'gh', lv: 1, c: 'Tay chống ghế, thân thẳng', easy: 1 },
     { n: 'Push-Up', vi: 'hít đất', img: 'Pushups', place: 'h', lv: 1, c: 'Thân thẳng như tấm ván' },
   ],
   pushV: [
-    { n: 'Seated Dumbbell Shoulder Press', vi: 'đẩy vai tạ đơn ngồi', img: 'Seated_Dumbbell_Press', place: 'gh', lv: 1, c: 'Lưng tựa ghế, không ưỡn', easy: 1 },
     { n: 'Overhead Press', vi: 'đẩy vai thanh đòn đứng', img: 'Standing_Military_Press', place: 'g', lv: 2, c: 'Siết mông bụng, đẩy qua đầu' },
+    { n: 'Seated Dumbbell Shoulder Press', vi: 'đẩy vai tạ đơn ngồi', img: 'Seated_Dumbbell_Press', place: 'gh', lv: 1, c: 'Lưng tựa ghế, không ưỡn', easy: 1 },
     { n: 'Arnold Press', vi: 'đẩy vai xoay cổ tay', img: 'Arnold_Dumbbell_Press', place: 'gh', lv: 1, c: 'Xoay cổ tay khi đẩy lên' },
   ],
   pullV: [
-    { n: 'Lat Pulldown', vi: 'kéo xô trên máy', img: 'Wide-Grip_Lat_Pulldown', place: 'g', lv: 1, c: 'Kéo về ngực trên, ép bả vai', easy: 1 },
     { n: 'Pull-Up', vi: 'hít xà', img: 'Pullups', place: 'g', lv: 2, c: 'Kéo ngực về xà, không đu người' },
+    { n: 'Lat Pulldown', vi: 'kéo xô trên máy', img: 'Wide-Grip_Lat_Pulldown', place: 'g', lv: 1, c: 'Kéo về ngực trên, ép bả vai', easy: 1 },
     { n: 'Close-Grip Lat Pulldown', vi: 'kéo xô tay hẹp', img: 'Close-Grip_Front_Lat_Pulldown', place: 'g', lv: 1, c: 'Khuỷu tay kéo xuống sát sườn', easy: 1 },
     { n: 'Chest-Supported Dumbbell Row', vi: 'chèo tạ đơn nằm sấp ghế dốc', img: 'Dumbbell_Incline_Row', place: 'h', lv: 1, c: 'Nằm sấp ghế, kéo tạ về hông', easy: 1 },
   ],
   pullH: [
+    { n: 'Barbell Bent-Over Row', vi: 'chèo thanh đòn cúi người', img: 'Bent_Over_Barbell_Row', place: 'g', lv: 2, c: 'Gập người 45°, kéo về bụng' },
     { n: 'Seated Cable Row', vi: 'chèo cáp ngồi', img: 'Seated_Cable_Rows', place: 'g', lv: 1, c: 'Ngồi thẳng, kéo tay về rốn', easy: 1 },
     { n: 'One-Arm Dumbbell Row', vi: 'chèo tạ đơn một tay', img: 'One-Arm_Dumbbell_Row', place: 'gh', lv: 1, c: 'Kéo khuỷu tay về hông', easy: 1 },
-    { n: 'Barbell Bent-Over Row', vi: 'chèo thanh đòn cúi người', img: 'Bent_Over_Barbell_Row', place: 'g', lv: 2, c: 'Gập người 45°, kéo về bụng' },
   ],
   lunge: [
     { n: 'Dumbbell Split Squat', vi: 'squat tách chân tạ đơn', img: 'Split_Squat_with_Dumbbells', place: 'gh', lv: 1, c: 'Gối sau hạ gần chạm sàn' },
@@ -85,14 +87,14 @@ export const FIX = {
 export const DAYS = {
   A: { name: 'Toàn thân A', slots: [['squat', 0], ['pushH', 0], ['pullH', 0], ['hinge', 0], ['side', 0], ['core', 0], ['bi', 0]] },
   B: { name: 'Toàn thân B', slots: [['hinge', 2], ['pushV', 0], ['pullV', 0], ['lunge', 0], ['tri', 0], ['core', 1], ['calf', 0]] },
-  C: { name: 'Toàn thân C', slots: [['squat', 2], ['pushH', 2], ['pullV', 2], ['lunge', 1], ['side', 2], ['core', 2], ['bi', 1]] },
+  C: { name: 'Toàn thân C', slots: [['squat', 1], ['pushH', 2], ['pullV', 1], ['lunge', 1], ['side', 2], ['core', 2], ['bi', 1]] },
   UA: { name: 'Thân trên A', slots: [['pushH', 0], ['pullH', 0], ['pushV', 0], ['pullV', 0], ['side', 0], ['bi', 0], ['tri', 0]] },
   LA: { name: 'Thân dưới A', slots: [['squat', 0], ['hinge', 0], ['lunge', 0], ['curl', 0], ['calf', 0], ['core', 0], ['core', 2]] },
-  UB: { name: 'Thân trên B', slots: [['pushH', 2], ['pullV', 2], ['pushV', 2], ['pullH', 1], ['side', 1], ['bi', 1], ['tri', 1]] },
-  LB: { name: 'Thân dưới B', slots: [['hinge', 2], ['squat', 2], ['lunge', 1], ['curl', 1], ['calf', 0], ['core', 1], ['core', 3]] },
+  UB: { name: 'Thân trên B', slots: [['pushH', 2], ['pullV', 1], ['pushV', 2], ['pullH', 1], ['side', 1], ['bi', 1], ['tri', 1]] },
+  LB: { name: 'Thân dưới B', slots: [['hinge', 2], ['squat', 1], ['lunge', 1], ['curl', 1], ['calf', 0], ['core', 1], ['core', 3]] },
   PU: { name: 'Đẩy (ngực, vai, tay sau)', slots: [['pushH', 0], ['pushV', 0], ['pushH', 2], ['side', 0], ['tri', 0], ['tri', 1], ['core', 0]] },
   PL: { name: 'Kéo (lưng, tay trước)', slots: [['pullV', 0], ['pullH', 0], ['pullH', 1], ['side', 1], ['bi', 0], ['bi', 1], ['core', 1]] },
-  LG: { name: 'Chân', slots: [['squat', 2], ['hinge', 0], ['lunge', 0], ['curl', 0], ['calf', 0], ['core', 2], ['core', 3]] },
+  LG: { name: 'Chân', slots: [['squat', 1], ['hinge', 0], ['lunge', 0], ['curl', 0], ['calf', 0], ['core', 2], ['core', 3]] },
 };
 // Số buổi/tuần → các ngày tập và thứ trong tuần
 export const SPLITS = {
@@ -102,17 +104,21 @@ export const SPLITS = {
   5: { days: ['UA', 'LA', 'PU', 'PL', 'LG'], when: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 6', 'Thứ 7'], label: 'Trên/Dưới + Đẩy/Kéo/Chân' },
 };
 // Số bài mỗi buổi theo thời lượng (phút)
-export const PER_SESSION = { 45: 4, 60: 5, 90: 7 };
+export const PER_SESSION = { 45: 4, 60: 6, 90: 7 }; // 90 phút: 7 bài + 20 phút cardio nhẹ cuối buổi
 // Nhóm cơ chính của từng kiểu động tác, để đếm số hiệp mỗi tuần (khuyến nghị ~10–20 hiệp/nhóm cơ/tuần, Schoenfeld 2017; Baz-Valle 2022)
-export const MUSCLE = { squat: ['Đùi trước', 'Mông'], hinge: ['Đùi sau', 'Mông'], pushH: ['Ngực', 'Tay sau'], pushV: ['Vai'], pullV: ['Lưng'], pullH: ['Lưng'], lunge: ['Đùi trước', 'Mông'], curl: ['Đùi sau'], calf: ['Bắp chân'], side: ['Vai'], bi: ['Tay trước'], tri: ['Tay sau'], core: ['Bụng'] };
+export const MUSCLE = { squat: ['Đùi trước', 'Mông'], hinge: ['Đùi sau', 'Mông'], pushH: ['Ngực', 'Tay sau'], pushV: ['Vai', 'Tay sau'], pullV: ['Lưng', 'Tay trước'], pullH: ['Lưng', 'Tay trước'], lunge: ['Đùi trước', 'Mông'], curl: ['Đùi sau'], calf: ['Bắp chân'], side: ['Vai'], bi: ['Tay trước'], tri: ['Tay sau'], core: ['Bụng'] };
 
 // Giai đoạn theo tháng. main = bài đa khớp (2 bài đầu), acc = bài phụ.
-// Nghỉ: bài đa khớp 2–3 phút cho kết quả tốt hơn nghỉ 1 phút (Schoenfeld 2016, PMID 26605807); bài phụ 75–90 giây.
+// Nguyên tắc: bài chất lượng, ít hiệp, chủ yếu 8–12 rep, nghỉ đủ.
+// - Người mới: 2–3 hiệp/bài, ~4–10 hiệp/nhóm cơ/tuần đã tiến bộ tốt (Schoenfeld 2017 dose-response; ACSM 2009 khuyến nghị người mới 1–3 hiệp).
+// - 8–12 rep: vùng hiệu quả, an toàn cho người mới; tải thấp/cao tăng cơ tương đương khi tập đủ gần thất bại (Schoenfeld 2017 low vs high load).
+// - Nghỉ: bài đa khớp 2–3 phút tốt hơn 1 phút (Schoenfeld 2016, PMID 26605807); trên ~90 giây không thêm nhiều lợi ích cho tăng cơ (Singer 2024, PMID 39205815).
+// - Tăng tạ kiểu double progression; không cần tuần giảm tải cố định cho người mới (bằng chứng deload chủ yếu ở người đã tập, Coleman 2024).
 export const PHASES = [
-  { name: 'Nền tảng', months: [1], sets: [3, 2], main: '3 × 10–12', acc: '2 × 12–15', rir: 'Dừng khi còn 3 rep', rest: 'Bài chính 2 phút, bài phụ 75–90 giây', restMain: '2 phút', restAcc: '75–90 giây', goal: 'Học đúng kỹ thuật, quen nhịp tập. Tạ nhẹ, không cố.' },
-  { name: 'Tăng tiến', months: [2, 3], sets: [4, 3], main: '4 × 8–10', acc: '3 × 10–15', rir: 'Còn 1–2 rep', rest: 'Bài chính 2–3 phút, bài phụ 90 giây', restMain: '2–3 phút', restAcc: '90 giây', goal: 'Mỗi tuần thêm rep hoặc thêm tạ nhỏ (1–2,5 kg).' },
-  { name: 'Tăng cường', months: [4, 5, 6], sets: [4, 3], main: '4 × 6–8', acc: '3 × 8–12', rir: 'Còn 1–2 rep', rest: 'Bài chính 3 phút, bài phụ 90 giây', restMain: '3 phút', restAcc: '90 giây', goal: 'Nâng sức mạnh bài chính, giữ kỹ thuật chặt.' },
-  { name: 'Chuyên sâu', months: [7, 8, 9], sets: [4, 3], main: 'Xen kẽ tuần 4 × 5–6 và 3 × 10–12', acc: '3 × 10–15', rir: 'Hiệp cuối còn 0–1 rep', rest: 'Bài chính 2–3 phút, bài phụ 90 giây', restMain: '2–3 phút', restAcc: '90 giây', goal: 'Đổi kích thích theo tuần để tiếp tục tiến bộ.' },
+  { name: 'Nền tảng', months: [1], sets: [3, 2], main: '2–3 × 10–12', acc: '2 × 12–15', rir: 'Dừng khi còn 3 rep', rest: 'Bài chính 2 phút, bài phụ 75–90 giây', restMain: '2 phút', restAcc: '75–90 giây', goal: 'Học đúng kỹ thuật. Tuần 1–2 làm 2 hiệp, từ tuần 3 lên 3 hiệp ở bài chính.' },
+  { name: 'Tăng tiến', months: [2, 3], sets: [3, 2], main: '3 × 8–12', acc: '2–3 × 10–15', rir: 'Còn 2 rep', rest: 'Bài chính 2 phút, bài phụ 90 giây', restMain: '2 phút', restAcc: '90 giây', goal: 'Làm đủ 12 rep cả 3 hiệp thì buổi sau thêm tạ nhỏ (1–2,5 kg) và quay về 8 rep.' },
+  { name: 'Tăng cường', months: [4, 5, 6], sets: [3, 3], main: '3 × 8–10', acc: '3 × 10–12', rir: 'Còn 1–2 rep', rest: 'Bài chính 2–3 phút, bài phụ 90 giây', restMain: '2–3 phút', restAcc: '90 giây', goal: 'Tạ nặng hơn trong vùng 8–10 rep, kỹ thuật vẫn phải chặt.' },
+  { name: 'Chuyên sâu', months: [7, 8, 9], sets: [3, 3], main: '3 × 8–12 (tuần nặng 8–10, tuần nhẹ 10–12)', acc: '3 × 10–15', rir: 'Còn 1–2 rep', rest: 'Bài chính 2–3 phút, bài phụ 90 giây', restMain: '2–3 phút', restAcc: '90 giây', goal: 'Luân phiên tuần nặng, tuần nhẹ để tiến bộ tiếp mà không quá sức.' },
 ];
 
 // Thực đơn mẫu một ngày (ước lượng, món Việt dễ mua). Công cụ chọn mức gần nhất với calo mục tiêu.

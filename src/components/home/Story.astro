@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
 import D from '../../data/trang-chu.json';
 import '../../styles/home/Story.css';
 ---
@@ -8,6 +9,7 @@ import '../../styles/home/Story.css';
     <div>
       <p class="eyebrow" data-rv>Câu chuyện</p>
       <h2 class="h2" data-rv style="--d:1"><span class="hl">Git log</span> của một dân văn phòng</h2>
+      <p class="story-sub" data-rv style="--d:2">Git log là nhật ký thay đổi của dân lập trình. Đây là nhật ký của cơ thể mình.</p>
     </div>
     <div class="story-nav" data-rv style="--d:2">
       <button type="button" class="rnd" data-dir="-1" aria-label="Lùi"><Icon name="arrow-left" /></button>
@@ -29,5 +31,13 @@ import '../../styles/home/Story.css';
       <a class="btn btn-main" href="/cong-cu/giao-an/">Bắt đầu <Icon name="arrow-right" /></a>
     </article>
   </div>
-  <div class="wrap"><div class="track-bar" aria-hidden="true"><i id="storyBar"></i></div></div>
+  <div class="wrap"><div class="track-bar" aria-hidden="true"><i id="storyBar"></i></div>
+    <div class="proof" data-rv>
+      <p>Xem mình tập thật, không phải ảnh mạng:</p>
+      {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram</a>}
+      {SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
+      <a href="/ket-qua/"><Icon name="chart-line" size={18} />Kết quả và chứng chỉ</a>
+      <a href="/gioi-thieu/"><Icon name="user-round" size={18} />Câu chuyện đầy đủ</a>
+    </div>
+  </div>
 </section>

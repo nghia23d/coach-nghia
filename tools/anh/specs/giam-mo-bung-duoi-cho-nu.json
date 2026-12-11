@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman holding a plank on a mat in a bright modern gym, calm confident mood, soft light, no text" },
+  { "file": "plank.webp", "type": "exercise", "id": "Plank", "label": "Plank", "cues": ["Khuỷu tay dưới vai", "Thân thẳng đầu tới gót", "Hông không võng"] },
+  { "file": "reverse-crunch.webp", "type": "exercise", "id": "Reverse_Crunch", "label": "Reverse crunch", "cues": ["Cuộn hông lên bằng bụng", "Không đá chân", "Hạ xuống chậm"] }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman doing dumbbell curls in a modern gym, toned arms, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "bicep-curl.webp", "type": "exercise", "id": "Dumbbell_Bicep_Curl", "label": "Gập tạ tay trước", "cues": ["Khuỷu sát thân", "Không đung đưa người", "Hạ xuống chậm"] },
+  { "file": "pushdown.webp", "type": "exercise", "id": "Triceps_Pushdown_-_Rope_Attachment", "label": "Duỗi tay sau với dây thừng", "cues": ["Khuỷu cố định", "Mở dây ở cuối", "Hạ lên chậm"] }
+]

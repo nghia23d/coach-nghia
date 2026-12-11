@@ -9,7 +9,7 @@ const img = (p) => `data:image/webp;base64,${readFileSync(`public/assets/${p}`).
 const logo = readFileSync('public/assets/favicon.svg', 'utf8');
 const VN = 'unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9';
 const LA = 'unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF';
-const ico = (n, c = '#C8F031') => readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/s, '').replace(/stroke="currentColor"/, `stroke="${c}"`).replace(/width="24" height="24"/, 'width="1.9em" height="1.9em"');
+const ico = (n, c = '#34E27F') => readFileSync(`node_modules/lucide-static/icons/${n}.svg`, 'utf8').replace(/<!--.*?-->/s, '').replace(/stroke="currentColor"/, `stroke="${c}"`).replace(/width="24" height="24"/, 'width="1.9em" height="1.9em"');
 const photo = (p) => `data:image/jpeg;base64,${readFileSync(`brand/anh-goc/${p}`).toString('base64')}`;
 const CSS = `
 @font-face{font-family:O;font-weight:700;src:${f('@fontsource/oswald/files/oswald-vietnamese-700-normal.woff2')};${VN}}
@@ -20,17 +20,17 @@ ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fon
 *{box-sizing:border-box;margin:0}
 #c{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 85% 30%,#1c2607,#0A0C0A 65%);color:#F2F5EE;font-family:V}
 #c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(242,245,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,245,238,.05) 1px,transparent 1px);background-size:60px 60px}
-.h{font:italic 800 1em/1.12 K;text-transform:uppercase}.h b{color:#C8F031;font-weight:800}
-.brand{display:flex;align-items:center;gap:.5em;font:italic 800 1em K}.brand svg{width:1.6em;height:1.6em}.brand i{color:#C8F031;font-style:normal}
-.btn{display:inline-flex;align-items:center;gap:.4em;padding:.55em 1.1em;border-radius:99px;background:#C8F031;color:#0A0C0A;font:700 1em V}
-.muted{color:#A3A99E}.pill{display:inline-block;padding:.35em .9em;border-radius:99px;border:2px solid #C8F031;color:#C8F031;font:700 1em V}
+.h{font:italic 800 1em/1.12 K;text-transform:uppercase}.h b{color:#34E27F;font-weight:800}
+.brand{display:flex;align-items:center;gap:.5em;font:italic 800 1em K}.brand svg{width:1.6em;height:1.6em}.brand i{color:#34E27F;font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:.4em;padding:.55em 1.1em;border-radius:99px;background:#34E27F;color:#0A0C0A;font:700 1em V}
+.muted{color:#A3A99E}.pill{display:inline-block;padding:.35em .9em;border-radius:99px;border:2px solid #34E27F;color:#34E27F;font:700 1em V}
 .ab{position:absolute}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,10,.0) 0%,rgba(10,12,10,.55) 45%,rgba(10,12,10,.92) 70%)}
 .shade.l{background:linear-gradient(270deg,rgba(10,12,10,.0) 0%,rgba(10,12,10,.55) 45%,rgba(10,12,10,.92) 70%)}
-.big{font:700 1em/1.04 O;text-transform:uppercase;letter-spacing:.005em}.big b{color:#C8F031;font-weight:700}
+.big{font:700 1em/1.04 O;text-transform:uppercase;letter-spacing:.005em}.big b{color:#34E27F;font-weight:700}
 .feats{display:flex;gap:1.6em}.feats svg{width:1.6em;height:1.6em;flex:none}.feats div{display:flex;align-items:center;gap:.55em;font:700 .8em/1.15 O;text-transform:uppercase}
-.cta{display:inline-block;padding:.5em 1.4em;background:#C8F031;color:#0A0C0A;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
+.cta{display:inline-block;padding:.5em 1.4em;background:#34E27F;color:#0A0C0A;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
 const BRAND = `<div class="brand">${logo}<span>NGHĨA PT<i>.</i></span></div>`;
 // Bộ xương tư thế (cùng toạ độ với mục Quét tư thế trên web)
 const POSE = {
@@ -63,8 +63,8 @@ const BANNERS = [
     <div class="ab" style="left:80px;top:80px;font-size:30px">${BRAND}</div>
     <div class="ab h" style="left:80px;top:170px;font-size:96px;width:940px">Ngồi <b>8 tiếng</b>?<br>Cổ bạn đang gánh</div>
     <div class="ab" style="left:60px;top:440px;width:460px;height:470px;border:2px solid rgba(255,92,122,.5);border-radius:28px;background:rgba(255,92,122,.06)">${skel(POSE.bad, '#FF5C7A', true)}</div>
-    <div class="ab" style="right:60px;top:440px;width:460px;height:470px;border:2px solid rgba(200,240,49,.5);border-radius:28px;background:rgba(200,240,49,.06)">${skel(POSE.good, '#C8F031')}</div>
-    <p class="ab" style="left:90px;top:460px;font:700 26px V;color:#FF5C7A">15:30 · cổ cúi 51°</p><p class="ab" style="right:90px;top:460px;font:700 26px V;color:#C8F031">Sau khi tập</p>
+    <div class="ab" style="right:60px;top:440px;width:460px;height:470px;border:2px solid rgba(52,226,127,.5);border-radius:28px;background:rgba(52,226,127,.06)">${skel(POSE.good, '#34E27F')}</div>
+    <p class="ab" style="left:90px;top:460px;font:700 26px V;color:#FF5C7A">15:30 · cổ cúi 51°</p><p class="ab" style="right:90px;top:460px;font:700 26px V;color:#34E27F">Sau khi tập</p>
     <p class="ab muted" style="left:80px;bottom:70px;font-size:28px;width:920px">Tập đúng 3 buổi/tuần. Kèm 1-1 TP.HCM & online · Zalo 0907 754 718</p>` },
   { file: 'story', w: 1080, h: 1920, html: `
     <div class="ab" style="left:90px;top:140px;font-size:36px">${BRAND}</div>

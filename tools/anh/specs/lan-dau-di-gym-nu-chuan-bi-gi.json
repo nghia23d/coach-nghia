@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman with gym bag and water bottle walking into a bright modern gym, friendly mood, soft light, no text" },
+  { "file": "goblet-squat.webp", "type": "exercise", "id": "Goblet_Squat", "label": "Goblet squat", "cues": ["Tạ sát ngực", "Lưng thẳng", "Gối theo mũi chân"] },
+  { "file": "seated-row.webp", "type": "exercise", "id": "Seated_Cable_Rows", "label": "Kéo cáp ngồi", "cues": ["Ngực mở", "Kéo khuỷu ra sau", "Không ngả người"] }
+]

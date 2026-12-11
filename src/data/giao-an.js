@@ -87,6 +87,23 @@ export const FIX = {
   goi: [{ n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', d: '2 × 12' }, { n: 'Box Squat', vi: 'squat ngồi chạm ghế, nửa biên độ', img: 'Bodyweight_Squat', d: '2 × 10, không đau thì xuống sâu dần' }],
 };
 
+// Độ khó 1–5 sao theo id ảnh (img). Chấm theo: độ phức tạp kỹ thuật, mức cần giữ thăng bằng, tải có thể dùng, rủi ro khi sai tư thế.
+// 1 = ai cũng làm được ngay · 3 = cần học kỹ thuật vài buổi · 5 = cần nền sức mạnh tốt. Bài mới phải có ở đây (build báo lỗi nếu thiếu).
+export const KHO = {
+  Bodyweight_Squat: 1, Goblet_Squat: 2, Dumbbell_Squat: 2, Leg_Press: 2, Barbell_Squat: 4,
+  Butt_Lift_Bridge: 1, Pull_Through: 2, Barbell_Hip_Thrust: 3, 'Stiff-Legged_Dumbbell_Deadlift': 3, Romanian_Deadlift: 4,
+  Leverage_Chest_Press: 1, 'Incline_Push-Up': 1, Pushups: 2, Dumbbell_Bench_Press: 3, Incline_Dumbbell_Press: 3, 'Barbell_Bench_Press_-_Medium_Grip': 4,
+  Seated_Dumbbell_Press: 3, Arnold_Dumbbell_Press: 3, Standing_Military_Press: 4,
+  'Wide-Grip_Lat_Pulldown': 2, 'Close-Grip_Front_Lat_Pulldown': 2, 'Bent-Arm_Dumbbell_Pullover': 3, Pullups: 5,
+  Seated_Cable_Rows: 2, Dumbbell_Incline_Row: 2, 'One-Arm_Dumbbell_Row': 2, Bent_Over_Barbell_Row: 4,
+  Dumbbell_Step_Ups: 3, Split_Squat_with_Dumbbells: 3, Dumbbell_Lunges: 3,
+  Seated_Leg_Curl: 1, Lying_Leg_Curls: 1, Single_Leg_Glute_Bridge: 2, Standing_Calf_Raises: 1,
+  Side_Lateral_Raise: 2, Face_Pull: 2, Reverse_Flyes: 2, Dumbbell_Bicep_Curl: 1, Hammer_Curls: 1, Triceps_Pushdown: 1, Bench_Dips: 3,
+  Plank: 2, Dead_Bug: 2, Side_Bridge: 3, Pallof_Press: 2,
+  Cat_Stretch: 1, 'Isometric_Neck_Exercise_-_Front_And_Back': 1, Side_Neck_Stretch: 1, Band_Pull_Apart: 1, Air_Bike: 1, Kneeling_Hip_Flexor: 1,
+};
+export const KHO_CHU = ['', 'Rất dễ', 'Dễ', 'Vừa', 'Khó', 'Rất khó'];
+
 // Ngày tập: danh sách [nhóm động tác, biến thể]. Buổi ngắn chỉ lấy các bài đầu.
 export const DAYS = {
   A: { name: 'Toàn thân A', slots: [['squat', 0], ['pushH', 0], ['pullH', 0], ['hinge', 0], ['side', 0], ['core', 0], ['bi', 0]] },

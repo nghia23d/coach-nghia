@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman exercising at home with a resistance band in a bright living room, yoga mat, calm mood, no text" },
+  { "file": "good-morning.webp", "type": "exercise", "id": "Band_Good_Morning", "label": "Good morning với dây", "cues": ["Đẩy hông ra sau", "Lưng thẳng", "Đứng lên bằng mông"] },
+  { "file": "pull-apart.webp", "type": "exercise", "id": "Band_Pull_Apart", "label": "Kéo dây ra hai bên", "cues": ["Tay thẳng ngang ngực", "Siết hai bả vai", "Không nhún vai"] }
+]

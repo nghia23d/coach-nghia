@@ -1,0 +1,11 @@
+.ss-table{margin-top:36px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.ss-row{display:grid;grid-template-columns:150px 1fr 1fr;border-top:1px solid var(--line)}
+.ss-row:first-child{border-top:0}
+.ss-row>span{padding:16px 20px;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55}
+.ss-row>span:first-child{font-weight:700;color:var(--text)}
+.ss-row>span:nth-child(2){color:var(--muted)}.ss-row>span:nth-child(2) .icon{color:#FF8A8A;flex:none;margin-top:4px}
+.ss-row>span.pt{background:rgba(52,226,127,.07)}.ss-row>span.pt .icon{color:var(--accent);flex:none;margin-top:4px}
+.ss-head>span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:14px 20px;background:var(--surface)}
+.ss-head>span:last-child{background:rgba(52,226,127,.14);color:var(--accent)}
+.ss-note{color:var(--muted);font-size:14.5px;margin:16px 0 0}
+.sosanh .hero-cta{margin:24px 0 0}

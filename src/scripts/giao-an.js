@@ -2,11 +2,9 @@
 import { EX, FIX, DAYS, SPLITS, PER_SESSION, PHASES, MENUS, MUSCLE } from '../data/giao-an.js';
 import { bmi, bmiClass, targets } from './calc.js';
 import { logPlan } from './lead.js';
+import { clip, still as img, initClips, sao } from './clip.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
-const V = document.querySelector('meta[name=build]')?.content || '';
-const img = (id) => `${B}/assets/bai-tap/${id}.webp?v=${V}`;
 const LABEL = { giam: 'Giảm mỡ', tang: 'Tăng cơ', lung: 'Khỏe lưng, đẹp tư thế', khoe: 'Khỏe tổng thể' };
 const ISSUE = { lung: 'đau lưng', co: 'mỏi cổ', vai: 'vai tròn', bung: 'bụng mỡ', pin: 'thiếu năng lượng', ngu: 'ngủ kém', goi: 'đau gối' };
 
@@ -134,7 +132,7 @@ function render(d) {
   </div>${swaps.length && d.months >= 6 ? `<p class="go-note"><b>Từ tháng 4 đổi bài chính:</b> ${swaps.slice(0, 6).join(' · ')}.</p>` : ''}<p class="go-note">Không cần tuần giảm tải cố định. Khi mệt kéo dài, ngủ kém, tạ đi lùi 2 buổi liền, hoặc sau 8–10 tuần tập đều: làm 1 tuần nhẹ (bớt 1 hiệp, tạ nhẹ 10%).</p></section>
   <section class="go-sec"><h3>Khởi động mỗi buổi (8–10 phút)</h3><ul class="go-warm">
     <li>5 phút đi bộ nhanh hoặc đạp xe nhẹ.</li><li>2 hiệp nhẹ của bài đầu tiên với tạ khoảng 50%.</li>
-    ${fixes.map((x) => `<li class="go-fix"><img src="${img(x.img)}" alt="" width="120" height="80"><span><b>${x.n}</b> <small>${x.vi}</small> · ${x.d}</span></li>`).join('')}
+    ${fixes.map((x) => `<li class="go-fix">${clip(x.img, '', 120, 80)}<span><b>${x.n}</b> <small>${x.vi}</small> · ${x.d} ${sao(x.img)}</span></li>`).join('')}
   </ul></section>
   <section class="go-sec"><h3>Lịch tập mỗi tuần</h3>
     <p class="go-gloss"><b>Hiệp</b>: 1 lượt làm liên tục · <b>Rep</b>: 1 lần nâng · <b>"Còn 2 rep"</b>: dừng khi vẫn còn sức làm thêm 2 lần, không cố tới kiệt</p>
@@ -143,8 +141,8 @@ function render(d) {
       <header><h4>${day.when} · ${day.name}</h4><div class="go-chips">${time(d.minutes, day.ex.length)}</div></header>
       <ol>${day.ex.map((e, k) => `<li>
         <span class="go-num">${k + 1}</span>
-        <img src="${img(e.img)}" alt="${e.n}" width="180" height="120">
-        <div class="go-ex"><b>${e.n}</b><small>${e.vi}</small>${e.c ? `<em>${e.c}</em>` : ''}
+        ${clip(e.img, e.n, 180, 120)}
+        <div class="go-ex"><b>${e.n}</b><small>${e.vi}</small>${sao(e.img)}${e.c ? `<em>${e.c}</em>` : ''}
           <div class="go-chips"><span class="${e.main ? 'hot' : ''}">${e.main ? 'Bài chính' : e.dose ? 'Bụng, thân' : 'Bài phụ'}</span><span>${e.dose || `${e.main ? p1.main : p1.acc} rep`}</span><span>Nghỉ ${e.main ? p1.restMain : e.dose ? '45–60 giây' : p1.restAcc}</span></div>
         </div></li>`).join('')}</ol>
     </article>`).join('')}
@@ -161,7 +159,8 @@ function render(d) {
     <li>Ghi mức tạ và số rep mỗi buổi. Tiến bộ là tạ hoặc rep tăng dần.</li>
     <li>Ngủ đủ 7 tiếng. Thiếu ngủ thì tập nhẹ đi, đừng bỏ hẳn.</li>
   </ul></section>
-  <p class="go-legal">Giáo án tạo tự động từ nguyên tắc tập phổ biến, không thay thế tư vấn y tế. Có bệnh tim mạch, huyết áp, tiểu đường, thoát vị đĩa đệm hoặc đang mang thai: hỏi bác sĩ trước khi tập. Ảnh động tác: free-exercise-db (public domain).</p>`;
+  <p class="go-legal">Giáo án tạo tự động từ nguyên tắc tập phổ biến, không thay thế tư vấn y tế. Có bệnh tim mạch, huyết áp, tiểu đường, thoát vị đĩa đệm hoặc đang mang thai: hỏi bác sĩ trước khi tập. Ảnh và clip động tác: free-exercise-db (public domain), gymatlas-media (CC0).</p>`;
+  initClips(out);
   out.querySelector('.go-tabs')?.addEventListener('click', (e) => {
     const b = e.target.closest('[role=tab]'); if (!b) return;
     out.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', t === b));

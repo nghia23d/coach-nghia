@@ -37,7 +37,7 @@ export function initScan() {
     let kg = LOAD[0][1]; for (let i = 1; i < LOAD.length; i++) if (ang >= LOAD[i - 1][0]) kg = lerp(LOAD[i - 1][1], LOAD[i][1], Math.min(1, (ang - LOAD[i - 1][0]) / 15));
     let n = 0;
     PAIN.forEach((p, i) => {
-      const on = bend >= p.from || healed, el = pains[i], col = healed ? '#E6FF8F' : '#FF5C7A';
+      const on = bend >= p.from || healed, el = pains[i], col = healed ? '#8FFFBE' : '#FF5C7A';
       if (on) n += !healed;
       el.g.setAttribute('opacity', on ? 1 : 0);
       el.g.setAttribute('transform', `translate(${P[p.at][0]},${P[p.at][1]})`);

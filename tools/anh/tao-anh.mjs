@@ -32,17 +32,17 @@ ${[700, 800].map((w) => `@font-face{font-family:D;font-style:italic;font-weight:
 ${[400, 700].map((w) => `@font-face{font-family:B;font-weight:${w};src:${font(BV, `be-vietnam-pro-vietnamese-${w}-normal.woff2`)};unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:B;font-weight:${w};src:${font(BV, `be-vietnam-pro-latin-${w}-normal.woff2`)};unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}`).join('')}
 *{box-sizing:border-box;margin:0}body{background:#0A0C0A;color:#F2EFE8;font-family:B,sans-serif}
 #c{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 90% 20%,#1c2607 0,#0A0C0A 58%)}
-.brand{font:italic 800 24px D;letter-spacing:.02em}.brand b{color:#C8F031}
-.pill{display:inline-block;padding:9px 18px;border-radius:99px;background:rgba(200,240,49,.14);color:#DDF57F;font:700 20px B}
+.brand{font:italic 800 24px D;letter-spacing:.02em}.brand b{color:#34E27F}
+.pill{display:inline-block;padding:9px 18px;border-radius:99px;background:rgba(52,226,127,.14);color:#7FF5AF;font:700 20px B}
 h1{font:italic 800 60px/1.18 D}h2{font:italic 800 44px/1.2 D;text-transform:uppercase;margin-bottom:28px}
 .note{color:#9AA3AF;font-size:20px;margin-top:22px}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(242,239,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,232,.05) 1px,transparent 1px);background-size:60px 60px;mask:linear-gradient(90deg,transparent,#000 60%)}
-table{width:100%;border-collapse:collapse;font-size:24px}th{text-align:left;color:#DDF57F;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.06em;padding:0 18px 14px}
+table{width:100%;border-collapse:collapse;font-size:24px}th{text-align:left;color:#7FF5AF;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.06em;padding:0 18px 14px}
 td{padding:18px;border-top:1px solid rgba(242,239,232,.1)}td:first-child{font-weight:700}tr:nth-child(odd) td{background:rgba(255,255,255,.025)}
-.bar{display:grid;grid-template-columns:260px 1fr 120px;align-items:center;gap:20px;font-size:24px;margin:14px 0}.bar i{display:block;height:34px;border-radius:10px;background:linear-gradient(90deg,#C8F031,#DDF57F)}.bar b{text-align:right;font:italic 800 34px D}
-.step{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;font-size:26px;padding:16px 0;border-top:1px solid rgba(242,239,232,.1)}.step span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#C8F031;color:#0A0C0A;font:italic 800 32px D}
+.bar{display:grid;grid-template-columns:260px 1fr 120px;align-items:center;gap:20px;font-size:24px;margin:14px 0}.bar i{display:block;height:34px;border-radius:10px;background:linear-gradient(90deg,#34E27F,#7FF5AF)}.bar b{text-align:right;font:italic 800 34px D}
+.step{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;font-size:26px;padding:16px 0;border-top:1px solid rgba(242,239,232,.1)}.step span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#34E27F;color:#0A0C0A;font:italic 800 32px D}
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ex figure{position:relative;border-radius:18px;overflow:hidden;background:#fff}.ex img{width:100%;display:block}.ex figcaption{position:absolute;left:14px;top:14px;background:#0A0C0A;color:#F2EFE8;padding:8px 14px;border-radius:99px;font:700 18px B}
-.cues{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cues span{padding:10px 16px;border:1px solid rgba(242,239,232,.18);border-radius:99px;font-size:20px}.cues span::before{content:"✓ ";color:#C8F031;font-weight:800}
+.cues{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cues span{padding:10px 16px;border:1px solid rgba(242,239,232,.18);border-radius:99px;font-size:20px}.cues span::before{content:"✓ ";color:#34E27F;font-weight:800}
 `;
 const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:${w}px;padding:56px 60px">${inner}<div class="brand" style="margin-top:34px;font-size:18px;color:#9AA3AF">NGHĨA PT<b>.</b></div></div>`;
 
@@ -55,7 +55,7 @@ function coverThumb(post, slug) {
   const f = `brand/thumb/${slug}.webp`;
   if (!existsSync(f)) return null;
   const t = post.title.length > 52 ? 52 : 60;
-  return `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column;background:#17191C">
+  return `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column;background:#141A17">
 <img src="data:image/webp;base64,${readFileSync(f).toString('base64')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,28,.95) 0%,rgba(23,25,28,.82) 38%,rgba(23,25,28,0) 62%)"></div>
 <h1 style="position:relative;width:560px;margin-top:auto;font-size:${t}px;text-shadow:0 2px 16px rgba(0,0,0,.5)">${esc(post.title)}</h1><div class="brand" style="position:relative;margin-top:28px">NGHĨA PT<b>.</b></div></div>`;
@@ -71,7 +71,7 @@ function cover(post, i, pose) {
   }
   const [body, face] = POSES[post.category][i % 4];
   const svg = peep({ body, face }).replace('<svg', '<svg id="pp" style="width:100%;height:100%;overflow:visible"');
-  return `${head}<div style="position:absolute;right:-60px;bottom:-170px;width:560px;height:560px;border-radius:50%;background:#C8F031"></div><div style="position:absolute;right:20px;bottom:0;width:420px;height:560px">${svg}</div>${foot}
+  return `${head}<div style="position:absolute;right:-60px;bottom:-170px;width:560px;height:560px;border-radius:50%;background:#34E27F"></div><div style="position:absolute;right:20px;bottom:0;width:420px;height:560px">${svg}</div>${foot}
 <script>const s=document.getElementById('pp'),b=s.getBBox();const h=Math.min(b.height,b.width*1.25);s.setAttribute('viewBox',[b.x,b.y,b.width,h].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')</script>`;
 }
 const table = (s) => frame(`<h2>${esc(s.title)}</h2><table><tr>${s.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${s.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}`);

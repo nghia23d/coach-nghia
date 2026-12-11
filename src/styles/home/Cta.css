@@ -1,10 +1,12 @@
 .cta-end{padding:40px 0 120px}
-.cta-box{position:relative;overflow:hidden;border-radius:36px;padding:72px 64px;background:linear-gradient(90deg,rgba(23,25,28,.96) 30%,rgba(23,25,28,.75) 65%,rgba(23,25,28,.4)),radial-gradient(90% 120% at 100% 100%,rgba(200,240,49,.35),transparent 60%),url(/assets/anh/phong-tap.webp) center/cover;border:1px solid var(--line-2)}
+.cta-box{position:relative;overflow:hidden;border-radius:36px;padding:72px 64px;background:linear-gradient(90deg,rgba(23,25,28,.96) 30%,rgba(23,25,28,.75) 65%,rgba(23,25,28,.4)),radial-gradient(90% 120% at 100% 100%,rgba(52,226,127,.35),transparent 60%),url(/assets/anh/phong-tap.webp) center/cover;border:1px solid var(--line-2)}
 .cta-box h2{font-size:clamp(38px,5.4vw,72px);max-width:640px}
 .cta-box .lead{max-width:520px}
 .cta-peep{position:absolute;right:30px;bottom:0;width:380px;pointer-events:none}
-.cta-form{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end;max-width:min(820px,calc(100% - 330px));margin-top:26px}
+.cta-form{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;max-width:min(820px,calc(100% - 330px));margin-top:26px}
 .cta-form .btn{min-height:52px}.cta-form .form-err,.cta-form .form-ok{grid-column:1/-1;margin:0}
 .cta-alt{position:relative;z-index:1;color:var(--muted);font-size:15px;margin:14px 0 0}.cta-alt a{color:var(--accent);font-weight:700}
 .form-err{color:#FF8A8A;min-height:1.2em;font-size:15px}.form-ok{color:var(--accent)}
 .num [aria-invalid=true]{border-color:#FF8A8A}
+.cta-form .btn{grid-column:1/-1;justify-self:start}
+.cta-steps{position:relative;z-index:1;list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:10px;max-width:560px;color:var(--muted);font-size:15px}.cta-steps li{display:flex;align-items:center;gap:8px}.cta-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:13px}

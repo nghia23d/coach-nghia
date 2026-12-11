@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman stretching gently on a yoga mat in a quiet gym, warm soft light, calm mood, no text" },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Gót đẩy xuống sàn", "Hông lên thẳng hàng", "Không ưỡn lưng"] },
+  { "file": "dead-bug.webp", "type": "exercise", "id": "Dead_Bug", "label": "Dead bug", "cues": ["Lưng dưới áp sàn", "Thở ra khi duỗi", "Chậm, có kiểm soát"] }
+]

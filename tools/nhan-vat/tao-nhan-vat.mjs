@@ -24,7 +24,7 @@ const p = await b.newPage({ viewport: { width: 800, height: 900 } });
 for (const [name, body, face, ring, buff, vb] of LIST) {
   const svg = peep({ body, face, ...(buff && { buff }) });
   await p.setContent(`<body style="margin:0;background:transparent"><div id="c" style="position:relative;width:800px;height:900px;overflow:hidden">
-${ring ? '<div style="position:absolute;left:80px;right:80px;top:200px;bottom:0;border-radius:320px 320px 0 0;background:linear-gradient(180deg,#D6F75C,#A8CC1E)"></div>' : ''}${svg}</div>`);
+${ring ? '<div style="position:absolute;left:80px;right:80px;top:200px;bottom:0;border-radius:320px 320px 0 0;background:linear-gradient(180deg,#5CF79C,#1ECC65)"></div>' : ''}${svg}</div>`);
   await p.evaluate((vb) => { const s = document.querySelector('#c svg'), g = s.getBBox(); s.setAttribute('viewBox', vb || [g.x - 20, g.y - 20, g.width + 40, Math.min(g.height, g.width * 1.3) + 20].join(' ')); s.setAttribute('preserveAspectRatio', 'xMidYMax meet'); s.style.cssText = 'position:absolute;z-index:1;inset:0 100px;width:calc(100% - 200px);height:100%'; }, vb);
   const png = await p.locator('#c').screenshot({ omitBackground: true });
   await sharp(png).resize(name === 'avatar' ? 400 : 700).webp({ quality: 86 }).toFile(`public/assets/nhan-vat/${name}.webp`);

@@ -10,7 +10,7 @@ import '../../styles/tools.css';
       <img src="/assets/nhan-vat/khoanh-tay.webp" alt="" width="700" height="788" loading="lazy" class="cta-peep" data-rv="img">
       <p class="eyebrow">Bước đầu tiên</p>
       <h2>Đứng dậy khỏi ghế.<br><span class="hl">Nhắn mình</span>.</h2>
-      <p class="lead">Kể mình nghe giờ làm, chỗ đau, mục tiêu. Trả lời trong ngày.</p>
+      <ol class="cta-steps"><li><b>1</b>Nhắn Zalo hoặc để lại số</li><li><b>2</b>Buổi đầu: xem tư thế, chốt mục tiêu</li><li><b>3</b>Tập theo giáo án riêng, xem kết quả mỗi tuần</li></ol>
       <form id="lead" class="cta-form" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
         <input type="hidden" name="note" value="">
@@ -18,10 +18,10 @@ import '../../styles/tools.css';
         <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
         <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
-        <button class="btn btn-main" type="submit"><Icon name="send" />Gửi cho Nghĩa</button>
+        <button class="btn btn-main" type="submit"><Icon name="send" />Gửi cho mình</button>
         <p class="form-err" id="leadErr" role="alert"></p><p class="form-ok" id="leadOk" role="status"></p>
       </form>
-      <p class="cta-alt">Hoặc nhắn thẳng <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a></p>
+      <p class="cta-alt">{SITE.sheetEndpoint ? 'Mình gọi lại trong ngày.' : 'Bấm gửi sẽ mở Zalo kèm nội dung để bạn gửi cho mình.'} Hoặc nhắn thẳng <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a></p>
     </div>
   </div>
 </section>

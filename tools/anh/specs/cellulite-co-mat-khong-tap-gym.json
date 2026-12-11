@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Confident Asian woman in gym wear doing leg training in a modern gym, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "hip-thrust.webp", "type": "exercise", "id": "Barbell_Hip_Thrust", "label": "Hip thrust", "cues": ["Lưng trên tựa ghế", "Đẩy hông bằng gót", "Dừng 1 nhịp ở trên"] },
+  { "file": "split-squat.webp", "type": "exercise", "id": "Split_Squat_with_Dumbbells", "label": "Split squat tạ tay", "cues": ["Thân thẳng", "Gối trước theo mũi chân", "Hạ có kiểm soát"] }
+]

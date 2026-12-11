@@ -2,19 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Banners from '../components/home/Banners.astro';
-import Gallery from '../components/home/Gallery.astro';
-import Goals from '../components/home/Goals.astro';
-import Slogan from '../components/home/Slogan.astro';
 import Scan from '../components/home/Scan.astro';
 import Pains from '../components/home/Pains.astro';
-import Story from '../components/home/Story.astro';
-import Coach from '../components/home/Coach.astro';
 import Programs from '../components/home/Programs.astro';
-import Tools from '../components/home/Tools.astro';
+import Coach from '../components/home/Coach.astro';
+import SoSanh from '../components/home/SoSanh.astro';
+import Story from '../components/home/Story.astro';
+import Goals from '../components/home/Goals.astro';
 import Posts from '../components/home/Posts.astro';
 import Faq from '../components/home/Faq.astro';
 import Cta from '../components/home/Cta.astro';
+// Luồng: nỗi đau (hero, quét tư thế, vấn đề) → giải pháp và giá (gói tập) → vì sao tin (kèm 1-1, so sánh, câu chuyện) → khám phá (mục tiêu, blog) → hỏi đáp → bắt đầu
 ---
 <Base page="home" title="Nghĩa PT: PT kèm 1-1 Phú Nhuận cho dân văn phòng và online">
-  <div id="scrollBar" aria-hidden="true"></div><Hero /><Banners /><Scan /><Pains /><Goals /><Story /><Coach /><Programs /><Slogan /><Gallery /><Tools /><Posts /><Faq /><Cta />
+  <div id="scrollBar" aria-hidden="true"></div>
+  <Hero /><Banners /><Scan /><Pains /><Programs /><Coach /><SoSanh /><Story /><Goals /><Posts /><Faq /><Cta />
 </Base>

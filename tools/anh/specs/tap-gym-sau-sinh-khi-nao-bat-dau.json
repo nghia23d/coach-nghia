@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian mother doing gentle exercise at home with a resistance band, baby crib in soft background, warm calm light, no text" },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Gót đẩy xuống sàn", "Thở đều", "Không ưỡn lưng"] },
+  { "file": "dead-bug.webp", "type": "exercise", "id": "Dead_Bug", "label": "Dead bug", "cues": ["Lưng dưới áp sàn", "Thở ra khi duỗi", "Bụng không phồng sống"] }
+]

@@ -2,6 +2,7 @@
 title: "Tập mông to tròn: hip thrust và bài nào hiệu quả nhất"
 description: "Muốn mông chắc và tròn hơn thì tập bài nào? Hip thrust, squat, RDL: nghiên cứu nói gì, lịch 2 buổi mỗi tuần có số hiệp, rep, nghỉ và cách tăng tạ."
 category: gym-nu
+pose: nu-hip-thrust
 date: 2026-11-12
 cover: /assets/blog/tap-mong-to-tron-hip-thrust-bai-nao-hieu-qua/cover.webp
 coverAlt: "Phụ nữ tập hip thrust với thanh đòn trong phòng gym"
@@ -64,7 +65,7 @@ RDL bắt đầu từ tư thế đứng, đẩy hông ra sau, thanh đòn trư�
 
 ## Lịch mông 2 buổi mỗi tuần
 
-Khối lượng quan trọng. Phân tích của Schoenfeld và cộng sự (2017) cho thấy tập nhiều hiệp hơn mỗi tuần thường cho cơ lớn hơn, dù ngưỡng chính xác còn tranh luận. Với người mới, khoảng 10 hiệp mông mỗi tuần là điểm khởi đầu hợp lý, ước lượng thế này không phải con số thần kỳ. Bạn thêm dần khi thấy hồi phục tốt.
+Khối lượng quan trọng. Phân tích gộp của Schoenfeld và cộng sự (2017, 15 nghiên cứu) cho thấy tăng số hiệp mỗi tuần thì cơ lớn thêm, theo kiểu tăng dần, dù ngưỡng chính xác còn tranh luận. Với người mới, khoảng 10 hiệp mông mỗi tuần là điểm khởi đầu hợp lý, ước lượng thế này không phải con số thần kỳ. Bạn thêm dần khi thấy hồi phục tốt.
 
 **Buổi A**
 1. Hip thrust: 3 hiệp × 8–12 rep, nghỉ 2 phút
@@ -86,7 +87,7 @@ Chọn mức tạ sao cho hiệp cuối còn dư khoảng 2 rep. Khi bạn làm 
 
 ## Ăn và ngủ: nửa còn lại của chuyện tập mông
 
-Cơ lớn lên khi bạn ăn đủ. Nếu bạn ăn rất ít mỗi ngày, mông sẽ khó lên dù tập đều. Tính mức ăn của mình ở [công cụ TDEE](/cong-cu/tdee/), rồi cân nhắc ăn đủ mức duy trì, hoặc dư một chút nếu mục tiêu là tăng cơ. Đạm khoảng 1,6 g mỗi kg cân nặng mỗi ngày là mức mà nhiều bài tổng hợp cho là đủ (Morton 2018, BJSM). Ví dụ bạn 55 kg thì khoảng 88 g đạm. Bài [protein cần bao nhiêu mỗi ngày](/blog/protein-la-gi-can-bao-nhieu-moi-ngay/) có bảng thực phẩm.
+Cơ lớn lên khi bạn ăn đủ. Nếu bạn ăn rất ít mỗi ngày, mông sẽ khó lên dù tập đều. Tính mức ăn của mình ở [công cụ TDEE](/cong-cu/tdee/), rồi cân nhắc ăn đủ mức duy trì, hoặc dư một chút nếu mục tiêu là tăng cơ. Đạm khoảng 1,6 g mỗi kg cân nặng mỗi ngày là mốc tham khảo (Morton 2018; ISSN 2017 cho khoảng 1,4–2,0 g/kg). Ví dụ bạn 55 kg thì khoảng 88 g đạm. Bài [protein cần bao nhiêu mỗi ngày](/blog/protein-la-gi-can-bao-nhieu-moi-ngay/) có bảng thực phẩm.
 
 Ngủ 7–8 tiếng giúp bạn hồi phục và có sức tập buổi sau. Ngủ ít không "phá" cơ trong một đêm, nhưng nó làm bạn mệt, tập kém, ăn vặt nhiều.
 
@@ -113,5 +114,5 @@ Nếu bạn muốn mình xem tư thế hip thrust hoặc xếp lịch mông riê
 
 - Contreras B, et al. [A comparison of gluteus maximus, biceps femoris, and vastus lateralis EMG activity in the back squat and barbell hip thrust exercises](https://pubmed.ncbi.nlm.nih.gov/26214739/). J Appl Biomech, 2015.
 - Plotkin D, et al. [Hip thrust and back squat training elicit similar gluteus muscle hypertrophy and transfer similarly to the deadlift](https://pubmed.ncbi.nlm.nih.gov/37877099/). Front Physiol, 2023.
-- Schoenfeld BJ, et al. [Dose-response relationship between weekly resistance training volume and increases in muscle mass](https://pubmed.ncbi.nlm.nih.gov/28834797/). J Sports Sci, 2017.
+- Schoenfeld BJ, et al. [Dose-response relationship between weekly resistance training volume and increases in muscle mass](https://pubmed.ncbi.nlm.nih.gov/27433992/). J Sports Sci, 2017.
 - Morton RW, et al. [Protein supplementation and resistance training: a systematic review](https://pubmed.ncbi.nlm.nih.gov/28698222/). Br J Sports Med, 2018.

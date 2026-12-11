@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Healthy Vietnamese meal with eggs, grilled chicken, tofu and vegetables on a table, Asian woman's hands, bright natural light, no text" },
+  { "file": "bang-dam.webp", "type": "table", "title": "Đạm mỗi ngày theo cân nặng", "head": ["Cân nặng", "1,4 g/kg", "1,6 g/kg", "2,0 g/kg"], "rows": [["50 kg", "70 g", "80 g", "100 g"], ["55 kg", "77 g", "88 g", "110 g"], ["60 kg", "84 g", "96 g", "120 g"], ["65 kg", "91 g", "104 g", "130 g"]], "note": "Nguồn: ISSN 2017, Morton 2018" },
+  { "file": "dam-trong-thuc-pham.webp", "type": "bars", "title": "Đạm trong 100 g nấu chín", "unit": "g", "items": [{ "label": "Ức gà", "value": 31 }, { "label": "Thịt heo nạc", "value": 27 }, { "label": "Tôm", "value": 24 }, { "label": "Trứng gà", "value": 13 }, { "label": "Sữa chua Hy Lạp", "value": 10 }], "note": "Ước lượng theo USDA, làm tròn" }
+]

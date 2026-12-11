@@ -1,0 +1,75 @@
+---
+// Thư viện bài tập: mọi bài trong công cụ giáo án, có clip động tác. Dữ liệu ở src/data/giao-an.js, clip tạo bằng npm run bai-tap.
+import ToolPage from '../../components/ToolPage.astro';
+import Icon from '../../components/Icon.astro';
+import { EX, FIX, MUSCLE, KHO, KHO_CHU } from '../../data/giao-an.js';
+const NHOM = [
+  ['squat', 'Squat', 'Đùi trước, mông'], ['hinge', 'Gập hông', 'Đùi sau, mông, lưng dưới'], ['lunge', 'Một chân', 'Đùi, mông, giữ thăng bằng'],
+  ['pushH', 'Đẩy ngực', 'Ngực, tay sau'], ['pushV', 'Đẩy vai', 'Vai, tay sau'], ['pullV', 'Kéo dọc', 'Lưng xô, tay trước'], ['pullH', 'Kéo ngang', 'Lưng giữa, tay trước'],
+  ['side', 'Vai', 'Vai giữa, vai sau'], ['bi', 'Tay trước', 'Biceps'], ['tri', 'Tay sau', 'Triceps'], ['curl', 'Đùi sau', 'Hamstring'], ['calf', 'Bắp chân', 'Bắp chân'], ['core', 'Bụng, thân', 'Core'],
+];
+const seen = new Set();
+const byKho = (a, b) => KHO[a.img] - KHO[b.img];
+const nhom = NHOM.map(([k, t, s]) => [k, t, s, (EX[k] || []).filter((e) => !seen.has(e.img) && seen.add(e.img)).sort(byKho)]).filter((g) => g[3].length);
+const sua = Object.values(FIX).flat().filter((e) => !seen.has(e.img) && seen.add(e.img)).sort(byKho);
+const thieu = [...seen].filter((id) => !(KHO[id] >= 1 && KHO[id] <= 5));
+if (thieu.length) throw new Error(`Thiếu độ khó (KHO trong src/data/giao-an.js): ${thieu.join(', ')}`);
+const tong = seen.size;
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const V = import.meta.env.PUBLIC_BUILD || '';
+---
+<ToolPage id="bai-tap" title={`Thư viện ${tong} bài tập gym có clip động tác`} h1={`Thư viện <span class="hl">${tong} bài tập</span>`} lead="Mỗi bài có clip động tác, tên tiếng Anh để tra cứu và một lưu ý kỹ thuật quan trọng nhất. Đây cũng là các bài trong giáo án miễn phí." description={`${tong} bài tập gym và tại nhà có clip động tác: squat, deadlift, đẩy ngực, kéo xô, vai, tay, bụng, bài sửa tư thế. Tên tiếng Anh, lưu ý kỹ thuật, nhóm cơ chính.`} src="Ảnh và clip động tác: free-exercise-db (Unlicense, public domain) và gymatlas-media (CC0 1.0). Clip chỉ minh họa biên độ, không thay cho người hướng dẫn kỹ thuật tại chỗ.">
+  <div class="bt-loc" role="group" aria-label="Lọc theo độ khó">
+    <span>Độ khó tối đa:</span>
+    {[1, 2, 3, 4, 5].map((n) => <button type="button" data-max={n} aria-pressed={n === 5 ? 'true' : 'false'}><span class="sao" aria-hidden="true"><i>{'★'.repeat(n)}</i>{'★'.repeat(5 - n)}</span><small>{n === 5 ? 'Tất cả' : KHO_CHU[n]}</small></button>)}
+  </div>
+  <nav class="bt-nav" aria-label="Nhóm bài tập">
+    {nhom.map(([k, t]) => <a href={`#${k}`}>{t}</a>)}
+    <a href="#sua-tu-the">Sửa tư thế</a>
+  </nav>
+  {nhom.map(([k, t, s, list]) => (
+    <section class="bt-sec" id={k}>
+      <h2>{t} <small>{s}</small></h2>
+      <div class="bt-grid">
+        {list.map((e) => (
+          <article class="bt-card" data-kho={KHO[e.img]}>
+            <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp?v=${V}`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4?v=${V}`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+            <div class="bt-body">
+              <h3>{e.n}</h3><p class="bt-vi">{e.vi}</p>
+              <span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span>
+              {e.c && <p class="bt-cue"><Icon name="info" size={16} />{e.c}</p>}
+              <p class="bt-tags">{(MUSCLE[k] || []).map((m) => <span>{m}</span>)}{e.easy && <span class="hot">Người mới</span>}{e.place?.includes('h') && <span>Tại nhà được</span>}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+  <section class="bt-sec" id="sua-tu-the">
+    <h2>Sửa tư thế, khởi động <small>Lưng, cổ, vai, hông</small></h2>
+    <div class="bt-grid">
+      {sua.map((e) => (
+        <article class="bt-card" data-kho={KHO[e.img]}>
+          <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp?v=${V}`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4?v=${V}`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <div class="bt-body"><h3>{e.n}</h3><p class="bt-vi">{e.vi}</p><span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span><p class="bt-tags"><span>{e.d}</span></p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <div class="bt-cta card">
+    <div><b>Không biết ghép bài nào với bài nào?</b><p>Trả lời 8 câu, giáo án tự chọn bài hợp với bạn, có số hiệp, rep, thời gian nghỉ.</p></div>
+    <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Tạo giáo án miễn phí</a>
+  </div>
+</ToolPage>
+<script>
+import { initClips } from '../../scripts/clip.js';
+initClips();
+// Lọc theo độ khó: ẩn bài khó hơn mức chọn, ẩn nhóm không còn bài nào
+const btns = document.querySelectorAll('.bt-loc button');
+btns.forEach((b) => b.addEventListener('click', () => {
+  const max = +b.dataset.max;
+  btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.bt-card').forEach((c) => { c.hidden = +c.dataset.kho > max; });
+  document.querySelectorAll('.bt-sec').forEach((s) => { s.hidden = !s.querySelector('.bt-card:not([hidden])'); });
+}));
+</script>

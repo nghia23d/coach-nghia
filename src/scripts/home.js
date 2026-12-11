@@ -14,6 +14,7 @@ function sitClock() {
     v.textContent = `${p(sat / 3600)}:${p((sat % 3600) / 60)}:${p(sat % 60)}`;
     bar.style.width = `${Math.min(100, (sat / DAY) * 100)}%`;
     if (s <= 0) note.textContent = 'Chưa vào ca. Tranh thủ đi bộ vài phút trước khi ngồi nhé.';
+    else if (s > DAY + 3600) { v.textContent = '08:00:00+'; note.textContent = 'Hết ca rồi. Hôm nay bạn đã ngồi hơn 8 tiếng, tối nay vận động chút nhé.'; }
     else if (s > DAY) note.textContent = 'Quá 8 tiếng rồi. Đứng dậy vươn vai đi, mình đợi.';
   };
   tick(); setInterval(tick, 1000);
@@ -67,3 +68,4 @@ function term() {
   };
   setTimeout(next, 900);
 }
+

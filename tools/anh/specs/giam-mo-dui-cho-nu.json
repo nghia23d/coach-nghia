@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman training legs on leg press machine in a modern gym, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "leg-press.webp", "type": "exercise", "id": "Leg_Press", "label": "Leg press", "cues": ["Gót chân đẩy", "Lưng áp ghế", "Gối theo mũi chân"] },
+  { "file": "leg-curl.webp", "type": "exercise", "id": "Seated_Leg_Curl", "label": "Gập đùi sau ngồi", "cues": ["Kiểm soát chuyển động", "Không giật", "Hạ lên chậm"] }
+]

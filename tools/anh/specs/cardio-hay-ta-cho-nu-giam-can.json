@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman walking on treadmill with dumbbells rack visible behind in a modern gym, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "goblet-squat.webp", "type": "exercise", "id": "Goblet_Squat", "label": "Goblet squat", "cues": ["Tạ sát ngực", "Lưng thẳng", "Gối theo mũi chân"] },
+  { "file": "lat-pulldown.webp", "type": "exercise", "id": "Wide-Grip_Lat_Pulldown", "label": "Kéo xô cáp", "cues": ["Ngực mở", "Kéo khuỷu xuống", "Không ngả người nhiều"] }
+]

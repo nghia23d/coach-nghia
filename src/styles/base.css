@@ -11,7 +11,7 @@ p{margin:0 0 1em}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--accent);color:var(--on-accent)}
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
-.sec{padding:120px 0;position:relative}
+.sec{padding:96px 0;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
 .h2{font-size:clamp(30px,4vw,52px)}
@@ -19,12 +19,12 @@ p{margin:0 0 1em}
 .hl{color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s,border-color .3s}
 .btn .icon{width:19px;height:19px}
-.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 14px 40px -14px rgba(200,240,49,.8)}
+.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 14px 40px -14px rgba(52,226,127,.8)}
 .btn-main:hover{background:var(--accent-d);transform:translateY(-2px)}
 .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
 .card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--r-lg)}
-.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(200,240,49,.12);color:var(--accent-ink)}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(52,226,127,.12);color:var(--accent-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}
 .skip:focus{left:8px}
@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .btn .lucide-arrow-right,.btn .lucide-arrow-up-right{transition:transform .3s var(--ease)}
 .btn:hover .lucide-arrow-right{transform:translateX(4px)}.btn:hover .lucide-arrow-up-right{transform:translate(3px,-3px)}
 .hd-cta{animation:ctaGlow 2.8s ease-in-out infinite}
-@keyframes ctaGlow{0%,100%{box-shadow:0 0 0 0 rgba(200,240,49,.55),0 10px 30px -12px rgba(200,240,49,.8)}50%{box-shadow:0 0 0 8px rgba(200,240,49,0),0 10px 30px -12px rgba(200,240,49,.8)}}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 0 0 rgba(52,226,127,.55),0 10px 30px -12px rgba(52,226,127,.8)}50%{box-shadow:0 0 0 8px rgba(52,226,127,0),0 10px 30px -12px rgba(52,226,127,.8)}}
 @media (prefers-reduced-motion:reduce){.btn-main::after,.btn-main .icon,.hd-cta{animation:none}}
 .new-ver{position:fixed;left:50%;bottom:90px;translate:-50% 0;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:99px;background:var(--surface-2);border:1px solid var(--accent);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);font-size:14.5px;font-weight:600}
 .new-ver button{min-height:38px;padding:0 16px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font:700 14px var(--body);cursor:pointer}

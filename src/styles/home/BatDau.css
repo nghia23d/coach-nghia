@@ -1,0 +1,6 @@
+.bd-steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.bd-steps li{position:relative;padding:28px 26px}
+.bd-steps .icon{color:var(--accent);width:28px;height:28px}
+.bd-steps h3{font-size:21px;margin:14px 0 6px}.bd-steps p{color:var(--muted);margin:0;font-size:15.5px}
+.bd-n{position:absolute;top:18px;right:22px;font:italic 800 46px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px rgba(52,226,127,.5)}
+.bd-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}.bd-cta span{color:var(--muted);font-size:15px}

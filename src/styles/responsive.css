@@ -10,10 +10,6 @@
 @media (max-width:900px){
   .sec{padding:84px 0}
   .hd-cta{display:none}
-  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;position:fixed;left:12px;right:12px;bottom:10px;z-index:60;padding:5px;border-radius:16px;background:rgba(23,27,34,.92);backdrop-filter:blur(12px);border:1px solid var(--line-2);box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.06)}
-  .mbar a.go{background:var(--accent);color:var(--on-accent)}
-  .mbar .icon{width:18px;height:18px}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -44,7 +40,7 @@
 }
 @media (max-width:1024px){html .cta-form{grid-template-columns:1fr 1fr;max-width:none}html .cta-form .btn{grid-column:1/-1}}
 @media (max-width:560px){html .cta-form{grid-template-columns:1fr}}
-@media (max-width:900px){html .ft{padding-bottom:96px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:40px}}
+@media (max-width:900px){html .ft{padding-bottom:24px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:40px}}
 @media (max-width:560px){html .bn-arr{display:none}html .bn{margin-top:36px}}
 @media (max-width:1024px){html .goal-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){html .goal-grid{gap:10px}html .goal-t b{font-size:20px}html .goal-t small{font-size:13px}html .goal-t{left:12px;right:12px;bottom:12px}}
@@ -58,3 +54,7 @@
   html .sit,html .code{position:relative;left:auto;top:auto;bottom:auto;width:auto;min-width:0;animation:none}
 }
 @media (max-width:560px){html .hero-vis{grid-template-columns:1fr}html .code{font-size:12.5px}}
+@media (max-width:900px){html .bd-steps{grid-template-columns:1fr}html .ss-row{grid-template-columns:1fr 1fr}html .ss-row>span:first-child{grid-column:1/-1;padding-bottom:0}html .ss-head>span:first-child{display:none}}
+@media (max-width:560px){html .ss-row>span{padding:12px 14px;font-size:14.5px}}
+@media (max-width:640px){html .bn{display:none}}
+@media (max-width:560px){html .cta-peep{display:none}html .cta-box{padding-bottom:44px}html .cta-form .btn{justify-self:stretch}}

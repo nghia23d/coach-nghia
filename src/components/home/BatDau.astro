@@ -1,0 +1,26 @@
+---
+// 3 bước bắt đầu tập 1-1: giảm rào cản "không biết bắt đầu từ đâu"
+import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
+import '../../styles/home/BatDau.css';
+const STEPS = [
+  ['message-circle', 'Nhắn Zalo', 'Kể giờ làm, chỗ hay đau, mục tiêu. Mình trả lời trong ngày.'],
+  ['scan-search', 'Buổi đầu đánh giá', 'Xem tư thế, khả năng vận động, thói quen ăn. Thống nhất mục tiêu và lịch tập.'],
+  ['calendar-check', 'Tập theo giáo án riêng', 'Mỗi tuần cùng xem số đo, chỉnh khi cần. Không ép, không áp lực.'],
+];
+---
+<section class="sec batdau">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Bắt đầu thế nào</p>
+    <h2 class="h2" data-rv style="--d:1">3 bước. <span class="hl">Tuần này là bắt đầu được</span>.</h2>
+    <ol class="bd-steps">
+      {STEPS.map(([ic, t, d], i) => (
+        <li class="card" data-rv style={`--d:${i}`}><span class="bd-n">{i + 1}</span><Icon name={ic} /><h3>{t}</h3><p>{d}</p></li>
+      ))}
+    </ol>
+    <div class="bd-cta" data-rv>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
+      <span>Kèm 1-1 tại Phú Nhuận và quận lân cận, hoặc online.</span>
+    </div>
+  </div>
+</section>

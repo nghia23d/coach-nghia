@@ -1,5 +1,5 @@
 .hero{position:relative;padding:150px 0 0;overflow:hidden}
-.hero-glow{position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(200,240,49,.28),transparent 62%);filter:blur(20px);pointer-events:none;animation:glow 9s ease-in-out infinite alternate}
+.hero-glow{position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(52,226,127,.28),transparent 62%);filter:blur(20px);pointer-events:none;animation:glow 9s ease-in-out infinite alternate}
 @keyframes glow{to{transform:translate(-6%,8%) scale(1.08)}}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
 .hero-h{font-size:clamp(42px,5.8vw,82px);line-height:1.14;margin-bottom:24px}

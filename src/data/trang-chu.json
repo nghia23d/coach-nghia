@@ -5,37 +5,37 @@
       "id": "lung",
       "icon": "activity",
       "title": "Đau lưng dưới",
-      "text": "Ngồi gập hông cả ngày, cơ mông gần như nghỉ việc, lưng dưới phải gánh thay."
+      "text": "Ngồi gập hông cả ngày, lưng dưới gánh thay."
     },
     {
       "id": "co",
       "icon": "user-round",
       "title": "Mỏi cổ vai gáy",
-      "text": "Màn hình thấp, đầu chúi về trước. Chiều nào cũng phải tự bóp vai."
+      "text": "Màn hình thấp, đầu chúi, vai cứng."
     },
     {
       "id": "vai",
       "icon": "move-diagonal",
       "title": "Vai tròn, lưng gù",
-      "text": "Gõ phím, cầm điện thoại, vai cứ cuộn dần vào trong mà không để ý."
+      "text": "Gõ phím, cầm điện thoại, vai cuộn vào."
     },
     {
       "id": "bung",
       "icon": "circle-dot",
       "title": "Bụng to dần",
-      "text": "Cơm ngoài, trà sữa chiều, ngồi nhiều. Không ai béo lên sau một bữa, nó đến từ từ."
+      "text": "Cơm ngoài, trà sữa, ngồi nhiều."
     },
     {
       "id": "pin",
       "icon": "battery-low",
       "title": "3 giờ chiều là cạn pin",
-      "text": "Ly cà phê thứ hai vẫn không tỉnh. Tối về hết sức để làm gì thêm."
+      "text": "Ly cà phê thứ hai vẫn không tỉnh."
     },
     {
       "id": "ngu",
       "icon": "moon",
       "title": "Ngủ không sâu",
-      "text": "Đầu còn chạy deadline, người thì chưa mệt đúng kiểu. Sáng dậy vẫn uể oải."
+      "text": "Đầu còn chạy deadline."
     }
   ],
   "story": [
@@ -43,31 +43,31 @@
       "hash": "a1c0de",
       "type": "init",
       "title": "Hơn 10 năm ngồi code",
-      "text": "Lập trình rồi chuyên về AI. Công việc mình mê, còn cái ghế thì ngày càng dính."
+      "text": "Code AI hơn 10 năm. Cái ghế ngày càng dính."
     },
     {
       "hash": "7f3e21",
       "type": "feat",
       "title": "Tan làm là nằm",
-      "text": "8 tiếng trên ghế. Về tới nhà chỉ muốn nằm lướt TikTok tới khuya rồi ngủ. Sáng dậy vẫn mệt. Ngày mai lặp lại."
+      "text": "Tan làm là nằm lướt TikTok. Sáng dậy vẫn mệt."
     },
     {
       "hash": "b4d9a0",
       "type": "bug",
       "title": "Cơ thể báo lỗi",
-      "text": "Lưng dưới mỏi, cổ vai cứng, bụng to dần, chiều nào cũng cạn pin. Chưa tới mức đi viện, nhưng ngày nào cũng khó chịu."
+      "text": "Lưng mỏi, cổ cứng, bụng to dần."
     },
     {
       "hash": "e85f1c",
       "type": "fix",
       "title": "Sửa từng dòng nhỏ",
-      "text": "Không đổi đời trong một tuần. Mỗi lần sửa một thói quen: 10 phút đi bộ sau bữa trưa, cất điện thoại sớm 30 phút, rồi mới tới 3 buổi tập mỗi tuần."
+      "text": "Mỗi lần sửa một thói quen nhỏ. Rồi mới tới 3 buổi tập mỗi tuần."
     },
     {
       "hash": "c0ac4e",
       "type": "refactor",
       "title": "Đổi môi trường, thành PT",
-      "text": "Khi thấy cách đó chạy được, mình rời bàn phím để làm huấn luyện viên cá nhân, cho đúng những người giống mình ngày trước."
+      "text": "Cách đó chạy được. Mình rời bàn phím, làm PT."
     }
   ],
   "why": [
@@ -170,34 +170,34 @@
         "Giáo án theo tuần, có video mẫu",
         "Gửi video để mình xem kỹ thuật",
         "Thực đơn theo món bạn hay ăn",
-        "Check-in hằng tuần qua Zalo"
+        "Cùng xem kết quả mỗi tuần qua Zalo"
       ]
     }
   ],
   "faq": [
     {
       "q": "Mình chưa từng tập gym, có theo được không?",
-      "a": "Được. Phần lớn người mình hướng tới là dân văn phòng mới bắt đầu. Tuần đầu chủ yếu học động tác và làm quen, tạ nhẹ, không ép sức."
+      "a": "Được. Tuần đầu học động tác, tạ nhẹ, không ép sức."
     },
     {
       "q": "Mỗi tuần cần tập bao nhiêu buổi?",
-      "a": "3 buổi là đủ để bắt đầu và thấy cơ thể thay đổi dần. Ai có thời gian thì 4 buổi. Quan trọng là đều đặn trong nhiều tháng, không phải tập dồn một tuần."
+      "a": "3 buổi là đủ bắt đầu. Đều đặn quan trọng hơn tập dồn."
     },
     {
       "q": "Đang đau lưng thì có tập được không?",
-      "a": "Tùy nguyên nhân. Mỏi lưng do ngồi lâu thường cải thiện khi tập đúng. Nếu đau lan xuống chân, tê, yếu chân hoặc đã có chẩn đoán thoát vị, bạn cần bác sĩ xem trước, rồi mình sẽ tập theo hướng dẫn của bác sĩ."
+      "a": "Mỏi do ngồi lâu thì tập đúng sẽ đỡ. Đau lan chân, tê, đã chẩn đoán thoát vị: gặp bác sĩ trước."
     },
     {
       "q": "Ăn ngoài cả tuần thì giảm mỡ được không?",
-      "a": "Được, nếu biết chọn món và chỉnh phần ăn. Mình làm việc với chính các món bạn hay ăn thay vì bắt nấu riêng."
+      "a": "Được. Mình chỉnh theo chính các món bạn hay ăn."
     },
     {
       "q": "Online và offline khác nhau thế nào?",
-      "a": "Offline thì mình đứng cạnh sửa từng động tác. Online thì bạn tự tập theo giáo án, gửi video để mình xem kỹ thuật và check-in mỗi tuần. Online hợp người bận hoặc ở xa."
+      "a": "Offline: mình đứng cạnh sửa từng động tác. Online: bạn gửi video, mình xem và chỉnh mỗi tuần."
     },
     {
       "q": "Giáo án miễn phí trên web có dùng được thật không?",
-      "a": "Dùng được. Công cụ dựa trên các nguyên tắc tập phổ biến, đủ nhóm cơ, có thời gian nghỉ và cách tăng tạ. Nó không thay được việc có người xem tư thế, nhưng đủ để bạn bắt đầu đúng hướng."
+      "a": "Dùng được để bắt đầu đúng hướng. Muốn sửa tư thế kỹ thì cần người xem trực tiếp."
     }
   ],
   "coach": {
@@ -205,52 +205,52 @@
       {
         "icon": "scan-search",
         "title": "Đánh giá kỹ từ buổi đầu",
-        "text": "Tư thế, khả năng vận động, giờ làm, món hay ăn, chỗ từng đau. Không đoán, không dùng giáo án mẫu."
+        "text": "Tư thế, giờ làm, món hay ăn, chỗ từng đau."
       },
       {
         "icon": "bot",
-        "title": "Giáo án viết riêng, có AI hỗ trợ",
-        "text": "AI giúp soạn nhanh lịch tập và thực đơn theo dữ liệu của bạn. Mình duyệt và sửa từng bài, từng con số."
+        "title": "Giáo án riêng, AI hỗ trợ",
+        "text": "AI soạn nhanh, mình duyệt từng bài."
       },
       {
         "icon": "utensils",
         "title": "Thực đơn theo món bạn ăn",
-        "text": "Có bản ăn ngoài: cơm tấm, phở, cơm văn phòng. Gọi món sao cho đủ đạm, không phải nấu riêng."
+        "text": "Cơm tấm, phở, cơm văn phòng vẫn được."
       },
       {
         "icon": "refresh-cw",
         "title": "Chỉnh mỗi tuần",
-        "text": "Số đo, mức tạ, giấc ngủ, cảm giác của bạn. Không ổn thì đổi giáo án ngay, không đợi hết tháng."
+        "text": "Số đo không đúng hướng thì đổi ngay."
       }
     ],
     "hard": [
       {
         "q": "Hôm nay OT tới 9 giờ tối.",
-        "a": "Làm bản 20 phút, 3 bài chính. Giữ nhịp quan trọng hơn một buổi tập hoàn hảo."
+        "a": "Bản 20 phút, 3 bài. Giữ nhịp là đủ."
       },
       {
         "q": "Cuối tuần có đám cưới, tiệc công ty.",
-        "a": "Cứ ăn vui. Bữa trước ăn nhiều đạm, nhẹ tinh bột. Hôm sau quay lại nhịp, không nhịn bù, không phạt bản thân."
+        "a": "Cứ ăn vui. Hôm sau quay lại nhịp, không nhịn bù."
       },
       {
         "q": "Tập 3 tuần mà cân không nhúc nhích.",
-        "a": "Nhìn cân trung bình 7 ngày, vòng eo, mức tạ. Mấy số đó đi đúng hướng thì cứ đi tiếp. Không thì mình chỉnh calo."
+        "a": "Xem cân trung bình tuần, vòng eo, mức tạ. Đúng hướng thì đi tiếp."
       },
       {
         "q": "Hết động lực, muốn bỏ.",
-        "a": "Mình nhắn kéo lại, hạ mục tiêu tuần xuống mức chắc chắn làm được. Không trách, không bắt tập bù."
+        "a": "Hạ mục tiêu tuần xuống mức làm được. Không trách."
       },
       {
         "q": "Đau lưng tái lại.",
-        "a": "Đổi bài ngay trong buổi, thêm bài phục hồi. Đau lan xuống chân hoặc tê thì đi khám trước, tập sau."
+        "a": "Đổi bài ngay. Đau lan chân hay tê thì đi khám trước."
       },
       {
         "q": "Ngại vào phòng gym đông người.",
-        "a": "Buổi đầu đi giờ vắng, mình đứng cạnh chỉ từng máy. Hai tuần là quen chỗ, quen bài."
+        "a": "Buổi đầu đi giờ vắng, mình chỉ từng máy."
       }
     ],
     "rhythm": [
-      "Check-in hằng tuần qua Zalo",
+      "Cùng xem kết quả mỗi tuần qua Zalo",
       "Gửi video, mình sửa kỹ thuật",
       "Đo chỉ số mỗi tháng",
       "Trả lời tin nhắn trong ngày"

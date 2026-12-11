@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { SITE, NAV } from '../config.mjs';
 import CATS from '../data/categories.json';
 const social = [
@@ -12,7 +13,7 @@ const social = [
   <div class="wrap">
     <div class="ft-grid">
       <div>
-        <a class="logo" href="/"><i>N</i><span>COACH NGHĨA<b>.</b></span></a>
+        <a class="logo" href="/"><Logo /><span>COACH NGHĨA<b>.</b></span></a>
         <p style="margin-top:16px;max-width:340px">Từng ngồi code hơn 10 năm. Giờ giúp dân văn phòng tập đều, ăn được, bớt đau lưng. Kèm 1-1 tại {SITE.area} và online.</p>
       </div>
       <div><h4>Trang</h4>{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</div>

@@ -10,7 +10,7 @@ featured: false
 
 HIIT (high-intensity interval training) là kiểu tập xen kẽ những đoạn gắng sức cao với đoạn nghỉ hoặc nhẹ.
 
-Đồng nghiệp rủ chạy một tiếng sau giờ làm, bạn chỉ có 25 phút. Rồi bạn lướt thấy "HIIT 20 phút đốt mỡ bằng chạy một tiếng". Đáng ngờ. Phân tích gộp 13 thử nghiệm ở người thừa cân cho thấy HIIT giảm mỡ tương đương cardio đều vừa phải, nhưng tốn ít hơn khoảng 40% thời gian. HIIT tiết kiệm thời gian, không phải phép màu, và không hợp với mọi người.
+Đồng nghiệp rủ chạy một tiếng sau giờ làm, bạn chỉ có 25 phút. Rồi bạn lướt thấy "HIIT 20 phút đốt mỡ bằng chạy một tiếng". Nghe quá đẹp, nên mình đi tìm số. Phân tích gộp 13 thử nghiệm ở người thừa cân cho thấy HIIT giảm mỡ tương đương cardio đều vừa phải, nhưng tốn ít hơn khoảng 40% thời gian. HIIT tiết kiệm thời gian, không phải phép màu, và không hợp với mọi người.
 
 > **Tóm nhanh:**
 > - Wewege 2017 (13 thử nghiệm): HIIT và cardio vừa (MICT) giảm mỡ toàn thân và vòng eo tương đương, HIIT cần ít hơn khoảng 40% thời gian.
@@ -72,7 +72,7 @@ Cần mẫu lịch kết hợp HIIT, tạ và cardio nhẹ: dùng công cụ [gi
 
 ## Đặt HIIT vào tuần làm việc
 
-Lỗi hay gặp: dồn HIIT vào tối thứ Sáu sau cả tuần thiếu ngủ, rồi ê ẩm hết cuối tuần. Đặt HIIT vào ngày bạn tỉnh táo nhất và để ngày sau là ngày nhẹ. Tuần mẫu (gợi ý thực hành của mình): thứ Hai tạ toàn thân, thứ Ba HIIT 20 phút, thứ Năm tạ toàn thân, thứ Bảy đi bộ nhanh hoặc đạp xe 40 phút, ngày còn lại đi bộ tự do. Hôm sau vẫn mệt rũ hoặc nhịp tim nghỉ buổi sáng cao hơn thường nhiều ngày liền thì giảm xuống 1 buổi mỗi tuần.
+Cách xếp lịch dễ làm bạn mệt hơn: dồn HIIT vào tối thứ Sáu sau cả tuần thiếu ngủ, rồi ê ẩm hết cuối tuần. Đặt HIIT vào ngày bạn tỉnh táo nhất và để ngày sau là ngày nhẹ. Tuần mẫu (gợi ý thực hành của mình): thứ Hai tạ toàn thân, thứ Ba HIIT 20 phút, thứ Năm tạ toàn thân, thứ Bảy đi bộ nhanh hoặc đạp xe 40 phút, ngày còn lại đi bộ tự do. Hôm sau vẫn mệt rũ hoặc nhịp tim nghỉ buổi sáng cao hơn thường nhiều ngày liền thì giảm xuống 1 buổi mỗi tuần.
 
 ## Khi nào không nên tự tập HIIT
 

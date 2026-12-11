@@ -9,7 +9,7 @@ import '../../styles/home/Hero.css';
     <div class="hero-txt">
       <p class="eyebrow" data-rv>PT cho dân văn phòng · TP.HCM & Online</p>
       <h1 class="hero-h" data-split>Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
-      <p class="lead" data-rv style="--d:2">Hơn 10 năm làm lập trình viên AI, 8 tiếng mỗi ngày dính ghế. Lưng mỏi lúc 4 giờ chiều, cơm tấm ăn vội, tối về chỉ muốn nằm: mình trải qua hết. Giờ mình là PT. Lịch tập và cách ăn viết cho đúng nhịp sống đó, không lý thuyết suông.</p>
+      <p class="lead" data-rv style="--d:2">10 năm code AI, 8 tiếng dính ghế mỗi ngày. Giờ mình là PT cho đúng những người như vậy.</p>
       <div class="hero-cta" data-rv style="--d:3">
         <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
         <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Tư vấn 1-1 qua Zalo</a>
@@ -28,13 +28,14 @@ import '../../styles/home/Hero.css';
         <div class="sit-bar"><i id="sitBar"></i></div>
         <p class="sit-n" id="sitNote">Tính từ 8:30 sáng, giờ vào làm quen thuộc.</p>
       </div>
-      <pre class="code card" aria-label="Đoạn code vui về việc ngồi nhiều"><code><span class="k">while</span> (dangNgoi) {'{'}
-  lung.moi++;
-  co.cung++;
-  nangLuong--;
-{'}'}
-<span class="c">// Ngày mình quyết định:</span>
-<span class="k">break</span>;<i class="caret"></i></code></pre>
+      <pre class="code card" id="term" aria-label="Kết quả quét: ngồi lâu, cổ chúi, lưng dưới chịu tải, đề xuất 3 buổi mỗi tuần" data-lines={JSON.stringify([
+        ['k', '$ nghia scan --tu-the ban'],
+        ['ok', '✓ đã ngồi hôm nay: {sit}'],
+        ['bad', '⚠ cổ: chúi về trước'],
+        ['bad', '⚠ lưng dưới: chịu tải cao'],
+        ['bad', '⚠ năng lượng buổi chiều: thấp'],
+        ['go', '→ đề xuất: 3 buổi/tuần · 50 phút'],
+      ])}><code id="termOut"></code><i class="caret"></i></pre>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="mq-track">

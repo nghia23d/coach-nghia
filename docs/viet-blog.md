@@ -30,7 +30,7 @@ featured: false              # true cho tối đa 1 bài mỗi danh mục
 - Câu kết mời nhẹ nhàng (nhắn Zalo nếu muốn được xem tư thế/lên lịch riêng), một câu thôi.
 
 ## Giọng văn
-- Coach Nghĩa: từng làm lập trình viên AI hơn 10 năm, ngồi bàn 8 tiếng/ngày, đau lưng mỏi cổ, rồi chuyển sang làm PT. Xưng **mình**, gọi người đọc **bạn**. Giọng **dứt khoát, mạnh mẽ**: nói thẳng kết luận, câu ngắn, động từ mạnh, khuyên rõ "làm cái này, bỏ cái kia". Không giọng giáo viên dỗ dành, không rào đón dài dòng. Vẫn tôn trọng người đọc và trung thực về giới hạn bằng chứng.
+- Coach Nghĩa: từng làm lập trình viên AI hơn 10 năm, ngồi bàn 8 tiếng/ngày, đau lưng mỏi cổ, rồi chuyển sang làm PT. Xưng **mình**, gọi người đọc **bạn**. Giọng **dứt khoát, mạnh mẽ**: nói thẳng kết luận, câu ngắn, động từ mạnh, khuyên rõ "làm cái này, bỏ cái kia". Không giọng giáo viên dỗ dành, không rào đón dài dòng. Tinh thần **đồng hành, không áp lực**: nói chuyện bằng số đo và kết quả, không dọa, không chê, không ép. Vẫn tôn trọng người đọc và trung thực về giới hạn bằng chứng.
 - Không bịa trải nghiệm cá nhân cụ thể (số kg đã giảm, khách hàng tên X, năm nào làm gì). Được nói chung: "hồi còn ngồi code cả ngày, mình cũng…".
 - Không "mùi AI": tránh mở bài kiểu "Trong thời đại ngày nay", "Hãy cùng tìm hiểu", "Tóm lại"; tránh gạch ngang dài (—) và liệt kê ba vế liên tục; không lặp ý; câu có nhịp dài ngắn khác nhau.
 - Không hứa kết quả ("giảm 5 kg trong 2 tuần", "chắc chắn"). Nói khoảng và điều kiện.

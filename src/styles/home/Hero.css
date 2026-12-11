@@ -19,7 +19,7 @@
 .sit-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:9px;transition:width 1s var(--ease)}
 .sit-n{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
 .code{position:absolute;left:30px;bottom:36px;margin:0;padding:18px 22px;font:500 14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfd6df;background:rgba(14,17,22,.88);backdrop-filter:blur(10px);animation:float 7s 1s ease-in-out infinite reverse}
-.code .k{color:var(--accent)} .code .c{color:#6b7684}
+.code{min-width:300px;min-height:186px}.code .k{color:#7AA7FF}.code .ok{color:var(--gold)}.code .bad{color:#FF5C7A}.code .go{color:var(--text);font-weight:700}.code span{display:block}
 .caret{display:inline-block;width:8px;height:16px;background:var(--gold);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 @keyframes float{50%{transform:translateY(-10px)}}

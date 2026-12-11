@@ -65,7 +65,7 @@ Westerterp (2004, Nutr Metab) tổng quan: chế độ ăn hỗn hợp tạo hi�
 | Có thực phẩm hay trà "đốt mỡ" | Hiệu ứng nhỏ, không bù được ăn thừa |
 | Ăn rất ít làm cơ thể "ngủ đông" nên không giảm | Ăn ít kéo dài khiến mất cơ, mệt; cần thâm hụt vừa phải |
 
-Đừng tin lời mình. Theo dõi cân nặng và lượng ăn trung thực 2–3 tuần, số liệu sẽ trả lời.
+Mình không cần bạn tin lời mình. Theo dõi cân nặng và lượng ăn trung thực 2–3 tuần, số liệu sẽ trả lời.
 
 ## Cân nặng phản ứng chậm là bình thường
 

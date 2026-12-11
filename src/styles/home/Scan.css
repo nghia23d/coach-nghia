@@ -1,0 +1,34 @@
+.scan{height:340vh;position:relative}
+.scan-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 60% at 70% 50%,rgba(43,106,245,.16),transparent 70%)}
+.scan-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.scan-clock{font:italic 800 clamp(56px,8vw,112px)/1 var(--display);margin:0 0 18px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--text),#7AA7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scan-clock .done,#scClock.done{font-size:.62em}
+.scan-stages{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.scan-stages li{padding:12px 0 12px 18px;border-left:2px solid var(--line);opacity:.35;transition:opacity .4s,border-color .4s}
+.scan-stages li.on{opacity:1;border-color:var(--accent)}
+.scan-stages b{display:block;font:italic 800 22px/1.25 var(--display);text-transform:uppercase}
+.scan-stages span{color:var(--muted);font-size:15.5px}
+.scan-stages li.bad.on{border-color:#FF5C7A}.scan-stages li.good.on{border-color:var(--gold)}
+.scan-cta{margin-top:26px}
+.scan-vis{position:relative}
+#scSvg{width:100%;height:auto;max-height:calc(100vh - 250px);aspect-ratio:1;margin:0 auto;display:block;border-radius:var(--r-lg);border:1px solid var(--line);background:rgba(10,15,29,.6)}
+.sc-env path{fill:none;stroke:rgba(154,166,191,.35);stroke-width:2;stroke-linecap:round}
+.sc-env .sc-mon{stroke:rgba(122,167,255,.55)}
+.sc-box path{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.7}
+.sc-spine{fill:none;stroke:#7AA7FF;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(43,106,245,.9))}
+.sc-bones line{stroke:#7AA7FF;stroke-width:3;stroke-linecap:round}
+.sc-pts circle{fill:#EEF2FA;stroke:#2B6AF5;stroke-width:2.5}
+.sc-pts .head{fill:none;stroke:#7AA7FF;stroke-width:3}
+.sc-pain circle{fill:none;stroke-width:2}
+.sc-pain .ring{animation:painPulse 1.6s ease-out infinite}
+.sc-pain text{font:700 10px var(--body);letter-spacing:.04em}
+@keyframes painPulse{from{r:6;opacity:1}to{r:22;opacity:0}}
+.sc-beam{animation:beam 3.2s linear infinite}
+@keyframes beam{from{transform:translateY(-60px)}to{transform:translateY(400px)}}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.hud div{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hud span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.hud b{font:italic 800 26px var(--display);font-variant-numeric:tabular-nums;transition:color .3s}
+.hud b.bad{color:#FF5C7A}.hud b.good{color:var(--gold)}
+.hud-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.sc-beam,.sc-pain .ring{animation:none}.sc-beam{display:none}}

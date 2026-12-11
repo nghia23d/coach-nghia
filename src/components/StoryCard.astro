@@ -1,0 +1,24 @@
+---
+// Thẻ câu chuyện học viên. Dữ liệu: một phần tử của hocVien trong src/data/ket-qua.json.
+// demo = true: mẫu minh họa khi chưa có học viên thật (ghi rõ trên thẻ).
+import Compare from './Compare.astro';
+import Icon from './Icon.astro';
+const { h, demo = false } = Astro.props;
+---
+<article class="story-card card" data-rv>
+  <Compare before={h.truoc} after={h.sau} alt={h.ten} demo={demo} />
+  <div class="sc-body">
+    <p class="sc-who"><b>{h.ten}</b>{[h.tuoi && `${h.tuoi} tuổi`, h.nghe].filter(Boolean).join(' · ')}</p>
+    <dl class="sc-rows">
+      <div><dt>Lúc bắt đầu</dt><dd>{h.vanDe}</dd></div>
+      <div><dt>Đã làm</dt><dd>{h.daLam}</dd></div>
+      <div><dt>Thời gian</dt><dd>{h.thoiGian}</dd></div>
+    </dl>
+    {h.chiSo?.length > 0 && (
+      <table class="sc-stats"><tr><th></th><th>Trước</th><th>Sau</th></tr>
+        {h.chiSo.map((c) => <tr><td>{c.ten}</td><td>{c.truoc}</td><td class="up">{c.sau}</td></tr>)}
+      </table>
+    )}
+    {h.loiKe && <blockquote><Icon name="quote" size={20} />{h.loiKe}</blockquote>}
+  </div>
+</article>

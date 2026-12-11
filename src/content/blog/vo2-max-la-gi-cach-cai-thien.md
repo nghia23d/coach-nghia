@@ -8,9 +8,9 @@ coverAlt: "Người chạy trên máy chạy bộ trong phòng gym, đeo mặt n
 featured: false
 ---
 
-Đồng hồ thông minh của bạn báo "VO2 max: 38, mức trung bình". Bạn không biết con số đó có đáng lo không, hay chỉ là một chỉ số nữa để đồng hồ bán thêm gói đăng ký. Ngồi bàn cả ngày, leo ba tầng cầu thang đã thở dốc, bạn tò mò nó nói được gì về mình.
+VO2 max là lượng oxy tối đa cơ thể hấp thu và dùng được trong một phút khi gắng sức hết mức, tính bằng mL oxy trên mỗi kg cân nặng mỗi phút.
 
-Câu trả lời thẳng: VO2 max là lượng oxy tối đa cơ thể bạn hấp thu và dùng được trong một phút khi gắng sức hết mức, tính bằng mL oxy trên mỗi kg cân nặng mỗi phút. Nó là thước đo chuẩn của thể lực tim phổi. Dữ liệu quan sát lớn cho thấy thể lực tim phổi cao liên quan đến nguy cơ tử vong thấp hơn rõ rệt. Điểm tốt: nó cải thiện được bằng tập luyện.
+Đồng hồ báo "VO2 max: 38, mức trung bình". Bạn leo ba tầng cầu thang đã thở dốc và tự hỏi con số đó có đáng lo không. VO2 max là thước đo chuẩn của thể lực tim phổi. Dữ liệu quan sát lớn cho thấy thể lực tim phổi cao đi kèm nguy cơ tử vong thấp hơn rõ rệt. Và nó cải thiện được bằng tập luyện.
 
 > **Tóm nhanh:**
 > - Kodama 2009 (JAMA, 33 nghiên cứu, 102.980 người): mỗi MET tăng thêm gắn với nguy cơ tử vong mọi nguyên nhân thấp hơn 13% và biến cố tim mạch thấp hơn 15%.
@@ -22,7 +22,7 @@ Câu trả lời thẳng: VO2 max là lượng oxy tối đa cơ thể bạn h�
 
 VO2 max (maximal oxygen uptake) phản ánh toàn bộ chuỗi vận chuyển oxy: phổi lấy oxy, tim bơm máu, mạch dẫn máu, cơ dùng oxy. Chuỗi này mạnh yếu ở khâu nào, VO2 max sẽ bị giới hạn ở khâu đó.
 
-Ví dụ văn phòng: hãy nghĩ VO2 max như băng thông internet của công ty. Bạn có thể làm việc bình thường với băng thông nhỏ. Nhưng khi cả công ty cùng tải một file lớn, hệ thống nghẽn. VO2 max cao nghĩa là hệ thống chịu tải tốt hơn, khi lên cầu thang, khi chạy, khi gặp việc đột xuất.
+Ví dụ văn phòng: VO2 max là băng thông internet của công ty. Dùng bình thường thì băng thông nhỏ vẫn đủ. Cả công ty cùng tải file lớn thì nghẽn. VO2 max cao nghĩa là hệ thống chịu tải tốt hơn khi lên cầu thang, khi chạy, khi gặp việc đột xuất.
 
 Trong y học, thể lực tim phổi thường được biểu thị bằng đơn vị MET. 1 MET tương đương 3,5 mL oxy trên kg mỗi phút, mức tiêu thụ khi ngồi nghỉ. Kodama và cộng sự dùng MET để phân nhóm: thể lực thấp dưới 7,9 MET, trung bình 7,9–10,8 MET, và cao từ 10,9 MET.
 
@@ -41,7 +41,7 @@ Mandsager và cộng sự (2018, JAMA Netw Open) theo dõi 122.007 bệnh nhân 
 - Dưới trung bình so với trên trung bình: 1,41.
 - Để so sánh: hút thuốc 1,41, đái tháo đường 1,40, bệnh mạch vành 1,29.
 
-Hai điều cần nói thẳng. Thứ nhất, đây là nghiên cứu quan sát: người khỏe hơn có thể khỏe hơn vì nhiều lý do khác. Thứ hai, trong nghiên cứu Mandsager, bệnh nhân là người được chuyển đi làm nghiệm pháp gắng sức, không phải đại diện toàn dân. Nhưng chiều hướng khá nhất quán qua nhiều nghiên cứu, nên tập để nâng thể lực là hướng đúng.
+Hai giới hạn. Thứ nhất, đây là nghiên cứu quan sát: người thể lực tốt thường khỏe hơn vì nhiều lý do khác. Thứ hai, bệnh nhân của Mandsager là người được chỉ định làm nghiệm pháp gắng sức, không đại diện toàn dân. Dù vậy chiều hướng nhất quán qua nhiều nghiên cứu, nên nâng thể lực là hướng đúng.
 
 ## Cách đo VO2 max
 
@@ -49,17 +49,17 @@ Hai điều cần nói thẳng. Thứ nhất, đây là nghiên cứu quan sát:
 - **Nghiệm pháp thảm chạy ước tính:** như trong Mandsager, tính MET tối đa từ tốc độ và độ dốc.
 - **Đồng hồ thông minh:** ước lượng từ nhịp tim và tốc độ khi chạy hoặc đi bộ nhanh. Tiện, theo dõi xu hướng được, nhưng sai số lớn; đừng xem một con số đơn lẻ.
 
-Mình không đưa bảng phân loại VO2 max theo tuổi và giới vì chưa đối chiếu được nguồn chuẩn trong lần soạn này. Nếu bạn cần bảng theo tuổi, tìm dữ liệu quy chiếu của ACSM hoặc FRIEND Registry và hỏi huấn luyện viên đọc cùng.
+Bài này không đưa bảng VO2 max theo tuổi và giới vì không có nguồn chuẩn kèm theo. Cần bảng thì tra dữ liệu quy chiếu của ACSM hoặc FRIEND Registry, và nhờ huấn luyện viên đọc cùng.
 
 ## Cải thiện VO2 max như thế nào
 
-Có ba hướng đã được kiểm chứng ở mức chung:
+Ba hướng, hai hướng đầu có bằng chứng trực tiếp hơn:
 
 1. **Cardio đều đặn, cường độ vừa.** Đi bộ nhanh, đạp xe, bơi, chạy nhẹ. Hướng dẫn của WHO (2020): 150–300 phút cường độ vừa mỗi tuần. Xem cách đo cường độ ở bài [cardio vùng 2](/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/).
 2. **Thêm phần cường độ cao.** Gibala và cộng sự (2014, Appl Physiol Nutr Metab) tổng quan rằng chỉ 3 buổi HIIT mỗi tuần, ≤10 phút gắng sức trong tổng ≤30 phút mỗi buổi, đã cải thiện năng lực hiếu khí sau vài tuần ở cả người khỏe và người có bệnh chuyển hóa tim mạch. Hạn chế: nghiên cứu ngắn, mẫu nhỏ. Chi tiết trong bài [HIIT](/blog/hiit-la-gi-co-dang-tap-khong/).
 3. **Giữ tập tạ.** Cơ khỏe giúp bạn chạy và leo dốc dễ hơn, dù VO2 max không phải mục tiêu chính của tạ.
 
-Kế hoạch mẫu cho người đi làm: 2 buổi đi bộ nhanh hoặc đạp xe 30–40 phút, 1 buổi interval nhẹ (ví dụ 5 lần 1 phút nhanh, 2 phút chậm), 2 buổi tạ. Lịch chi tiết dùng công cụ [giáo án](/cong-cu/giao-an/). Mức tăng bao nhiêu thì phụ thuộc điểm xuất phát của bạn, mình không hứa con số.
+Kế hoạch mẫu của mình cho người đi làm (gợi ý thực hành): 2 buổi đi bộ nhanh hoặc đạp xe 30–40 phút, 1 buổi interval nhẹ (ví dụ 5 lần 1 phút nhanh, 2 phút chậm), 2 buổi tạ. Lịch chi tiết dùng công cụ [giáo án](/cong-cu/giao-an/). Mức tăng phụ thuộc điểm xuất phát của bạn, nên mình không hứa con số.
 
 ## Lầm tưởng thường gặp
 
@@ -95,7 +95,7 @@ Dùng để xem xu hướng, không dùng để chẩn đoán. Hai đồng hồ 
 
 ### VO2 max có giảm theo tuổi không?
 
-Thường có xu hướng giảm theo tuổi, nhưng tập luyện giữ được phần lớn năng lực. Mình không nêu tỷ lệ giảm vì chưa đối chiếu nguồn trong bài này. Bài viết này không thay thế tư vấn y tế.
+Có, thường giảm dần theo tuổi. Bài này không có nguồn về tỷ lệ giảm nên mình không nêu số. Bài viết này không thay thế tư vấn y tế.
 
 Nếu bạn muốn mình lên lịch cardio và tạ hợp với giờ làm, nhắn Zalo cho mình.
 

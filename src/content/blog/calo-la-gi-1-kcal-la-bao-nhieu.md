@@ -30,6 +30,8 @@ Hệ số Atwater chung, dùng trong tính nhãn dinh dưỡng, là:
 
 ![Bảng năng lượng mỗi gram của đạm, tinh bột, chất béo và cồn](/assets/blog/calo-la-gi-1-kcal-la-bao-nhieu/bang-kcal-moi-gram.webp)
 
+Thử tính một ví dụ với nhãn: một gói bánh ghi 10 g đạm, 30 g tinh bột, 12 g béo. Năng lượng khoảng 10 × 4 + 30 × 4 + 12 × 9 = 40 + 120 + 108 = 268 kcal. Phần béo chỉ chiếm 12 g trên nhãn nhưng đóng góp khoảng 40% số kcal. Nhãn thật thường làm tròn và trừ chất xơ, nên con số bạn thấy có thể lệch vài chục kcal. Tính nhẩm như vậy là đủ để hiểu nhãn, không cần máy tính.
+
 Vì béo có 9 kcal mỗi gram, hơn gấp đôi tinh bột và đạm, nên một thìa dầu ăn có thể nặng ký hơn cả một chén cơm nhỏ. Đó là lý do chiên xào dễ "lố" calo. Cồn 7 kcal mỗi gram, và là thứ dễ quên nhất: một buổi nhậu có thể cộng đáng kể vào tổng ngày mà bạn không để ý.
 
 Hai món cùng kcal vẫn no khác nhau, vì calo chỉ đo năng lượng, không đo chất xơ, đạm hay vi chất. Phần này là nhận định thực hành của mình: 200 kcal từ ức gà và rau thường no lâu hơn 200 kcal từ nước ngọt.

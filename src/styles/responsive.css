@@ -29,3 +29,16 @@
 }
 @media (max-width:1024px){html .coach-grid{grid-template-columns:1fr;gap:40px}}
 @media (max-width:560px){html .hard-grid{grid-template-columns:1fr}html .hard{min-height:130px}}
+@media (max-width:900px){
+  html .scan{height:300vh}
+  html .scan-grid{grid-template-columns:1fr;gap:14px}
+  html .scan-vis{order:-1}
+  html #scSvg{max-height:40vh}
+  html .scan-clock{font-size:44px;margin-bottom:6px}
+  html .scan-stages li:not(.on){display:none}
+  html .scan-stages li{padding:6px 0 6px 14px}
+  html .scan-stages b{font-size:18px}
+  html .hud b{font-size:20px}
+  html .hud-note{display:none}
+  html .scan-cta{margin-top:12px;min-height:46px}
+}

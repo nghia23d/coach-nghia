@@ -6,6 +6,7 @@
 - Web PT "Coach Nghĩa": Lê Trọng Nghĩa, hơn 10 năm lập trình viên AI, ngồi văn phòng 8 tiếng/ngày, giờ làm PT. Kèm 1-1 tại TP.HCM và coaching online. Zalo/ĐT 0907754718.
 - Người đọc: dân văn phòng Việt Nam. Toàn bộ tiếng Việt, xưng "mình – bạn".
 - Giọng: **dứt khoát, mạnh mẽ**, nói thẳng kết luận, câu ngắn. Không giọng giáo viên dỗ dành.
+- Tinh thần: **đồng hành, không áp lực**. Nói chuyện bằng kết quả (số đo, mức tạ, giấc ngủ), không ép KPI, không dọa, không chê.
 - Astro 7, web tĩnh, deploy GitHub Pages qua `npm run deploy` (nhánh gh-pages). Không có backend; form và thống kê qua Google Apps Script.
 
 ## Quy tắc

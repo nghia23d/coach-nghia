@@ -1,6 +1,6 @@
 // Trang chủ: đồng hồ "đã ngồi", chọn vấn đề, chuyển phiên bản một ngày.
 export function initHome() {
-  sitClock(); pains(); day(); hard();
+  sitClock(); pains(); day(); hard(); term();
 }
 
 function sitClock() {
@@ -48,4 +48,22 @@ function hard() {
   document.getElementById('hardGrid')?.addEventListener('click', (e) => {
     const b = e.target.closest('.hard'); if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
   });
+}
+
+// Terminal ở hero: gõ từng dòng kết quả "quét" (giờ ngồi lấy từ đồng hồ bên cạnh)
+function term() {
+  const pre = document.getElementById('term'); if (!pre) return;
+  const out = document.getElementById('termOut'), lines = JSON.parse(pre.dataset.lines);
+  const sit = () => document.getElementById('sitClock')?.textContent || '';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const add = (cls, txt) => { const s = document.createElement('span'); s.className = cls; s.textContent = txt; out.append(s); return s; };
+  if (calm) return lines.forEach(([c, t]) => add(c, t.replace('{sit}', sit())));
+  let i = 0;
+  const next = () => {
+    if (i >= lines.length) return;
+    const [c, t] = lines[i++], full = t.replace('{sit}', sit()), s = add(c, '');
+    let j = 0; const type = () => { s.textContent = full.slice(0, ++j); if (j < full.length) setTimeout(type, 22); else setTimeout(next, i === 1 ? 500 : 260); };
+    type();
+  };
+  setTimeout(next, 900);
 }

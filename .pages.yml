@@ -46,14 +46,24 @@ content:
             list: true
             fields: [{ name: giaTri, label: Giá trị, type: string }, { name: ten, label: Tên chỉ số, type: string }]
       - name: hocVien
-        label: Học viên (chỉ khi được đồng ý)
+        label: Học viên (chỉ khi có số đo thật và được đồng ý)
         type: object
         list: true
         fields:
           - { name: ten, label: Tên hiển thị, type: string }
+          - { name: tuoi, label: Tuổi, type: number }
+          - { name: nghe, label: Nghề, type: string }
+          - { name: vanDe, label: Lúc bắt đầu (vấn đề), type: text }
+          - { name: daLam, label: Đã làm (lịch, cách ăn), type: text }
+          - { name: thoiGian, label: Thời gian, type: string }
+          - name: chiSo
+            label: Chỉ số trước/sau
+            type: object
+            list: true
+            fields: [{ name: ten, label: Tên chỉ số, type: string }, { name: truoc, label: Trước, type: string }, { name: sau, label: Sau, type: string }]
+          - { name: loiKe, label: Lời kể, type: text }
           - { name: truoc, label: Ảnh trước, type: image }
           - { name: sau, label: Ảnh sau, type: image }
-          - { name: moTa, label: Mô tả, type: text }
       - name: chungChi
         label: Chứng chỉ
         type: object

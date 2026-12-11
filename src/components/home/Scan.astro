@@ -1,0 +1,52 @@
+---
+// "Quét tư thế": bộ xương dạng điểm mốc (kiểu AI nhận diện tư thế) gập dần theo giờ ngồi khi cuộn,
+// điểm đau đỏ lên, cuối cùng thẳng lại. Logic ở src/scripts/scan.js, dữ liệu tư thế ở đó luôn.
+import Icon from '../Icon.astro';
+import '../../styles/home/Scan.css';
+const STAGES = [
+  { t: '08:30', h: 'Vào ca. Lưng còn thẳng.', p: 'Cà phê, mở máy, ngồi xuống. 8 tiếng bắt đầu.' },
+  { t: '11:00', h: 'Deadline. Đầu chúi dần.', p: 'Mắt dí vào màn hình, cổ đưa ra trước lúc nào không hay.' },
+  { t: '15:30', h: 'Cạn pin. Cả người gập lại.', p: 'Vai cuộn, lưng cong, hông trượt ra mép ghế. Chỗ nào cũng mỏi.' },
+  { t: 'Sau khi tập', h: 'Cổ thẳng. Lưng có lực đỡ.', p: 'Cơ lưng, mông, core khỏe lên thì ngồi đúng không còn phải gồng.' },
+];
+---
+<section class="scan" id="quet-tu-the">
+  <div class="scan-pin">
+    <div class="wrap scan-grid">
+      <div class="scan-txt">
+        <p class="eyebrow">Quét tư thế · mô phỏng</p>
+        <p class="scan-clock"><span id="scClock">08:30</span></p>
+        <ol class="scan-stages" id="scStages">
+          {STAGES.map((s, i) => <li class:list={{ on: i === 0 }}><b>{s.h}</b><span>{s.p}</span></li>)}
+        </ol>
+        <a class="btn btn-main scan-cta" href="/cong-cu/giao-an/?van-de=lung,co,vai"><Icon name="scan-line" />Sửa tư thế của bạn</a>
+      </div>
+      <div class="scan-vis">
+        <svg id="scSvg" viewBox="0 0 400 400" role="img" aria-label="Mô phỏng tư thế ngồi gập dần theo giờ làm và thẳng lại sau khi tập">
+          <defs>
+            <pattern id="scGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(122,167,255,.08)"/></pattern>
+            <linearGradient id="scBeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3EE6C3" stop-opacity="0"/><stop offset="1" stop-color="#3EE6C3" stop-opacity=".35"/></linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#scGrid)"/>
+          <g class="sc-env">
+            <path d="M150 282H252M160 282V176M252 282l-6 62M156 282l6 62"/>
+            <path d="M268 206H392M290 206V346M384 206V346"/>
+            <path class="sc-mon" d="M330 120h44v34h-44zM352 154v52"/>
+          </g>
+          <g class="sc-box"><path id="scBox" d=""/></g>
+          <path id="scSpine" class="sc-spine" d=""/>
+          <g id="scBones" class="sc-bones"></g>
+          <g id="scPts" class="sc-pts"></g>
+          <g id="scPain" class="sc-pain"></g>
+          <rect id="scBeam" class="sc-beam" x="0" y="0" width="400" height="60" fill="url(#scBeam)"/>
+        </svg>
+        <div class="hud">
+          <div><span>Góc cúi cổ</span><b id="scAngle">8°</b></div>
+          <div><span>Tải lên cột sống cổ*</span><b id="scLoad">5 kg</b></div>
+          <div><span>Điểm mỏi</span><b id="scPainN">0</b></div>
+        </div>
+        <p class="hud-note">*Ước tính theo mô hình Hansraj 2014: đầu cúi càng sâu, cổ càng gánh nặng.</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -32,6 +32,20 @@
 .contact-side{display:grid;gap:12px}
 .c-item{display:flex;align-items:center;gap:16px;padding:20px;text-decoration:none;transition:border-color .2s}
 a.c-item:hover{border-color:var(--accent)}
-.c-item .icon{color:#7AA7FF;flex:none}.c-item span{display:grid;color:var(--muted);font-size:15px}.c-item b{color:var(--text);font-size:17px}
+.contact>*{min-width:0}.c-item .icon{color:#7AA7FF;flex:none}.c-item span{min-width:0;overflow-wrap:anywhere;display:grid;color:var(--muted);font-size:15px}.c-item b{color:var(--text);font-size:17px}
 @media (max-width:1024px){.about-hd,.kq-me,.contact{grid-template-columns:1fr}.about-hd img{justify-self:center;max-width:300px}.ai-grid{grid-template-columns:1fr 1fr}.kq-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ai-grid,.kq-grid,.num-row.two{grid-template-columns:1fr}}
+/* Thẻ câu chuyện học viên */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.story-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;padding:18px}
+.story-card .cmp{aspect-ratio:4/5}
+.sc-who{margin:4px 0 14px;color:var(--muted);font-size:14.5px}.sc-who b{display:block;color:var(--text);font:italic 800 24px var(--display)}
+.sc-rows{margin:0;display:grid;gap:10px}.sc-rows div{display:grid;gap:2px}
+.sc-rows dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#7AA7FF}.sc-rows dd{margin:0;font-size:15px}
+.sc-stats{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+.sc-stats th{text-align:left;font-size:12px;color:var(--muted);padding:6px 8px}.sc-stats td{padding:8px;border-top:1px solid var(--line)}.sc-stats td.up{color:var(--gold);font-weight:700}
+.story-card blockquote{margin:0;padding:14px 16px;border-radius:14px;background:rgba(43,106,245,.1);font-style:italic;color:var(--muted);display:flex;gap:10px}
+.story-card blockquote .icon{color:var(--gold);flex:none}
+.cert small{color:var(--muted)}
+@media (max-width:1024px){.story-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.story-card{grid-template-columns:1fr}}

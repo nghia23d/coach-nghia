@@ -1,44 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
+import StoryCard from '../components/StoryCard.astro';
 import Icon from '../components/Icon.astro';
 import KQ from '../data/ket-qua.json';
 import '../styles/pages.css';
-// Dữ liệu ở src/data/ket-qua.json (sửa được trong Pages CMS). Mục trống thì hiện khung "đang cập nhật", không bịa.
+// Dữ liệu ở src/data/ket-qua.json (sửa trong Pages CMS). Chưa có dữ liệu thật thì hiện mẫu ghi "Minh họa".
 const me = KQ.banThan;
+const MAU = [
+  { ten: 'Học viên A', tuoi: 32, nghe: 'Kế toán', vanDe: 'Ngồi 9 tiếng mỗi ngày, đau lưng dưới, ăn trưa ngoài cả tuần.', daLam: '3 buổi/tuần, 50 phút. Ăn theo món ở căng tin công ty.', thoiGian: '12 tuần', chiSo: [{ ten: 'Cân nặng', truoc: '— kg', sau: '— kg' }, { ten: 'Vòng eo', truoc: '— cm', sau: '— cm' }, { ten: 'Đau lưng (0–10)', truoc: '—', sau: '—' }], loiKe: 'Lời kể của học viên sẽ nằm ở đây.', truoc: '/assets/nhan-vat/truoc.webp', sau: '/assets/nhan-vat/sau.webp' },
+  { ten: 'Học viên B', tuoi: 27, nghe: 'Lập trình viên', vanDe: 'Mỏi cổ vai gáy, tối về chỉ lướt điện thoại, ngủ sau 1 giờ sáng.', daLam: 'Coaching online, 4 buổi/tuần tại nhà với tạ đơn.', thoiGian: '16 tuần', chiSo: [{ ten: 'Hít đất liên tục', truoc: '—', sau: '—' }, { ten: 'Giờ ngủ', truoc: '—', sau: '—' }], loiKe: 'Lời kể của học viên sẽ nằm ở đây.', truoc: '/assets/nhan-vat/truoc.webp', sau: '/assets/nhan-vat/sau.webp' },
+];
+const stories = KQ.hocVien.length ? KQ.hocVien : MAU;
 ---
-<Base page="ket-qua" title="Kết quả: hành trình của Nghĩa và học viên" description="Ảnh trước sau, chỉ số và chứng chỉ của Coach Nghĩa. Chỉ đăng dữ liệu thật, có sự đồng ý của người trong ảnh.">
+<Base page="ket-qua" title="Kết quả: trước và sau khi tập cùng Nghĩa" description="Ảnh trước sau, số đo và câu chuyện thật của Coach Nghĩa và học viên. Chỉ đăng khi có số liệu thật và học viên đồng ý.">
   <section class="page-hd wrap">
     <p class="eyebrow">Kết quả</p>
-    <h1>Số đo thật.<br><span class="hl">Người thật</span>.</h1>
-    <p class="lead">Mình bắt đầu bằng chính cơ thể mình. Ảnh và số liệu ở đây đều là thật, học viên đồng ý mới đăng.</p>
+    <h1>Trước. Sau.<br><span class="hl">Số đo nói thay</span>.</h1>
+    <p class="lead">Ảnh thật, số đo thật. Học viên đồng ý mới đăng.</p>
   </section>
+
   <section class="wrap kq">
     <div class="kq-me">
       {me.truoc && me.sau
         ? <Compare before={me.truoc} after={me.sau} alt="hành trình của Nghĩa" />
-        : <Compare before="/assets/nhan-vat/ban-lam-viec.webp" after="/assets/nhan-vat/hero.webp" alt="từ ghế văn phòng tới phòng tập" demo />}
+        : <Compare before="/assets/nhan-vat/truoc.webp" after="/assets/nhan-vat/sau.webp" alt="hành trình của Nghĩa" demo />}
       <div>
-        <p class="eyebrow">Hành trình của Nghĩa</p>
+        <p class="eyebrow">Người đầu tiên: chính mình</p>
         <h2 class="h2">Từ dân code <span class="hl">thành PT</span></h2>
-        <p class="lead">{me.moTa || 'Ảnh trước sau và số đo thật của Nghĩa đang được cập nhật. Kéo thanh ở bên để xem phần minh họa.'}</p>
-        {me.chiSo.length > 0 && <ul class="kq-stats">{me.chiSo.map((c) => <li><b>{c.giaTri}</b><span>{c.ten}</span></li>)}</ul>}
+        <p class="lead">{me.moTa || 'Ngồi code 8 tiếng, tối lướt TikTok, lưng mỏi, bụng to dần. Rồi sửa từng thói quen nhỏ. Số đo thật đang được cập nhật.'}</p>
+        <ul class="kq-stats">{(me.chiSo.length ? me.chiSo : [{ giaTri: '—', ten: 'Cân nặng' }, { giaTri: '—', ten: 'Vòng eo' }, { giaTri: '—', ten: 'Mức squat' }]).map((c) => <li><b>{c.giaTri}</b><span>{c.ten}</span></li>)}</ul>
       </div>
     </div>
   </section>
+
   <section class="sec wrap">
-    <p class="eyebrow">Học viên</p>
-    <h2 class="h2">Câu chuyện học viên</h2>
-    {KQ.hocVien.length
-      ? <div class="kq-grid">{KQ.hocVien.map((h) => <article class="card kq-card"><Compare before={h.truoc} after={h.sau} alt={h.ten} /><h3>{h.ten}</h3><p>{h.moTa}</p></article>)}</div>
-      : <div class="empty card"><Icon name="hourglass" /><p>Đang cập nhật. Mình chỉ đăng khi học viên đồng ý và có số đo thật, không dùng ảnh mạng.</p></div>}
+    <p class="eyebrow">Câu chuyện học viên</p>
+    <h2 class="h2">Người thật, <span class="hl">việc thật</span></h2>
+    {!KQ.hocVien.length && <p class="lead">Mẫu minh họa. Sẽ thay bằng học viên thật khi có số đo và sự đồng ý.</p>}
+    <div class="story-grid">{stories.map((h) => <StoryCard h={h} demo={!KQ.hocVien.length} />)}</div>
   </section>
+
   <section class="sec wrap">
     <p class="eyebrow">Chứng chỉ & giải thưởng</p>
     <h2 class="h2">Học bài bản, <span class="hl">có giấy tờ</span></h2>
     <div class="kq-grid">
       {[...KQ.chungChi, ...KQ.giaiThuong].map((c) => <article class="card cert"><img src={c.anh} alt={c.ten} loading="lazy"><h3>{c.ten}</h3><p>{c.noiCap} · {c.nam}</p></article>)}
-      {KQ.chungChi.length === 0 && [1, 2, 3].map(() => <article class="card cert slot"><Icon name="award" size={40} /><p>Chứng chỉ đang cập nhật</p></article>)}
+      {KQ.chungChi.length === 0 && ['Chứng chỉ PT', 'Chứng chỉ dinh dưỡng', 'Giải thưởng, huy chương'].map((t) => <article class="card cert slot"><Icon name="award" size={40} /><p>{t}<br><small>đang cập nhật</small></p></article>)}
     </div>
   </section>
 </Base>

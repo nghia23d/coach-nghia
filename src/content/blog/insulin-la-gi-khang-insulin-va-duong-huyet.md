@@ -50,7 +50,7 @@ Không có con số chung kiểu "đi bộ bao nhiêu phút hạ bao nhiêu mg/d
 
 ## Buồn ngủ sau bữa trưa có phải do insulin không
 
-Nhiều người đổ cơn buồn ngủ buổi chiều lên insulin. Các nguồn bài này dùng không chứng minh điều đó, nên đừng tin lời giải thích chắc nịch trên mạng. Buổi chiều còn có thiếu ngủ đêm trước, ngồi lì cả buổi, bữa trưa quá to và nhịp sinh học tự nhiên. Thử rẻ nhất: một tuần ăn trưa vừa phải hơn, đi bộ 10 phút sau ăn, rồi so cảm giác. Buồn ngủ dữ dội kèm khát nước và tiểu nhiều thì đi xét nghiệm đường huyết, đừng đoán.
+Nhiều người đổ cơn buồn ngủ buổi chiều lên insulin. Các nguồn bài này dùng không chứng minh điều đó, nên mình không khẳng định thay họ. Buổi chiều còn có thiếu ngủ đêm trước, ngồi lì cả buổi, bữa trưa quá to và nhịp sinh học tự nhiên. Thử rẻ nhất: một tuần ăn trưa vừa phải hơn, đi bộ 10 phút sau ăn, rồi so cảm giác. Buồn ngủ dữ dội kèm khát nước và tiểu nhiều thì đi xét nghiệm đường huyết, đừng đoán.
 
 ## Lầm tưởng thường gặp
 

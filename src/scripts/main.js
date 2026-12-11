@@ -15,3 +15,5 @@ import { initCompare } from './compare.js';
 initLead(); initCompare();
 import { initFx } from './fx.js';
 initFx();
+import { initScan } from './scan.js';
+initScan();

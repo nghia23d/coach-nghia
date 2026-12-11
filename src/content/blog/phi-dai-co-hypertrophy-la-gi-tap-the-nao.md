@@ -8,9 +8,9 @@ coverAlt: "Người tập đẩy tạ đơn trên ghế trong phòng gym tối, 
 featured: false
 ---
 
-Bạn tập ba tháng, soi gương và thấy gần như không khác. Bạn đổi chương trình bốn lần, nghe mỗi người bảo một kiểu: người bảo tạ nặng, người bảo tạ nhẹ nhiều rep, người bảo tập mỗi cơ một lần mỗi tuần. Rồi bạn tự hỏi mình có "cơ địa khó lên" không.
+Phì đại cơ (muscle hypertrophy) là sự tăng kích thước của các sợi cơ sẵn có, xảy ra khi cơ chịu đủ kích thích cơ học, có đủ năng lượng, đạm và thời gian hồi phục.
 
-Câu trả lời thẳng: phì đại cơ (muscle hypertrophy) là sự tăng kích thước của các sợi cơ sẵn có, xảy ra khi cơ chịu đủ kích thích cơ học, được cung cấp đủ năng lượng và đạm, và có thời gian hồi phục. Bằng chứng gộp cho thấy ba biến số bạn nên nắm: khối lượng tập mỗi tuần, tập gần thất bại, và tần suất tập mỗi nhóm cơ ít nhất hai lần mỗi tuần.
+Bạn tập ba tháng, soi gương thấy gần như không khác, đổi chương trình bốn lần, mỗi người bảo một kiểu: tạ nặng, tạ nhẹ nhiều rep, mỗi cơ một lần một tuần. Chưa chắc là "cơ địa khó lên". Bằng chứng gộp chỉ ra ba biến số đáng nắm: khối lượng tập mỗi tuần, mức gần thất bại của mỗi set, và tần suất tập mỗi nhóm cơ ít nhất hai lần mỗi tuần. Đo vòng, theo dõi mức tạ, bạn sẽ thấy tiến bộ trước khi gương kịp báo.
 
 > **Tóm nhanh:**
 > - Khối lượng (số set mỗi nhóm cơ mỗi tuần) càng cao thì cơ có xu hướng lên nhiều hơn: mỗi set thêm đi kèm mức tăng thêm khoảng 0,37% (Schoenfeld 2017).
@@ -22,9 +22,9 @@ Câu trả lời thẳng: phì đại cơ (muscle hypertrophy) là sự tăng k�
 
 Cơ bắp gồm các sợi cơ, mỗi sợi chứa nhiều tơ cơ. Khi bạn tập tạ, sợi cơ chịu căng và tổn thương vi thể. Cơ thể phản ứng bằng cách tăng tổng hợp protein cơ cao hơn tốc độ phân hủy, dần dần tăng kích thước sợi cơ. Đó là phì đại cơ.
 
-Ví dụ văn phòng: tập tạ như gửi một yêu cầu nâng cấp lên bộ phận kỹ thuật. Yêu cầu chỉ được duyệt nếu đủ nặng (đủ căng cơ), đủ thường xuyên (đủ lặp lại), và công ty có ngân sách (ăn đủ). Thiếu một ba điều đó, yêu cầu nằm im trong hộp thư.
+Ví dụ văn phòng: tập tạ là gửi yêu cầu nâng cấp lên bộ phận kỹ thuật. Yêu cầu được duyệt khi đủ nặng (đủ căng cơ), đủ thường xuyên (lặp lại) và công ty có ngân sách (ăn đủ). Thiếu một trong ba, yêu cầu nằm im trong hộp thư.
 
-Ba cơ chế thường được nhắc đến là căng cơ cơ học (mechanical tension), stress chuyển hóa và tổn thương cơ. Căng cơ cơ học (khi cơ ra sức trong biên độ đầy đủ với mức tạ đủ khó) được coi là yếu tố trung tâm. Bạn không cần đau nhức mới biết cơ đang lên. Xem bài [DOMS](/blog/doms-dau-co-tre-la-gi/) để hiểu vì sao đau không đo được tiến bộ.
+Ba cơ chế thường được nhắc đến là căng cơ cơ học (mechanical tension), stress chuyển hóa và tổn thương cơ. Nhiều tổng quan coi căng cơ cơ học (cơ ra sức trong biên độ đầy đủ với mức tạ đủ khó) là yếu tố trung tâm. Bạn không cần đau nhức mới biết cơ đang lên: bài [DOMS](/blog/doms-dau-co-tre-la-gi/) giải thích vì sao.
 
 ## Khối lượng: bao nhiêu set mỗi tuần
 
@@ -34,7 +34,7 @@ Schoenfeld, Ogborn và Krieger (2017, J Sports Sci) gộp 15 nghiên cứu (34 n
 - Khối lượng cao so với thấp trong cùng nghiên cứu: chênh khoảng 3,9% mức tăng.
 - Khi chia nhóm theo dưới 5, 5–9 và từ 10 set mỗi cơ mỗi tuần, xu hướng ủng hộ nhóm cao (P = 0,074), tức là chưa đạt ý nghĩa thống kê rõ ràng.
 
-Hiểu đúng: nhiều set hơn thường tốt hơn, nhưng mức tăng thêm là nhỏ và có giới hạn. Người đi làm với 3 buổi mỗi tuần, thời gian eo hẹp, không nên đuổi theo con số kỷ lục. Hãy bắt đầu khoảng 10 set mỗi nhóm cơ lớn mỗi tuần, quan sát, rồi tăng từ từ nếu hồi phục tốt. Mức "10 set" mình dùng làm điểm xuất phát vì phân tích trên so sánh nhóm 10+, không phải một ngưỡng cứng.
+Nhiều set hơn thường tốt hơn, nhưng mỗi set thêm chỉ cộng thêm một chút. Với 3 buổi mỗi tuần và thời gian eo hẹp, bạn không cần chạy theo con số kỷ lục. Bắt đầu khoảng 10 set mỗi nhóm cơ lớn mỗi tuần, theo dõi mức tạ và vòng đo, rồi tăng từ từ nếu hồi phục tốt. "10 set" là điểm xuất phát mình chọn vì phân tích trên có nhóm 10+, không phải ngưỡng cứng (kết quả theo ba mức <5, 5–9, 10+ cũng chưa đạt ý nghĩa thống kê, P = 0,074).
 
 ![Bảng các biến số tăng cơ và mức bằng chứng từ phân tích gộp](/assets/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/bang-bien-so.webp)
 
@@ -44,28 +44,28 @@ Schoenfeld, Grgic, Ogborn và Krieger (2017, J Strength Cond Res) gộp 21 nghi�
 
 Điều này khớp với Morton và cộng sự (2016, J Appl Physiol): 49 nam đã có kinh nghiệm tập tạ tập 12 tuần, một nhóm 20–25 rep với khoảng 30–50% 1RM, nhóm kia 8–12 rep với khoảng 75–90% 1RM, mọi set đến thất bại. Khối nạc và diện tích sợi cơ tăng như nhau giữa hai nhóm. Lưu ý quan trọng: điều kiện ở đây là tập đến thất bại hoặc gần thất bại. Tạ nhẹ mà dừng sớm thì không cho hiệu quả tương đương.
 
-Ý nghĩa thực tế: chọn mức rep bạn làm tốt, an toàn và duy trì được. Đau khớp thì dùng tạ nhẹ hơn, nhiều rep hơn mà vẫn đủ khó. Muốn biết "gần thất bại" nghĩa là sao, xem thang RIR (số rep còn dư): dừng khi còn khoảng 0–3 rep dư.
+Ý nghĩa thực tế: chọn mức rep bạn làm tốt, an toàn và duy trì được. Đau khớp thì dùng tạ nhẹ hơn, nhiều rep hơn mà vẫn đủ khó. "Gần thất bại" đo bằng thang RIR (số rep còn dư): dừng khi còn khoảng 0–3 rep. Khoảng này là quy ước thực hành của mình, các phân tích trên không cố định con số.
 
 ## Tần suất: mỗi nhóm cơ mấy lần mỗi tuần
 
 Schoenfeld, Ogborn và Krieger (2016, Sports Med) gộp 10 nghiên cứu: tần suất cao hơn cho hiệu ứng lớn hơn (0,49 so với 0,30). Kết luận: khi so sánh tập mỗi nhóm cơ 1 đến 3 lần mỗi tuần trên cơ sở khối lượng bằng nhau, tần suất 2 lần mỗi tuần cho phì đại vượt trội hơn 1 lần mỗi tuần. Còn 3 lần có hơn 2 lần không thì chưa kết luận được.
 
-Cho người đi làm: nếu tập 3 buổi mỗi tuần, chọn lịch toàn thân hoặc trên dưới để mỗi cơ được tập 2 lần. Lịch "mỗi buổi một cơ" (kiểu bro split) khiến mỗi cơ chỉ gặp một lần mỗi tuần, thường không tối ưu.
+Cho người đi làm: nếu tập 3 buổi mỗi tuần, chọn lịch toàn thân hoặc trên dưới để mỗi cơ được tập 2 lần. Lịch "mỗi buổi một cơ" (bro split) chỉ cho mỗi cơ một lần mỗi tuần, nên theo phân tích này là kém lợi thế hơn khi khối lượng bằng nhau.
 
 ## Hormone và "kích cơ"
 
-Nhiều người tin phải chọn bài làm testosterone tăng mạnh sau tập thì cơ mới lên. Dữ liệu của Morton 2016 cho thấy không có tương quan giữa mức tăng cấp tính của hormone sau tập và mức tăng cơ hoặc sức mạnh. Chuyện này mình nói kỹ trong bài [testosterone](/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/).
+Nhiều người tin phải chọn bài làm testosterone vọt lên sau tập thì cơ mới lớn. Morton 2016 (49 nam, 12 tuần) không thấy tương quan nào giữa mức hormone tăng sau buổi tập và mức tăng cơ hoặc sức mạnh. Mình nói kỹ hơn trong bài [testosterone](/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/).
 
 ## Ăn gì để cơ có nguyên liệu
 
-Tập mà ăn thiếu thì cơ khó lên. Hai điều kiện cơ bản là đủ đạm và đủ năng lượng. Về đạm, phân tích của Morton 2018 (49 nghiên cứu) cho thấy lợi ích thêm gần như dừng ở khoảng 1,62 g/kg mỗi ngày, chi tiết có trong bài [protein](/blog/protein-la-gi-can-bao-nhieu-moi-ngay/). Về năng lượng, tính nhu cầu bằng [TDEE](/cong-cu/tdee/) rồi ăn ở mức duy trì hoặc cao hơn một chút nếu bạn muốn tăng cơ nhanh. Người mới tập có thể tăng cơ ngay cả khi ăn ở mức duy trì, còn người đã tập lâu thường cần chút dư calo.
+Tập mà ăn thiếu thì cơ khó lên. Hai điều kiện cơ bản là đủ đạm và đủ năng lượng. Về đạm, phân tích của Morton 2018 (49 nghiên cứu) cho thấy lợi ích thêm gần như dừng ở khoảng 1,62 g/kg mỗi ngày, chi tiết có trong bài [protein](/blog/protein-la-gi-can-bao-nhieu-moi-ngay/). Về năng lượng, tính nhu cầu bằng [TDEE](/cong-cu/tdee/) rồi ăn ở mức duy trì hoặc cao hơn một chút nếu bạn muốn tăng cơ nhanh. Theo quan sát thực hành của mình (không phải từ các phân tích trên), người mới tập có thể tăng cơ khi ăn ở mức duy trì, còn người tập lâu thường cần chút dư calo.
 
 ## Lầm tưởng thường gặp
 
 | Lầm tưởng | Thực tế |
 |---|---|
 | Chỉ tạ nặng mới to cơ | Tạ nhẹ tập đến gần thất bại cho phì đại tương đương |
-| Đau nhức nhiều là cơ đang lên | Đau không đo được tiến bộ |
+| Đau nhức nhiều là cơ đang lên | Đau phản ánh độ lạ của bài tập, không đo tiến bộ |
 | Mỗi cơ một buổi một tuần là đủ | Tập ít nhất 2 lần mỗi tuần có lợi thế |
 | Phải kích hormone sau tập | Hormone tăng sau tập không dự đoán tăng cơ |
 | Không to là do cơ địa | Thường do khối lượng, nghỉ, ăn hoặc tạ chưa đủ |
@@ -86,11 +86,11 @@ Nếu bạn đau khớp, đang chấn thương, bệnh tim mạch hoặc huyết
 
 ### Bao lâu thì thấy cơ to lên?
 
-Phụ thuộc vào tuổi, kinh nghiệm, ăn uống và ngủ. Người mới thường thấy sức mạnh tăng trước, kích thước cơ thay đổi chậm hơn. Mình không hứa mốc thời gian cụ thể. Hãy đo vòng, chụp ảnh cùng điều kiện mỗi 4 tuần để thấy xu hướng.
+Phụ thuộc vào tuổi, kinh nghiệm, ăn uống và ngủ. Người mới thường thấy sức mạnh tăng trước, kích thước cơ thay đổi chậm hơn. Không ai hứa trước được mốc thời gian. Đo vòng, chụp ảnh cùng điều kiện mỗi 4 tuần, và ghi lại mức tạ: bạn sẽ thấy xu hướng.
 
 ### Nữ tập tạ có bị to cơ như nam không?
 
-Không dễ vậy. Nữ có mức testosterone thấp hơn nhiều, và cơ cũng đáp ứng với tạ theo cơ chế tương tự nam. Phì đại cơ ở nữ diễn ra nhưng thường vừa phải, và nhiều người thấy vóc dáng gọn hơn thay vì "to".
+Không dễ vậy. Nữ có testosterone thấp hơn nam nhiều. Cơ nữ vẫn đáp ứng với tạ và lớn lên, thường ở mức vừa phải. Bài này không có nghiên cứu riêng ở nữ, nên đây là kết luận chung từ nền tảng sinh lý.
 
 ### Có cần tập đến thất bại hoàn toàn không?
 

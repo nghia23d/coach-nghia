@@ -14,7 +14,7 @@ export function initGiaoAn() {
   const steps = [...form.querySelectorAll('.ga-step')], bar = $('#gaBar'), count = $('#gaCount');
   let i = 0;
   // Nhận vấn đề chọn từ trang chủ: ?van-de=lung,co
-  new URLSearchParams(location.search).get('van-de')?.split(',').forEach((v) => { const c = form.querySelector(`[name=issue][value="${v}"]`); if (c) c.checked = true; });
+  new URLSearchParams(location.search).get('van-de')?.split(',').forEach((v) => { const c = form.querySelector(`[name=issue][value="${CSS.escape(v)}"]`); if (c) c.checked = true; });
   const show = (n) => {
     i = Math.max(0, Math.min(steps.length - 1, n));
     steps.forEach((s, k) => (s.hidden = k !== i));
@@ -34,6 +34,8 @@ export function initGiaoAn() {
     ['age', 'cm', 'kg', 'sessions', 'minutes', 'months'].forEach((k) => (d[k] = +d[k]));
     render(d); logPlan(d);
   });
+  // Nút trong kết quả (không dùng onclick nội tuyến để giữ CSP chặt)
+  $('#gaOut').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'pdf') print(); if (a === 'lai') location.reload(); });
   show(0);
 }
 
@@ -69,9 +71,9 @@ function render(d) {
     <h2>${LABEL[d.goal]} · ${d.months} tháng</h2>
     <p class="lead">${d.sex === 'nu' ? 'Nữ' : 'Nam'}, ${d.age} tuổi, ${d.cm} cm, ${d.kg} kg. ${sp.label}, mỗi buổi khoảng ${d.minutes} phút${d.place === 'nha' ? ', tập tại nhà với tạ đơn' : ' tại phòng gym'}.${d.issues.length ? ` Ưu tiên xử lý: ${d.issues.map((x) => ISSUE[x]).join(', ')}.` : ''}</p>
     <div class="go-act no-print">
-      <button type="button" class="btn btn-main" onclick="print()">Tải PDF</button>
+      <button type="button" class="btn btn-main" data-act="pdf">Tải PDF</button>
       <a class="btn btn-ghost" href="${$('#ga').dataset.zalo}" target="_blank" rel="noopener">Gửi Nghĩa xem qua Zalo</a>
-      <button type="button" class="btn btn-ghost" onclick="location.reload()">Làm lại</button>
+      <button type="button" class="btn btn-ghost" data-act="lai">Làm lại</button>
     </div>
   </div>
   <div class="go-stats">

@@ -7,7 +7,8 @@ const C = D.coach;
 <section class="sec coach" id="kem-1-1">
   <div class="wrap">
     <p class="eyebrow" data-rv>Kèm 1-1</p>
-    <h2 class="h2" data-rv style="--d:1">Không chỉ đưa giáo án.<br><span class="hl">Đi cùng bạn</span> từng tuần.</h2>
+    <h2 class="h2" data-rv style="--d:1">Không áp lực.<br><span class="hl">Đồng hành</span> và nhìn vào kết quả.</h2>
+    <p class="lead" data-rv style="--d:2">Không ép KPI, không trách khi bỏ buổi. Mỗi tuần cùng xem số đo rồi quyết định bước tiếp.</p>
     <div class="coach-grid">
       <div class="coach-personal">
         <h3 class="coach-sub" data-rv>Cá nhân hóa thật sự</h3>
@@ -20,7 +21,7 @@ const C = D.coach;
       </div>
       <div class="coach-hard">
         <h3 class="coach-sub" data-rv>Những ngày khó, mình xử lý thế nào</h3>
-        <p class="coach-hint" data-rv>Bấm vào từng tình huống.</p>
+        
         <div class="hard-grid" id="hardGrid">
           {C.hard.map((h, i) => (
             <button type="button" class="hard card" aria-expanded="false" data-rv style={`--d:${i % 2}`}>

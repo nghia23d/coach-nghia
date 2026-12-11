@@ -10,7 +10,7 @@ featured: false
 
 Cortisol là hormone do tuyến thượng thận tiết ra để cơ thể đối phó với căng thẳng, và nó tự nhiên cao nhất vào buổi sáng.
 
-Deadline dồn, ngủ ít, rồi một bài viết bảo "cortisol cao đang làm bạn béo bụng". Hồi còn ngồi code những đợt release căng, mình cũng gắn mọi thứ vào chữ "stress". Đừng làm vậy. Cortisol không phải kẻ xấu: nó giúp bạn tỉnh dậy, giữ đường huyết, huy động năng lượng khi tập. Chỉ khi nó cao hoặc thấp bất thường kéo dài do bệnh thì mới thành vấn đề.
+Deadline dồn, ngủ ít, rồi một bài viết bảo "cortisol cao đang làm bạn béo bụng". Hồi còn ngồi code những đợt release căng, mình cũng gắn mọi thứ vào chữ "stress". Cortisol không phải kẻ xấu: nó giúp bạn tỉnh dậy, giữ đường huyết, huy động năng lượng khi tập. Chỉ khi nó cao hoặc thấp bất thường kéo dài do bệnh thì mới thành vấn đề.
 
 > **Tóm nhanh:**
 > - Xét nghiệm máu lúc 8 giờ sáng: khoảng 5–25 mcg/dL (138–690 nmol/L) theo MedlinePlus. Mỗi phòng xét nghiệm có khoảng riêng.

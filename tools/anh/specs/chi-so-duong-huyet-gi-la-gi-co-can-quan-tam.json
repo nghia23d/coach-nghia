@@ -1,5 +1,5 @@
 [
  { "file": "cover.webp", "type": "cover", "prompt": "Bowl of white rice, boiled sweet potato and a banana on a kitchen table, moody warm light, no text" },
- { "file": "bang-thang-gi.webp", "type": "table", "title": "Thang GI (glucose = 100)", "head": ["Nhóm", "Giá trị GI", "Ghi chú"], "rows": [["Thấp", "55 trở xuống", "Hấp thu chậm"], ["Trung bình", "56–69", ""], ["Cao", "70 trở lên", "Hấp thu nhanh"], ["Cơm trắng", "khoảng 59 đến trên 90", "Tùy giống, cách nấu"]], "note": "Nguồn: Atkinson 2021. Một món có thể có nhiều giá trị GI" },
+ { "file": "bang-thang-gi.webp", "type": "table", "title": "Thang GI (glucose = 100)", "head": ["Nhóm", "Giá trị GI", "Ghi chú"], "rows": [["Thấp", "55 trở xuống", "Hấp thu chậm"], ["Trung bình", "56–69", ""], ["Cao", "70 trở lên", "Hấp thu nhanh"], ["Gạo (các loại)", "48 đến 93", "Tùy giống, cách nấu"]], "note": "Nguồn: Atkinson 2021, Boers 2015. Một món có nhiều giá trị GI" },
  { "file": "cac-buoc.webp", "type": "steps", "title": "5 bước ăn khôn, không thuộc bảng GI", "items": ["Nhìn cả bữa: đạm, rau, chất xơ", "Giảm đồ uống có đường trước", "Đi bộ 10–15 phút sau bữa chính", "Có nguy cơ thì xét nghiệm", "Tính tổng năng lượng bằng TDEE"] }
 ]

@@ -52,7 +52,7 @@ Hình dung văn phòng: vùng 2 như đi làm đều đặn, tốc độ làm vi
 
 Không. Tổng quan tường thuật "Much Ado About Zone 2" (Sports Med, 2025) lập luận rằng lời khuyên tập vùng 2 phần lớn xuất phát từ dữ liệu quan sát ở vận động viên sức bền tập khối lượng rất lớn. Nhóm tác giả kết luận bằng chứng hiện có chưa ủng hộ coi vùng 2 là cường độ tối ưu cho ty thể và khả năng oxy hóa chất béo, và nên ưu tiên cường độ cao hơn để tối đa lợi ích tim mạch chuyển hóa, nhất là khi ít thời gian tập. Đây là tổng quan tường thuật, không phải phân tích gộp, và nhóm tác giả nghiên cứu HIIT lâu năm.
 
-Vậy dân văn phòng làm gì? Dùng vùng 2 làm nền: dễ hồi phục, hợp người mới. Đừng tập nó cuồng tín. Một tuần gồm các buổi nhẹ và 1–2 buổi nặng hơn là hợp lý. Bài [HIIT](/blog/hiit-la-gi-co-dang-tap-khong/) nói về phần nặng hơn đó.
+Vậy dân văn phòng làm gì? Dùng vùng 2 làm nền: dễ hồi phục, hợp người mới. Không cần tập nó bằng mọi giá. Một tuần gồm các buổi nhẹ và 1–2 buổi nặng hơn là hợp lý. Bài [HIIT](/blog/hiit-la-gi-co-dang-tap-khong/) nói về phần nặng hơn đó.
 
 ## Bao nhiêu phút mỗi tuần là đủ
 

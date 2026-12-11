@@ -24,7 +24,7 @@ export function initGiaoAn() {
     if (form.getBoundingClientRect().top < 80) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   // Báo lỗi bằng chữ tiếng Việt ngay trong bước, không dùng bong bóng của trình duyệt
-  const MSG = { age: 'Nhập tuổi từ 15 đến 80.', cm: 'Nhập chiều cao từ 130 đến 220 cm.', kg: 'Nhập cân nặng từ 35 đến 200 kg.' };
+  const MSG = { email: 'Nhập email đúng dạng, ví dụ ban@gmail.com.', age: 'Nhập tuổi từ 15 đến 80.', cm: 'Nhập chiều cao từ 130 đến 220 cm.', kg: 'Nhập cân nặng từ 35 đến 200 kg.' };
   const valid = () => {
     const bad = [...steps[i].querySelectorAll('input')].find((x) => !x.checkValidity());
     let msg = steps[i].querySelector('.ga-err'); if (!msg) { msg = document.createElement('p'); msg.className = 'ga-err'; msg.setAttribute('role', 'alert'); steps[i].append(msg); }
@@ -45,12 +45,59 @@ export function initGiaoAn() {
     const f = new FormData(form), d = Object.fromEntries(f);
     d.issues = f.getAll('issue').filter((x) => x !== 'khong');
     ['age', 'cm', 'kg', 'sessions', 'minutes', 'months'].forEach((k) => (d[k] = +d[k]));
-    render(d); logPlan(d);
+    const code = encode(d);
+    // Có bước email (đã nối Apps Script): gửi giáo án qua mail, trang chỉ báo đã gửi. Link trong mail mở lại đúng giáo án này.
+    if (form.email) return sendPlan(d, code, f, form);
+    render(d); logPlan(d); history.replaceState(null, '', `?g=${code}`);
   });
+  // Mở từ link trong email: ?g=<mã> → hiện giáo án luôn, ẩn form
+  const g = decode(new URLSearchParams(location.search).get('g'), form);
+  if (g) { form.hidden = true; render(g); $('#gaOut').scrollIntoView({ block: 'start' }); }
   // Nút trong kết quả (không dùng onclick nội tuyến để giữ CSP chặt)
   const out = $('#gaOut');
-  out.addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'pdf') Promise.all([...out.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))).then(() => print()); if (a === 'lai') location.reload(); });
+  out.addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'pdf') Promise.all([...out.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))).then(() => print()); if (a === 'lai') location.href = location.pathname; if (a === 'mail') { $('#gaOut').hidden = true; form.hidden = false; show(steps.length - 1); } });
   show(0);
+}
+
+// Mã giáo án trong link: các câu trả lời nối bằng "_" (vấn đề nối bằng "-"). Bộ tạo giáo án không ngẫu nhiên nên cùng mã → cùng giáo án.
+const KEYS = ['goal', 'sex', 'age', 'cm', 'kg', 'job', 'level', 'issues', 'place', 'sessions', 'minutes', 'months'];
+const RANGE = { age: [15, 80], cm: [130, 220], kg: [35, 200] };
+export const encode = (d) => KEYS.map((k) => (k === 'issues' ? d.issues.join('-') || '0' : d[k])).join('_');
+export function decode(s, form) {
+  const v = String(s || '').split('_'); if (v.length !== KEYS.length) return null;
+  const d = Object.fromEntries(KEYS.map((k, i) => [k, v[i]]));
+  const allowed = (name) => [...form.querySelectorAll(`[name=${name}]`)].map((x) => x.value);
+  d.issues = d.issues === '0' ? [] : d.issues.split('-');
+  if (!d.issues.every((x) => allowed('issue').includes(x))) return null;
+  for (const k of ['goal', 'sex', 'job', 'level', 'place', 'sessions', 'minutes', 'months']) if (!allowed(k).includes(d[k])) return null;
+  for (const [k, [lo, hi]] of Object.entries(RANGE)) { d[k] = +d[k]; if (!(d[k] >= lo && d[k] <= hi)) return null; }
+  ['sessions', 'minutes', 'months'].forEach((k) => (d[k] = +d[k]));
+  return d;
+}
+
+// Gửi giáo án qua email (Apps Script dựng mail từ dữ liệu này; link trong mail do Apps Script tự ghép từ mã, không lấy link từ trình duyệt)
+function sendPlan(d, code, f, form) {
+  const { sp, days, fixes, phases, t } = plan(d), p1 = PHASES[0], b = bmi(d.kg, d.cm), [bc] = bmiClass(b);
+  const data = {
+    goal: LABEL[d.goal], months: d.months, who: `${d.sex === 'nu' ? 'Nữ' : 'Nam'}, ${d.age} tuổi, ${d.cm} cm, ${d.kg} kg`,
+    issues: d.issues.map((x) => ISSUE[x]), bmi: b.toFixed(1), bmiClass: bc, kcal: t.kcal, tdee: t.tdee, protein: t.protein, fat: t.fat, carb: t.carb, water: t.water,
+    split: sp.label, minutes: d.minutes, place: d.place === 'nha' ? 'Tại nhà' : 'Phòng gym',
+    days: days.map((day) => ({ when: day.when, name: day.name, ex: day.ex.map((e) => ({ n: e.n, vi: e.vi, dose: e.dose || `${e.main ? p1.main : p1.acc} rep` })) })),
+    fixes: fixes.map((x) => ({ n: x.n, d: x.d })), phases: phases.map((p) => ({ name: p.name, months: p.months.filter((m) => m <= d.months).join(', '), main: p.main, rest: p.rest })),
+  };
+  const btn = $('#gaDone'); btn.disabled = true;
+  const body = new URLSearchParams({ action: 'plan-mail', email: f.get('email').trim(), ten: (f.get('ten') || '').trim(), tips: f.get('tips') ? '1' : '', website: f.get('website') || '', g: code, data: JSON.stringify(data),
+    goal: d.goal, sex: d.sex, age: d.age, sessions: d.sessions, minutes: d.minutes, months: d.months, place: d.place, issues: d.issues.join(',') });
+  // Apps Script không trả CORS nên gửi no-cors: chỉ biết được lỗi mạng
+  fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', body }).then(() => {
+    const out = $('#gaOut'); form.hidden = true; out.hidden = false;
+    out.innerHTML = `<div class="go-sent card"><p class="eyebrow">Đã gửi</p><h2>Giáo án đang tới hộp thư</h2><p class="go-mail-to"></p>
+      <p>Mở email "Giáo án ${LABEL[d.goal]} ${d.months} tháng" để xem phân tích và link giáo án đầy đủ. Sau 2 phút chưa thấy thì xem mục Quảng cáo hoặc Spam.</p>
+      <div class="go-act"><button type="button" class="btn btn-ghost" data-act="mail">Sửa email</button><a class="btn btn-main" href="${form.dataset.zalo}" target="_blank" rel="noopener">Nhắn Zalo hẹn buổi đầu</a></div></div>`;
+    out.querySelector('.go-mail-to').textContent = f.get('email').trim(); // email do người dùng nhập: gán bằng textContent
+    out.scrollIntoView({ block: 'start' });
+  }, () => { const e = form.querySelector('.ga-err') || form.appendChild(Object.assign(document.createElement('p'), { className: 'ga-err' })); e.setAttribute('role', 'alert'); e.textContent = 'Chưa gửi được, kiểm tra mạng rồi bấm lại.'; })
+    .finally(() => (btn.disabled = false));
 }
 
 // Người mới: chỉ chọn trong các bài easy (nếu có). Bỏ qua bài đã có trong buổi (used) để không trùng.

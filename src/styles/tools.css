@@ -132,3 +132,7 @@
 @media print{.sao{color:#bbb}.sao i{color:#111}}
 .bt-more{display:none}
 @media (max-width:560px){.bt-sec:not(.open) .bt-card:nth-child(n+5){display:none}.bt-more{display:flex;width:100%;justify-content:center;align-items:center;min-height:44px;margin-top:10px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:600 15px var(--body);cursor:pointer}}
+.ga-mail .num{display:grid;gap:6px;margin:0 0 12px}.ga-mail .num input{min-height:48px}
+.ga-chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);cursor:pointer;min-height:44px;padding-top:4px}.ga-chk input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:2px 0 0}
+.go-sent{padding:32px;max-width:720px;display:grid;gap:14px}.go-sent h2{font-size:clamp(26px,3vw,36px);margin:0}.go-sent h2 b{color:var(--accent);word-break:break-all}.go-sent p{margin:0;color:var(--muted)}.go-sent .go-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.go-sent .go-mail-to{color:var(--accent);font-weight:700;font-size:18px;word-break:break-all}

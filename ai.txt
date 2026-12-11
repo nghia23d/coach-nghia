@@ -1,0 +1,4 @@
+# Nghĩa PT: không cho phép dùng nội dung, hình ảnh, mã nguồn của website này để huấn luyện AI, sao chép hoặc tạo bản sao.
+# All content, images and code on this site are copyrighted. No AI training, scraping, cloning or reproduction.
+User-Agent: *
+Disallow: /

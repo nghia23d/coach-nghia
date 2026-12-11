@@ -38,5 +38,10 @@
     "id": "hoi-dap",
     "name": "Hỏi nhanh đáp gọn",
     "desc": "Ăn mấy quả trứng, đổ mồ hôi có giảm mỡ không: câu hỏi ai cũng gặp, trả lời ngắn gọn có nguồn."
+  },
+  {
+    "id": "kien-thuc",
+    "name": "Kiến thức nền",
+    "desc": "Testosterone, insulin, trao đổi chất, phì đại cơ: hiểu đúng khái niệm để không bị dắt mũi."
   }
 ]

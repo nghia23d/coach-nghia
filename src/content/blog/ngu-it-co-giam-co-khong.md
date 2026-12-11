@@ -8,102 +8,100 @@ coverAlt: "Người ngủ trong phòng tối cạnh chiếc đồng hồ báo th
 featured: false
 ---
 
-Deadline dồn, bạn ngủ 5 tiếng suốt cả tuần mà vẫn cố dậy sớm đi tập. Bạn tự hỏi: mình đang rèn cơ hay đang tự phá? Hồi còn ngồi code những đêm gần ngày release, mình thấy rõ cảm giác tập mà cơ nặng như chì, tạ nâng không nổi mức hôm trước.
+Deadline dồn, bạn ngủ 5 tiếng suốt cả tuần mà vẫn cố dậy sớm đi tập. Bạn tự hỏi: mình đang rèn cơ hay đang tự phá? Hồi còn ngồi code những đêm sát ngày release, mình biết rõ cảm giác tập mà cơ nặng như chì, tạ không nâng nổi mức hôm trước.
 
-Đáp án: có. Một đêm ngủ kém không làm bạn mất cơ, nhưng ngủ thiếu kéo dài thì có. Cơ hồi phục kém, tạ đi xuống, và khi đang ăn kiêng, phần cân mất có nhiều cơ hơn mỡ. Mục tiêu tối thiểu: 7 tiếng mỗi đêm. Hôm nào chỉ ngủ được 5 tiếng, giảm tạ 10 đến 20%, bỏ bài nặng nguy hiểm, tối đó đi ngủ sớm. Đừng dậy 5 giờ sáng đi tập khi mới ngủ 5 tiếng.
+Đáp án: có. Một đêm ngủ kém không làm bạn mất cơ. Ngủ thiếu kéo dài thì có. Cơ hồi phục kém, tạ đi xuống, và khi đang ăn kiêng, phần cân mất có nhiều cơ hơn mỡ. Mục tiêu tối thiểu: 7 tiếng mỗi đêm. Hôm nào chỉ ngủ được 5 tiếng, giảm tạ 10 đến 20%, bỏ bài nặng nguy hiểm, tối đó đi ngủ sớm. Đừng dậy 5 giờ sáng đi tập khi mới ngủ 5 tiếng.
 
 > **Tóm nhanh:**
-> - Thử nghiệm ăn kiêng 14 ngày: ngủ 5.5 giờ mất 2.4 kg khối nạc, ngủ 8.5 giờ mất 1.5 kg. Mỡ mất 0.6 kg so với 1.4 kg (Nedeltcheva, 2010, chỉ 10 người).
+> - Thử nghiệm ăn kiêng 14 ngày: ngủ 5,5 giờ mất 2,4 kg khối nạc, ngủ 8,5 giờ mất 1,5 kg. Mỡ mất 0,6 kg so với 1,4 kg (Nedeltcheva, 2010, chỉ 10 người).
 > - Hạn chế ngủ làm tổng hợp protein cơ giảm trong các thí nghiệm ngắn (Saner, 2020; Lamon, 2021).
-> - Người trưởng thành nên ngủ từ 7 giờ trở lên (AASM và SRS, 2015).
+> - Người trưởng thành nên ngủ từ 7 giờ trở lên mỗi đêm (AASM và SRS, 2015).
 
 ## Cơ lớn lên khi nào
 
-Tập tạ chỉ là tín hiệu. Cơ tăng lên trong khi hồi phục: cơ thể sửa các sợi cơ bị tổn thương, tổng hợp protein mới. Quá trình đó cần ba thứ: đủ đạm, đủ năng lượng và đủ thời gian nghỉ, trong đó giấc ngủ là phần lớn thời gian nghỉ. Khi ngủ sâu, cơ thể tiết hormone tăng trưởng nhiều hơn, thuận lợi cho sửa chữa mô.
+Tập tạ chỉ là tín hiệu. Cơ tăng trong lúc hồi phục: cơ thể sửa sợi cơ tổn thương và tổng hợp protein mới. Quá trình đó cần đủ đạm, đủ năng lượng và đủ thời gian nghỉ. Giấc ngủ chiếm phần lớn thời gian nghỉ.
 
-Điều này không có nghĩa một đêm ngủ kém là hỏng cả tuần tập. Nhưng chuỗi nhiều đêm kém thì khác.
+Một đêm ngủ kém không hỏng cả tuần tập. Chuỗi nhiều đêm kém thì khác.
 
 ## Nghiên cứu về ngủ ít và cơ
 
-**Thử nghiệm ăn kiêng (Nedeltcheva và cộng sự, 2010, Annals of Internal Medicine).** 10 người thừa cân (3 nữ, 7 nam, tuổi trung bình 41) tham gia thiết kế chéo: mỗi người trải qua 14 ngày ăn giảm năng lượng vừa phải, một lần với cơ hội ngủ 8.5 giờ và một lần với 5.5 giờ. Kết quả:
+**Thử nghiệm ăn kiêng (Nedeltcheva và cộng sự, 2010, Annals of Internal Medicine).** 10 người thừa cân (3 nữ, 7 nam, tuổi trung bình 41), thiết kế chéo ngẫu nhiên: mỗi người ăn giảm năng lượng vừa phải 14 ngày, một lần với cơ hội ngủ 8,5 giờ và một lần với 5,5 giờ. Kết quả:
 
-| Chỉ số | Ngủ 8.5 giờ | Ngủ 5.5 giờ |
+| Chỉ số | Ngủ 8,5 giờ | Ngủ 5,5 giờ |
 |---|---|---|
-| Mỡ mất | 1.4 kg | 0.6 kg |
-| Khối nạc mất | 1.5 kg | 2.4 kg |
+| Mỡ mất | 1,4 kg | 0,6 kg |
+| Khối nạc mất | 1,5 kg | 2,4 kg |
 
-Các tác giả báo cáo phần cân giảm là mỡ giảm 55% khi ngủ ít và mất khối nạc tăng 60%. Họ cũng ghi nhận nhóm ngủ ít có mức hormone gây đói ghrelin cao hơn. Đây là thử nghiệm nhỏ và ngắn, nên đừng xem như con số chính xác cho mọi người. Khối nạc bao gồm cơ nhưng cũng cả nước và các mô khác.
+Ngủ ít làm tỷ lệ cân giảm là mỡ thấp hơn 55% và làm mất khối nạc nhiều hơn 60%. Nhóm ngủ ít cũng đói nhiều hơn và cơ thể chuyển sang đốt ít mỡ hơn. Thử nghiệm nhỏ và ngắn, nên đừng coi là con số chính xác cho mọi người. Khối nạc gồm cơ, nhưng cũng gồm nước và các mô khác.
 
 ![Bảng so sánh mỡ và khối nạc mất khi ngủ 8.5 giờ so với 5.5 giờ](/assets/blog/ngu-it-co-giam-co-khong/bang-ngu.webp)
 
-**Hạn chế ngủ 5 đêm (Saner và cộng sự, 2020, Journal of Physiology).** 24 nam trẻ khỏe mạnh. Tốc độ tổng hợp protein cơ (myofibrillar) ở nhóm bị hạn chế ngủ là 1.24%/ngày so với 1.53%/ngày ở nhóm ngủ bình thường. Nhóm vừa hạn chế ngủ vừa tập HIIT giữ ở mức 1.61%/ngày. Nghĩa là thiếu ngủ làm tổng hợp protein cơ giảm, nhưng tập luyện có thể bù một phần ở thí nghiệm này. Nghiên cứu không đo khối cơ thực tế.
+**Hạn chế ngủ 5 đêm (Saner và cộng sự, 2020, Journal of Physiology).** 24 nam trẻ khỏe mạnh, chia ba nhóm. Nhóm bị hạn chế ngủ (chỉ 4 giờ trên giường mỗi đêm) có tốc độ tổng hợp protein cơ (myofibrillar) 1,24%/ngày, thấp hơn nhóm ngủ 8 giờ (1,53%/ngày). Nhóm vừa hạn chế ngủ vừa tập HIIT giữ ở 1,61%/ngày. Vậy thiếu ngủ làm tổng hợp protein cơ giảm, và tập luyện bù được phần đó trong thí nghiệm này. Nghiên cứu không đo khối cơ thực tế.
 
-**Một đêm không ngủ (Lamon và cộng sự, 2021, Physiological Reports).** Ở 13 người trưởng thành, một đêm thức trắng làm tốc độ tổng hợp protein cơ sau ăn giảm khoảng 18% và testosterone giảm khoảng 24% theo một bản tóm tắt của Examine. Mình không đọc hết bài gốc, nên con số này nên xem là mức tham khảo.
+**Một đêm không ngủ (Lamon và cộng sự, 2021, Physiological Reports).** 13 người trẻ khỏe mạnh (7 nam, 6 nữ), thiết kế chéo ngẫu nhiên. Một đêm thức trắng làm tổng hợp protein cơ sau ăn giảm 18%, cortisol tăng 21%, testosterone giảm 24%. Các dấu ấn phân hủy protein không đổi. Thức trắng cả đêm là mức cực đoan hơn nhiều so với ngủ 6 tiếng.
 
-Tổng quan lại: các nghiên cứu đều ngắn, mẫu nhỏ, chủ yếu trên nam trẻ khỏe. Không ai chứng minh rằng bạn sẽ mất bao nhiêu kg cơ vì ngủ 6 tiếng. Nhưng hướng của bằng chứng khá nhất quán.
+Tóm lại: các nghiên cứu đều ngắn, mẫu nhỏ, người trẻ khỏe mạnh. Chưa ai chứng minh bạn mất bao nhiêu kg cơ vì ngủ 6 tiếng. Nhưng hướng của bằng chứng khá nhất quán: thiếu ngủ không có lợi cho cơ.
 
-## Vì sao ngủ ít còn làm mọi thứ khác tệ đi
+## Ngủ ít còn làm mọi thứ khác tệ đi
 
-Ngoài chuyện cơ, thiếu ngủ gây một chuỗi hệ quả trong thực tế:
-
-1. **Tập yếu hơn.** Bạn kém tập trung, tạ nhẹ đi, ít hiệp hơn.
-2. **Thèm ăn nhiều hơn.** Hormone đói cao hơn, bạn dễ ăn đồ ngọt, nhiều calo. Xem thêm [ăn khuya có béo không](/blog/an-khuya-co-beo-khong/).
-3. **Phục hồi chậm.** Đau cơ kéo dài, dễ chấn thương. Liên quan đến [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
-4. **Giảm mỡ kém hiệu quả hơn** như thử nghiệm của Nedeltcheva gợi ý.
-5. **Mệt, dễ cáu.** Làm bạn nản và bỏ buổi tập.
+1. **Tập yếu hơn.** Kém tập trung, tạ nhẹ đi, ít hiệp hơn.
+2. **Thèm ăn nhiều hơn.** Bạn dễ ăn đồ ngọt, nhiều calo. Xem [ăn khuya có béo không](/blog/an-khuya-co-beo-khong/).
+3. **Phục hồi chậm.** Đau cơ kéo dài, dễ chấn thương. Xem [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
+4. **Giảm mỡ kém hiệu quả hơn**, như thử nghiệm Nedeltcheva cho thấy.
+5. **Mệt, dễ cáu.** Bạn nản và bỏ buổi tập.
 
 ## Ngủ bao nhiêu là đủ
 
-Đồng thuận của Viện Y học Giấc ngủ Mỹ (AASM) và Hiệp hội Nghiên cứu Giấc ngủ (SRS), Watson và cộng sự 2015, khuyến nghị người trưởng thành ngủ ít nhất 7 giờ mỗi đêm để có sức khỏe tốt. Một số người cần 8 giờ hoặc hơn. Chất lượng cũng quan trọng: ngủ 7 giờ nhưng thức giấc liên tục khác với ngủ liền.
+Đồng thuận của Viện Y học Giấc ngủ Mỹ (AASM) và Hiệp hội Nghiên cứu Giấc ngủ (SRS), Watson và cộng sự 2015, khuyến nghị người trưởng thành ngủ từ 7 giờ trở lên mỗi đêm một cách đều đặn để có sức khỏe tốt. Một số người cần 8 giờ hoặc hơn. Chất lượng cũng quan trọng: ngủ 7 giờ nhưng thức giấc liên tục khác với ngủ liền.
 
-Nếu bạn tập sáng sớm, cân nhắc: dậy lúc 5 giờ để tập mà ngủ chưa đủ 6 giờ thường là một cái bẫy. Tập vào giờ khác hoặc đi ngủ sớm hơn thường tốt hơn.
+Tập sáng sớm? Dậy 5 giờ để tập mà ngủ chưa đủ 6 giờ là cái bẫy. Tập giờ khác hoặc đi ngủ sớm hơn.
 
-## Làm sao ngủ đủ khi đi làm bận
+## Ngủ đủ khi đi làm bận
 
-Một vài việc nhỏ, thực tế mình thấy hiệu quả:
+Sáu việc nhỏ, làm được ngay:
 
-1. **Cố định giờ dậy trước, giờ ngủ sau.** Giờ dậy ổn định giúp đồng hồ sinh học đều.
-2. **Đặt giờ "tắt màn hình" 30 đến 60 phút trước khi ngủ.** Ánh sáng xanh và nội dung kích thích làm khó vào giấc.
-3. **Hạn chế caffeine buổi chiều.** Nếu bạn nhạy cảm, đừng uống cà phê sau 14 đến 15 giờ (xem thêm [pre-workout và caffeine](/blog/pre-workout-va-caffeine/)).
+1. **Cố định giờ dậy trước, giờ ngủ sau.** Giờ dậy ổn định giữ đồng hồ sinh học đều.
+2. **Tắt màn hình 30 đến 60 phút trước khi ngủ.** Ánh sáng và nội dung kích thích làm khó vào giấc.
+3. **Cắt caffeine buổi chiều.** Nếu bạn nhạy cảm, đừng uống cà phê sau 14 đến 15 giờ (xem [pre-workout và caffeine](/blog/pre-workout-va-caffeine/)).
 4. **Phòng ngủ tối, mát, yên tĩnh.**
 5. **Không ăn quá no, không uống rượu bia sát giờ ngủ.** Rượu làm ngủ chập chờn (xem [uống bia rượu ảnh hưởng tập gym](/blog/uong-bia-ruou-co-anh-huong-tap-gym/)).
-6. **Tập tối không quá sát giờ ngủ** nếu bạn thấy tập xong khó ngủ. Bài [tập sau giờ làm, giữ năng lượng, ngủ đủ](/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/) bàn kỹ chuyện này.
+6. **Không tập quá sát giờ ngủ** nếu tập xong bạn khó ngủ. Bài [tập sau giờ làm, giữ năng lượng, ngủ đủ](/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/) nói kỹ hơn.
 
 ![Các việc giúp ngủ đủ khi đi làm bận](/assets/blog/ngu-it-co-giam-co-khong/viec-giup-ngu.webp)
 
 ## Hôm nào chỉ ngủ được 5 tiếng thì tập thế nào
 
-Thực tế có những ngày không tránh được. Làm như sau:
+Có những ngày không tránh được. Làm như sau (quy tắc kinh nghiệm của mình, không phải kết quả nghiên cứu):
 
-- Giữ buổi tập, nhưng giảm khoảng 10 đến 20% tạ hoặc bớt 1 hiệp. Đừng cố đạt kỷ lục lúc cơ thể mệt.
-- Ưu tiên kỹ thuật, tránh các bài nặng nguy hiểm khi buồn ngủ (squat, deadlift nặng).
-- Ăn đủ đạm, đừng bỏ bữa để bù.
-- Ngủ trưa ngắn 20 đến 30 phút nếu được.
-- Tối đó đi ngủ sớm hơn thay vì thức bù.
+- Giữ buổi tập, giảm khoảng 10 đến 20% tạ hoặc bớt 1 hiệp. Đừng đuổi kỷ lục lúc cơ thể mệt.
+- Ưu tiên kỹ thuật. Tránh bài nặng nguy hiểm khi buồn ngủ (squat, deadlift nặng).
+- Ăn đủ đạm. Đừng bỏ bữa để bù.
+- Ngủ trưa 20 đến 30 phút nếu được.
+- Tối đó đi ngủ sớm, đừng thức bù.
 
-Nếu bạn thức dậy với cảm giác kiệt sức, nhịp tim lúc nghỉ cao bất thường, hoặc mệt dai dẳng nhiều ngày, hãy nghỉ tập một hai buổi.
+Thức dậy kiệt sức, nhịp tim lúc nghỉ cao bất thường, hoặc mệt dai dẳng nhiều ngày thì nghỉ tập một hai buổi.
 
 ## Khi nào nên đi khám
 
-Nếu bạn ngủ đủ giờ nhưng vẫn mệt, ngáy to, ngưng thở khi ngủ, buồn ngủ gật ban ngày, hoặc mất ngủ kéo dài hơn vài tuần, hãy gặp bác sĩ. Ngưng thở khi ngủ và mất ngủ mạn tính là những vấn đề y khoa có cách điều trị. Đừng cố tự chữa bằng thuốc ngủ hoặc thực phẩm bổ sung nếu chưa hỏi bác sĩ.
+Ngủ đủ giờ mà vẫn mệt, ngáy to, ngưng thở khi ngủ, ngủ gật ban ngày, hoặc mất ngủ kéo dài hơn vài tuần: gặp bác sĩ. Ngưng thở khi ngủ và mất ngủ mạn tính đều có cách điều trị. Đừng tự chữa bằng thuốc ngủ hoặc thực phẩm bổ sung khi chưa hỏi bác sĩ.
 
-Muốn biết mức năng lượng hợp lý khi đang giảm cân để không ép cơ thể quá mức, bạn xem [công cụ TDEE](/cong-cu/tdee/).
+Đang giảm cân và muốn mức năng lượng hợp lý để không ép cơ thể quá đà? Dùng [công cụ TDEE](/cong-cu/tdee/).
 
 ## Câu hỏi thường gặp
 
 ### Ngủ 6 tiếng mỗi đêm có đủ để tăng cơ không?
 
-Có người sống ổn với 6 tiếng, nhưng đa số người trưởng thành cần ít nhất 7 tiếng. Nếu bạn thấy hồi phục kém, tạ không tăng, hay đói thèm ngọt thì có thể 6 tiếng chưa đủ với bạn.
+Có người sống ổn với 6 tiếng, nhưng đa số người trưởng thành cần ít nhất 7 tiếng. Hồi phục kém, tạ không tăng, thèm ngọt là dấu hiệu 6 tiếng chưa đủ với bạn.
 
 ### Ngủ bù cuối tuần có cứu được không?
 
-Ngủ bù giúp giảm nợ ngủ phần nào, nhưng không phải thay thế hoàn toàn cho việc ngủ đủ đều mỗi đêm. Ngủ đều vẫn tốt hơn.
+Giảm nợ ngủ phần nào, nhưng không thay được việc ngủ đủ đều mỗi đêm. Ngủ đều vẫn tốt hơn.
 
 ### Ngủ nhiều quá có hại không?
 
-Ngủ liên tục trên 9 giờ ở người lớn đôi khi liên quan đến vấn đề sức khỏe, nhưng nguyên nhân thường là bệnh nền chứ không phải do ngủ. Nếu bạn luôn buồn ngủ dù ngủ nhiều, hãy đi khám.
+Ngủ liên tục trên 9 giờ ở người lớn đôi khi đi kèm vấn đề sức khỏe, nhưng nguyên nhân thường là bệnh nền, không phải do ngủ. Luôn buồn ngủ dù ngủ nhiều thì đi khám.
 
-Bài viết không thay thế tư vấn y tế. Nếu bạn muốn xếp lịch tập vừa giờ ngủ của mình, bạn có thể nhắn Zalo cho mình.
+Bài viết không thay thế tư vấn y tế. Muốn xếp lịch tập vừa giờ ngủ của mình, nhắn Zalo cho mình.
 
 ## Nguồn tham khảo
 

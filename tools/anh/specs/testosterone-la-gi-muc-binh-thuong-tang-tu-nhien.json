@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man in his 30s at office desk in the evening holding a printed blood test result, moody dark lighting, laptop glow, no text" },
+ { "file": "bang-muc-tham-chieu.webp", "type": "table", "title": "Total testosterone, nam 19–39 tuổi", "head": ["Mốc phần trăm", "ng/dL", "nmol/L (xấp xỉ)"], "rows": [["2,5% (thấp nhất)", "264", "9,2"], ["5%", "303", "10,5"], ["50% (trung vị)", "531", "18,4"], ["95%", "852", "29,6"], ["97,5% (cao nhất)", "916", "31,8"]], "note": "Nguồn: Travison 2017, nam khỏe mạnh không béo phì" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 việc làm trước khi nghĩ tới xét nghiệm", "items": ["Ngủ 7 tiếng trở lên", "Giảm mỡ thừa nếu thừa cân", "Tập tạ 2–4 buổi mỗi tuần", "Ăn đủ đạm, đủ calo", "Nghi ngờ thấp: xét nghiệm sáng, đo lại"] }
+]

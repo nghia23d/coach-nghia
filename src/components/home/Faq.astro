@@ -1,7 +1,8 @@
 ---
 import D from '../../data/trang-chu.json';
+import H from '../../data/hoi-dap.json';
 import '../../styles/home/Faq.css';
-const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: H.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <section class="sec faq" id="hoi-dap">
   <div class="wrap faq-grid">
@@ -10,7 +11,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: D
       <h2 class="h2" data-rv style="--d:1">Mấy câu ai cũng hỏi</h2>
     </div>
     <div class="faq-list">
-      {D.faq.map((f, i) => <details data-rv style={`--d:${i % 3}`}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
+      {H.faq.map((f, i) => <details data-rv style={`--d:${i % 3}`}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
     </div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />

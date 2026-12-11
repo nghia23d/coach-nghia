@@ -31,7 +31,7 @@ import '../styles/tools.css';
       <ol>
         <li>Làm theo <code>integrations/google-sheets/README.md</code> để tạo Sheet và Apps Script.</li>
         <li>Trong Apps Script: Cài đặt dự án → Thuộc tính tập lệnh → thêm <code>ADMIN_KEY</code> (từ 12 ký tự, tự đặt, giữ bí mật).</li>
-        <li>Dán URL ứng dụng web vào <code>sheetEndpoint</code> trong <code>src/config.mjs</code>, rồi <code>npm run deploy</code>.</li>
+        <li>Dán URL ứng dụng web vào <code>sheetEndpoint</code> trong <code>src/config.mjs</code>, rồi lưu (web tự cập nhật).</li>
       </ol>
       <button class="btn btn-ghost" type="button" id="admDemo"><Icon name="eye" size={18} />Xem thử với dữ liệu mẫu</button>
     </div>
@@ -44,6 +44,21 @@ import '../styles/tools.css';
         <label class="adm-search"><Icon name="search" size={18} /><input type="search" id="admQ" placeholder="Tìm tên, SĐT, ghi chú…" aria-label="Tìm khách"></label>
       </div>
       <div class="adm-list" id="admList" aria-live="polite"></div>
+    </div>
+
+    <div class="card adm-cms">
+      <h2>Nội dung web</h2>
+      <p class="muted">Sửa trong Pages CMS (đăng nhập GitHub). Bấm Lưu là web tự cập nhật sau khoảng 2 phút.</p>
+      <div class="adm-cms-grid">
+        {[
+          ['users', 'Kết quả học viên', 'Ảnh trước/sau, số đo, lời kể. Chỉ đăng khi học viên đồng ý.'],
+          ['award', 'Thành tích, giải thưởng', 'Huy chương, giải đấu, kèm ảnh.'],
+          ['badge-check', 'Chứng chỉ', 'Chứng chỉ PT, dinh dưỡng.'],
+          ['trending-up', 'Hành trình của Nghĩa', 'Ảnh và số đo của chính bạn.'],
+          ['pen-line', 'Bài viết blog', 'Viết, sửa, chọn ảnh bìa.'],
+          ['message-circle-question', 'Hỏi đáp, gói tập', 'FAQ và nội dung trang chủ.'],
+        ].map(([ic, t, d]) => <a href="https://app.pagescms.org" target="_blank" rel="noopener"><Icon name={ic} size={22} /><span><b>{t}</b><span>{d}</span></span></a>)}
+      </div>
     </div>
   </section>
 </Base>

@@ -55,7 +55,8 @@ content:
         type: object
         list: true
         fields:
-          - { name: ten, label: Tên hiển thị, type: string }
+          - { name: dongY, label: Học viên đã đồng ý đăng ảnh và số đo (không tích thì không hiện), type: boolean, default: false }
+          - { name: ten, label: Tên hiển thị (có thể chỉ ghi chữ cái đầu), type: string, required: true }
           - { name: tuoi, label: Tuổi, type: number }
           - { name: nghe, label: Nghề, type: string }
           - { name: vanDe, label: Lúc bắt đầu (vấn đề), type: text }
@@ -79,3 +80,15 @@ content:
         type: object
         list: true
         fields: [{ name: ten, label: Tên, type: string }, { name: noiCap, label: Giải / nơi tổ chức, type: string }, { name: nam, label: Năm, type: string }, { name: anh, label: Ảnh, type: image }]
+  - name: hoi-dap
+    label: Hỏi đáp & cam kết (trang chủ)
+    type: file
+    path: src/data/hoi-dap.json
+    format: json
+    fields:
+      - name: faq
+        label: Câu hỏi thường gặp (nên 5–7 câu, câu trả lời ngắn)
+        type: object
+        list: true
+        fields: [{ name: q, label: Câu hỏi, type: string, required: true }, { name: a, label: Trả lời, type: text, required: true }]
+      - { name: camKet, label: Cam kết (hiện dưới gói tập, nên 3 dòng), type: string, list: true }

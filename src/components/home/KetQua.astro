@@ -1,0 +1,35 @@
+---
+// Kết quả thật trên trang chủ: chỉ hiện khi có học viên đã đồng ý (dongY) hoặc có giải thưởng/chứng chỉ trong src/data/ket-qua.json (sửa bằng Pages CMS).
+// Chưa có dữ liệu thật thì không render gì: không dùng ảnh minh họa ở trang chủ.
+import Compare from '../Compare.astro';
+import Icon from '../Icon.astro';
+import KQ from '../../data/ket-qua.json';
+import '../../styles/home/KetQua.css';
+const hv = KQ.hocVien.filter((h) => h.dongY && h.truoc && h.sau).slice(0, 3);
+const giay = [...KQ.giaiThuong, ...KQ.chungChi].filter((c) => c.ten).slice(0, 6);
+---
+{(hv.length > 0 || giay.length > 0) && (
+  <section class="sec kq-home" id="ket-qua">
+    <div class="wrap">
+      <p class="eyebrow" data-rv>Kết quả thật</p>
+      <h2 class="h2" data-rv style="--d:1">Người thật. <span class="hl">Số đo thật.</span></h2>
+      {hv.length > 0 && (
+        <div class="kqh-grid">
+          {hv.map((h, i) => (
+            <article class="kqh card" data-rv style={`--d:${i}`}>
+              <Compare before={h.truoc} after={h.sau} alt={h.ten} />
+              <p><b>{h.ten}</b>{h.thoiGian && <span>{h.thoiGian}</span>}</p>
+              {h.chiSo?.[0] && <p class="kqh-num">{h.chiSo[0].ten}: {h.chiSo[0].truoc} → <b>{h.chiSo[0].sau}</b></p>}
+            </article>
+          ))}
+        </div>
+      )}
+      {giay.length > 0 && (
+        <ul class="kqh-awards" data-rv>
+          {giay.map((c) => <li>{c.anh ? <img src={c.anh} alt="" width="56" height="56" loading="lazy" /> : <Icon name="award" size={28} />}<span><b>{c.ten}</b>{[c.noiCap, c.nam].filter(Boolean).join(' · ')}</span></li>)}
+        </ul>
+      )}
+      <a class="btn btn-ghost kqh-more" href="/ket-qua/">Xem tất cả kết quả<Icon name="arrow-right" size={18} /></a>
+    </div>
+  </section>
+)}

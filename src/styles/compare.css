@@ -1,0 +1,10 @@
+/* Thanh kéo so sánh trước/sau (Compare.astro), dùng ở trang Kết quả và trang chủ */
+.cmp{--p:50%;position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp-after{clip-path:inset(0 0 0 var(--p))}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;translate:-50% 0;pointer-events:none;box-shadow:0 0 20px rgba(0,0,0,.5)}
+.cmp-line::after{content:"⟷";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:20px}
+.cmp input:focus-visible~.cmp-line::after{outline:3px solid var(--gold)}
+.cmp-l,.cmp-r,.cmp-demo{position:absolute;top:14px;padding:6px 12px;border-radius:99px;background:rgba(11,11,13,.8);font-size:13px;font-weight:700;pointer-events:none}
+.cmp-l{left:14px}.cmp-r{right:14px}.cmp-demo{bottom:14px;top:auto;left:14px;background:var(--accent)}

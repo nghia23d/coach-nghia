@@ -52,20 +52,20 @@ export function initAdmin() {
   }
 
   function card(l) {
-    const c = el('article', `lead${isDue(l) ? ' due' : ''}`);
+    const c = el('article', `lc${isDue(l) ? ' due' : ''}`);
     const info = el('div'), h = el('h3', '', l.name);
     const slug = { 'Mới': 's-moi', 'Đang tập': 's-tap' }[l.status] || '';
     h.append(el('span', `st ${slug}`, l.status));
     if (isDue(l)) h.append(el('span', 'due-tag', 'Cần gọi'));
     info.append(h, el('p', 'meta', `${l.phone} · ${l.goal} · ${l.mode} · ${new Date(l.time).toLocaleDateString('vi-VN')}`));
     if (l.note) info.append(el('p', 'note', `“${l.note}”`));
-    const care = el('div', 'lead-care');
+    const care = el('div', 'lc-care');
     const st = el('select'); st.setAttribute('aria-label', 'Trạng thái');
     data.statuses.forEach((s) => { const o = el('option', '', s); o.selected = s === l.status; st.append(o); });
     const fu = el('input'); fu.type = 'date'; fu.value = l.followup || ''; fu.setAttribute('aria-label', 'Hẹn liên hệ lại');
     const note = el('textarea'); note.value = l.careNote || ''; note.placeholder = 'Ghi chú chăm sóc: đã nói gì, hẹn gì…'; note.setAttribute('aria-label', 'Ghi chú chăm sóc');
     const row = el('div', 'row'); row.append(st, fu); care.append(row, note);
-    const btns = el('div', 'lead-btns'), tel = l.phone.replace(/\D/g, '');
+    const btns = el('div', 'lc-btns'), tel = l.phone.replace(/\D/g, '');
     const call = el('a', '', 'Gọi'); call.href = `tel:${tel}`;
     const zalo = el('a', '', 'Zalo'); zalo.href = `https://zalo.me/${tel}`; zalo.target = '_blank'; zalo.rel = 'noopener';
     const save = el('button', 'save', 'Lưu'); save.type = 'button';

@@ -1,0 +1,33 @@
+{
+  "faq": [
+    {
+      "q": "Học phí kèm 1-1 bao nhiêu?",
+      "a": "Tính theo số buổi và hình thức (tại phòng gym hay online). Nhắn Zalo để mình báo giá theo lịch của bạn. Không ép mua gói dài."
+    },
+    {
+      "q": "Tập ở phòng gym nào?",
+      "a": "Phòng gym ở Phú Nhuận hoặc gần nơi bạn làm, hai bên thống nhất khi tư vấn. Ở xa thì chọn coaching online."
+    },
+    {
+      "q": "Muốn thử trước khi đăng ký thì sao?",
+      "a": "Nhắn Zalo để sắp buổi đầu: mình xem tư thế, thói quen và mục tiêu, nói rõ chi phí trước. Hợp thì tập tiếp, không hợp thì thôi."
+    },
+    {
+      "q": "Mình chưa từng tập gym, có theo được không?",
+      "a": "Được. Tuần đầu học động tác, tạ nhẹ, không ép sức."
+    },
+    {
+      "q": "Đang đau lưng thì có tập được không?",
+      "a": "Mỏi do ngồi lâu thì tập đúng sẽ đỡ. Đau lan chân, tê, đã chẩn đoán thoát vị: gặp bác sĩ trước."
+    },
+    {
+      "q": "Ăn ngoài cả tuần thì giảm mỡ được không?",
+      "a": "Được. Mình chỉnh theo chính các món bạn hay ăn."
+    }
+  ],
+  "camKet": [
+    "Không ép KPI giảm bao nhiêu ký",
+    "Không bán kèm thực phẩm bổ sung",
+    "Không hứa kết quả trong 2 tuần"
+  ]
+}

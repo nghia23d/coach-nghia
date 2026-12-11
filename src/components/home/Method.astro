@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
+import H from '../../data/hoi-dap.json';
 import '../../styles/home/Method.css';
 ---
 <section class="sec method" id="phuong-phap">
@@ -9,7 +10,7 @@ import '../../styles/home/Method.css';
       <p class="eyebrow" data-rv>Cách mình làm</p>
       <h2 class="h2" data-rv style="--d:1">4 bước, chạy như một <span class="hl">vòng lặp</span>.</h2>
       <ul class="never" data-rv style="--d:2">
-        {D.never.map((n) => <li><Icon name="x" size={18} strokeWidth={3} />{n}</li>)}
+        {H.camKet.map((n) => <li><Icon name="x" size={18} strokeWidth={3} />{n}</li>)}
       </ul>
     </div>
     <ol class="steps">

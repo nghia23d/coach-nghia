@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
+import H from '../../data/hoi-dap.json';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/Programs.css';
 ---
@@ -34,6 +35,6 @@ import '../../styles/home/Programs.css';
         <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án</a>
       </article>
     </div>
-    <ul class="pg-never" data-rv>{D.never.map((n) => <li><Icon name="shield-check" size={18} />{n}</li>)}</ul>
+    <ul class="pg-never" data-rv>{H.camKet.map((n) => <li><Icon name="shield-check" size={18} />{n}</li>)}</ul>
   </div>
 </section>

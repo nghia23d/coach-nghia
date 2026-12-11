@@ -1,5 +1,6 @@
 ---
 import CATS from '../data/categories.json';
+import '../styles/post-card.css';
 const { post } = Astro.props;
 const cat = CATS.find((c) => c.id === post.data.category);
 const mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));

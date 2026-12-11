@@ -2,6 +2,7 @@
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/Cta.css';
+import '../../styles/tools.css';
 ---
 <section class="cta-end">
   <div class="wrap">
@@ -10,10 +11,17 @@ import '../../styles/home/Cta.css';
       <p class="eyebrow">Bước đầu tiên</p>
       <h2>Đứng dậy khỏi ghế.<br><span class="hl">Nhắn mình</span>.</h2>
       <p class="lead">Kể mình nghe giờ làm, chỗ đau, mục tiêu. Trả lời trong ngày.</p>
-      <div class="hero-cta">
-        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
-        <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Thử giáo án miễn phí</a>
-      </div>
+      <form id="lead" class="cta-form" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+        <input type="hidden" name="note" value="">
+        <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
+        <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
+        <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <button class="btn btn-main" type="submit"><Icon name="send" />Gửi cho Nghĩa</button>
+        <p class="form-err" id="leadErr" role="alert"></p><p class="form-ok" id="leadOk" role="status"></p>
+      </form>
+      <p class="cta-alt">Hoặc nhắn thẳng <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a></p>
     </div>
   </div>
 </section>

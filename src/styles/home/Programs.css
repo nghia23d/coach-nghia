@@ -8,5 +8,5 @@
 .pg-price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
 .pg .btn{margin-top:12px}
 .pg-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.05)}
-.pg-free{background:linear-gradient(165deg,rgba(43,106,245,.22),var(--surface) 55%);border-color:rgba(43,106,245,.45);transform:translateY(-12px)}
-.pg-free .pg-ic{background:var(--accent);color:#fff}
+.pg-free{background:linear-gradient(165deg,rgba(200,240,49,.22),var(--surface) 55%);border-color:rgba(200,240,49,.45);transform:translateY(-12px)}
+.pg-free .pg-ic{background:var(--accent);color:var(--on-accent)}

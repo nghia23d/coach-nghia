@@ -1,17 +1,17 @@
-.coach{background:radial-gradient(60% 50% at 0 0,rgba(43,106,245,.12),transparent 70%)}
+.coach{background:radial-gradient(60% 50% at 0 0,rgba(200,240,49,.12),transparent 70%)}
 .coach-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;margin-top:48px}
 .coach-sub{font-size:22px;text-transform:uppercase;margin-bottom:18px;color:var(--gold)}
 .cp{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .cp h4{font-size:19px;margin:0 0 4px}.cp p{color:var(--muted);margin:0;font-size:15.5px}
-.cp-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(43,106,245,.14);color:#7AA7FF}
+.cp-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(200,240,49,.14);color:#DDF57F}
 .coach-hint{color:var(--muted);font-size:14px;margin:-8px 0 14px}
 .hard-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hard{padding:0;border-radius:var(--r);border:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer;perspective:900px;background:none;min-height:150px}
 .hard-in{display:grid;height:100%;border-radius:var(--r);transition:transform .7s var(--ease);transform-style:preserve-3d}
 .hard-f,.hard-b{grid-area:1/1;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .hard-f{background:linear-gradient(160deg,var(--surface),var(--bg-2))}
-.hard-f .icon{color:var(--gold)}.hard-f b{font-size:17px;line-height:1.4}.hard-f i{margin-top:auto;font-style:normal;font-size:13px;color:#7AA7FF;font-weight:700}
-.hard-b{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(43,106,245,.35),var(--surface));font-size:15px;line-height:1.55}
+.hard-f .icon{color:var(--gold)}.hard-f b{font-size:17px;line-height:1.4}.hard-f i{margin-top:auto;font-style:normal;font-size:13px;color:#DDF57F;font-weight:700}
+.hard-b{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(200,240,49,.35),var(--surface));font-size:15px;line-height:1.55}
 .hard-b .icon{color:var(--gold)}
 .hard[aria-expanded=true] .hard-in{transform:rotateY(180deg)}
 .hard:hover{border-color:var(--line-2)}

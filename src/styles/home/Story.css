@@ -11,9 +11,9 @@
 .commit p{color:var(--muted);font-size:16px;margin:0}
 .cm-meta{display:flex;align-items:center;gap:12px;margin:0!important}
 .cm-type{font:700 12px/1 ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--text);text-transform:uppercase;letter-spacing:.06em}
-.t-bug{background:rgba(43,106,245,.15);color:#7AA7FF}.t-fix,.t-refactor{background:rgba(91,214,138,.12);color:var(--ok)}.t-head{background:var(--accent);color:#fff}
+.t-bug{background:rgba(200,240,49,.15);color:#DDF57F}.t-fix,.t-refactor{background:rgba(91,214,138,.12);color:var(--ok)}.t-head{background:var(--accent);color:var(--on-accent)}
 .cm-dot{position:absolute;left:28px;right:-18px;bottom:14px;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-.commit.head{background:linear-gradient(160deg,rgba(43,106,245,.2),var(--bg-2) 70%);border-color:rgba(43,106,245,.4)}
+.commit.head{background:linear-gradient(160deg,rgba(200,240,49,.2),var(--bg-2) 70%);border-color:rgba(200,240,49,.4)}
 .commit.head .btn{margin-top:22px}
 .track-bar{height:3px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
 .track-bar i{display:block;height:100%;width:20%;background:var(--accent);border-radius:9px;transition:width .2s}

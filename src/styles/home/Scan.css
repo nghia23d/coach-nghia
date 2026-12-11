@@ -1,7 +1,7 @@
 .scan{height:340vh;position:relative}
-.scan-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 60% at 70% 50%,rgba(43,106,245,.16),transparent 70%)}
+.scan-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 60% at 70% 50%,rgba(200,240,49,.16),transparent 70%)}
 .scan-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.scan-clock{font:italic 800 clamp(56px,8vw,112px)/1 var(--display);margin:0 0 18px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--text),#7AA7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scan-clock{font:italic 800 clamp(56px,8vw,112px)/1 var(--display);margin:0 0 18px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--text),#DDF57F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .scan-clock .done,#scClock.done{font-size:.62em}
 .scan-stages{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .scan-stages li{padding:12px 0 12px 18px;border-left:2px solid var(--line);opacity:.35;transition:opacity .4s,border-color .4s}
@@ -15,10 +15,10 @@
 .sc-env path{fill:none;stroke:rgba(154,166,191,.35);stroke-width:2;stroke-linecap:round}
 .sc-env .sc-mon{stroke:rgba(122,167,255,.55)}
 .sc-box path{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.7}
-.sc-spine{fill:none;stroke:#7AA7FF;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(43,106,245,.9))}
-.sc-bones line{stroke:#7AA7FF;stroke-width:3;stroke-linecap:round}
-.sc-pts circle{fill:#EEF2FA;stroke:#2B6AF5;stroke-width:2.5}
-.sc-pts .head{fill:none;stroke:#7AA7FF;stroke-width:3}
+.sc-spine{fill:none;stroke:#DDF57F;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(200,240,49,.9))}
+.sc-bones line{stroke:#DDF57F;stroke-width:3;stroke-linecap:round}
+.sc-pts circle{fill:#EEF2FA;stroke:#C8F031;stroke-width:2.5}
+.sc-pts .head{fill:none;stroke:#DDF57F;stroke-width:3}
 .sc-pain circle{fill:none;stroke-width:2}
 .sc-pain .ring{animation:painPulse 1.6s ease-out infinite}
 .sc-pain text{font:700 10px var(--body);letter-spacing:.04em}

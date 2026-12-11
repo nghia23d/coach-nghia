@@ -1,6 +1,8 @@
 ---
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
+import { getCollection } from 'astro:content';
+const nPosts = (await getCollection('blog')).length;
 import '../../styles/home/Hero.css';
 ---
 <section class="hero">
@@ -8,7 +10,7 @@ import '../../styles/home/Hero.css';
   <div class="wrap hero-grid">
     <div class="hero-txt">
       <p class="eyebrow" data-rv>PT cho dân văn phòng · TP.HCM & Online</p>
-      <h1 class="hero-h" data-split>Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
+      <h1 class="hero-h">Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
       <p class="lead" data-rv style="--d:2">10 năm code AI, 8 tiếng dính ghế mỗi ngày. Giờ mình là PT cho đúng những người như vậy.</p>
       <div class="hero-cta" data-rv style="--d:3">
         <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
@@ -18,6 +20,7 @@ import '../../styles/home/Hero.css';
         <li><b data-count="10">10+ năm</b><span>ngồi bàn code AI</span></li>
         <li><b>3–4 buổi</b><span>mỗi tuần là đủ bắt đầu</span></li>
         <li><b>1-1</b><span>offline TP.HCM & online</span></li>
+        <li><b data-count={nPosts}>{nPosts}</b><span>bài viết có nguồn</span></li>
       </ul>
     </div>
     <div class="hero-vis" data-rv style="--d:2">

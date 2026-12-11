@@ -5,10 +5,10 @@
 .pain-t{font:750 22px/1.2 var(--display)}
 .pain-x{color:var(--muted);font-size:15.5px;line-height:1.6}
 .pain-ck{position:absolute;top:22px;right:22px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-2);display:grid;place-items:center;color:transparent;transition:.3s}
-.pain[aria-pressed=true]{border-color:rgba(43,106,245,.6);background:linear-gradient(180deg,rgba(43,106,245,.12),var(--bg-2))}
-.pain[aria-pressed=true] .pain-ic{background:var(--accent);color:#fff}
-.pain[aria-pressed=true] .pain-ck{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.1)}
-.pain-out{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding:20px 24px;border-radius:var(--r);border:1px dashed rgba(43,106,245,.5);background:rgba(43,106,245,.06);animation:pop .5s var(--ease)}
+.pain[aria-pressed=true]{border-color:rgba(200,240,49,.6);background:linear-gradient(180deg,rgba(200,240,49,.12),var(--bg-2))}
+.pain[aria-pressed=true] .pain-ic{background:var(--accent);color:var(--on-accent)}
+.pain[aria-pressed=true] .pain-ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.1)}
+.pain-out{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding:20px 24px;border-radius:var(--r);border:1px dashed rgba(200,240,49,.5);background:rgba(200,240,49,.06);animation:pop .5s var(--ease)}
 .pain-out p{margin:0}.pain-out b{color:var(--accent);font-size:22px}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
 .pain-out[hidden]{display:none}

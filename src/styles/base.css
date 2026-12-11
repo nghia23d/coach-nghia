@@ -6,10 +6,10 @@ img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3,h4{font-family:var(--display);font-style:italic;font-weight:800;line-height:1.2;letter-spacing:0;margin:0 0 .5em}
 h1,h2{text-transform:uppercase;line-height:1.16}
-h3,h4{font-weight:700}
+h3,h4{font-family:var(--body);font-style:normal;font-weight:700;letter-spacing:-.01em}
 p{margin:0 0 1em}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-::selection{background:var(--accent);color:#fff}
+::selection{background:var(--accent);color:var(--on-accent)}
 .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
 .sec{padding:120px 0;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
@@ -19,26 +19,25 @@ p{margin:0 0 1em}
 .hl{color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s,border-color .3s}
 .btn .icon{width:19px;height:19px}
-.btn-main{background:var(--accent);color:#fff;box-shadow:0 14px 40px -14px rgba(43,106,245,.8)}
+.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 14px 40px -14px rgba(200,240,49,.8)}
 .btn-main:hover{background:var(--accent-d);transform:translateY(-2px)}
 .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
 .card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--r-lg)}
-.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(43,106,245,.12);color:#7AA7FF}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(200,240,49,.12);color:#DDF57F}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}
 .skip:focus{left:8px}
 /* Hiện dần khi cuộn tới (reveal.js gắn .in) */
-.js [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-rv]{opacity:1;transform:none}}
 /* fx.js: chữ bay lên từng từ */
 .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .02em .12em;margin:-.08em -.02em -.12em}
 .split .w>span{display:inline-block;transform:translateY(110%) rotate(4deg);animation:wordUp .9s var(--ease) forwards;animation-delay:calc(var(--i) * 70ms + 150ms)}
 @keyframes wordUp{to{transform:none}}
-/* Tiêu đề section hiện từ dưới lên trong khung */
-.js .h2[data-rv]{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity .6s;transition-delay:calc(var(--d,0) * 90ms)}
-.js .h2[data-rv].in{clip-path:inset(-10% -5% -20% -5%);transform:none}
+/* Chữ không chạy hiệu ứng (đọc cho đỡ mỏi mắt) */
+.js :is(h1,h2,h3,p,ul,ol)[data-rv]{opacity:1;transform:none;transition:none}
 /* Ảnh nhân vật trồi lên */
 .js [data-rv=img]{clip-path:inset(100% 0 0 0);transform:translateY(40px) scale(.96);transition:clip-path 1.2s var(--ease),transform 1.2s var(--ease),opacity .4s}
 .js [data-rv=img].in{clip-path:inset(-20% -20% 0 -20%);transform:none}

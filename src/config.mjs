@@ -18,8 +18,7 @@ export const NAV = [
   { id: 'home', href: '/', label: 'Trang chủ' },
   { id: 'gioi-thieu', href: '/gioi-thieu/', label: 'Về Nghĩa' },
   { id: 'ket-qua', href: '/ket-qua/', label: 'Kết quả' },
-  { id: 'giao-an', href: '/cong-cu/giao-an/', label: 'Giáo án', badge: 'Free' },
   { id: 'blog', href: '/blog/', label: 'Blog' },
-  { id: 'cong-cu', href: '/cong-cu/', label: 'Công cụ' },
+  { id: 'cong-cu', href: '/cong-cu/', label: 'Công cụ', badge: 'Free' },
   { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },
 ];

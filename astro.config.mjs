@@ -21,6 +21,11 @@ const prefixBase = {
       const b = base.replace(/\/$/, '');
       const root = fileURLToPath(dir);
       await writeFile(join(root, 'version.json'), JSON.stringify({ v: BUILD }));
+      // Ảnh gọi trong CSS (url(...)) cũng gắn ?v= để đổi ảnh là trình duyệt tải lại
+      for (const f of (await readdir(join(root, '_astro'))).filter((f) => f.endsWith('.css')).map((f) => join(root, '_astro', f))) {
+        const css = await readFile(f, 'utf8');
+        await writeFile(f, css.replace(/url\(([^)"']*\/assets\/[^)"'?]+\.(?:webp|jpg|png|svg))\)/g, `url($1?v=${BUILD})`));
+      }
       const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
       for (const f of files) {
         const html = (await readFile(f, 'utf8')).replace(/((?:src|href|poster|content)="[^"]*\/assets\/[^"?]+\.(?:webp|jpg|png|svg))"/g, `$1?v=${BUILD}"`);

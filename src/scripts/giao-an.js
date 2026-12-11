@@ -5,7 +5,8 @@ import { logPlan } from './lead.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
-const img = (id) => `${B}/assets/bai-tap/${id}.webp`;
+const V = document.querySelector('meta[name=build]')?.content || '';
+const img = (id) => `${B}/assets/bai-tap/${id}.webp?v=${V}`;
 const LABEL = { giam: 'Giảm mỡ', tang: 'Tăng cơ', lung: 'Khỏe lưng, đẹp tư thế', khoe: 'Khỏe tổng thể' };
 const ISSUE = { lung: 'đau lưng', co: 'mỏi cổ', vai: 'vai tròn', bung: 'bụng mỡ', pin: 'thiếu năng lượng', ngu: 'ngủ kém', goi: 'đau gối' };
 

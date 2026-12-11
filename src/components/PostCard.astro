@@ -1,10 +1,9 @@
 ---
-// Thẻ bài viết: ảnh bìa 16:9 + tiêu đề (chủ web muốn gọn, không mô tả, ngày, danh mục). big = thẻ nổi bật.
+// Thẻ bài viết: chỉ ảnh bìa 16:9 (ảnh đã in tiêu đề; chủ web muốn gọn). Tiêu đề nằm ở alt cho SEO và trình đọc màn hình. (chủ web muốn gọn, không mô tả, ngày, danh mục). big = thẻ nổi bật.
 import CoverArt from './CoverArt.astro';
 import '../styles/post-card.css';
 const { post, big = false } = Astro.props;
 ---
-<a class:list={['pcard', { big }]} href={`/blog/${post.id}/`}>
-  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async"> : <CoverArt post={post} big={big} />}</span>
-  <span class="pcard-t">{post.data.title}</span>
+<a class:list={['pcard', { big }]} href={`/blog/${post.id}/`} title={post.data.title}>
+  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async"> : <CoverArt post={post} big={big} />}</span>
 </a>

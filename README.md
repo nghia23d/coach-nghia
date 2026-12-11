@@ -54,7 +54,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Màu, font, bo góc | | `src/styles/tokens.css` | |
 | CSS theo khu vực | | `src/styles/base.css`, `layout.css`, `home/<Section>.css`, `blog.css`, `tools.css`, `pages.css`; breakpoint chung ở `responsive.css` | |
 | JS | | `src/scripts/main.js` gọi từng module; module tự thoát nếu trang không có phần tử của nó | |
-| Hướng dẫn viết bài, chấm điểm | | `docs/viet-blog.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
+| Hướng dẫn viết bài + **chuẩn SEO**, chấm điểm | | `docs/viet-blog.md`, mẫu bài `docs/mau-bai-viet.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
 
 ## Thêm bài viết mới (không cần tạo ảnh)
 1. Vào Pages CMS → Bài viết blog → Thêm. Điền tiêu đề, mô tả, danh mục, nội dung.

@@ -16,7 +16,7 @@
 - JS chia module trong `src/scripts/`, mỗi module tự thoát nếu trang không có phần tử của nó.
 - **Không bịa** kết quả, ảnh trước/sau, đánh giá, chứng chỉ, số liệu cá nhân của Nghĩa. Dữ liệu thật mới vào `ket-qua.json`. Phần minh họa phải ghi "Minh họa".
 - Số liệu sức khỏe, dinh dưỡng phải có nguồn đã kiểm (tên + năm + link mở được). Không hứa kết quả. Bài sức khỏe ghi rõ khi nào cần đi khám.
-- Bài blog mới: theo `docs/viet-blog.md`, chạy `npm run kiem-tra`, tạo spec ảnh rồi `npm run anh`. Mục tiêu điểm ≥ 9/10, ghi điểm vào `docs/cham-diem/`.
+- Bài blog mới: **bắt buộc theo chuẩn SEO trong `docs/viet-blog.md`** (từ khóa, slug, title, description, cấu trúc h2/h3, FAQ, link nội bộ, nguồn) và mẫu `docs/mau-bai-viet.md`. Chạy `npm run kiem-tra` và `npm run build && npm run seo`. Ảnh bìa: chọn `pose` (thư viện `src/data/nhan-vat.json`) hoặc ảnh riêng `brand/thumb/<slug>.webp`. Mục tiêu điểm ≥ 9/10, ghi điểm vào `docs/cham-diem/`.
 - Nhân vật: chỉ dùng Open Peeps qua `tools/nhan-vat/peep.cjs` (đeo kính, dáng thon `buff 0.88`, giữ đồng bộ). Không vẽ tay SVG nhân vật.
 - Hiệu ứng tôn trọng `prefers-reduced-motion`. Focus rõ, vùng chạm ≥ 44px trên mobile.
 

@@ -56,6 +56,37 @@ Mảng các ảnh. `file` phải khớp đường dẫn trong bài. Luôn có `c
 - Bài lịch tập: ít nhất 2 ảnh `exercise`. Bài khác: ưu tiên infographic (`table`, `bars`, `steps`) đúng số liệu trong bài.
 - Chữ trong infographic ngắn: tiêu đề ≤ 48 ký tự, mỗi ô ≤ 28 ký tự, tối đa 7 dòng.
 
+## Chuẩn SEO (bắt buộc, kiểm bằng `npm run kiem-tra` và `npm run build && npm run seo`)
+
+**1. Chọn từ khóa trước khi viết**
+- 1 từ khóa chính = câu người Việt gõ thật (xem gợi ý Google, mục "Mọi người cũng hỏi"). Vd: "creatine có hại thận không", "lịch tập gym 3 buổi 1 tuần".
+- 3–5 từ khóa phụ, cách nói khác (vd "uống creatine có hại gan thận", "creatine an toàn không").
+- Không viết trùng chủ đề bài đã có (`ls src/content/blog/`). Trùng thì sửa bài cũ cho tốt hơn.
+
+**2. Slug (tên file)**: không dấu, gạch nối, 3–7 từ, chứa từ khóa chính. Vd `creatine-co-hai-than-khong`. Đặt rồi không đổi (đổi là mất thứ hạng).
+
+**3. Title** (≤ 60 ký tự, tối đa 65): từ khóa chính ở đầu, cụ thể, có lợi ích hoặc câu hỏi. Không giật tít, không hứa kết quả.
+- Mẫu: "[Từ khóa]: [điều người đọc nhận được]" · "[Câu hỏi đúng như người tìm gõ]?" · "[Từ khóa] cho [đối tượng]: [cách làm]".
+
+**4. Description** (120–160 ký tự): trả lời ngắn câu hỏi chính + 1 lý do bấm vào. Có từ khóa chính.
+
+**5. Cấu trúc thân bài**
+- Không viết `#` (h1): tiêu đề bài đã là h1. Dùng `##` cho phần chính, `###` cho phần con, không nhảy cấp.
+- Đoạn mở đầu: trả lời thẳng câu hỏi trong 2–3 câu (Google hay lấy đoạn này làm đoạn trích nổi bật), từ khóa chính xuất hiện trong 100 từ đầu.
+- Ngay sau: khối `> **Tóm nhanh:**` 2–4 ý.
+- 4–7 mục `##`, tên mục chứa từ khóa phụ tự nhiên. Có ít nhất 1 bảng hoặc danh sách bước khi hợp.
+- Cuối: `## Câu hỏi thường gặp` gồm 3–5 `### Câu hỏi?` + trả lời 2–4 câu (web tự tạo dữ liệu FAQ cho Google). Rồi `## Nguồn tham khảo`.
+
+**6. Liên kết nội bộ**: 2–4 link tới bài liên quan (`/blog/<slug>/`) và 1 link công cụ hợp chủ đề (`/cong-cu/giao-an/`, `/cong-cu/tdee/`, `/cong-cu/bmi/`, `/cong-cu/mo-co-the/`, `/cong-cu/1rm/`). Chữ gắn link mô tả đích đến, không viết "bấm vào đây". Bài về khu vực thì link `/pt-phu-nhuan/`.
+
+**7. Hình ảnh**: 2–3 ảnh trong bài, alt mô tả nội dung ảnh (có từ khóa nếu tự nhiên). Ảnh bìa: chọn `pose` hoặc để trống (web tự ghép); muốn ảnh riêng thì thêm `brand/thumb/<slug>.webp` rồi `npm run anh`.
+
+**8. Độ dài và độ sâu**: ≥ 1300 từ nhưng không độn chữ. Mỗi mục phải có thông tin mới: số liệu có nguồn, ví dụ món Việt, bước làm được ngay.
+
+**9. Tin cậy (E-E-A-T)**: số liệu ghi tên nguồn + năm + link mở được; chủ đề sức khỏe ghi khi nào cần đi khám và câu "không thay thế tư vấn y tế"; giọng của Nghĩa PT (từng ngồi văn phòng), không bịa trải nghiệm.
+
+**10. Danh mục**: chọn 1 trong `src/data/categories.json`. Muốn thêm danh mục mới thì thêm vào file đó, `.pages.yml` (ô chọn danh mục) và đặt dáng nhân vật hợp danh mục trong `src/data/nhan-vat.json`.
+
 ## Chấm điểm (thang 10, cần ≥ 9)
 | Tiêu chí | Điểm |
 |---|---|

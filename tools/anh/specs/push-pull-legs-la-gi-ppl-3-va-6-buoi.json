@@ -1,0 +1,29 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Asian man doing lat pulldown in a dark moody gym, dramatic side lighting, barbells and racks in background, no text"
+ },
+ {
+  "file": "lat-pulldown.webp",
+  "type": "exercise",
+  "id": "Wide-Grip_Lat_Pulldown",
+  "label": "Kéo xô cáp",
+  "cues": [
+   "Ngực mở",
+   "Kéo khuỷu xuống",
+   "Không ngả người quá nhiều"
+  ]
+ },
+ {
+  "file": "dumbbell-bench.webp",
+  "type": "exercise",
+  "id": "Dumbbell_Bench_Press",
+  "label": "Đẩy ngực tạ đơn",
+  "cues": [
+   "Vai ép xuống ghế",
+   "Khuỷu chếch 45 độ",
+   "Hạ chậm, đẩy chắc"
+  ]
+ }
+]

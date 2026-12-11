@@ -1,0 +1,45 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Person sleeping in a dark bedroom with an alarm clock and dumbbells nearby, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-ngu.webp",
+  "type": "bars",
+  "title": "Mất khi ăn kiêng 14 ngày",
+  "unit": "kg",
+  "items": [
+   {
+    "label": "Mỡ, ngủ 8.5 giờ",
+    "value": 1.4
+   },
+   {
+    "label": "Mỡ, ngủ 5.5 giờ",
+    "value": 0.6
+   },
+   {
+    "label": "Nạc, ngủ 8.5 giờ",
+    "value": 1.5
+   },
+   {
+    "label": "Nạc, ngủ 5.5 giờ",
+    "value": 2.4
+   }
+  ],
+  "note": "10 người, nguồn: Nedeltcheva 2010"
+ },
+ {
+  "file": "viec-giup-ngu.webp",
+  "type": "steps",
+  "title": "Giúp ngủ đủ khi bận",
+  "items": [
+   "Cố định giờ dậy",
+   "Tắt màn hình 30 đến 60 phút",
+   "Hết cà phê sau 14 đến 15 giờ",
+   "Phòng tối, mát, yên tĩnh",
+   "Tập tối không sát giờ ngủ"
+  ],
+  "note": "Người lớn nên ngủ từ 7 giờ"
+ }
+]

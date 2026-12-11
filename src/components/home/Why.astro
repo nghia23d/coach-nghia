@@ -1,0 +1,23 @@
+---
+import Icon from '../Icon.astro';
+import D from '../../data/trang-chu.json';
+import '../../styles/home/Why.css';
+---
+<section class="sec why">
+  <div class="wrap why-grid">
+    <div class="why-side">
+      <p class="eyebrow" data-rv>Vì sao là Nghĩa</p>
+      <h2 class="h2" data-rv style="--d:1">Mình hiểu, vì mình <span class="hl">từng ở đó</span>.</h2>
+      <p class="lead" data-rv style="--d:2">Mình không sinh ra trong phòng gym. Mình đi lên từ cái ghế văn phòng. Giáo án viết cho người có deadline, có họp, có bữa phải ăn ngoài. Không viết cho vận động viên rảnh cả ngày.</p>
+      <img class="why-peep" src="/assets/nhan-vat/ban-lam-viec.webp" alt="Nhân vật Coach Nghĩa ngồi bàn làm việc" width="420" height="420" loading="lazy" data-rv style="--d:3">
+    </div>
+    <div class="why-list">
+      {D.why.map((w, i) => (
+        <article class="why-item card glow" data-rv style={`--d:${i}`}>
+          <span class="why-ic"><Icon name={w.icon} /></span>
+          <div><h3>{w.title}</h3><p>{w.text}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

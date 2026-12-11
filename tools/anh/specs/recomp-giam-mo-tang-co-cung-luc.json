@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man in gym with meal prep box of chicken and rice and a gym bag, dark moody gym, dramatic side lighting, no text" },
+ { "file": "dam-theo-can-nang.webp", "type": "table", "title": "Đạm mỗi ngày khi recomp", "head": ["Cân nặng", "1,6 g/kg", "2,2 g/kg"], "rows": [["55 kg", "88 g", "121 g"], ["65 kg", "104 g", "143 g"], ["75 kg", "120 g", "165 g"], ["85 kg", "136 g", "187 g"]], "note": "Nguồn: Morton 2018 (BJSM)" },
+ { "file": "chi-so-theo-doi.webp", "type": "steps", "title": "Theo dõi khi cân không đổi", "items": ["Vòng eo mỗi tuần", "Ảnh cùng góc, 2–4 tuần/lần", "Tạ và reps trong sổ tập", "Body fat cùng một cách đo", "Nhìn xu hướng 4–8 tuần"] }
+]

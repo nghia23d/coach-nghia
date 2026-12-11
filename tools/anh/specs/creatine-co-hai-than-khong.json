@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Close-up of a tub of white creatine powder with a level measuring scoop on a dark wooden table, moody gym background with dumbbell, shallow depth of field, no text, no logo" },
+  { "file": "moi-lo-bang-chung.webp", "type": "table", "title": "Mối lo về creatine và bằng chứng", "head": ["Mối lo", "Bằng chứng", "Ghi chú"], "rows": [["Hỏng thận ở người khỏe", "Không thấy hại", "Liều 3–5 g/ngày"], ["Creatinine máu tăng", "Có thể tăng nhẹ", "Không phải tổn thương"], ["Người có bệnh thận", "Chưa đủ dữ liệu", "Hỏi bác sĩ trước"], ["Tăng cân lúc đầu", "Khoảng 1–2 kg", "Chủ yếu là nước"], ["Liều rất cao dài hạn", "Ít dữ liệu", "Không cần thiết"]], "note": "Nguồn: ISSN 2017, Examine.com" },
+  { "file": "cac-buoc-an-tam.webp", "type": "steps", "title": "5 bước dùng creatine an tâm", "items": ["Tự hỏi: có bệnh thận, tiểu đường, thuốc?", "Nhìn lại creatinine, eGFR gần nhất", "Bắt đầu 3–5 g mỗi ngày", "Báo bác sĩ khi xét nghiệm lại", "Phù, nước tiểu lạ: dừng và đi khám"], "note": "Không thay thế tư vấn y tế" }
+]

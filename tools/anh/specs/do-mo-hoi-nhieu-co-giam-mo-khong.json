@@ -1,0 +1,48 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Athlete wiping sweat with a towel after workout in a dim gym, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-mo-hoi-mo.webp",
+  "type": "table",
+  "title": "Cân giảm do mồ hôi hay do mỡ",
+  "head": [
+   "Chuyện xảy ra",
+   "Cân",
+   "Có phải mỡ?"
+  ],
+  "rows": [
+   [
+    "Ra mồ hôi 0.5 đến 1 lít",
+    "Giảm 0.5 đến 1 kg",
+    "Không, là nước"
+   ],
+   [
+    "Uống lại 1 lít nước",
+    "Tăng lại gần đủ",
+    "Không liên quan"
+   ],
+   [
+    "Thâm hụt calo nhiều tuần",
+    "Giảm dần mỗi tuần",
+    "Có, là mỡ"
+   ]
+  ],
+  "note": "Ước lượng minh họa"
+ },
+ {
+  "file": "bu-nuoc.webp",
+  "type": "steps",
+  "title": "Bù nước sau buổi tập",
+  "items": [
+   "Cân trước và sau buổi tập",
+   "Uống từng ngụm trong lúc tập",
+   "Bù 125 đến 150% cân mất",
+   "Chia nhỏ trong 2 đến 4 giờ",
+   "Ăn bữa có chút muối"
+  ],
+  "note": "Nguồn: ACSM 2007"
+ }
+]

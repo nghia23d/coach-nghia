@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker closing eyes and pinching nose bridge in front of monitor late afternoon, dark moody office, no text" },
+  { "file": "quy-tac.webp", "type": "steps", "title": "Quy tắc 20-20-20 cho mắt", "items": ["Mỗi 20 phút nhìn màn hình", "Nhìn vật cách khoảng 6 mét", "Giữ ít nhất 20 giây", "Chớp mắt chậm, trọn vẹn", "Tranh thủ đứng dậy, giãn vai"] },
+  { "file": "kham-mat.webp", "type": "steps", "title": "Khi nào cần đi khám mắt", "items": ["Đau mắt nhiều, đỏ kéo dài", "Nhìn mờ không hết khi nghỉ", "Chớp sáng, hạt đen bay mới xuất hiện", "Mất một phần thị trường", "Đau đầu dữ dội kèm buồn nôn"] }
+]

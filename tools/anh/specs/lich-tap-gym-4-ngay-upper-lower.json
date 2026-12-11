@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Empty gym bench and dumbbell rack in the evening, warm spotlight, dark moody atmosphere, no people, no text" },
+  { "file": "incline-press.webp", "type": "exercise", "id": "Incline_Dumbbell_Press", "label": "Đẩy ngực dốc lên tạ đơn", "cues": ["Ghế dốc 30–45 độ", "Vai ép xuống ghế", "Hạ tạ chậm tới ngang ngực"] },
+  { "file": "romanian-deadlift.webp", "type": "exercise", "id": "Romanian_Deadlift", "label": "Romanian deadlift", "cues": ["Đẩy hông ra sau", "Lưng phẳng", "Thanh đòn sát chân"] }
+]

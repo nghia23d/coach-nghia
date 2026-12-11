@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person doing gentle glute bridge on a mat in a quiet gym, dark moody lighting, careful rehab mood, no text" },
+  { "file": "cau-hoi.webp", "type": "steps", "title": "Hỏi bác sĩ trước khi tập gym", "items": ["Thoát vị ở đoạn nào, có chèn rễ không?", "Có triệu chứng thần kinh cần theo dõi?", "Đi bộ, đạp xe, bơi được chưa?", "Động tác nào cần tránh?", "Khi nào tăng dần tải?"] },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Nhấc hông thẳng một đường", "Hạ chậm, không võng lưng"] },
+  { "file": "dead-bug.webp", "type": "exercise", "id": "Dead_Bug", "label": "Dead bug", "cues": ["Giữ lưng dưới ổn định", "Thở đều, hạ tay chân đối bên"] }
+]

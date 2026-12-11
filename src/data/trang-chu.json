@@ -1,0 +1,203 @@
+{
+  "_note": "Nội dung trang chủ. Câu chuyện (story) là bản nháp theo lời chủ web kể: sửa lại cho đúng trải nghiệm thật, không thêm số liệu chưa có.",
+  "pains": [
+    {
+      "id": "lung",
+      "icon": "activity",
+      "title": "Đau lưng dưới",
+      "text": "Ngồi gập hông cả ngày, cơ mông gần như nghỉ việc, lưng dưới phải gánh thay."
+    },
+    {
+      "id": "co",
+      "icon": "user-round",
+      "title": "Mỏi cổ vai gáy",
+      "text": "Màn hình thấp, đầu chúi về trước. Chiều nào cũng phải tự bóp vai."
+    },
+    {
+      "id": "vai",
+      "icon": "move-diagonal",
+      "title": "Vai tròn, lưng gù",
+      "text": "Gõ phím, cầm điện thoại, vai cứ cuộn dần vào trong mà không để ý."
+    },
+    {
+      "id": "bung",
+      "icon": "circle-dot",
+      "title": "Bụng to dần",
+      "text": "Cơm ngoài, trà sữa chiều, ngồi nhiều. Không ai béo lên sau một bữa, nó đến từ từ."
+    },
+    {
+      "id": "pin",
+      "icon": "battery-low",
+      "title": "3 giờ chiều là cạn pin",
+      "text": "Ly cà phê thứ hai vẫn không tỉnh. Tối về hết sức để làm gì thêm."
+    },
+    {
+      "id": "ngu",
+      "icon": "moon",
+      "title": "Ngủ không sâu",
+      "text": "Đầu còn chạy deadline, người thì chưa mệt đúng kiểu. Sáng dậy vẫn uể oải."
+    }
+  ],
+  "story": [
+    {
+      "hash": "a1c0de",
+      "type": "init",
+      "title": "Hơn 10 năm ngồi code",
+      "text": "Lập trình rồi chuyên về AI. Công việc mình mê, còn cái ghế thì ngày càng dính."
+    },
+    {
+      "hash": "7f3e21",
+      "type": "feat",
+      "title": "Tan làm là nằm",
+      "text": "8 tiếng trên ghế. Về tới nhà chỉ muốn nằm lướt TikTok tới khuya rồi ngủ. Sáng dậy vẫn mệt. Ngày mai lặp lại."
+    },
+    {
+      "hash": "b4d9a0",
+      "type": "bug",
+      "title": "Cơ thể báo lỗi",
+      "text": "Lưng dưới mỏi, cổ vai cứng, bụng to dần, chiều nào cũng cạn pin. Chưa tới mức đi viện, nhưng ngày nào cũng khó chịu."
+    },
+    {
+      "hash": "e85f1c",
+      "type": "fix",
+      "title": "Sửa từng dòng nhỏ",
+      "text": "Không đổi đời trong một tuần. Mỗi lần sửa một thói quen: 10 phút đi bộ sau bữa trưa, cất điện thoại sớm 30 phút, rồi mới tới 3 buổi tập mỗi tuần."
+    },
+    {
+      "hash": "c0ac4e",
+      "type": "refactor",
+      "title": "Đổi môi trường, thành PT",
+      "text": "Khi thấy cách đó chạy được, mình rời bàn phím để làm huấn luyện viên cá nhân, cho đúng những người giống mình ngày trước."
+    }
+  ],
+  "why": [
+    {
+      "icon": "utensils",
+      "title": "Ăn ngoài vẫn tập được",
+      "text": "Cơm tấm, phở, bún bò, cơm văn phòng. Mình chỉ bạn chọn món và gọi phần sao cho đủ đạm, không bắt ăn ức gà luộc cả tuần."
+    },
+    {
+      "icon": "calendar-clock",
+      "title": "Lịch theo giờ làm",
+      "text": "Buổi tập 45 đến 60 phút sau giờ làm. Tuần OT có bản rút gọn 20 phút để không đứt nhịp."
+    },
+    {
+      "icon": "chart-line",
+      "title": "Làm theo số liệu",
+      "text": "Thói quen của dân kỹ thuật: ghi lại mức tạ, vòng eo, giấc ngủ. Chỉnh giáo án theo số đo, không theo cảm hứng."
+    },
+    {
+      "icon": "bot",
+      "title": "Dùng AI đúng chỗ",
+      "text": "Mình dùng AI để soạn và theo dõi nhanh hơn. Người duyệt từng bài tập, từng con số vẫn là mình."
+    }
+  ],
+  "day": [
+    {
+      "time": "07:30",
+      "now": "Dậy sát giờ, cà phê thay bữa sáng.",
+      "new": "Ăn sáng có trứng hoặc sữa, đi bộ ra xe."
+    },
+    {
+      "time": "10:30",
+      "now": "Ngồi lì từ lúc vào ca, cổ bắt đầu cứng.",
+      "new": "Mỗi 45 phút đứng dậy, 2 phút giãn cổ vai."
+    },
+    {
+      "time": "12:00",
+      "now": "Cơm gọi về bàn, ăn vừa lướt điện thoại.",
+      "new": "Chọn món nhiều đạm, đi bộ 10 phút sau bữa."
+    },
+    {
+      "time": "15:00",
+      "now": "Trà sữa cứu cơn buồn ngủ.",
+      "new": "Nước lọc, trái cây hoặc sữa chua, đứng làm việc 15 phút."
+    },
+    {
+      "time": "18:30",
+      "now": "Về nhà nằm, hẹn mai tập.",
+      "new": "Buổi tập 50 phút, 3 đến 4 buổi mỗi tuần."
+    },
+    {
+      "time": "23:30",
+      "now": "Lướt TikTok tới 1 giờ sáng.",
+      "new": "Tắt màn hình sớm, ngủ đủ 7 tiếng."
+    }
+  ],
+  "method": [
+    {
+      "title": "Đánh giá",
+      "text": "Tư thế, khả năng vận động, giờ làm, cách bạn đang ăn. Biết bạn đang ở đâu rồi mới tính đường đi."
+    },
+    {
+      "title": "Giáo án vừa sức",
+      "text": "3 đến 4 buổi mỗi tuần, đủ các nhóm cơ, tăng tạ có kế hoạch. Có bài sửa riêng cho lưng, cổ, vai."
+    },
+    {
+      "title": "Ăn theo đời thật",
+      "text": "Tính calo và đạm vừa đủ, dựa trên món bạn hay ăn. Có hướng dẫn gọi món khi ăn ngoài."
+    },
+    {
+      "title": "Theo dõi và chỉnh",
+      "text": "Check-in hằng tuần qua Zalo. Số đo không đi đúng hướng thì mình đổi giáo án, không đổ lỗi cho bạn."
+    }
+  ],
+  "never": [
+    "Không ép KPI giảm bao nhiêu ký",
+    "Không bán kèm thực phẩm bổ sung",
+    "Không bắt ăn kiêng khổ sở",
+    "Không hứa kết quả trong 2 tuần"
+  ],
+  "programs": [
+    {
+      "id": "offline",
+      "icon": "dumbbell",
+      "name": "Kèm 1-1 tại phòng gym",
+      "where": "TP. Hồ Chí Minh",
+      "items": [
+        "Tập trực tiếp, sửa tư thế từng rep",
+        "Giáo án và thực đơn riêng",
+        "Check-in Zalo giữa các buổi",
+        "Đo chỉ số mỗi tháng"
+      ]
+    },
+    {
+      "id": "online",
+      "icon": "smartphone",
+      "name": "Coaching online",
+      "where": "Ở đâu cũng tập được",
+      "items": [
+        "Giáo án theo tuần, có video mẫu",
+        "Gửi video để mình xem kỹ thuật",
+        "Thực đơn theo món bạn hay ăn",
+        "Check-in hằng tuần qua Zalo"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Mình chưa từng tập gym, có theo được không?",
+      "a": "Được. Phần lớn người mình hướng tới là dân văn phòng mới bắt đầu. Tuần đầu chủ yếu học động tác và làm quen, tạ nhẹ, không ép sức."
+    },
+    {
+      "q": "Mỗi tuần cần tập bao nhiêu buổi?",
+      "a": "3 buổi là đủ để bắt đầu và thấy cơ thể thay đổi dần. Ai có thời gian thì 4 buổi. Quan trọng là đều đặn trong nhiều tháng, không phải tập dồn một tuần."
+    },
+    {
+      "q": "Đang đau lưng thì có tập được không?",
+      "a": "Tùy nguyên nhân. Mỏi lưng do ngồi lâu thường cải thiện khi tập đúng. Nếu đau lan xuống chân, tê, yếu chân hoặc đã có chẩn đoán thoát vị, bạn cần bác sĩ xem trước, rồi mình sẽ tập theo hướng dẫn của bác sĩ."
+    },
+    {
+      "q": "Ăn ngoài cả tuần thì giảm mỡ được không?",
+      "a": "Được, nếu biết chọn món và chỉnh phần ăn. Mình làm việc với chính các món bạn hay ăn thay vì bắt nấu riêng."
+    },
+    {
+      "q": "Online và offline khác nhau thế nào?",
+      "a": "Offline thì mình đứng cạnh sửa từng động tác. Online thì bạn tự tập theo giáo án, gửi video để mình xem kỹ thuật và check-in mỗi tuần. Online hợp người bận hoặc ở xa."
+    },
+    {
+      "q": "Giáo án miễn phí trên web có dùng được thật không?",
+      "a": "Dùng được. Công cụ dựa trên các nguyên tắc tập phổ biến, đủ nhóm cơ, có thời gian nghỉ và cách tăng tạ. Nó không thay được việc có người xem tư thế, nhưng đủ để bạn bắt đầu đúng hướng."
+    }
+  ]
+}

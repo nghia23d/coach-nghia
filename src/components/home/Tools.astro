@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import '../../styles/home/Tools.css';
+const TOOLS = [
+  { href: '/cong-cu/giao-an/', icon: 'sparkles', name: 'Giáo án 3 · 6 · 9 tháng', text: 'Trả lời 8 câu, nhận lịch tập từng buổi và thực đơn mẫu. Tải PDF.', main: true },
+  { href: '/cong-cu/tdee/', icon: 'flame', name: 'Tính TDEE & macro', text: 'Bạn đốt bao nhiêu calo mỗi ngày, cần bao nhiêu đạm.' },
+  { href: '/cong-cu/bmi/', icon: 'scale', name: 'BMI & vòng eo', text: 'Chỉ số theo chuẩn châu Á, kèm tỉ lệ eo/chiều cao.' },
+];
+---
+<section class="sec tools">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Công cụ miễn phí</p>
+    <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2>
+    <div class="tl-grid">
+      {TOOLS.map((t, i) => (
+        <a class:list={['tool card glow', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>
+          <span class="tool-ic"><Icon name={t.icon} /></span>
+          <h3>{t.name}</h3><p>{t.text}</p>
+          <span class="tool-go">Dùng thử <Icon name="arrow-up-right" size={18} /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

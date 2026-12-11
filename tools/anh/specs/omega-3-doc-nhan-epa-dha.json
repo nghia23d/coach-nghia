@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Grilled salmon fillet with lemon and a small jar of fish oil capsules on a dark table, moody food photography, no text, no logo" },
+  { "file": "epa-dha-trong-ca.webp", "type": "bars", "title": "EPA + DHA ước lượng trong 100 g cá", "unit": "g", "items": [{ "label": "Cá thu Đại Tây Dương", "value": 1.8 }, { "label": "Cá hồi nuôi", "value": 1.5 }, { "label": "Cá mòi (tươi, hộp)", "value": 1 }], "note": "Trung điểm khoảng ước lượng, cá thu Việt có thể khác" },
+  { "file": "doc-nhan-omega-3.webp", "type": "steps", "title": "Đọc nhãn viên dầu cá", "items": ["Tìm dòng EPA và DHA, cộng lại", "Nhân với số viên mỗi khẩu phần", "Tính giá cho mỗi gam EPA + DHA", "Xem dạng: dầu cá hay dầu tảo", "Viên tanh nặng, ôi: không dùng"], "note": "Viên 1000 mg dầu cá thường chỉ có khoảng 300 mg EPA + DHA" },
+  { "file": "ai-can-hoi-bac-si.webp", "type": "table", "title": "Ai cần hỏi bác sĩ về omega-3", "head": ["Tình huống", "Lý do"], "rows": [["Thuốc chống đông", "Có thể ảnh hưởng đông máu"], ["Sắp phẫu thuật", "Báo mọi viên đang dùng"], ["Dị ứng cá, hải sản", "Cân nhắc dầu tảo"], ["Rối loạn nhịp tim", "Liều cao liên quan rung nhĩ"], ["Mang thai, cho con bú", "Theo hướng dẫn sản khoa"]], "note": "Không thay thế tư vấn y tế" }
+]

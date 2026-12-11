@@ -1,0 +1,26 @@
+---
+import D from '../../data/trang-chu.json';
+import '../../styles/home/Day.css';
+---
+<section class="sec day">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Một ngày, hai phiên bản</p>
+    <div class="day-head">
+      <h2 class="h2" data-rv style="--d:1">Không cần đổi cả cuộc sống.<br>Chỉ đổi <span class="hl">vài thói quen</span>.</h2>
+      <div class="seg" role="group" aria-label="Chọn phiên bản" data-rv style="--d:2">
+        <button type="button" aria-pressed="true" data-v="now">Bây giờ</button>
+        <button type="button" aria-pressed="false" data-v="new">Nếp mới</button>
+        <i class="seg-pill" aria-hidden="true"></i>
+      </div>
+    </div>
+    <ol class="tl" id="dayTl" data-v="now">
+      {D.day.map((d, i) => (
+        <li data-rv style={`--d:${i}`}>
+          <time>{d.time}</time>
+          <p><span class="v-now">{d.now}</span><span class="v-new">{d.new}</span></p>
+        </li>
+      ))}
+    </ol>
+    <p class="note-mh">Minh họa một ngày làm việc điển hình.</p>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+:root{
+  --bg:#0B0B0D; --bg-2:#111114; --surface:#17171B; --surface-2:#202026; --line:rgba(245,243,240,.09); --line-2:rgba(245,243,240,.18);
+  --text:#F5F3F0; --muted:#A3A3AB; --accent:#E5202B; --accent-d:#B8141E; --gold:#FF6B73; --ok:#5BD68A;
+  --display:'Kanit','Be Vietnam Pro',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+  --r:16px; --r-lg:24px; --wrap:1200px; --ease:cubic-bezier(.2,.7,.2,1);
+}

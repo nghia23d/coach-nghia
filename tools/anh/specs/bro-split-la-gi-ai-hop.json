@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian man doing incline dumbbell press on chest day in a dark moody gym, dramatic rim light, no text" },
+  { "file": "incline-press.webp", "type": "exercise", "id": "Incline_Dumbbell_Press", "label": "Đẩy dốc lên tạ đơn", "cues": ["Ghế dốc 30–45 độ", "Vai ép xuống ghế", "Hạ chậm tới ngang ngực"] },
+  { "file": "dumbbell-fly.webp", "type": "exercise", "id": "Dumbbell_Flyes", "label": "Dumbbell fly", "cues": ["Khuỷu hơi gập", "Mở rộng ngực, không hạ quá sâu", "Khép tạ bằng ngực"] }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Trainer adjusting a client's posture holding a dumbbell in a gym, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-so-sanh.webp",
+  "type": "table",
+  "title": "Tự tập hay thuê PT",
+  "head": [
+   "Lựa chọn",
+   "Hợp với"
+  ],
+  "rows": [
+   [
+    "Tự tập theo giáo án",
+    "Người khỏe, tự giác"
+   ],
+   [
+    "3 đến 5 buổi học kỹ thuật",
+    "Người mới cần nền tảng"
+   ],
+   [
+    "Coaching online",
+    "Người bận, đã biết cơ bản"
+   ],
+   [
+    "PT kèm 1-1 dài hạn",
+    "Người đau, cần theo sát"
+   ],
+   [
+    "Tập nhóm nhỏ",
+    "Người thích tập chung"
+   ]
+  ],
+  "note": "Chi phí khác nhau tùy nơi"
+ },
+ {
+  "file": "cac-buoc-chon.webp",
+  "type": "steps",
+  "title": "Chọn có thuê PT hay không",
+  "items": [
+   "Khỏe, có giáo án: tự tập",
+   "Mới, khỏe: 3 đến 5 buổi học",
+   "Đau, bệnh: hỏi bác sĩ trước",
+   "Hay bỏ cuộc: lịch cố định",
+   "Thử 1 buổi trước khi mua gói"
+  ],
+  "note": "Nguồn: Fisher 2022"
+ }
+]

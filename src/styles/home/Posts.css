@@ -1,0 +1,9 @@
+.posts .track{padding-bottom:28px}
+.pcard{flex:0 0 360px;scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.pcard-img{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:var(--surface)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pcard-meta{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--muted)}
+.pcard-t{font:700 21px/1.3 var(--display);letter-spacing:-.01em}
+.pcard:hover .pcard-t{color:var(--accent)}
+.all-posts{margin-top:28px}

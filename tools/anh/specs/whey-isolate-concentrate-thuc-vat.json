@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Three bowls of different protein powders (white, beige, pale green) with measuring scoops on a dark kitchen counter, moody lighting, no text, no logo" },
+  { "file": "bang-so-sanh.webp", "type": "table", "title": "Whey concentrate, isolate, thực vật", "head": ["Tiêu chí", "Concentrate", "Isolate", "Thực vật"], "rows": [["Đạm/100 g bột", "khoảng 70–80 g", "khoảng 90 g+", "khoảng 70–85 g"], ["Lactose", "còn một ít", "rất ít", "không có"], ["Giá", "thấp nhất", "trung bình–cao", "tùy loại"], ["Hợp với", "đa số người", "nhạy lactose", "ăn chay, dị ứng sữa"]], "note": "Khoảng phổ biến, xem nhãn từng sản phẩm" },
+  { "file": "cac-buoc-tinh-gia.webp", "type": "steps", "title": "Tính giá cho mỗi 25 g đạm", "items": ["Đọc gam bột và % đạm trên nhãn", "Gam đạm cả hũ = gam bột × % đạm", "Giá hũ ÷ gam đạm cả hũ", "Nhân với 25 để ra giá mỗi 25 g", "So với 100 g ức gà (khoảng 31 g đạm)"], "note": "Ví dụ giả định, không phải giá thật" }
+]

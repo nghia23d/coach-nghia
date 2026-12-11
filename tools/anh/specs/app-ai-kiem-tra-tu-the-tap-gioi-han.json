@@ -1,0 +1,5 @@
+[
+  {"file": "cover.webp", "type": "cover", "prompt": "Smartphone on a tripod filming an Asian man squatting with a barbell in a dark moody gym, shallow depth of field, no text, no logo"},
+  {"file": "nghien-cuu-goc-quay.webp", "type": "table", "title": "Góc camera ảnh hưởng độ chính xác", "head": ["Góc camera", "Độ lệch góc khớp", "Ghi chú"], "rows": [["Phía trước bên trái", "~23,8 độ", "Lệch nhiều nhất"], ["Ba góc còn lại", "14,1 đến 14,9 độ", "Vẫn lệch"], ["Phía sau", "Phần trăm lệch thấp", "Tốt nhất"], ["Khớp vai", "Không góc nào đạt", "Các khớp khác khá"]], "note": "Baldinger 2025, Sensors: 16 người, lunge, OpenPose"},
+  {"file": "cach-quay-video.webp", "type": "steps", "title": "Quay video tự kiểm tra tư thế", "items": ["Máy ngang hông, cách 2 đến 3 m", "Quay cả góc bên và góc trước hoặc sau", "Giữ nguyên vị trí máy mỗi lần", "Xem chậm, không chỉ nhìn điểm", "Đổi một chi tiết mỗi tuần"], "note": "Đau hoặc tạ nặng: nhờ người xem"}
+]

@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker in work clothes doing a quick chair squat next to desk in a modern office, moody cinematic light, no text" },
+  { "file": "squat.webp", "type": "exercise", "id": "Bodyweight_Squat", "label": "Squat với ghế", "cues": ["Đẩy mông ra sau", "Gối theo hướng mũi chân"] },
+  { "file": "chong-day.webp", "type": "exercise", "id": "Pushups", "label": "Chống đẩy (tay đặt cao để dễ hơn)", "cues": ["Thân thẳng một đường", "Khuỷu chếch khoảng 45 độ"] },
+  { "file": "plank.webp", "type": "exercise", "id": "Plank", "label": "Plank", "cues": ["Siết bụng và mông", "Không võng lưng dưới"] }
+]

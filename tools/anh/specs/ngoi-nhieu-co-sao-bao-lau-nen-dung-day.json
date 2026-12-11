@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker standing and talking on phone by a bright window in a modern office, desk behind, moody cinematic light, no text" },
+  { "file": "lich-dung-day.webp", "type": "steps", "title": "Lịch đứng dậy trong ngày làm", "items": ["Mỗi 30-45 phút: đứng 1-3 phút", "Sau bữa trưa: đi bộ 10-15 phút", "Gọi điện thì đứng", "Chiều: lên xuống cầu thang", "Về nhà: đi bộ 10-20 phút"] },
+  { "file": "so-lieu.webp", "type": "table", "title": "Số liệu chính về ngồi và vận động", "head": ["Nguồn", "Con số"], "rows": [["WHO 2020", "150-300 phút/tuần"], ["WHO 2020", "Tập sức mạnh 2+ ngày"], ["Ekelund 2016", "60-75 phút/ngày"], ["Dunstan 2012", "2 phút đi bộ/20 phút"]], "note": "Dữ liệu quan sát, không phải kết luận nhân quả" }
+]

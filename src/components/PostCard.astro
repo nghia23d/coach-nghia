@@ -1,0 +1,11 @@
+---
+import CATS from '../data/categories.json';
+const { post } = Astro.props;
+const cat = CATS.find((c) => c.id === post.data.category);
+const mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));
+---
+<a class="pcard" href={`/blog/${post.id}/`}>
+  <span class="pcard-img"><img src={post.data.cover} alt={post.data.coverAlt} width="1200" height="675" loading="lazy" decoding="async"></span>
+  <span class="pcard-meta"><span class="tag">{cat?.name}</span><span>{mins} phút đọc</span></span>
+  <span class="pcard-t">{post.data.title}</span>
+</a>

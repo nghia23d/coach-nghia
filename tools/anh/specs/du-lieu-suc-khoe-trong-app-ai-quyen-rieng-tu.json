@@ -1,0 +1,5 @@
+[
+  {"file": "cover.webp", "type": "cover", "prompt": "Smartphone with a padlock icon glowing on screen beside a sports watch on a dark table, blurred heart rate graph in background, moody lighting, no readable text, no logo"},
+  {"file": "ba-muc-du-lieu.webp", "type": "table", "title": "3 mức dữ liệu sức khỏe", "head": ["Mức", "Ví dụ", "Cách xử lý"], "rows": [["1. Gần như vô hại", "Mục tiêu, số buổi tập", "Đưa AI thoải mái"], ["2. Nên cân nhắc", "Cân nặng, nhịp tim, ảnh ăn", "Bỏ định danh"], ["3. Nhạy cảm cao", "Xét nghiệm, bệnh án, thuốc", "Hỏi bác sĩ trước"], ["Luôn bỏ khi hỏi AI", "Tên, ngày sinh, địa chỉ", "Không cần cho AI"]], "note": "Cơ sở: Luật BVDLCN 2025 (91/2025/QH15)"},
+  {"file": "kiem-tra-cai-dat.webp", "type": "steps", "title": "6 mục cần xem trong cài đặt app", "items": ["Có dùng dữ liệu huấn luyện không", "Xóa được lịch sử và dữ liệu không", "Có chia sẻ bên thứ ba không", "App xin quyền gì", "Đồng bộ đám mây ở đâu", "Dữ liệu giữ bao lâu sau khi xóa"], "note": "Tên mục khác nhau theo từng app"}
+]

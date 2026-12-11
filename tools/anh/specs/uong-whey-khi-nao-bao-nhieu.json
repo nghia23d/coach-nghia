@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Shaker bottle with protein drink next to a lunch box with boiled eggs and grilled chicken on a desk, dark moody lighting, Asian office setting, no text" },
+  { "file": "dam-whey-va-thuc-an.webp", "type": "bars", "title": "Đạm ước lượng theo khẩu phần", "unit": "g", "items": [{ "label": "Ức gà 100 g", "value": 31 }, { "label": "Whey 1 muỗng", "value": 23 }, { "label": "Cá hồi 100 g", "value": 22 }, { "label": "Đậu hũ 100 g", "value": 8 }, { "label": "Sữa tươi 250 ml", "value": 8 }, { "label": "Trứng 1 quả", "value": 6 }], "note": "Ước lượng làm tròn, whey theo nhãn" },
+  { "file": "cac-buoc-them-whey.webp", "type": "steps", "title": "Thêm whey vào ngày ăn", "items": ["Tính đạm cần: 1.4–2.0 g mỗi kg", "Cộng đạm từ bữa ăn thường", "Thiếu 20–30 g thì thêm 1 muỗng", "Chia đạm đều qua các bữa", "Không dùng thay bữa chính thường xuyên"], "note": "Nguồn: ISSN 2017" }
+]

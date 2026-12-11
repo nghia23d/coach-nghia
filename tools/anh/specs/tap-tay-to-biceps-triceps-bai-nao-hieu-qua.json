@@ -1,0 +1,6 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man curling dumbbell, muscular arms, dark moody gym, dramatic side lighting, no text" },
+ { "file": "overhead-triceps.webp", "type": "exercise", "id": "Cable_Rope_Overhead_Triceps_Extension", "label": "Duỗi tay qua đầu bằng cáp dây", "cues": ["Khuỷu sát đầu", "Chỉ duỗi cẳng tay", "Hạ chậm 2–3 giây"] },
+ { "file": "incline-curl.webp", "type": "exercise", "id": "Incline_Dumbbell_Curl", "label": "Cuốn tạ đơn ghế nghiêng", "cues": ["Tay buông sau thân", "Khuỷu cố định", "Hạ chậm"] },
+ { "file": "hammer-curl.webp", "type": "exercise", "id": "Hammer_Curls", "label": "Hammer curl", "cues": ["Tay cầm trung tính", "Không đu người", "Siết 1 giây"] }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Middle-aged Asian man checking blood pressure monitor at home before workout, sneakers nearby, dark moody warm light, no text" },
+  { "file": "lich-4-tuan.webp", "type": "table", "title": "Lịch 4 tuần đầu khi huyết áp cao", "head": ["Tuần", "Aerobic", "Tạ nhẹ"], "rows": [["1", "Đi bộ 15 phút x4", "Chưa"], ["2", "Đi bộ nhanh 20 phút x4", "1 buổi"], ["3", "25 phút x4", "2 buổi"], ["4", "30 phút x4–5", "2 buổi"]], "note": "Mức nói chuyện được, RPE 4–6. Hỏi bác sĩ trước." },
+  { "file": "dau-hieu-dung.webp", "type": "steps", "title": "Dừng tập và đi khám khi có", "items": ["Đau tức ngực, lan vai, hàm", "Khó thở không đỡ sau nghỉ", "Choáng, suýt ngất, tim loạn", "Đau đầu dữ dội, nói khó, yếu nửa người: gọi 115"] }
+]

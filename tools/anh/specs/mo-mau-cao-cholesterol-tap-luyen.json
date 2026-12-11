@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Blood test result paper beside running shoes on a table, Asian home setting, dark moody light, no text" },
+  { "file": "lich-6-tuan.webp", "type": "table", "title": "Lịch mẫu 6 tuần đầu", "head": ["Tuần", "Aerobic", "Tạ"], "rows": [["1–2", "Đi bộ nhanh 20 phút x3", "Chưa"], ["3–4", "30 phút x3–4", "1 buổi"], ["5–6", "40 phút x3–4", "2 buổi"]], "note": "Mức nói chuyện được. Tham khảo AHA/ACC 2013" },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Siết mông khi nâng", "Thở ra khi lên"] },
+  { "file": "dau-hieu-dung.webp", "type": "steps", "title": "Dừng tập và đi khám khi có", "items": ["Đau tức ngực, lan hàm, vai, tay", "Khó thở quá mức, vã mồ hôi lạnh", "Đau cơ nhiều, nước tiểu sẫm màu (dùng statin)", "Đau bụng dữ dội lan ra lưng"] }
+]

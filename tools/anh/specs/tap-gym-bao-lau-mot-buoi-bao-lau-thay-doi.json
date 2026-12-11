@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Close-up of Asian man's hand logging workout in a notebook next to a dumbbell in a dark moody gym, no text" },
+  { "file": "pushup.webp", "type": "exercise", "id": "Pushups", "label": "Chống đẩy", "cues": ["Thân thẳng một đường", "Khuỷu chếch 45 độ", "Ngực gần chạm sàn"] },
+  { "file": "plank.webp", "type": "exercise", "id": "Plank", "label": "Plank", "cues": ["Khuỷu dưới vai", "Mông không võng, không nhô", "Thở đều"] }
+]

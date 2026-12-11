@@ -1,0 +1,15 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import BodyFields from '../../components/BodyFields.astro';
+---
+<ToolPage title="Tính TDEE, calo và macro mỗi ngày" h1='TDEE & <span class="hl">macro</span>' lead="Bạn đốt bao nhiêu calo mỗi ngày, nên ăn bao nhiêu để giảm mỡ hay tăng cơ, cần bao nhiêu gam đạm." description="Tính BMR theo Mifflin-St Jeor, TDEE theo mức vận động, calo mục tiêu và macro (đạm, béo, tinh bột) cho giảm mỡ, tăng cơ hoặc giữ cân." src="BMR: Mifflin-St Jeor 1990. Đạm: ISSN 2017 (1,4–2,0 g/kg), Morton 2018. Giảm mỡ: thâm hụt khoảng 20%. Kết quả là điểm xuất phát, theo dõi cân nặng 2–3 tuần rồi chỉnh.">
+  <form id="calc" data-tool="tdee" class="calc card">
+    <BodyFields />
+    <div class="sel-row">
+      <label class="num"><span>Công việc</span><select name="job"><option value="ngoi">Ngồi văn phòng</option><option value="vua">Đi lại vừa</option><option value="nang">Lao động chân tay</option></select></label>
+      <label class="num"><span>Buổi tập mỗi tuần</span><select name="sessions"><option value="0">Không tập</option><option value="2">2–3 buổi</option><option value="4" selected>4–5 buổi</option></select></label>
+      <label class="num"><span>Mục tiêu</span><select name="goal"><option value="giam">Giảm mỡ</option><option value="khoe">Giữ cân</option><option value="tang">Tăng cơ</option></select></label>
+    </div>
+  </form>
+  <div id="calcOut" hidden aria-live="polite"></div>
+</ToolPage>

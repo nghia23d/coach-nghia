@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.mjs';
+import '../styles/pages.css';
+import '../styles/tools.css';
+const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+---
+<Base page="lien-he" title="Liên hệ Coach Nghĩa: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc để lại số điện thoại. Coach Nghĩa trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
+  <section class="page-hd wrap">
+    <p class="eyebrow">Liên hệ</p>
+    <h1>Nói rõ mục tiêu.<br><span class="hl">Mình trả lời trong ngày</span>.</h1>
+  </section>
+  <section class="wrap contact">
+    <form id="lead" class="card calc" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+      <div class="num-row two">
+        <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
+        <label class="num"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="num-row two">
+        <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
+      </div>
+      <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
+      <p class="form-err" id="leadErr" role="alert"></p>
+      <button class="btn btn-main" type="submit"><Icon name="send" />Gửi cho Nghĩa</button>
+      <p class="form-ok" id="leadOk" role="status"></p>
+    </form>
+    <aside class="contact-side">
+      <a class="card c-item" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Zalo</b>{phone}</span></a>
+      <a class="card c-item" href={`tel:${SITE.phone}`}><Icon name="phone" /><span><b>Gọi điện</b>{phone}</span></a>
+      {SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" /><span><b>Facebook</b>Coach Nghĩa</span></a>}
+      {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" /><span><b>Instagram</b>Coach Nghĩa</span></a>}
+      <div class="card c-item"><Icon name="map-pin" /><span><b>Khu vực</b>Kèm 1-1 tại {SITE.area}, online toàn quốc</span></div>
+    </aside>
+  </section>
+</Base>

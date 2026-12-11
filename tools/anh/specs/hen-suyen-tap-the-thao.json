@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person warming up outdoors early morning with an inhaler in hand, dark moody cinematic light, no text" },
+  { "file": "lich-4-tuan.webp", "type": "table", "title": "Lịch tập 4 tuần cho người hen", "head": ["Tuần", "Aerobic", "Ghi chú"], "rows": [["1", "Đi bộ 15 phút x4", "Khởi động 8 phút, mang thuốc"], ["2", "Nhanh xen chậm 20 phút x4", "Hạ nhiệt 5–10 phút"], ["3", "25 phút x4 + 1 buổi tạ", "Chỉ tăng khi không triệu chứng"], ["4", "30 phút x4 + 2 buổi tạ", "Dừng nếu ho, khò khè"]], "note": "Hen chưa kiểm soát: gặp bác sĩ trước" },
+  { "file": "dap-xe.webp", "type": "exercise", "id": "Bicycling_Stationary", "label": "Đạp xe tại chỗ", "cues": ["Mức nói chuyện được", "Dừng được ngay khi cần"] },
+  { "file": "xu-ly-len-con.webp", "type": "steps", "title": "Khi có triệu chứng hen lúc tập", "items": ["Dừng, ngồi thẳng, thở chậm", "Dùng thuốc cắt cơn theo kế hoạch bác sĩ", "Không đỡ, nói không thành câu: gọi 115", "Báo bác sĩ sau cơn"] }
+]

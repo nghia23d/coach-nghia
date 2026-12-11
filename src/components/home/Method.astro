@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import D from '../../data/trang-chu.json';
+import '../../styles/home/Method.css';
+---
+<section class="sec method" id="phuong-phap">
+  <div class="wrap method-grid">
+    <div class="method-side">
+      <p class="eyebrow" data-rv>Cách mình làm</p>
+      <h2 class="h2" data-rv style="--d:1">4 bước, chạy như một <span class="hl">vòng lặp</span>.</h2>
+      <ul class="never" data-rv style="--d:2">
+        {D.never.map((n) => <li><Icon name="x" size={18} strokeWidth={3} />{n}</li>)}
+      </ul>
+    </div>
+    <ol class="steps">
+      {D.method.map((m, i) => (
+        <li class="step card" data-rv style={`--d:${i}`}>
+          <span class="step-n">0{i + 1}</span>
+          <div><h3>{m.title}</h3><p>{m.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

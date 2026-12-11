@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Clean ergonomic desk setup with monitor at eye level, keyboard, chair, Asian office worker sitting comfortably, warm dark moody office light, no text" },
+  { "file": "goc-chinh.webp", "type": "table", "title": "Góc chỉnh bàn ghế khởi đầu", "head": ["Bộ phận", "Gợi ý"], "rows": [["Đầu gối", "90-100 độ"], ["Bàn chân", "Chạm sàn hoặc bục"], ["Khuỷu tay", "90-100 độ"], ["Cổ tay", "Thẳng"], ["Mép trên màn hình", "Ngang tầm mắt"], ["Khoảng cách", "Một cánh tay"]], "note": "Nguồn: OSHA, HSE (hướng dẫn thực hành)" },
+  { "file": "ban-lam-viec.webp", "type": "steps", "title": "Kiểm tra tư thế trong 60 giây", "items": ["Chân chạm sàn chắc", "Lưng dưới được đỡ nhẹ", "Vai thả lỏng", "Cổ tay thẳng", "Màn hình ngang tầm mắt", "Đứng dậy nếu ngồi quá 45 phút"] }
+]

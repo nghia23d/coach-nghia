@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Story from '../components/home/Story.astro';
+import Why from '../components/home/Why.astro';
+import Method from '../components/home/Method.astro';
+import Cta from '../components/home/Cta.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/pages.css';
+const AI = [
+  { icon: 'cpu', t: 'Soạn giáo án nhanh hơn', d: 'AI giúp mình dựng khung lịch tập và thực đơn theo từng người trong vài phút. Mình duyệt và sửa từng bài trước khi gửi.' },
+  { icon: 'utensils-crossed', t: 'Thực đơn theo món bạn ăn', d: 'Bạn kể món hay ăn ở công ty, AI tính nhanh calo và đạm ước lượng, mình chỉnh lại phần ăn cho vừa mục tiêu.' },
+  { icon: 'chart-spline', t: 'Theo dõi bằng dữ liệu', d: 'Cân nặng trung bình tuần, vòng eo, mức tạ, giấc ngủ. Số liệu nói lên giáo án nào đang chạy, chỗ nào cần sửa.' },
+  { icon: 'shield-check', t: 'Người quyết định là PT', d: 'AI không xem được tư thế bạn, không biết bạn đau chỗ nào. Mọi quyết định về tập và ăn đều qua mình.' },
+];
+---
+<Base page="gioi-thieu" title="Về Nghĩa: từ lập trình viên AI thành PT" description="Hơn 10 năm làm lập trình viên AI, ngồi 8 tiếng mỗi ngày, rồi chuyển sang làm PT. Câu chuyện và cách Coach Nghĩa dùng AI để cá nhân hóa giáo án.">
+  <section class="page-hd wrap about-hd">
+    <div>
+      <p class="eyebrow">Về Nghĩa</p>
+      <h1>Lập trình viên AI.<br><span class="hl">Giờ là PT</span>.</h1>
+      <p class="lead">Hơn 10 năm viết code, 8 tiếng mỗi ngày trên ghế. Mình hiểu cơ thể dân văn phòng vì mình từng là một người trong số đó.</p>
+    </div>
+    <img src="/assets/nhan-vat/khoanh-tay.webp" alt="Nhân vật Coach Nghĩa" width="700" height="788">
+  </section>
+  <Story />
+  <section class="sec ai">
+    <div class="wrap">
+      <p class="eyebrow" data-rv>PT biết code</p>
+      <h2 class="h2" data-rv style="--d:1">AI làm phần tính toán.<br><span class="hl">Mình làm phần còn lại</span>.</h2>
+      <div class="ai-grid">{AI.map((a, i) => <article class="card glow ai-item" data-rv style={`--d:${i}`}><span class="why-ic"><Icon name={a.icon} /></span><h3>{a.t}</h3><p>{a.d}</p></article>)}</div>
+    </div>
+  </section>
+  <Why /><Method /><Cta />
+</Base>

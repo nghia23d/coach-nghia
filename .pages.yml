@@ -1,0 +1,66 @@
+# Pages CMS (https://app.pagescms.org): sửa bài viết và dữ liệu trên giao diện web, không cần code.
+# Đăng nhập bằng GitHub → chọn repo coach-nghia. Lưu là tự tạo commit; chạy `npm run deploy` để đưa lên web.
+media:
+  input: public/assets/uploads
+  output: /assets/uploads
+content:
+  - name: blog
+    label: Bài viết blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date]
+    fields:
+      - { name: title, label: Tiêu đề (≤ 65 ký tự), type: string, required: true }
+      - { name: description, label: Mô tả SEO (120–170 ký tự), type: text, required: true }
+      - name: category
+        label: Danh mục
+        type: select
+        required: true
+        options:
+          values: [dan-van-phong, lich-tap, dinh-duong, thuc-pham-bo-sung, the-hinh, suc-khoe, ai-tap-luyen, hoi-dap, kien-thuc]
+      - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: cover, label: Ảnh bìa (1200×675), type: image, required: true }
+      - { name: coverAlt, label: Mô tả ảnh bìa, type: string, required: true }
+      - { name: featured, label: Nổi bật, type: boolean, default: false }
+      - { name: body, label: Nội dung, type: rich-text }
+  - name: ket-qua
+    label: Kết quả & chứng chỉ
+    type: file
+    path: src/data/ket-qua.json
+    format: json
+    fields:
+      - name: banThan
+        label: Hành trình của Nghĩa
+        type: object
+        fields:
+          - { name: truoc, label: Ảnh trước, type: image }
+          - { name: sau, label: Ảnh sau, type: image }
+          - { name: moTa, label: Mô tả, type: text }
+          - name: chiSo
+            label: Chỉ số (vd "-8 kg" / "Cân nặng")
+            type: object
+            list: true
+            fields: [{ name: giaTri, label: Giá trị, type: string }, { name: ten, label: Tên chỉ số, type: string }]
+      - name: hocVien
+        label: Học viên (chỉ khi được đồng ý)
+        type: object
+        list: true
+        fields:
+          - { name: ten, label: Tên hiển thị, type: string }
+          - { name: truoc, label: Ảnh trước, type: image }
+          - { name: sau, label: Ảnh sau, type: image }
+          - { name: moTa, label: Mô tả, type: text }
+      - name: chungChi
+        label: Chứng chỉ
+        type: object
+        list: true
+        fields: [{ name: ten, label: Tên, type: string }, { name: noiCap, label: Nơi cấp, type: string }, { name: nam, label: Năm, type: string }, { name: anh, label: Ảnh, type: image }]
+      - name: giaiThuong
+        label: Giải thưởng, huy chương
+        type: object
+        list: true
+        fields: [{ name: ten, label: Tên, type: string }, { name: noiCap, label: Giải / nơi tổ chức, type: string }, { name: nam, label: Năm, type: string }, { name: anh, label: Ảnh, type: image }]

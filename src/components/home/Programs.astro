@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+import D from '../../data/trang-chu.json';
+import { SITE } from '../../config.mjs';
+import '../../styles/home/Programs.css';
+---
+<section class="sec programs" id="goi-tap">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Gói tập</p>
+    <h2 class="h2" data-rv style="--d:1">Chọn cách tập hợp với bạn</h2>
+    <div class="pg-grid">
+      {D.programs.map((p, i) => (
+        <article class="pg card glow" data-rv style={`--d:${i}`}>
+          <span class="pg-ic"><Icon name={p.icon} /></span>
+          <h3>{p.name}</h3>
+          <p class="pg-where">{p.where}</p>
+          <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+          <p class="pg-price">Học phí: báo qua Zalo theo số buổi</p>
+          <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch trống</a>
+        </article>
+      ))}
+      <article class="pg card pg-free" data-rv style="--d:2">
+        <span class="pg-ic"><Icon name="gift" /></span>
+        <h3>Giáo án miễn phí</h3>
+        <p class="pg-where">Tự tập, 3 · 6 · 9 tháng</p>
+        <ul>
+          <li><Icon name="check" size={18} strokeWidth={3} />Theo giới tính, tuổi, thể trạng</li>
+          <li><Icon name="check" size={18} strokeWidth={3} />Lịch từng buổi, số hiệp, thời gian nghỉ</li>
+          <li><Icon name="check" size={18} strokeWidth={3} />Calo, đạm và thực đơn mẫu</li>
+          <li><Icon name="check" size={18} strokeWidth={3} />Tải về PDF</li>
+        </ul>
+        <p class="pg-price">0đ, không cần đăng ký</p>
+        <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án</a>
+      </article>
+    </div>
+  </div>
+</section>

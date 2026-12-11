@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Rows of glass meal prep containers with rice, chicken and vegetables on a kitchen counter, Asian home, bright natural light, no text" },
+  { "file": "lich-90-phut.webp", "type": "table", "title": "Lịch meal prep 90 phút", "head": ["Thời gian", "Việc làm"], "rows": [["0–10 phút", "Chợ hoặc lấy đồ"], ["10–25 phút", "Nấu cơm, rửa rau, ướp"], ["25–55 phút", "Nướng hoặc kho đạm"], ["55–75 phút", "Xào rau, làm nước sốt"], ["75–90 phút", "Để nguội, chia hộp, cất"]], "note": "Làm nhiều việc cùng lúc cho nhanh" },
+  { "file": "bao-quan.webp", "type": "table", "title": "Bảo quản thức ăn nấu chín", "head": ["Việc", "Quy tắc"], "rows": [["Cất tủ lạnh", "trong 2 giờ (1 giờ nếu nóng)"], ["Nhiệt độ tủ lạnh", "4 °C hoặc thấp hơn"], ["Thức ăn chín", "dùng trong 3–4 ngày"], ["Cơm", "nguội nhanh, ăn trong 1 ngày"], ["Hâm lại", "tới ít nhất 74 °C, một lần"]], "note": "Nguồn: USDA FSIS, NHS" }
+]

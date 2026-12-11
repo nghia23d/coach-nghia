@@ -1,0 +1,70 @@
+# Coach Nghĩa: web PT cho dân văn phòng
+
+Web giới thiệu PT Lê Trọng Nghĩa (hơn 10 năm lập trình viên AI, giờ làm PT): landing kể chuyện, blog 9 danh mục, công cụ miễn phí (giáo án 3/6/9 tháng, TDEE, BMI), trang kết quả và liên hệ. Astro 7, web tĩnh, deploy GitHub Pages. Toàn bộ tiếng Việt.
+
+- Web: https://nghia23d.github.io/coach-nghia/
+- Repo: https://github.com/nghia23d/coach-nghia
+
+## Chạy
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+npm run build        # ra dist/
+npm run deploy       # build + đẩy lên nhánh gh-pages (web cập nhật sau ~1 phút)
+npm run kiem-tra     # kiểm tra bài blog: số từ, ảnh, nguồn, link nội bộ
+npm run anh          # tạo ảnh blog từ tools/anh/specs/*.json (thêm --force để tạo lại hết)
+npm run nhan-vat     # tạo ảnh nhân vật Gym Nghĩa
+npm run bai-tap      # tải ảnh động tác cho công cụ giáo án
+```
+
+Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt: `npx playwright-core install chromium`, hoặc đặt `CHROME=<đường dẫn Chrome>`.
+
+## Mục lục: cái gì nằm ở đâu
+
+| Mục trên web | Đường dẫn | Code | Dữ liệu / nội dung |
+|---|---|---|---|
+| Thông tin chung (SĐT, Zalo, Facebook, Instagram, menu, Google Sheet) | mọi trang | `src/config.mjs` | |
+| Khung trang (head, SEO, font) | mọi trang | `src/layouts/Base.astro` | |
+| Menu trên, chân trang, thanh liên hệ mobile | mọi trang | `src/components/Header.astro`, `Footer.astro` | `NAV` trong `config.mjs` |
+| Trang chủ | `/` | `src/pages/index.astro` ghép các section trong `src/components/home/` | `src/data/trang-chu.json` |
+| · Hero + đồng hồ "đã ngồi" + code | | `home/Hero.astro`, `scripts/home.js` | |
+| · Chọn vấn đề (đau lưng, mỏi cổ…) | | `home/Pains.astro`, `scripts/home.js` | `pains` |
+| · Câu chuyện git log (cuộn ngang) | | `home/Story.astro`, `scripts/track.js` | `story` |
+| · Vì sao là Nghĩa | | `home/Why.astro` | `why` |
+| · Một ngày hai phiên bản | | `home/Day.astro`, `scripts/home.js` | `day` |
+| · Cách làm 4 bước | | `home/Method.astro` | `method`, `never` |
+| · Gói tập | | `home/Programs.astro` | `programs` |
+| · Công cụ, Blog (slider), FAQ, CTA | | `home/Tools.astro`, `Posts.astro`, `Faq.astro`, `Cta.astro` | `faq` |
+| Về Nghĩa | `/gioi-thieu/` | `src/pages/gioi-thieu.astro` | |
+| Kết quả, trước/sau, chứng chỉ, giải thưởng | `/ket-qua/` | `src/pages/ket-qua.astro`, `components/Compare.astro`, `scripts/compare.js` | `src/data/ket-qua.json` |
+| Blog: danh sách, danh mục, bài viết | `/blog/`, `/blog/<danh-muc>/`, `/blog/<slug>/` | `src/pages/blog/index.astro`, `[slug].astro`, `components/BlogList.astro`, `PostCard.astro`, `scripts/article.js` | `src/content/blog/*.md`, `src/data/categories.json` |
+| Ảnh blog (bìa có nhân vật, infographic, ảnh động tác) | `/assets/blog/<slug>/` | `tools/anh/tao-anh.mjs` | `tools/anh/specs/<slug>.json` |
+| Nhân vật Gym Nghĩa | `/assets/nhan-vat/` | `tools/nhan-vat/peep.cjs`, `tao-nhan-vat.mjs` | |
+| Công cụ: trang chung | `/cong-cu/` | `src/pages/cong-cu/index.astro` | |
+| Giáo án 3/6/9 tháng (form nhiều bước → giáo án + PDF) | `/cong-cu/giao-an/` | `src/pages/cong-cu/giao-an.astro`, `scripts/giao-an.js`, `scripts/calc.js` | `src/data/giao-an.js` (bài tập, ngày tập, giai đoạn, thực đơn) |
+| TDEE & macro, BMI & vòng eo | `/cong-cu/tdee/`, `/cong-cu/bmi/` | `src/pages/cong-cu/*.astro`, `scripts/tools.js`, `scripts/calc.js` | |
+| Liên hệ (form → Google Sheet hoặc Zalo) | `/lien-he/` | `src/pages/lien-he.astro`, `scripts/lead.js` | |
+| Lưu khách hàng, đếm lượt tạo giáo án | Google Sheet | `integrations/google-sheets/Code.gs` | xem `integrations/google-sheets/README.md` |
+| Sửa nội dung không cần code | app.pagescms.org | `.pages.yml` | blog, kết quả, chứng chỉ |
+| Màu, font, bo góc | | `src/styles/tokens.css` | |
+| CSS theo khu vực | | `src/styles/base.css`, `layout.css`, `home/<Section>.css`, `blog.css`, `tools.css`, `pages.css`; breakpoint chung ở `responsive.css` | |
+| JS | | `src/scripts/main.js` gọi từng module; module tự thoát nếu trang không có phần tử của nó | |
+| Hướng dẫn viết bài, chấm điểm | | `docs/viet-blog.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
+
+## Thiết kế
+- Tông tối đỏ đen theo poster gym: nền `#0B0B0D`, đỏ `#E5202B`, chữ kem `#F5F3F0`.
+- Tiêu đề: Kanit ExtraBold Italic, viết hoa. Chữ thường: Be Vietnam Pro. Cả hai đủ dấu tiếng Việt.
+- Hiệu ứng: hiện dần khi cuộn, chữ chạy, thẻ cuộn ngang có thanh tiến độ, viền sáng theo chuột, đồng hồ "đã ngồi", chuyển phiên bản một ngày, thanh kéo trước/sau. Tắt hết khi máy bật giảm chuyển động.
+- Nhân vật Gym Nghĩa ghép từ Open Peeps (CC0): đeo kính, dáng thon. Ảnh động tác: free-exercise-db (Unlicense).
+
+## Việc tiếp theo
+1. **Ảnh thật của Nghĩa**: thay nhân vật ở hero, trang Về Nghĩa; điền ảnh trước/sau, chỉ số vào `ket-qua.json`.
+2. **Chứng chỉ, huy chương**: thêm vào `ket-qua.json` (qua Pages CMS).
+3. **Link Facebook, Instagram** vào `src/config.mjs`.
+4. **Giá gói tập**: hiện ghi "báo qua Zalo" ở `home/Programs.astro`.
+5. **Google Sheet**: làm theo `integrations/google-sheets/README.md`, dán URL vào `sheetEndpoint`.
+6. **Trang quản trị chăm sóc khách** (`/admin/`): đọc `?report=1` từ Apps Script, danh sách khách theo trạng thái (Mới → Đã gọi → Đang tập), nhắc lịch check-in.
+7. **Tiếng Anh**: route `/en/`, dịch trang chủ và bài nổi bật.
+8. **Tên miền riêng**: mua tên miền, trỏ về GitHub Pages hoặc Cloudflare Pages, sửa `SITE.url`.
+9. **Nhân vật cơ bắp hơn**: cần họa sĩ vẽ riêng hoặc khóa API tạo ảnh; Open Peeps không có thân cơ bắp.

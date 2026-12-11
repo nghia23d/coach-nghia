@@ -1,0 +1,53 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Water bottle and glass next to a laptop on an office desk, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-nhu-cau-nuoc.webp",
+  "type": "table",
+  "title": "Nhu cầu nước người lớn",
+  "head": [
+   "Nhóm",
+   "Nước tổng/ngày",
+   "Từ đồ uống"
+  ],
+  "rows": [
+   [
+    "Nam trưởng thành",
+    "2.5 L",
+    "khoảng 2.0 L"
+   ],
+   [
+    "Nữ trưởng thành",
+    "2.0 L",
+    "khoảng 1.6 L"
+   ],
+   [
+    "Mang thai",
+    "Thêm khoảng 300 ml",
+    "theo năng lượng"
+   ],
+   [
+    "Cho con bú",
+    "Thêm khoảng 700 ml",
+    "so với không cho bú"
+   ]
+  ],
+  "note": "Nguồn: EFSA 2010, thức ăn khoảng 20%"
+ },
+ {
+  "file": "giu-nuoc-ngay-lam.webp",
+  "type": "steps",
+  "title": "Giữ đủ nước ngày đi làm",
+  "items": [
+   "Uống 1 ly sau khi thức dậy",
+   "Để chai 500 ml trên bàn",
+   "Uống thêm trước và sau tập",
+   "Xem màu nước tiểu vàng nhạt",
+   "Nóng, nhiều mồ hôi: uống thêm"
+  ],
+  "note": "Nguồn: EFSA, ACSM"
+ }
+]

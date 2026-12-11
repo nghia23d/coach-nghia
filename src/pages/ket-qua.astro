@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Icon from '../components/Icon.astro';
+import KQ from '../data/ket-qua.json';
+import '../styles/pages.css';
+// Dữ liệu ở src/data/ket-qua.json (sửa được trong Pages CMS). Mục trống thì hiện khung "đang cập nhật", không bịa.
+const me = KQ.banThan;
+---
+<Base page="ket-qua" title="Kết quả: hành trình của Nghĩa và học viên" description="Ảnh trước sau, chỉ số và chứng chỉ của Coach Nghĩa. Chỉ đăng dữ liệu thật, có sự đồng ý của người trong ảnh.">
+  <section class="page-hd wrap">
+    <p class="eyebrow">Kết quả</p>
+    <h1>Số đo thật.<br><span class="hl">Người thật</span>.</h1>
+    <p class="lead">Mình bắt đầu bằng chính cơ thể mình. Ảnh và số liệu ở đây đều là thật, học viên đồng ý mới đăng.</p>
+  </section>
+  <section class="wrap kq">
+    <div class="kq-me">
+      {me.truoc && me.sau
+        ? <Compare before={me.truoc} after={me.sau} alt="hành trình của Nghĩa" />
+        : <Compare before="/assets/nhan-vat/ban-lam-viec.webp" after="/assets/nhan-vat/hero.webp" alt="từ ghế văn phòng tới phòng tập" demo />}
+      <div>
+        <p class="eyebrow">Hành trình của Nghĩa</p>
+        <h2 class="h2">Từ dân code <span class="hl">thành PT</span></h2>
+        <p class="lead">{me.moTa || 'Ảnh trước sau và số đo thật của Nghĩa đang được cập nhật. Kéo thanh ở bên để xem phần minh họa.'}</p>
+        {me.chiSo.length > 0 && <ul class="kq-stats">{me.chiSo.map((c) => <li><b>{c.giaTri}</b><span>{c.ten}</span></li>)}</ul>}
+      </div>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <p class="eyebrow">Học viên</p>
+    <h2 class="h2">Câu chuyện học viên</h2>
+    {KQ.hocVien.length
+      ? <div class="kq-grid">{KQ.hocVien.map((h) => <article class="card kq-card"><Compare before={h.truoc} after={h.sau} alt={h.ten} /><h3>{h.ten}</h3><p>{h.moTa}</p></article>)}</div>
+      : <div class="empty card"><Icon name="hourglass" /><p>Đang cập nhật. Mình chỉ đăng khi học viên đồng ý và có số đo thật, không dùng ảnh mạng.</p></div>}
+  </section>
+  <section class="sec wrap">
+    <p class="eyebrow">Chứng chỉ & giải thưởng</p>
+    <h2 class="h2">Học bài bản, <span class="hl">có giấy tờ</span></h2>
+    <div class="kq-grid">
+      {[...KQ.chungChi, ...KQ.giaiThuong].map((c) => <article class="card cert"><img src={c.anh} alt={c.ten} loading="lazy"><h3>{c.ten}</h3><p>{c.noiCap} · {c.nam}</p></article>)}
+      {KQ.chungChi.length === 0 && [1, 2, 3].map(() => <article class="card cert slot"><Icon name="award" size={40} /><p>Chứng chỉ đang cập nhật</p></article>)}
+    </div>
+  </section>
+</Base>

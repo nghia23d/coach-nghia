@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Wall clock and a plate of rice with eggs on a wooden desk in a bright Asian office, morning light, shallow depth of field, no text" },
+  { "file": "khung-gio.webp", "type": "table", "title": "3 khung giờ ăn 16/8 gợi ý", "head": ["Khung", "Bữa cuối", "Hợp với ai"], "rows": [["10h–18h", "18h", "Ăn tối sớm"], ["11h–19h", "19h", "Làm hành chính"], ["12h–20h", "20h", "Tập chiều tối"]], "note": "Chọn khung bạn theo được lâu" },
+  { "file": "bang-chung.webp", "type": "bars", "title": "Liu 2022: giảm cân sau 12 tháng", "unit": "kg", "items": [{ "label": "Ăn theo khung giờ + giảm calo", "value": 8 }, { "label": "Chỉ giảm calo", "value": 6.3 }], "note": "NEJM 2022. Chênh lệch không có ý nghĩa thống kê" }
+]

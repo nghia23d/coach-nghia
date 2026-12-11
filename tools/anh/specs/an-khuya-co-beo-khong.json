@@ -1,0 +1,52 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Bowl of noodles and a lunch box on a kitchen counter late at night under warm lamp, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-an-khuya.webp",
+  "type": "table",
+  "title": "Các tình huống ăn khuya",
+  "head": [
+   "Tình huống",
+   "Gợi ý"
+  ],
+  "rows": [
+   [
+    "Tan làm muộn, ăn tối đủ",
+    "Ăn vừa, ngủ sau 1 đến 2 giờ"
+   ],
+   [
+    "Ăn vặt, mì gói 23 giờ",
+    "Chuẩn bị món nhẹ có đạm"
+   ],
+   [
+    "Ăn no rồi nằm ngay",
+    "Đi nhẹ 20 đến 30 phút"
+   ],
+   [
+    "Hay bị trào ngược",
+    "Ăn sớm hơn, tránh chiên cay"
+   ],
+   [
+    "Làm ca đêm",
+    "Chia nhỏ bữa, ưu tiên đạm"
+   ]
+  ],
+  "note": "Tổng calo cả ngày vẫn quan trọng nhất"
+ },
+ {
+  "file": "xu-ly-doi-toi.webp",
+  "type": "steps",
+  "title": "Khi đói buổi tối",
+  "items": [
+   "Ăn đủ đạm ở bữa trưa và xế",
+   "Sẵn trứng luộc, sữa chua",
+   "Chọn món nhẹ, ít béo",
+   "Không ăn trước màn hình",
+   "Đánh răng để dừng ăn vặt"
+  ],
+  "note": "Nguồn: Garaulet 2013"
+ }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Vietnamese family meal with fried eggs, tofu in tomato sauce, braised fish and boiled greens on a wooden table, natural light, no text" },
+  { "file": "dam-100g.webp", "type": "bars", "title": "Đạm trong 100 g (ước lượng)", "unit": "g", "items": [{ "label": "Ức gà luộc", "value": 29 }, { "label": "Thịt bò nạc chín", "value": 26 }, { "label": "Cá thu, basa chín", "value": 22 }, { "label": "Tôm luộc", "value": 22 }, { "label": "Đậu hũ trắng", "value": 9 }, { "label": "Trứng (100 g)", "value": 12 }], "note": "Nguồn: USDA, Viện Dinh dưỡng. Số làm tròn" },
+  { "file": "cac-buoc.webp", "type": "steps", "title": "Ăn để tăng cơ, ít lên mỡ", "items": ["Tập tạ và tăng tiến dần", "Đạm 1,6 g/kg, chia 3–4 bữa", "Dư nhẹ 150–300 kcal", "Đo tạ, eo, cân mỗi 2 tuần"] }
+]

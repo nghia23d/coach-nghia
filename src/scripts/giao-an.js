@@ -1,0 +1,111 @@
+// Công cụ giáo án: form nhiều bước → giáo án 3/6/9 tháng + dinh dưỡng, in ra PDF bằng window.print().
+import { EX, FIX, DAYS, SPLITS, PER_SESSION, PHASES, MENUS, MUSCLE } from '../data/giao-an.js';
+import { bmi, bmiClass, targets } from './calc.js';
+import { logPlan } from './lead.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
+const img = (id) => `${B}/assets/bai-tap/${id}.webp`;
+const LABEL = { giam: 'Giảm mỡ', tang: 'Tăng cơ', lung: 'Khỏe lưng, đẹp tư thế', khoe: 'Khỏe tổng thể' };
+const ISSUE = { lung: 'đau lưng', co: 'mỏi cổ', vai: 'vai tròn', bung: 'bụng mỡ', pin: 'thiếu năng lượng', ngu: 'ngủ kém', goi: 'đau gối' };
+
+export function initGiaoAn() {
+  const form = document.getElementById('ga'); if (!form) return;
+  const steps = [...form.querySelectorAll('.ga-step')], bar = $('#gaBar'), count = $('#gaCount');
+  let i = 0;
+  // Nhận vấn đề chọn từ trang chủ: ?van-de=lung,co
+  new URLSearchParams(location.search).get('van-de')?.split(',').forEach((v) => { const c = form.querySelector(`[name=issue][value="${v}"]`); if (c) c.checked = true; });
+  const show = (n) => {
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach((s, k) => (s.hidden = k !== i));
+    bar.style.width = `${((i + 1) / steps.length) * 100}%`; count.textContent = `${i + 1}/${steps.length}`;
+    $('#gaBack').hidden = i === 0; $('#gaNext').hidden = i === steps.length - 1; $('#gaDone').hidden = i !== steps.length - 1;
+    steps[i].querySelector('input')?.focus({ preventScroll: true });
+  };
+  const valid = () => { const bad = [...steps[i].querySelectorAll('input')].find((x) => !x.checkValidity()); if (bad) { bad.reportValidity(); return false; } return true; };
+  $('#gaNext').addEventListener('click', () => valid() && show(i + 1));
+  $('#gaBack').addEventListener('click', () => show(i - 1));
+  // Chọn 1 đáp án (radio) thì tự sang bước sau cho nhanh
+  form.addEventListener('change', (e) => { if (e.target.type === 'radio' && 'auto' in steps[i].dataset && i < steps.length - 1) setTimeout(() => show(i + 1), 220); });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (!valid()) return;
+    const f = new FormData(form), d = Object.fromEntries(f);
+    d.issues = f.getAll('issue').filter((x) => x !== 'khong');
+    ['age', 'cm', 'kg', 'sessions', 'minutes', 'months'].forEach((k) => (d[k] = +d[k]));
+    render(d); logPlan(d);
+  });
+  show(0);
+}
+
+function pick(slot, v, place, lv) {
+  const list = EX[slot].filter((e) => e.place.includes(place) && (lv > 1 || e.lv === 1));
+  return list[v % list.length] || EX[slot][0];
+}
+
+function plan(d) {
+  const place = d.place === 'nha' ? 'h' : 'g', lv = d.level === 'moi' ? 1 : 2;
+  const sp = SPLITS[d.sessions], n = PER_SESSION[d.minutes] + (d.level === 'lau' ? 1 : 0);
+  // Người đang đau lưng hoặc mục tiêu khỏe lưng: tháng đầu tránh bài thanh đòn nặng
+  const safeLv = d.issues.includes('lung') || d.goal === 'lung' ? 1 : lv;
+  const days = sp.days.map((k, j) => ({ when: sp.when[j], name: DAYS[k].name, ex: DAYS[k].slots.slice(0, n).map(([s, v], q) => ({ ...pick(s, v, place, safeLv), slot: s, main: q < 2 })) }));
+  const fixes = [...new Map(d.issues.flatMap((x) => FIX[x] || []).map((x) => [x.n, x])).values()].slice(0, 4);
+  // Số hiệp mỗi nhóm cơ mỗi tuần, tính theo giai đoạn Tăng tiến (bài chính 4 hiệp, bài phụ 3 hiệp; nhóm cơ phụ tính nửa)
+  const vol = {};
+  days.forEach((day) => day.ex.forEach((e) => MUSCLE[e.slot].forEach((m, k) => (vol[m] = (vol[m] || 0) + (e.main ? 4 : 3) * (k ? 0.5 : 1)))));
+  return { sp, days, fixes, vol, phases: PHASES.filter((p) => p.months[0] <= d.months), t: targets(d) };
+}
+
+// Ước lượng thời gian một buổi: khởi động 10 phút, mỗi bài chính ~12 phút, bài phụ ~8 phút, giãn cơ 5 phút
+const time = (min, n) => `Khởi động 10' · ${n >= 2 ? `2 bài chính ~24'` : ''} · ${Math.max(0, n - 2)} bài phụ ~${Math.max(0, n - 2) * 8}' · giãn cơ 5' ≈ ${10 + 24 + Math.max(0, n - 2) * 8 + 5} phút`;
+
+function render(d) {
+  const { sp, days, fixes, vol, phases, t } = plan(d), p1 = PHASES[0], b = bmi(d.kg, d.cm), [bc, bk] = bmiClass(b);
+  const menu = [...MENUS].reverse().find((m) => m.kcal <= t.kcal + 100) || MENUS[0];
+  const steps = d.goal === 'giam' ? '8.000–10.000 bước/ngày, thêm 2 buổi đi bộ nhanh 20–30 phút' : '7.000–8.000 bước/ngày, đứng dậy mỗi 45 phút';
+  const out = $('#gaOut');
+  out.innerHTML = `
+  <div class="go-hd">
+    <p class="eyebrow">Giáo án của bạn</p>
+    <h2>${LABEL[d.goal]} · ${d.months} tháng</h2>
+    <p class="lead">${d.sex === 'nu' ? 'Nữ' : 'Nam'}, ${d.age} tuổi, ${d.cm} cm, ${d.kg} kg. ${sp.label}, mỗi buổi khoảng ${d.minutes} phút${d.place === 'nha' ? ', tập tại nhà với tạ đơn' : ' tại phòng gym'}.${d.issues.length ? ` Ưu tiên xử lý: ${d.issues.map((x) => ISSUE[x]).join(', ')}.` : ''}</p>
+    <div class="go-act no-print">
+      <button type="button" class="btn btn-main" onclick="print()">Tải PDF</button>
+      <a class="btn btn-ghost" href="${$('#ga').dataset.zalo}" target="_blank" rel="noopener">Gửi Nghĩa xem qua Zalo</a>
+      <button type="button" class="btn btn-ghost" onclick="location.reload()">Làm lại</button>
+    </div>
+  </div>
+  <div class="go-stats">
+    <div><span>BMI (chuẩn châu Á)</span><b>${b.toFixed(1)}</b><i class="${bk}">${bc}</i></div>
+    <div><span>Calo mỗi ngày</span><b>${t.kcal}</b><i>TDEE khoảng ${t.tdee} kcal</i></div>
+    <div><span>Đạm</span><b>${t.protein} g</b><i>chia 3–4 bữa</i></div>
+    <div><span>Béo · Tinh bột</span><b>${t.fat} · ${t.carb} g</b><i>nước khoảng ${t.water} lít</i></div>
+  </div>
+  <section class="go-sec"><h3>Lộ trình ${d.months} tháng</h3><div class="go-phases">
+    ${phases.map((p) => `<article><p class="go-m">Tháng ${p.months.filter((m) => m <= d.months).join(', ')}</p><h4>${p.name}</h4><p>${p.goal}</p>
+      <ul><li><b>Bài chính:</b> ${p.main}</li><li><b>Bài phụ:</b> ${p.acc}</li><li><b>Độ nặng:</b> ${p.rir}</li><li><b>Nghỉ:</b> ${p.rest}</li></ul></article>`).join('')}
+  </div><p class="go-note">Tuần thứ 4 của mỗi tháng là tuần giảm tải: bớt 1 hiệp mỗi bài, tạ nhẹ đi khoảng 10%, để cơ thể hồi phục.</p></section>
+  <section class="go-sec"><h3>Khởi động mỗi buổi (8–10 phút)</h3><ul class="go-warm">
+    <li>5 phút đi bộ nhanh hoặc đạp xe nhẹ.</li><li>2 hiệp nhẹ của bài đầu tiên với tạ khoảng 50%.</li>
+    ${fixes.map((x) => `<li class="go-fix"><img src="${img(x.img)}" alt="" loading="lazy" width="120" height="80"><span><b>${x.n}</b> ${x.d}</span></li>`).join('')}
+  </ul></section>
+  <section class="go-sec"><h3>Lịch tập mỗi tuần</h3><div class="go-days">
+    ${days.map((day) => `<article class="go-day"><header><span>${day.when}</span><h4>${day.name}</h4></header><ol>
+      ${day.ex.map((e) => `<li><img src="${img(e.img)}" alt="" loading="lazy" width="120" height="80"><div><b>${e.n}</b><span>${e.main ? `Bài chính · ${p1.main} · nghỉ 90 giây` : `Bài phụ · ${p1.acc} · nghỉ 60 giây`}</span></div></li>`).join('')}
+    </ol><p class="go-time">${time(d.minutes, day.ex.length)}</p></article>`).join('')}
+  </div><p class="go-note">Số hiệp và rep ở trên là của tháng 1. Từ tháng 2, theo bảng lộ trình. Ngày không tập: ${steps}.</p>
+  <h3 class="go-sub">Mỗi nhóm cơ được tập bao nhiêu hiệp mỗi tuần</h3><div class="go-vol">
+    ${Object.entries(vol).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<div><span>${m}</span><i style="--w:${Math.min(100, (v / 20) * 100)}%"></i><b>${Math.round(v)}</b></div>`).join('')}
+  </div><p class="go-note">Tính ở giai đoạn Tăng tiến. Nghiên cứu cho thấy khoảng 10–20 hiệp mỗi nhóm cơ mỗi tuần là vùng hiệu quả cho người tập phổ thông (Schoenfeld 2017; Baz-Valle 2022). Người mới bắt đầu ít hơn vẫn tiến bộ tốt.</p></section>
+  <section class="go-sec"><h3>Ăn một ngày mẫu (khoảng ${menu.kcal} kcal, ${menu.p} g đạm)</h3><table class="go-menu">
+    ${menu.meals.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
+  </table><p class="go-note">Số liệu là ước lượng. Ăn ngoài thì giữ nguyên tắc: mỗi bữa có một phần đạm cỡ lòng bàn tay, nửa đĩa rau, cơm vừa phải. Mục tiêu calo của bạn: ${t.kcal} kcal.</p></section>
+  <section class="go-sec"><h3>Theo dõi tiến độ</h3><ul class="go-warm">
+    <li>Cân mỗi sáng sau khi đi vệ sinh, nhìn trung bình 7 ngày, đừng nhìn từng ngày.</li>
+    <li>Đo vòng eo ngang rốn mỗi 2 tuần. Chụp ảnh cùng góc, cùng ánh sáng mỗi tháng.</li>
+    <li>Ghi mức tạ và số rep mỗi buổi. Tiến bộ là tạ hoặc rep tăng dần.</li>
+    <li>Ngủ đủ 7 tiếng. Thiếu ngủ thì tập nhẹ đi, đừng bỏ hẳn.</li>
+  </ul></section>
+  <p class="go-legal">Giáo án tạo tự động từ nguyên tắc tập phổ biến, không thay thế tư vấn y tế. Có bệnh tim mạch, huyết áp, tiểu đường, thoát vị đĩa đệm hoặc đang mang thai: hỏi bác sĩ trước khi tập. Ảnh động tác: free-exercise-db (public domain).</p>`;
+  $('#ga').hidden = true; out.hidden = false;
+  out.scrollIntoView({ behavior: 'smooth' });
+}

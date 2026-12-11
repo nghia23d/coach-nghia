@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker walking outdoors in a city street during lunch break, casual shoes, warm evening light, moody cinematic, no text" },
+  { "file": "ke-hoach.webp", "type": "steps", "title": "Kế hoạch giảm cân cho dân văn phòng", "items": ["Tính mức duy trì (TDEE)", "Giảm khoảng 300-500 kcal", "Đạm 1,4-2,0 g/kg", "Tập tạ 2-3 buổi/tuần", "Đi bộ sau bữa trưa", "Ngủ từ 7 giờ"] },
+  { "file": "ngay-mau.webp", "type": "bars", "title": "Calo ước lượng một số món (kcal)", "unit": "kcal", "items": [{ "label": "Phở bò (tô)", "value": 450 }, { "label": "Cơm tấm sườn", "value": 675 }, { "label": "Trà sữa size vừa", "value": 375 }, { "label": "Cà phê sữa đá", "value": 150 }], "note": "Ước lượng, khoảng giữa; thay đổi theo quán" }
+]

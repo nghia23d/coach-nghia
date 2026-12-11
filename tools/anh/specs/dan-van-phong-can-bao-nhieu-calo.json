@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Vietnamese office lunch box with rice, braised pork, vegetables and soup on a desk next to a laptop, warm moody light, no text" },
+  { "file": "bang-calo.webp", "type": "table", "title": "Calo ước tính mỗi ngày (ví dụ)", "head": ["Ví dụ", "Ngồi bàn x1,2", "Tập nhẹ x1,375"], "rows": [["Nữ 30t, 55 kg, 160 cm", "~1.490 kcal", "~1.700 kcal"], ["Nam 30t, 70 kg, 170 cm", "~1.940 kcal", "~2.220 kcal"]], "note": "Mifflin-St Jeor 1990, số ước tính" },
+  { "file": "bua-trua.webp", "type": "steps", "title": "Bữa trưa văn phòng cân đối", "items": ["Một nửa đĩa là rau", "Một phần đạm bằng lòng bàn tay", "Cơm vừa, không dư", "Canh thay nước ngọt", "Trái cây tráng miệng"] }
+]

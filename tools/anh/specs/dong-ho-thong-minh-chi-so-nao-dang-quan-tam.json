@@ -1,0 +1,5 @@
+[
+  {"file": "cover.webp", "type": "cover", "prompt": "Close-up of a smartwatch on the wrist of an Asian man during a gym workout, heart rate graph glowing on the screen without readable numbers, dark moody lighting, no text, no logo"},
+  {"file": "do-chinh-xac.webp", "type": "table", "title": "Đồng hồ đeo tay: đo gì chính xác hơn", "head": ["Chỉ số", "Sai số trong nghiên cứu", "Đọc thế nào"], "rows": [["Nhịp tim", "Trung vị dưới ~5% (đạp xe)", "Khá đáng tin"], ["Calo tiêu hao", "27% đến 93%", "Chỉ để tham khảo"], ["Ngủ", "Phát hiện tốt", "Dùng được"], ["Thức giữa đêm", "Đặc hiệu thấp (0,18-0,54)", "Hay nhận nhầm"], ["Giai đoạn ngủ", "Không nhất quán", "Đừng lo từng đêm"], ["Số bước", "Dùng theo xu hướng", "Theo dõi thói quen"]], "note": "Nguồn: Shcherbina 2017, Chinoy 2021"},
+  {"file": "bon-chi-so.webp", "type": "steps", "title": "4 chỉ số nên xem mỗi tuần", "items": ["Số bước trung bình 7 ngày", "Nhịp tim lúc nghỉ (trung bình tuần)", "Giờ đi ngủ, thức dậy đều đặn", "Số buổi tập hoàn thành"], "note": "Đọc xu hướng, không đọc từng ngày"}
+]

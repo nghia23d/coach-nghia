@@ -1,0 +1,53 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Running shoes on a road and dumbbells in a gym split composition, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-calo.webp",
+  "type": "table",
+  "title": "Calo ước tính 30 phút, người 65 kg",
+  "head": [
+   "Hoạt động",
+   "MET",
+   "Calo"
+  ],
+  "rows": [
+   [
+    "Đi bộ nhanh",
+    "khoảng 4",
+    "khoảng 130 kcal"
+   ],
+   [
+    "Chạy 8 km/giờ",
+    "khoảng 8",
+    "khoảng 260 kcal"
+   ],
+   [
+    "Tập tạ vừa",
+    "khoảng 3.5",
+    "khoảng 115 kcal"
+   ],
+   [
+    "Tập tạ nặng",
+    "khoảng 6",
+    "khoảng 195 kcal"
+   ]
+  ],
+  "note": "Ước tính theo MET, mỗi người một khác"
+ },
+ {
+  "file": "cac-buoc-chon.webp",
+  "type": "steps",
+  "title": "Chọn chạy bộ hay tập tạ",
+  "items": [
+   "Có 3 buổi: 2 tạ, 1 cardio",
+   "4 buổi: 2 đến 3 tạ, 1 cardio",
+   "Ghét chạy: đi bộ, đạp xe",
+   "Ghét tạ: thể trọng 2 lần/tuần",
+   "Kiểm soát ăn uống bằng TDEE"
+  ],
+  "note": "Nguồn: WHO 2020, Lafontant 2025"
+ }
+]

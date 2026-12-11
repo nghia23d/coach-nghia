@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Smartphone showing a chat interface leaning on a dumbbell on the rubber floor of a dark moody gym, Asian man's hands in background, shallow depth of field, no text, no logo" },
+  { "file": "ai-va-pt.webp", "type": "table", "title": "ChatGPT và PT: ai làm tốt việc gì", "head": ["Việc cần làm", "ChatGPT", "PT thật"], "rows": [["Soạn khung lịch", "Rất nhanh", "Sát hoàn cảnh"], ["Giải thích thuật ngữ", "Tốt", "Tốt"], ["Nhìn tư thế", "Không thấy", "Thấy và sửa"], ["Chỉnh tạ giữa buổi", "Không", "Có"], ["Giữ bạn đi tập", "Tùy bạn", "Có người chờ"], ["Chịu trách nhiệm", "Không", "Có"]], "note": "Nguồn: Zaleski 2024, JMIR 2026" },
+  { "file": "quy-trinh.webp", "type": "steps", "title": "5 bước dùng AI lên lịch tập", "items": ["Cho đủ tuổi, cân nặng, đau cũ", "Bắt AI giải thích từng bài", "Đối chiếu nguyên tắc cơ bản", "Chạy thử 2 tuần, ghi nhật ký", "Đau nhói, tê: dừng và hỏi bác sĩ"], "note": "Không thay thế tư vấn y tế" }
+]

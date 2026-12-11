@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker sitting at desk with laptop in a dim modern office, hand on lower back, tired posture, moody cinematic light, no text" },
+  { "file": "gap-hong.webp", "type": "exercise", "id": "Kneeling_Hip_Flexor", "label": "Kéo giãn cơ gập hông", "cues": ["Siết nhẹ mông chân sau", "Giữ 30 giây mỗi bên"] },
+  { "file": "5-viec.webp", "type": "steps", "title": "5 việc làm giữa giờ làm", "items": ["Đứng dậy mỗi 30-45 phút", "Kéo giãn cơ gập hông", "Mèo bò trên ghế", "Đứng lên ngồi xuống 10 lần", "Đi bộ 2-5 phút sau ăn"] }
+]

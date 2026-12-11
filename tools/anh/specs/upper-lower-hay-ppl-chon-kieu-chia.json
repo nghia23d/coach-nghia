@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian man at a gym whiteboard planning weekly workout split, dumbbells in foreground, dark moody lighting, no text" },
+  { "file": "squat.webp", "type": "exercise", "id": "Barbell_Squat", "label": "Squat thanh đòn", "cues": ["Thanh đòn trên vai sau", "Gối theo mũi chân", "Giữ lưng thẳng"] },
+  { "file": "row.webp", "type": "exercise", "id": "Bent_Over_Barbell_Row", "label": "Row thanh đòn", "cues": ["Lưng phẳng, gập hông", "Kéo thanh về bụng", "Khuỷu sát thân"] }
+]

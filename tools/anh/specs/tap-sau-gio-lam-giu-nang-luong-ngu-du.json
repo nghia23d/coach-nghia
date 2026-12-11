@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Gym bag, water bottle and sneakers by the door of a modern gym in the evening, Asian office worker arriving in the background, moody warm light, no text" },
+  { "file": "tuan-mau.webp", "type": "table", "title": "Tuần tập mẫu sau giờ làm", "head": ["Ngày", "Hoạt động"], "rows": [["Thứ 2", "Tập tạ toàn thân"], ["Thứ 3", "Đi bộ 20-30 phút"], ["Thứ 4", "Tập tạ toàn thân"], ["Thứ 5", "Nghỉ hoặc giãn cơ"], ["Thứ 6", "Tập tạ toàn thân"], ["Thứ 7", "Hoạt động vui"], ["Chủ nhật", "Nghỉ, chuẩn bị tuần mới"]], "note": "Ví dụ tham khảo, chỉnh theo lịch cá nhân" },
+  { "file": "ngu-du.webp", "type": "steps", "title": "Checklist giấc ngủ cho người tập tối", "items": ["Giờ ngủ và dậy cố định", "Tập nặng xong 1-2 giờ trước ngủ", "Dừng caffeine từ chiều", "Tắm ấm, giảm đèn sáng", "Phòng tối, mát, yên tĩnh", "Mất ngủ kéo dài thì gặp bác sĩ"] }
+]

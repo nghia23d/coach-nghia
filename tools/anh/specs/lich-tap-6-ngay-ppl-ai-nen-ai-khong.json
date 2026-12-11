@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian man resting between sets on a leg press machine in a dark moody gym, sweat, dramatic lighting, no text" },
+  { "file": "leg-press.webp", "type": "exercise", "id": "Leg_Press", "label": "Leg press", "cues": ["Lưng sát ghế", "Gối theo mũi chân", "Không khóa gối ở trên cùng"] },
+  { "file": "calf-raise.webp", "type": "exercise", "id": "Standing_Calf_Raises", "label": "Nâng bắp chân đứng", "cues": ["Xuống hết tầm", "Nhón cao, dừng 1 giây", "Chậm, không nảy"] }
+]

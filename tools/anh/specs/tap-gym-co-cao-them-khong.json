@@ -1,0 +1,64 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Young person standing against a wall height chart in a gym, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-tuoi-lon.webp",
+  "type": "table",
+  "title": "Khi còn trong tuổi lớn",
+  "head": [
+   "Việc",
+   "Gợi ý"
+  ],
+  "rows": [
+   [
+    "Ngủ",
+    "8 đến 10 giờ cho tuổi teen"
+   ],
+   [
+    "Đạm",
+    "Trứng, cá, thịt, sữa, đậu"
+   ],
+   [
+    "Canxi, vitamin D",
+    "Sữa, cá nhỏ, nắng sáng"
+   ],
+   [
+    "Tập luyện",
+    "2 đến 3 buổi tạ nhẹ"
+   ],
+   [
+    "Vận động",
+    "Chạy, bóng rổ, bơi, đạp xe"
+   ]
+  ],
+  "note": "Chiều cao phần lớn do gen"
+ },
+ {
+  "file": "yeu-to.webp",
+  "type": "bars",
+  "title": "Hệ số di truyền chiều cao",
+  "unit": "%",
+  "items": [
+   {
+    "label": "Nam, cận trên",
+    "value": 84
+   },
+   {
+    "label": "Nam, cận dưới",
+    "value": 69
+   },
+   {
+    "label": "Nữ, cận trên",
+    "value": 78
+   },
+   {
+    "label": "Nữ, cận dưới",
+    "value": 53
+   }
+  ],
+  "note": "Khoảng ước lượng, nguồn: Jelenkovic 2016"
+ }
+]

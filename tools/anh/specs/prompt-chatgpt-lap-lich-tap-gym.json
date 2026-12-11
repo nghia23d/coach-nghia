@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Open laptop with a chat window beside a notebook with handwritten workout plan and a dumbbell on a dark wooden desk, moody lighting, no readable text, no logo" },
+  { "file": "khung-5-phan.webp", "type": "table", "title": "Prompt lịch tập: 5 phần cần có", "head": ["Phần", "Cần nêu", "Ví dụ"], "rows": [["Hồ sơ", "Tuổi, giới, cao, nặng", "Nam, 32 tuổi, 70 kg"], ["Mục tiêu", "Một mục tiêu chính", "Tăng cơ nhẹ"], ["Thời gian", "Số buổi, số phút", "3 buổi, 50 phút"], ["Thiết bị", "Nơi tập, dụng cụ", "Gym đủ máy"], ["Giới hạn", "Đau, bài cần tránh", "Đau lưng dưới nhẹ"]], "note": "Càng cụ thể, lịch càng sát" },
+  { "file": "kiem-tra-lich.webp", "type": "steps", "title": "6 điểm kiểm tra lịch AI soạn", "items": ["Số buổi khớp thực tế", "Mỗi nhóm cơ khoảng 2 lần/tuần", "Có ngày nghỉ giữa buổi nặng", "Mức tạ khởi đầu thận trọng", "Không xung đột chỗ đau", "Tăng tạ từ từ"], "note": "Đau nhói, tê: dừng và hỏi bác sĩ" }
+]

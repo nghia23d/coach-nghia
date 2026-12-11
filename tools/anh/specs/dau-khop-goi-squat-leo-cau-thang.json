@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person sitting on stairs holding knee after climbing, dark moody indoor light, no text" },
+  { "file": "den-giao-thong.webp", "type": "table", "title": "Mức đau khi tập: xanh, vàng, đỏ", "head": ["Đau lúc tập", "Làm gì"], "rows": [["0–3/10", "Tiếp tục"], ["4/10", "Giảm tầm vận động, số lần"], ["5/10+, nhói sắc", "Dừng, hạ bài"], ["Sáng sau đau hơn nhiều", "Giảm khối lượng"]], "note": "Mốc thực hành. Kẹt, khuỵu gối: dừng và đi khám" },
+  { "file": "ngoi-ghe.webp", "type": "exercise", "id": "Chair_Squat", "label": "Ngồi xuống đứng lên khỏi ghế", "cues": ["Xuống tới mức không đau", "Gối theo mũi chân"] },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Siết mông khi nâng", "Giữ 2 giây trên cao"] }
+]

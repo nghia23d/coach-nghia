@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Pumpkin seeds, almonds and spinach leaves arranged on a dark wooden tray, moody natural lighting, top-down food photo, no text" },
+  { "file": "dang-magie.webp", "type": "table", "title": "Các dạng magie hay gặp", "head": ["Dạng", "Đặc điểm thường nêu", "Ghi chú"], "rows": [["Glycinate", "Thường dịu với bụng", "Bằng chứng riêng ít"], ["Citrate", "Hấp thu khá, nhuận tràng", "Có thể đi lỏng"], ["Oxide", "Nhiều magie, hấp thu kém", "Hay dùng chống táo bón"], ["Threonate", "Quảng bá cho não", "Dữ liệu người còn ít"]], "note": "Nguồn: NIH ODS; xem magie nguyên tố trên nhãn" },
+  { "file": "cac-buoc-thu-magie.webp", "type": "steps", "title": "Thử magie an toàn", "items": ["Kiểm tra bữa ăn có hạt, đậu, rau xanh", "Chọn liều thấp, 100–200 mg nguyên tố", "Không vượt 350 mg phần bổ sung", "Thử 2–4 tuần, ghi lại giấc ngủ", "Tiêu chảy: giảm liều hoặc ngưng"], "note": "Suy thận hoặc dùng thuốc: hỏi bác sĩ trước" },
+  { "file": "nguon-magie.webp", "type": "bars", "title": "Magie trong một khẩu phần (ước lượng)", "unit": "mg", "items": [{ "label": "Hạt bí 28 g", "value": 150 }, { "label": "Hạnh nhân 28 g", "value": 80 }, { "label": "Rau chân vịt luộc ½ chén", "value": 78 }, { "label": "Đậu đen chín ½ chén", "value": 60 }, { "label": "Sữa đậu nành 1 cốc", "value": 60 }], "note": "Nguồn: NIH ODS (làm tròn)" }
+]

@@ -1,0 +1,15 @@
+---
+// Khung chung cho trang công cụ: tiêu đề + nội dung + ghi chú nguồn
+import Base from '../layouts/Base.astro';
+import '../styles/tools.css';
+const { title, h1, lead, description, src } = Astro.props;
+---
+<Base page="cong-cu" title={title} description={description}>
+  <section class="page-hd wrap tool-hd">
+    <p class="eyebrow"><a href="/cong-cu/">Công cụ</a></p>
+    <h1 set:html={h1} />
+    <p class="lead">{lead}</p>
+  </section>
+  <section class="wrap tool-body"><slot /></section>
+  {src && <p class="wrap go-legal">{src}</p>}
+</Base>

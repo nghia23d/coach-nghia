@@ -1,0 +1,58 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Boiled eggs halved and sunny side up eggs on a kitchen table, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-so-trung.webp",
+  "type": "table",
+  "title": "Trứng mỗi ngày: calo, đạm, cholesterol",
+  "head": [
+   "Số trứng",
+   "Năng lượng",
+   "Đạm",
+   "Cholesterol"
+  ],
+  "rows": [
+   [
+    "1 quả",
+    "72 kcal",
+    "6.3 g",
+    "186 mg"
+   ],
+   [
+    "2 quả",
+    "144 kcal",
+    "12.6 g",
+    "372 mg"
+   ],
+   [
+    "3 quả",
+    "216 kcal",
+    "18.9 g",
+    "558 mg"
+   ],
+   [
+    "4 quả",
+    "288 kcal",
+    "25.2 g",
+    "744 mg"
+   ]
+  ],
+  "note": "Nhân từ 1 quả lớn, nguồn: USDA"
+ },
+ {
+  "file": "chia-trung.webp",
+  "type": "steps",
+  "title": "Chia trứng trong ngày",
+  "items": [
+   "Mặc định 1 quả, tối đa 2",
+   "Thêm đạm: lòng trắng, đậu, cá",
+   "Ưu tiên luộc, hấp, chưng",
+   "Mỡ máu cao: hỏi bác sĩ",
+   "Kiểm tra mỡ máu mỗi năm"
+  ],
+  "note": "Nguồn: AHA 2019"
+ }
+]

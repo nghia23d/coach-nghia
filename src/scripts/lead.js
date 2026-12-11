@@ -1,0 +1,34 @@
+// Form liên hệ: có sheetEndpoint thì gửi vào Google Sheet, không thì chép nội dung và mở Zalo.
+// Kèm hàm logPlan: ghi lượt tạo giáo án (không thông tin cá nhân).
+import { SITE } from '../config.mjs';
+
+export function initLead() {
+  const form = document.getElementById('lead'); if (!form) return;
+  const err = document.getElementById('leadErr'), ok = document.getElementById('leadOk');
+  const goal = new URLSearchParams(location.search).get('muc-tieu'); if (goal && form.goal) form.goal.value = goal;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = form.elements, phone = f.phone.value.replace(/[\s.\-()]/g, '');
+    const bad = [['name', f.name.value.trim().length >= 2], ['phone', /^(0|\+?84)\d{9}$/.test(phone)]].filter(([k, v]) => (f[k].setAttribute('aria-invalid', !v), !v));
+    if (bad.length) { err.textContent = bad[0][0] === 'phone' ? 'Số điện thoại chưa đúng: đủ 10 số, bắt đầu bằng 0.' : 'Điền họ tên giúp mình.'; f[bad[0][0]].focus(); return; }
+    err.textContent = '';
+    const msg = `Chào Nghĩa, mình muốn được tư vấn:\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
+    if (SITE.sheetEndpoint) {
+      const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+      const data = new URLSearchParams(new FormData(form)); data.set('phone', phone); data.set('page', location.pathname);
+      // Apps Script không trả CORS nên gửi no-cors; chỉ lỗi mạng mới tính là thất bại
+      fetch(SITE.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: data })
+        .then(() => { form.reset(); ok.textContent = '✓ Đã nhận. Nghĩa sẽ gọi hoặc nhắn Zalo cho bạn trong ngày.'; }, () => { err.textContent = 'Chưa gửi được. Bấm nút Zalo bên cạnh để nhắn trực tiếp.'; })
+        .finally(() => (btn.disabled = false));
+      return;
+    }
+    const open = () => window.open(SITE.zalo, '_blank', 'noopener');
+    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => { ok.textContent = '✓ Đã chép nội dung. Dán vào khung chat Zalo rồi bấm Gửi.'; open(); }, () => { ok.textContent = `Zalo đang mở, gửi nội dung: ${msg}`; open(); });
+  });
+}
+
+export function logPlan(d) {
+  if (!SITE.sheetEndpoint) return;
+  const data = new URLSearchParams({ type: 'giao-an', goal: d.goal, sex: d.sex, age: d.age, sessions: d.sessions, minutes: d.minutes, months: d.months, place: d.place, issues: d.issues.join(',') });
+  fetch(SITE.sheetEndpoint, { method: 'POST', mode: 'no-cors', body: data }).catch(() => {});
+}

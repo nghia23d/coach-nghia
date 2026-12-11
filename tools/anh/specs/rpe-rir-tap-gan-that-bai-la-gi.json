@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man resting between sets holding dumbbell, sweat, dark moody gym, dramatic side lighting, no text" },
+ { "file": "bang-rpe-rir.webp", "type": "table", "title": "Quy đổi RPE sang RIR", "head": ["RPE", "RIR", "Cảm giác"], "rows": [["10", "0", "Không thể thêm rep"], ["9", "1", "Còn đúng 1 rep"], ["8", "2", "Còn 2 rep"], ["7", "3", "Nhanh, còn dư nhiều"], ["5–6", "4–5", "Khởi động"]], "note": "Nguồn: Zourdos 2016, Helms 2016" },
+ { "file": "cac-buoc-rir.webp", "type": "steps", "title": "Luyện ước lượng RIR", "items": ["Làm 1 hiệp máy tới thất bại thật", "Đếm tổng reps", "Hôm sau dừng ở 2 RIR rồi thử tiếp", "Điều chỉnh cảm giác", "Quay video so tốc độ rep", "Lặp lại trên vài bài"] }
+]

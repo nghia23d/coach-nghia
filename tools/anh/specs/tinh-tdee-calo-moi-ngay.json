@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Food scale with a bowl of rice and chicken on a kitchen counter next to a phone calculator, Asian home kitchen, warm natural light, no text" },
+  { "file": "vi-du-tdee.webp", "type": "table", "title": "Ví dụ tính TDEE hai người", "head": ["", "Anh Minh", "Chị Lan"], "rows": [["Cân, cao, tuổi", "70 kg, 172, 30", "58 kg, 160, 32"], ["BMR", "1.630 kcal", "1.259 kcal"], ["Hệ số", "1,375", "1,375"], ["TDEE", "khoảng 2.241", "khoảng 1.731"], ["Giảm mỡ (−300 đến −500)", "1.740–1.940", "1.230–1.430"]], "note": "Công thức Mifflin-St Jeor 1990. Số là ước lượng" },
+  { "file": "cac-buoc.webp", "type": "steps", "title": "4 bước tính calo mỗi ngày", "items": ["Tính BMR (Mifflin-St Jeor)", "Nhân hệ số vận động", "Trừ hoặc cộng theo mục tiêu", "Chia macro, theo dõi 2–3 tuần"] }
+]

@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man pressing dumbbells on incline bench in a dark moody gym, dramatic side lighting, no text" },
+ { "file": "incline-dumbbell-press.webp", "type": "exercise", "id": "Incline_Dumbbell_Press", "label": "Đẩy tạ đơn ghế nghiêng", "cues": ["Ghế khoảng 30 độ", "Khóa bả vai", "Khuỷu chếch 45–60 độ"] },
+ { "file": "incline-barbell.webp", "type": "exercise", "id": "Barbell_Incline_Bench_Press_-_Medium_Grip", "label": "Đẩy đòn ghế nghiêng", "cues": ["Cầm vừa phải", "Hạ chậm", "Chân đạp chắc"] }
+]

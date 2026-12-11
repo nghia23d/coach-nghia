@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person measuring waist with a tape measure in a dark moody gym, torso only, no face, no text" },
+  { "file": "so-do.webp", "type": "table", "title": "Tập bụng riêng: bằng chứng", "head": ["Nghiên cứu", "Kết quả"], "rows": [["Vispute 2011", "24 người, 6 tuần"], ["Nhóm tập", "7 bài, 5 buổi/tuần"], ["Sức bền cơ bụng", "tăng"], ["Mỡ bụng, vòng eo", "không đổi rõ"], ["Kết luận", "tập bụng riêng không đủ"]], "note": "Nguồn: J Strength Cond Res 2011" },
+  { "file": "ke-hoach.webp", "type": "steps", "title": "4 việc giảm mỡ bụng", "items": ["Thâm hụt 300–500 kcal", "Tập tạ 2–3 buổi/tuần", "Đi bộ 20–30 phút/ngày", "Ngủ đủ, bớt bia rượu"] }
+]

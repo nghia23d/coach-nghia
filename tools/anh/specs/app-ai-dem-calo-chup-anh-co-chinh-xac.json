@@ -1,0 +1,5 @@
+[
+  {"file": "cover.webp", "type": "cover", "prompt": "Smartphone photographing a plate of chicken rice from above on a dark wooden table, moody warm light, blurred background, no readable text, no logo"},
+  {"file": "ket-qua-nghien-cuu.webp", "type": "table", "title": "ChatGPT-4 ước lượng dinh dưỡng từ ảnh", "head": ["Chỉ số", "Kết quả", "Ý nghĩa"], "rows": [["Số ảnh bữa ăn", "114", "16 chất dinh dưỡng"], ["Nhận diện món", "Chính xác 93%", "Nhận món tốt"], ["Khối lượng", "Kém ở bữa vừa, lớn", "Nhỏ thì khớp"], ["Chênh hơn 10%", "13/16 chất", "So với thực tế"], ["Bị ước thấp", "11/16 chất", "Lệch một chiều"], ["Xếp hạng giữa bữa", "r = 0,29 đến 0,83", "So sánh tương đối ổn"]], "note": "Nguồn: O'Hara 2025, Nutrients"},
+  {"file": "cach-dung.webp", "type": "steps", "title": "5 cách giảm lệch khi chụp ảnh", "items": ["Đặt thìa hoặc tay cạnh đĩa", "Gõ thêm nguyên liệu, cách nấu", "Chỉnh khẩu phần thủ công", "Cân chén cơm quen 3 lần", "Nhìn trung bình 7 ngày"], "note": "AI hay ước thấp: đối chiếu cân nặng"}
+]

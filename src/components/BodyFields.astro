@@ -1,0 +1,13 @@
+---
+// Ô nhập giới tính, tuổi, chiều cao, cân nặng: dùng ở BMI, TDEE và giáo án
+const { sex = true, age = true } = Astro.props;
+---
+{sex && <div class="opt-row" role="radiogroup" aria-label="Giới tính">
+  <label class="opt"><input type="radio" name="sex" value="nam" required checked><span>Nam</span></label>
+  <label class="opt"><input type="radio" name="sex" value="nu"><span>Nữ</span></label>
+</div>}
+<div class="num-row">
+  {age && <label class="num"><span>Tuổi</span><input name="age" type="number" inputmode="numeric" min="15" max="80" required placeholder="30"></label>}
+  <label class="num"><span>Chiều cao (cm)</span><input name="cm" type="number" inputmode="numeric" min="130" max="220" required placeholder="170"></label>
+  <label class="num"><span>Cân nặng (kg)</span><input name="kg" type="number" inputmode="decimal" step="0.1" min="35" max="200" required placeholder="68"></label>
+</div>

@@ -1,0 +1,79 @@
+---
+// Một route cho cả trang danh mục (/blog/<danh-muc>/) và trang bài viết (/blog/<slug>/).
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import BlogList from '../../components/BlogList.astro';
+import PostCard from '../../components/PostCard.astro';
+import Icon from '../../components/Icon.astro';
+import CATS from '../../data/categories.json';
+import { SITE } from '../../config.mjs';
+import '../../styles/blog.css';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
+  return [
+    ...CATS.map((cat) => ({ params: { slug: cat.id }, props: { cat, posts: posts.filter((p) => p.data.category === cat.id) } })),
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post, related: posts.filter((p) => p.data.category === post.data.category && p.id !== post.id).slice(0, 3) } })),
+  ];
+}
+const { cat, posts, post, related } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+let Content, headings = [], pc, mins = 0, ld;
+if (post) {
+  ({ Content, headings } = await render(post));
+  pc = CATS.find((c) => c.id === post.data.category);
+  mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));
+  ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), image: new URL(B + post.data.cover, Astro.site).href, author: { '@type': 'Person', name: 'Coach Nghĩa' }, inLanguage: 'vi' };
+}
+const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+{cat ? (
+  <Base page="blog" title={`${cat.name}: bài viết`} description={cat.desc}>
+    <section class="page-hd wrap">
+      <p class="eyebrow"><a href="/blog/">Blog</a></p>
+      <h1>{cat.name}</h1>
+      <p class="lead">{cat.desc}</p>
+    </section>
+    <section class="wrap blog-list"><BlogList posts={posts} current={cat.id} /></section>
+  </Base>
+) : (
+  <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover}>
+    <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+    <div class="read-bar" aria-hidden="true"><i id="readBar"></i></div>
+    <article class="art">
+      <header class="art-hd wrap">
+        <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href={`/blog/${pc.id}/`}>{pc.name}</a></nav>
+        <h1>{post.data.title}</h1>
+        <p class="art-meta"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40"><span><b>Coach Nghĩa</b> · {fmt(post.data.date)} · {mins} phút đọc</span></p>
+      </header>
+      <div class="wrap art-cover"><img src={post.data.cover} alt={post.data.coverAlt} width="1200" height="675" fetchpriority="high"></div>
+      <div class="wrap art-grid">
+        <aside class="toc">
+          <p>Trong bài</p>
+          <nav aria-label="Mục lục">{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+          <a class="toc-cta" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Giáo án miễn phí</a>
+        </aside>
+        <div class="art-body prose"><Content /></div>
+      </div>
+      <div class="wrap art-end">
+        <div class="promo">
+          <img src="/assets/nhan-vat/chi-tay.webp" alt="" width="700" height="788" loading="lazy">
+          <div>
+            <p class="eyebrow">Áp dụng ngay</p>
+            <h2>Muốn có lịch tập và thực đơn cho riêng bạn?</h2>
+            <p>Trả lời 8 câu, nhận giáo án 3, 6 hoặc 9 tháng kèm calo, đạm và thực đơn mẫu. Miễn phí, tải PDF được.</p>
+            <div class="hero-cta">
+              <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án miễn phí</a>
+              <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi Nghĩa qua Zalo</a>
+            </div>
+          </div>
+        </div>
+        <div class="author">
+          <img src="/assets/nhan-vat/avatar.webp" alt="" width="400" height="450" loading="lazy">
+          <div><b>Coach Nghĩa</b><p>Hơn 10 năm làm lập trình viên AI, từng ngồi bàn 8 tiếng mỗi ngày như bạn. Giờ là PT, kèm 1-1 tại TP.HCM và online. <a href="/gioi-thieu/">Đọc câu chuyện</a></p></div>
+        </div>
+        {related.length > 0 && <><h2 class="rel-h">Đọc tiếp</h2><div class="pgrid">{related.map((p) => <PostCard post={p} />)}</div></>}
+      </div>
+    </article>
+  </Base>
+)}

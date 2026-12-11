@@ -1,0 +1,53 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Beer glass next to dumbbells on a dark wooden table, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-calo-do-uong.webp",
+  "type": "table",
+  "title": "Calo ước lượng đồ uống có cồn",
+  "head": [
+   "Đồ uống",
+   "Khẩu phần",
+   "Calo"
+  ],
+  "rows": [
+   [
+    "Bia 5%",
+    "1 lon 330 ml",
+    "130 đến 150 kcal"
+   ],
+   [
+    "Rượu vang",
+    "1 ly 150 ml",
+    "110 đến 130 kcal"
+   ],
+   [
+    "Rượu mạnh",
+    "1 shot 40 ml",
+    "90 đến 100 kcal"
+   ],
+   [
+    "Cocktail ngọt",
+    "1 ly",
+    "150 đến 300 kcal"
+   ]
+  ],
+  "note": "Ước lượng, xem nhãn thực tế"
+ },
+ {
+  "file": "cach-di-nhau.webp",
+  "type": "steps",
+  "title": "Đi nhậu mà ít thiệt hại",
+  "items": [
+   "Ăn bữa có đạm trước khi uống",
+   "Xen một ly nước mỗi ly bia",
+   "Đặt số lon trước khi bắt đầu",
+   "Chọn đồ nhắm đạm và rau",
+   "Sáng hôm sau không tập nặng"
+  ],
+  "note": "Không có mức uống tuyệt đối an toàn"
+ }
+]

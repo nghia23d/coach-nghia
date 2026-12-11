@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import PostCard from '../PostCard.astro';
+import '../../styles/home/Posts.css';
+const posts = (await getCollection('blog')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date - a.data.date).slice(0, 10);
+---
+<section class="sec posts">
+  <div class="wrap story-head">
+    <div>
+      <p class="eyebrow" data-rv>Blog</p>
+      <h2 class="h2" data-rv style="--d:1">Đọc 5 phút, dùng được ngay</h2>
+    </div>
+    <div class="story-nav" data-rv style="--d:2">
+      <button type="button" class="rnd" data-dir="-1" aria-label="Lùi"><Icon name="arrow-left" /></button>
+      <button type="button" class="rnd" data-dir="1" aria-label="Tiếp"><Icon name="arrow-right" /></button>
+    </div>
+  </div>
+  <div class="track" tabindex="0" aria-label="Bài viết nổi bật, cuộn ngang">
+    {posts.map((p) => <PostCard post={p} />)}
+  </div>
+  <div class="wrap"><div class="track-bar" aria-hidden="true"><i></i></div>
+    <a class="btn btn-ghost all-posts" href="/blog/">Xem tất cả bài viết <Icon name="arrow-right" /></a>
+  </div>
+</section>

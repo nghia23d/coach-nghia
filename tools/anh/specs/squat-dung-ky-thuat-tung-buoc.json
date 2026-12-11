@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man squatting with barbell in a power rack, dark moody gym, dramatic side lighting, no text" },
+ { "file": "goblet-squat.webp", "type": "exercise", "id": "Goblet_Squat", "label": "Goblet squat", "cues": ["Ôm tạ sát ngực", "Gối theo mũi chân", "Gót bám sàn"] },
+ { "file": "barbell-squat.webp", "type": "exercise", "id": "Barbell_Squat", "label": "Squat đòn sau lưng", "cues": ["Siết bụng, hít sâu", "Xuống tới độ sâu của bạn", "Đẩy sàn để đứng lên"] }
+]

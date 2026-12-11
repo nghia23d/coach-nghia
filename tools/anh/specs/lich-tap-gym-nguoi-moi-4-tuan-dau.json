@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian beginner in his late 20s learning goblet squat with a light kettlebell in a bright modern gym, trainer's hand nearby, moody tones, no text" },
+  { "file": "goblet-squat.webp", "type": "exercise", "id": "Goblet_Squat", "label": "Goblet squat", "cues": ["Ôm tạ trước ngực", "Gối theo mũi chân", "Gót chân chạm sàn"] },
+  { "file": "seated-row.webp", "type": "exercise", "id": "Seated_Cable_Rows", "label": "Kéo cáp ngồi", "cues": ["Ngực mở, lưng thẳng", "Kéo khuỷu về phía hông", "Không nhún vai"] }
+]

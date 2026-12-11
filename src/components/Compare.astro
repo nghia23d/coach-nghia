@@ -1,0 +1,12 @@
+---
+// So sánh trước/sau bằng thanh kéo. demo = true thì ghi rõ "Minh họa".
+const { before, after, alt = '', demo = false } = Astro.props;
+---
+<figure class="cmp">
+  <img src={before} alt={`Trước: ${alt}`} loading="lazy">
+  <img class="cmp-after" src={after} alt={`Sau: ${alt}`} loading="lazy">
+  <span class="cmp-l">Trước</span><span class="cmp-r">Sau</span>
+  {demo && <span class="cmp-demo">Minh họa</span>}
+  <input type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh trước và sau">
+  <i class="cmp-line" aria-hidden="true"></i>
+</figure>

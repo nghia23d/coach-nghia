@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker holding the back of neck at desk, laptop glow, dark moody late evening office, no text" },
+  { "file": "lich-4-tuan.webp", "type": "table", "title": "Lịch 4 tuần cho cổ vai gáy", "head": ["Tuần", "Nội dung", "Số lần"], "rows": [["1", "Đi bộ + hạ cằm nhẹ", "2x8, 5 ngày"], ["2", "Thêm kéo dây mở vai", "2x10, 3 buổi"], ["3", "Thêm kéo cáp ngồi nhẹ", "2–3x10"], ["4", "Tăng dần, đi bộ 30 phút", "Chỉ tăng nếu không đau hơn"]], "note": "Tê tay, đau lan xuống tay: dừng và đi khám" },
+  { "file": "keo-day-mo-vai.webp", "type": "exercise", "id": "Band_Pull_Apart", "label": "Kéo dây mở vai", "cues": ["Vai thả thấp", "Kẹp nhẹ hai bả vai"] },
+  { "file": "dau-hieu-canh-bao.webp", "type": "steps", "title": "Dừng tập và đi khám khi có", "items": ["Tê, yếu tay mới xuất hiện", "Đi vụng về, rối loạn tiểu tiện", "Đau đầu dữ dội, nói khó, nhìn đôi: gọi 115", "Sốt, cứng cổ không cúi được"] }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Level scoop of white creatine monohydrate powder beside a glass of water and training gloves on a dark gym bench, moody lighting, Asian gym setting, no text" },
+  { "file": "bang-lieu.webp", "type": "table", "title": "Liều creatine theo nghiên cứu", "head": ["Cách dùng", "Liều", "Thời gian đầy cơ"], "rows": [["Không nạp", "3–5 g/ngày", "khoảng 3–4 tuần"], ["Có nạp (tùy chọn)", "20 g/ngày, chia 4", "5–7 ngày"], ["Duy trì sau nạp", "3–5 g/ngày", "giữ nguyên"], ["Người to con", "5–10 g/ngày", "tùy cơ thể"]], "note": "Nguồn: ISSN 2017, Examine.com" },
+  { "file": "lich-dung.webp", "type": "steps", "title": "Lịch dùng creatine cho người mới", "items": ["Chọn một mốc cố định, như bữa sáng", "Cân thử 1 muỗng xem bao nhiêu g", "Dùng 3–5 g mỗi ngày, cả ngày nghỉ", "2–3 tuần đầu: cân tăng 1–2 kg là nước", "Sau 4 tuần: đánh giá lại số lần lặp"], "note": "Có bệnh thận: hỏi bác sĩ trước" }
+]

@@ -1,0 +1,26 @@
+---
+import Icon from '../Icon.astro';
+import D from '../../data/trang-chu.json';
+import '../../styles/home/Pains.css';
+---
+<section class="sec pains" id="van-de">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Nghe quen không?</p>
+    <h2 class="h2" data-rv style="--d:1">Bạn đang <span class="hl">gặp cái nào</span>?</h2>
+    <p class="lead" data-rv style="--d:2">Bấm chọn. Giáo án miễn phí sẽ nhắm thẳng vào đó.</p>
+    <div class="pain-grid" id="painGrid">
+      {D.pains.map((p, i) => (
+        <button class="pain card" type="button" aria-pressed="false" data-id={p.id} data-rv style={`--d:${i % 3}`}>
+          <span class="pain-ic"><Icon name={p.icon} /></span>
+          <span class="pain-t">{p.title}</span>
+          <span class="pain-x">{p.text}</span>
+          <span class="pain-ck" aria-hidden="true"><Icon name="check" size={16} strokeWidth={3} /></span>
+        </button>
+      ))}
+    </div>
+    <div class="pain-out" id="painOut" hidden>
+      <p><b id="painN">0</b> vấn đề. Đã ghi lại, giáo án sẽ xử lý từng cái.</p>
+      <a class="btn btn-main" id="painGo" href="/cong-cu/giao-an/">Lên giáo án cho mình <Icon name="arrow-right" /></a>
+    </div>
+  </div>
+</section>

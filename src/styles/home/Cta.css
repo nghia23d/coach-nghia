@@ -1,0 +1,5 @@
+.cta-end{padding:40px 0 120px}
+.cta-box{position:relative;overflow:hidden;border-radius:36px;padding:72px 64px;background:radial-gradient(90% 120% at 100% 100%,rgba(229,32,43,.45),transparent 60%),linear-gradient(160deg,#1c2029,#12151b);border:1px solid var(--line-2)}
+.cta-box h2{font-size:clamp(38px,5.4vw,72px);max-width:640px}
+.cta-box .lead{max-width:520px}
+.cta-peep{position:absolute;right:30px;bottom:0;width:380px;pointer-events:none}

@@ -1,0 +1,6 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man doing lat pulldown, wide back visible, dark moody gym, dramatic side lighting, no text" },
+ { "file": "wide-lat-pulldown.webp", "type": "exercise", "id": "Wide-Grip_Lat_Pulldown", "label": "Kéo xô cáp tay rộng", "cues": ["Hạ bả vai trước", "Kéo khuỷu về hông", "Thả lên chậm"] },
+ { "file": "pullups.webp", "type": "exercise", "id": "Pullups", "label": "Pull-up (kéo xà)", "cues": ["Treo hết tay", "Cằm qua xà", "Hạ chậm 2–3 giây"] },
+ { "file": "one-arm-row.webp", "type": "exercise", "id": "One-Arm_Dumbbell_Row", "label": "Row tạ đơn một tay", "cues": ["Lưng phẳng", "Kéo khuỷu về hông", "Giữ 1 giây"] }
+]

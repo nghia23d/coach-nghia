@@ -1,0 +1,8 @@
+.tl-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:48px}
+.tool{padding:30px;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
+.tool:hover{transform:translateY(-6px)}
+.tool h3{font-size:24px;margin:20px 0 8px}.tool p{color:var(--muted);font-size:15.5px}
+.tool-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(232,195,106,.1);color:var(--gold)}
+.tool.main{background:radial-gradient(120% 120% at 100% 0,rgba(229,32,43,.3),transparent 55%),var(--surface)}
+.tool.main .tool-ic{background:var(--accent);color:#fff}
+.tool-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}

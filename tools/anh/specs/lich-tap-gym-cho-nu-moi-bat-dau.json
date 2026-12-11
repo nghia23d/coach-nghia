@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman doing barbell hip thrust on a bench in a modern gym, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "hip-thrust.webp", "type": "exercise", "id": "Barbell_Hip_Thrust", "label": "Hip thrust", "cues": ["Lưng trên tựa ghế", "Đẩy hông lên bằng gót", "Dừng 1 giây ở trên cùng"] },
+  { "file": "lat-pulldown.webp", "type": "exercise", "id": "Wide-Grip_Lat_Pulldown", "label": "Kéo xô cáp", "cues": ["Ngực mở", "Kéo khuỷu xuống", "Không ngả người quá nhiều"] }
+]

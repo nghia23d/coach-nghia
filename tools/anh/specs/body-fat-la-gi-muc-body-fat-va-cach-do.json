@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man measuring waist with tape in front of gym mirror, dark moody gym, dramatic side lighting, no text" },
+ { "file": "bang-body-fat.webp", "type": "table", "title": "Phân loại body fat theo ACE", "head": ["Nhóm", "Nam", "Nữ"], "rows": [["Mỡ thiết yếu", "2–5%", "10–13%"], ["Vận động viên", "6–13%", "14–20%"], ["Fitness", "14–17%", "21–24%"], ["Trung bình", "18–24%", "25–31%"], ["Béo", "25%+", "32%+"]], "note": "Nguồn: American Council on Exercise" },
+ { "file": "cac-buoc-do.webp", "type": "steps", "title": "Đo body fat nhất quán", "items": ["Đo buổi sáng, sau khi đi vệ sinh", "Chưa ăn uống, chưa tập", "Cùng dụng cụ, cùng vị trí", "Đo mỗi 1–2 tuần", "Lấy trung bình 2–4 lần", "Kèm vòng eo và ảnh"] }
+]

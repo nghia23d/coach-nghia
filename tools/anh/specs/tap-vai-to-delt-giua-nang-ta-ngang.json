@@ -1,0 +1,6 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man doing dumbbell lateral raises, broad shoulders, dark moody gym, dramatic side lighting, no text" },
+ { "file": "side-lateral-raise.webp", "type": "exercise", "id": "Side_Lateral_Raise", "label": "Nâng tạ đơn sang ngang", "cues": ["Khuỷu gập nhẹ", "Tay dẫn khuỷu", "Hạ chậm 2–3 giây"] },
+ { "file": "cable-lateral-raise.webp", "type": "exercise", "id": "Cable_Seated_Lateral_Raise", "label": "Nâng cáp ngang ngồi", "cues": ["Thân cố định", "Nâng tới ngang vai", "Không nhún vai"] },
+ { "file": "seated-dumbbell-press.webp", "type": "exercise", "id": "Seated_Dumbbell_Press", "label": "Đẩy vai tạ đơn ngồi", "cues": ["Lưng áp ghế", "Cổ tay chồng khuỷu", "Không khóa khuỷu"] }
+]

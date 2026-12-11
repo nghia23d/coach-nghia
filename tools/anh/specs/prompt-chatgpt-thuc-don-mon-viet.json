@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Vietnamese home meal of braised fish, boiled greens, sour soup and rice on a wooden table with a smartphone beside it, warm dark moody light, no text, no logo" },
+  { "file": "calo-mon-viet.webp", "type": "table", "title": "Calo ước lượng một số món Việt", "head": ["Món", "Khoảng kcal", "Phụ thuộc vào"], "rows": [["Cơm tấm sườn", "600–750", "Cơm, mỡ hành"], ["Phở bò", "400–550", "Cỡ tô, nước béo"], ["Cơm gà", "600–800", "Da gà, phần cơm"], ["Bún bò", "500–650", "Chả, giò, nước lèo"], ["Chén cơm trắng", "200–250", "Đầy hay vơi"]], "note": "Ước lượng, mỗi quán mỗi khác" },
+  { "file": "kiem-tra-thuc-don.webp", "type": "steps", "title": "Kiểm thực đơn AI trong 5 phút", "items": ["Cộng tổng đạm và calo của ngày", "So với mục tiêu từ TDEE", "Đối chiếu 2–3 món với nhãn", "Cân thử khẩu phần 3 ngày", "Theo dõi cân nặng trung bình tuần"], "note": "Bệnh nền: hỏi bác sĩ trước" }
+]

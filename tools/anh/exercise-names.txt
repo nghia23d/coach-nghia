@@ -1,0 +1,880 @@
+3_4_Sit-Up | body only | abdominals
+90_90_Hamstring | body only | hamstrings
+Ab_Crunch_Machine | machine | abdominals
+Ab_Roller | other | abdominals
+Adductor | foam roll | adductors
+Adductor_Groin | - | adductors
+Advanced_Kettlebell_Windmill | kettlebells | abdominals
+Air_Bike | body only | abdominals
+All_Fours_Quad_Stretch | body only | quadriceps
+Alternate_Hammer_Curl | dumbbell | biceps
+Alternate_Heel_Touchers | body only | abdominals
+Alternate_Incline_Dumbbell_Curl | dumbbell | biceps
+Alternate_Leg_Diagonal_Bound | - | quadriceps
+Alternating_Cable_Shoulder_Press | cable | shoulders
+Alternating_Deltoid_Raise | dumbbell | shoulders
+Alternating_Floor_Press | kettlebells | chest
+Alternating_Hang_Clean | kettlebells | hamstrings
+Alternating_Kettlebell_Press | kettlebells | shoulders
+Alternating_Kettlebell_Row | kettlebells | middle back
+Alternating_Renegade_Row | kettlebells | middle back
+Ankle_Circles | - | calves
+Ankle_On_The_Knee | - | glutes
+Anterior_Tibialis-SMR | other | calves
+Anti-Gravity_Press | barbell | shoulders
+Arm_Circles | - | shoulders
+Arnold_Dumbbell_Press | dumbbell | shoulders
+Around_The_Worlds | dumbbell | chest
+Atlas_Stone_Trainer | other | lower back
+Atlas_Stones | other | lower back
+Axle_Deadlift | other | lower back
+Back_Flyes_-_With_Bands | bands | shoulders
+Backward_Drag | other | quadriceps
+Backward_Medicine_Ball_Throw | medicine ball | shoulders
+Balance_Board | other | calves
+Ball_Leg_Curl | exercise ball | hamstrings
+Band_Assisted_Pull-Up | other | lats
+Band_Good_Morning | bands | hamstrings
+Band_Good_Morning_Pull_Through | bands | hamstrings
+Band_Hip_Adductions | bands | adductors
+Band_Pull_Apart | bands | shoulders
+Band_Skull_Crusher | bands | triceps
+Barbell_Ab_Rollout | barbell | abdominals
+Barbell_Ab_Rollout_-_On_Knees | barbell | abdominals
+Barbell_Bench_Press_-_Medium_Grip | barbell | chest
+Barbell_Curl | barbell | biceps
+Barbell_Curls_Lying_Against_An_Incline | barbell | biceps
+Barbell_Deadlift | barbell | lower back
+Barbell_Full_Squat | barbell | quadriceps
+Barbell_Glute_Bridge | barbell | glutes
+Barbell_Guillotine_Bench_Press | barbell | chest
+Barbell_Hack_Squat | barbell | quadriceps
+Barbell_Hip_Thrust | barbell | glutes
+Barbell_Incline_Bench_Press_-_Medium_Grip | barbell | chest
+Barbell_Incline_Shoulder_Raise | barbell | shoulders
+Barbell_Lunge | barbell | quadriceps
+Barbell_Rear_Delt_Row | barbell | shoulders
+Barbell_Rollout_from_Bench | barbell | abdominals
+Barbell_Seated_Calf_Raise | barbell | calves
+Barbell_Shoulder_Press | barbell | shoulders
+Barbell_Shrug | barbell | traps
+Barbell_Shrug_Behind_The_Back | barbell | traps
+Barbell_Side_Bend | barbell | abdominals
+Barbell_Side_Split_Squat | barbell | quadriceps
+Barbell_Squat | barbell | quadriceps
+Barbell_Squat_To_A_Bench | barbell | quadriceps
+Barbell_Step_Ups | barbell | quadriceps
+Barbell_Walking_Lunge | barbell | quadriceps
+Battling_Ropes | other | shoulders
+Bear_Crawl_Sled_Drags | other | quadriceps
+Behind_Head_Chest_Stretch | other | chest
+Bench_Dips | body only | triceps
+Bench_Jump | body only | quadriceps
+Bench_Press_-_Powerlifting | barbell | triceps
+Bench_Press_-_With_Bands | bands | chest
+Bench_Press_with_Chains | barbell | triceps
+Bench_Sprint | other | quadriceps
+Bent-Arm_Barbell_Pullover | barbell | lats
+Bent-Arm_Dumbbell_Pullover | dumbbell | chest
+Bent-Knee_Hip_Raise | body only | abdominals
+Bent_Over_Barbell_Row | barbell | middle back
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench | dumbbell | shoulders
+Bent_Over_Low-Pulley_Side_Lateral | cable | shoulders
+Bent_Over_One-Arm_Long_Bar_Row | barbell | middle back
+Bent_Over_Two-Arm_Long_Bar_Row | barbell | middle back
+Bent_Over_Two-Dumbbell_Row | dumbbell | middle back
+Bent_Over_Two-Dumbbell_Row_With_Palms_In | dumbbell | middle back
+Bent_Press | kettlebells | abdominals
+Bicycling | other | quadriceps
+Bicycling_Stationary | machine | quadriceps
+Board_Press | barbell | triceps
+Body-Up | body only | triceps
+Body_Tricep_Press | body only | triceps
+Bodyweight_Flyes | e-z curl bar | chest
+Bodyweight_Mid_Row | other | middle back
+Bodyweight_Squat | body only | quadriceps
+Bodyweight_Walking_Lunge | - | quadriceps
+Bosu_Ball_Cable_Crunch_With_Side_Bends | cable | abdominals
+Bottoms-Up_Clean_From_The_Hang_Position | kettlebells | forearms
+Bottoms_Up | body only | abdominals
+Box_Jump_Multiple_Response | other | hamstrings
+Box_Skip | other | hamstrings
+Box_Squat | barbell | quadriceps
+Box_Squat_with_Bands | barbell | quadriceps
+Box_Squat_with_Chains | barbell | quadriceps
+Brachialis-SMR | foam roll | biceps
+Bradford_Rocky_Presses | barbell | shoulders
+Burpees | body only | quadriceps
+Butt-Ups | body only | abdominals
+Butt_Lift_Bridge | body only | glutes
+Butterfly | machine | chest
+Cable_Chest_Press | cable | chest
+Cable_Crossover | cable | chest
+Cable_Crunch | cable | abdominals
+Cable_Deadlifts | cable | quadriceps
+Cable_Hammer_Curls_-_Rope_Attachment | cable | biceps
+Cable_Hip_Adduction | cable | quadriceps
+Cable_Incline_Pushdown | cable | lats
+Cable_Incline_Triceps_Extension | cable | triceps
+Cable_Internal_Rotation | cable | shoulders
+Cable_Iron_Cross | cable | chest
+Cable_Judo_Flip | cable | abdominals
+Cable_Lying_Triceps_Extension | cable | triceps
+Cable_One_Arm_Tricep_Extension | cable | triceps
+Cable_Preacher_Curl | cable | biceps
+Cable_Rear_Delt_Fly | cable | shoulders
+Cable_Reverse_Crunch | cable | abdominals
+Cable_Rope_Overhead_Triceps_Extension | cable | triceps
+Cable_Rope_Rear-Delt_Rows | cable | shoulders
+Cable_Russian_Twists | cable | abdominals
+Cable_Seated_Crunch | cable | abdominals
+Cable_Seated_Lateral_Raise | cable | shoulders
+Cable_Shoulder_Press | cable | shoulders
+Cable_Shrugs | cable | traps
+Cable_Wrist_Curl | cable | forearms
+Calf-Machine_Shoulder_Shrug | machine | traps
+Calf_Press | machine | calves
+Calf_Press_On_The_Leg_Press_Machine | machine | calves
+Calf_Raise_On_A_Dumbbell | dumbbell | calves
+Calf_Raises_-_With_Bands | bands | calves
+Calf_Stretch_Elbows_Against_Wall | - | calves
+Calf_Stretch_Hands_Against_Wall | - | calves
+Calves-SMR | foam roll | calves
+Car_Deadlift | other | quadriceps
+Car_Drivers | barbell | shoulders
+Carioca_Quick_Step | - | adductors
+Cat_Stretch | - | lower back
+Catch_and_Overhead_Throw | medicine ball | lats
+Chain_Handle_Extension | other | triceps
+Chain_Press | other | chest
+Chair_Leg_Extended_Stretch | other | hamstrings
+Chair_Lower_Back_Stretch | - | lats
+Chair_Squat | machine | quadriceps
+Chair_Upper_Body_Stretch | other | shoulders
+Chest_And_Front_Of_Shoulder_Stretch | other | chest
+Chest_Push_from_3_point_stance | medicine ball | chest
+Chest_Push_multiple_response | medicine ball | chest
+Chest_Push_single_response | medicine ball | chest
+Chest_Push_with_Run_Release | medicine ball | chest
+Chest_Stretch_on_Stability_Ball | exercise ball | chest
+Childs_Pose | - | lower back
+Chin-Up | body only | lats
+Chin_To_Chest_Stretch | - | neck
+Circus_Bell | other | shoulders
+Clean | barbell | hamstrings
+Clean_Deadlift | barbell | hamstrings
+Clean_Pull | barbell | quadriceps
+Clean_Shrug | barbell | traps
+Clean_and_Jerk | barbell | shoulders
+Clean_and_Press | barbell | shoulders
+Clean_from_Blocks | barbell | quadriceps
+Clock_Push-Up | body only | chest
+Close-Grip_Barbell_Bench_Press | barbell | triceps
+Close-Grip_Dumbbell_Press | dumbbell | triceps
+Close-Grip_EZ-Bar_Curl_with_Band | e-z curl bar | biceps
+Close-Grip_EZ-Bar_Press | e-z curl bar | triceps
+Close-Grip_EZ_Bar_Curl | barbell | biceps
+Close-Grip_Front_Lat_Pulldown | cable | lats
+Close-Grip_Push-Up_off_of_a_Dumbbell | body only | triceps
+Close-Grip_Standing_Barbell_Curl | barbell | biceps
+Cocoons | body only | abdominals
+Conans_Wheel | other | quadriceps
+Concentration_Curls | dumbbell | biceps
+Cross-Body_Crunch | body only | abdominals
+Cross_Body_Hammer_Curl | dumbbell | biceps
+Cross_Over_-_With_Bands | bands | chest
+Crossover_Reverse_Lunge | - | lower back
+Crucifix | other | shoulders
+Crunch_-_Hands_Overhead | body only | abdominals
+Crunch_-_Legs_On_Exercise_Ball | body only | abdominals
+Crunches | body only | abdominals
+Cuban_Press | dumbbell | shoulders
+Dancers_Stretch | - | lower back
+Dead_Bug | body only | abdominals
+Deadlift_with_Bands | barbell | lower back
+Deadlift_with_Chains | barbell | lower back
+Decline_Barbell_Bench_Press | barbell | chest
+Decline_Close-Grip_Bench_To_Skull_Crusher | barbell | triceps
+Decline_Crunch | body only | abdominals
+Decline_Dumbbell_Bench_Press | dumbbell | chest
+Decline_Dumbbell_Flyes | dumbbell | chest
+Decline_Dumbbell_Triceps_Extension | dumbbell | triceps
+Decline_EZ_Bar_Triceps_Extension | barbell | triceps
+Decline_Oblique_Crunch | body only | abdominals
+Decline_Push-Up | - | chest
+Decline_Reverse_Crunch | body only | abdominals
+Decline_Smith_Press | machine | chest
+Deficit_Deadlift | barbell | lower back
+Depth_Jump_Leap | other | quadriceps
+Dip_Machine | machine | triceps
+Dips_-_Chest_Version | other | chest
+Dips_-_Triceps_Version | body only | triceps
+Donkey_Calf_Raises | other | calves
+Double_Kettlebell_Alternating_Hang_Clean | kettlebells | hamstrings
+Double_Kettlebell_Jerk | kettlebells | shoulders
+Double_Kettlebell_Push_Press | kettlebells | shoulders
+Double_Kettlebell_Snatch | kettlebells | shoulders
+Double_Kettlebell_Windmill | kettlebells | abdominals
+Double_Leg_Butt_Kick | body only | quadriceps
+Downward_Facing_Balance | exercise ball | glutes
+Drag_Curl | barbell | biceps
+Drop_Push | other | chest
+Dumbbell_Alternate_Bicep_Curl | dumbbell | biceps
+Dumbbell_Bench_Press | dumbbell | chest
+Dumbbell_Bench_Press_with_Neutral_Grip | dumbbell | chest
+Dumbbell_Bicep_Curl | dumbbell | biceps
+Dumbbell_Clean | dumbbell | hamstrings
+Dumbbell_Floor_Press | dumbbell | triceps
+Dumbbell_Flyes | dumbbell | chest
+Dumbbell_Incline_Row | dumbbell | middle back
+Dumbbell_Incline_Shoulder_Raise | dumbbell | shoulders
+Dumbbell_Lunges | dumbbell | quadriceps
+Dumbbell_Lying_One-Arm_Rear_Lateral_Raise | dumbbell | shoulders
+Dumbbell_Lying_Pronation | dumbbell | forearms
+Dumbbell_Lying_Rear_Lateral_Raise | dumbbell | shoulders
+Dumbbell_Lying_Supination | dumbbell | forearms
+Dumbbell_One-Arm_Shoulder_Press | dumbbell | shoulders
+Dumbbell_One-Arm_Triceps_Extension | dumbbell | triceps
+Dumbbell_One-Arm_Upright_Row | dumbbell | shoulders
+Dumbbell_Prone_Incline_Curl | dumbbell | biceps
+Dumbbell_Raise | dumbbell | shoulders
+Dumbbell_Rear_Lunge | dumbbell | quadriceps
+Dumbbell_Scaption | dumbbell | shoulders
+Dumbbell_Seated_Box_Jump | dumbbell | quadriceps
+Dumbbell_Seated_One-Leg_Calf_Raise | dumbbell | calves
+Dumbbell_Shoulder_Press | dumbbell | shoulders
+Dumbbell_Shrug | dumbbell | traps
+Dumbbell_Side_Bend | dumbbell | abdominals
+Dumbbell_Squat | dumbbell | quadriceps
+Dumbbell_Squat_To_A_Bench | dumbbell | quadriceps
+Dumbbell_Step_Ups | dumbbell | quadriceps
+Dumbbell_Tricep_Extension_-Pronated_Grip | dumbbell | triceps
+Dynamic_Back_Stretch | - | lats
+Dynamic_Chest_Stretch | - | chest
+EZ-Bar_Curl | e-z curl bar | biceps
+EZ-Bar_Skullcrusher | e-z curl bar | triceps
+Elbow_Circles | - | shoulders
+Elbow_to_Knee | body only | abdominals
+Elbows_Back | - | chest
+Elevated_Back_Lunge | barbell | quadriceps
+Elevated_Cable_Rows | cable | lats
+Elliptical_Trainer | machine | quadriceps
+Exercise_Ball_Crunch | exercise ball | abdominals
+Exercise_Ball_Pull-In | exercise ball | abdominals
+Extended_Range_One-Arm_Kettlebell_Floor_Press | kettlebells | chest
+External_Rotation | dumbbell | shoulders
+External_Rotation_with_Band | bands | shoulders
+External_Rotation_with_Cable | cable | shoulders
+Face_Pull | cable | shoulders
+Fan_Bike | machine | quadriceps
+Farmers_Walk | other | forearms
+Fast_Skipping | body only | quadriceps
+Finger_Curls | barbell | forearms
+Flat_Bench_Cable_Flyes | cable | chest
+Flat_Bench_Leg_Pull-In | body only | abdominals
+Flat_Bench_Lying_Leg_Raise | body only | abdominals
+Flexor_Incline_Dumbbell_Curls | dumbbell | biceps
+Floor_Glute-Ham_Raise | - | hamstrings
+Floor_Press | barbell | triceps
+Floor_Press_with_Chains | barbell | triceps
+Flutter_Kicks | body only | glutes
+Foot-SMR | other | calves
+Forward_Drag_with_Press | other | chest
+Frankenstein_Squat | barbell | quadriceps
+Freehand_Jump_Squat | body only | quadriceps
+Frog_Hops | - | quadriceps
+Frog_Sit-Ups | body only | abdominals
+Front_Barbell_Squat | barbell | quadriceps
+Front_Barbell_Squat_To_A_Bench | barbell | quadriceps
+Front_Box_Jump | other | hamstrings
+Front_Cable_Raise | cable | shoulders
+Front_Cone_Hops_or_hurdle_hops | other | quadriceps
+Front_Dumbbell_Raise | dumbbell | shoulders
+Front_Incline_Dumbbell_Raise | dumbbell | shoulders
+Front_Leg_Raises | body only | hamstrings
+Front_Plate_Raise | other | shoulders
+Front_Raise_And_Pullover | barbell | chest
+Front_Squat_Clean_Grip | barbell | quadriceps
+Front_Squats_With_Two_Kettlebells | kettlebells | quadriceps
+Front_Two-Dumbbell_Raise | dumbbell | shoulders
+Full_Range-Of-Motion_Lat_Pulldown | cable | lats
+Gironda_Sternum_Chins | other | lats
+Glute_Ham_Raise | machine | hamstrings
+Glute_Kickback | body only | glutes
+Goblet_Squat | kettlebells | quadriceps
+Good_Morning | barbell | hamstrings
+Good_Morning_off_Pins | barbell | hamstrings
+Gorilla_Chin_Crunch | body only | abdominals
+Groin_and_Back_Stretch | - | adductors
+Groiners | body only | adductors
+Hack_Squat | machine | quadriceps
+Hammer_Curls | dumbbell | biceps
+Hammer_Grip_Incline_DB_Bench_Press | dumbbell | chest
+Hamstring-SMR | foam roll | hamstrings
+Hamstring_Stretch | - | hamstrings
+Handstand_Push-Ups | body only | shoulders
+Hang_Clean | barbell | quadriceps
+Hang_Clean_-_Below_the_Knees | barbell | quadriceps
+Hang_Snatch | barbell | hamstrings
+Hang_Snatch_-_Below_Knees | barbell | hamstrings
+Hanging_Bar_Good_Morning | barbell | hamstrings
+Hanging_Leg_Raise | body only | abdominals
+Hanging_Pike | body only | abdominals
+Heaving_Snatch_Balance | barbell | quadriceps
+Heavy_Bag_Thrust | other | chest
+High_Cable_Curls | cable | biceps
+Hip_Circles_prone | body only | abductors
+Hip_Extension_with_Bands | bands | glutes
+Hip_Flexion_with_Band | bands | quadriceps
+Hip_Lift_with_Band | bands | glutes
+Hug_A_Ball | exercise ball | lower back
+Hug_Knees_To_Chest | - | lower back
+Hurdle_Hops | other | hamstrings
+Hyperextensions_Back_Extensions | other | lower back
+Hyperextensions_With_No_Hyperextension_Bench | body only | lower back
+IT_Band_and_Glute_Stretch | other | abductors
+Iliotibial_Tract-SMR | foam roll | abductors
+Inchworm | body only | hamstrings
+Incline_Barbell_Triceps_Extension | barbell | triceps
+Incline_Bench_Pull | barbell | middle back
+Incline_Cable_Chest_Press | cable | chest
+Incline_Cable_Flye | cable | chest
+Incline_Dumbbell_Bench_With_Palms_Facing_In | dumbbell | chest
+Incline_Dumbbell_Curl | dumbbell | biceps
+Incline_Dumbbell_Flyes | dumbbell | chest
+Incline_Dumbbell_Flyes_-_With_A_Twist | dumbbell | chest
+Incline_Dumbbell_Press | dumbbell | chest
+Incline_Hammer_Curls | dumbbell | biceps
+Incline_Inner_Biceps_Curl | dumbbell | biceps
+Incline_Push-Up | body only | chest
+Incline_Push-Up_Close-Grip | body only | triceps
+Incline_Push-Up_Depth_Jump | other | chest
+Incline_Push-Up_Medium | body only | chest
+Incline_Push-Up_Reverse_Grip | body only | chest
+Incline_Push-Up_Wide | body only | chest
+Intermediate_Groin_Stretch | other | hamstrings
+Intermediate_Hip_Flexor_and_Quad_Stretch | other | quadriceps
+Internal_Rotation_with_Band | bands | shoulders
+Inverted_Row | - | middle back
+Inverted_Row_with_Straps | other | middle back
+Iron_Cross | dumbbell | shoulders
+Iron_Crosses_stretch | - | quadriceps
+Isometric_Chest_Squeezes | body only | chest
+Isometric_Neck_Exercise_-_Front_And_Back | body only | neck
+Isometric_Neck_Exercise_-_Sides | body only | neck
+Isometric_Wipers | body only | chest
+JM_Press | barbell | triceps
+Jackknife_Sit-Up | body only | abdominals
+Janda_Sit-Up | body only | abdominals
+Jefferson_Squats | barbell | quadriceps
+Jerk_Balance | barbell | shoulders
+Jerk_Dip_Squat | barbell | quadriceps
+Jogging_Treadmill | machine | quadriceps
+Jumping_Jacks | body only | quadriceps
+Keg_Load | other | lower back
+Kettlebell_Arnold_Press | kettlebells | shoulders
+Kettlebell_Dead_Clean | kettlebells | hamstrings
+Kettlebell_Figure_8 | kettlebells | abdominals
+Kettlebell_Halo | kettlebells | shoulders
+Kettlebell_Halo_With_Overhead_Extension | kettlebells | shoulders,triceps
+Kettlebell_Hang_Clean | kettlebells | hamstrings
+Kettlebell_One-Legged_Deadlift | kettlebells | hamstrings
+Kettlebell_Overhead_Triceps_Extension | kettlebells | triceps
+Kettlebell_Pass_Between_The_Legs | kettlebells | abdominals
+Kettlebell_Pirate_Ships | kettlebells | shoulders
+Kettlebell_Pistol_Squat | kettlebells | quadriceps
+Kettlebell_Seated_Press | kettlebells | shoulders
+Kettlebell_Seesaw_Press | kettlebells | shoulders
+Kettlebell_Sumo_High_Pull | kettlebells | traps
+Kettlebell_Thruster | kettlebells | shoulders
+Kettlebell_Turkish_Get-Up_Lunge_style | kettlebells | shoulders
+Kettlebell_Turkish_Get-Up_Squat_style | kettlebells | shoulders
+Kettlebell_Windmill | kettlebells | abdominals
+Kipping_Muscle_Up | other | lats
+Knee_Across_The_Body | - | glutes
+Knee_Circles | body only | calves
+Knee_Hip_Raise_On_Parallel_Bars | other | abdominals
+Knee_Tuck_Jump | body only | hamstrings
+Kneeling_Arm_Drill | - | shoulders
+Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists | cable | abdominals
+Kneeling_Cable_Triceps_Extension | cable | triceps
+Kneeling_Forearm_Stretch | - | forearms
+Kneeling_High_Pulley_Row | cable | lats
+Kneeling_Hip_Flexor | - | quadriceps
+Kneeling_Jump_Squat | barbell | glutes
+Kneeling_Single-Arm_High_Pulley_Row | cable | lats
+Kneeling_Squat | barbell | glutes
+Landmine_180s | barbell | abdominals
+Landmine_Linear_Jammer | barbell | shoulders
+Lateral_Bound | body only | adductors
+Lateral_Box_Jump | other | adductors
+Lateral_Cone_Hops | other | adductors
+Lateral_Raise_-_With_Bands | bands | shoulders
+Latissimus_Dorsi-SMR | foam roll | lats
+Leg-Over_Floor_Press | kettlebells | chest
+Leg-Up_Hamstring_Stretch | - | hamstrings
+Leg_Extensions | machine | quadriceps
+Leg_Lift | body only | glutes
+Leg_Press | machine | quadriceps
+Leg_Pull-In | body only | abdominals
+Leverage_Chest_Press | machine | chest
+Leverage_Deadlift | machine | quadriceps
+Leverage_Decline_Chest_Press | machine | chest
+Leverage_High_Row | machine | middle back
+Leverage_Incline_Chest_Press | machine | chest
+Leverage_Iso_Row | machine | lats
+Leverage_Shoulder_Press | machine | shoulders
+Leverage_Shrug | machine | traps
+Linear_3-Part_Start_Technique | - | hamstrings
+Linear_Acceleration_Wall_Drill | - | hamstrings
+Linear_Depth_Jump | other | quadriceps
+Log_Lift | other | shoulders
+London_Bridges | other | lats
+Looking_At_Ceiling | - | quadriceps
+Low_Cable_Crossover | cable | chest
+Low_Cable_Triceps_Extension | cable | triceps
+Low_Pulley_Row_To_Neck | cable | shoulders
+Lower_Back-SMR | foam roll | lower back
+Lower_Back_Curl | body only | abdominals
+Lunge_Pass_Through | kettlebells | hamstrings
+Lunge_Sprint | machine | quadriceps
+Lying_Bent_Leg_Groin | other | adductors
+Lying_Cable_Curl | cable | biceps
+Lying_Cambered_Barbell_Row | barbell | middle back
+Lying_Close-Grip_Bar_Curl_On_High_Pulley | cable | biceps
+Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head | barbell | triceps
+Lying_Close-Grip_Barbell_Triceps_Press_To_Chin | e-z curl bar | triceps
+Lying_Crossover | body only | abductors
+Lying_Dumbbell_Tricep_Extension | dumbbell | triceps
+Lying_Face_Down_Plate_Neck_Resistance | other | neck
+Lying_Face_Up_Plate_Neck_Resistance | other | neck
+Lying_Glute | body only | glutes
+Lying_Hamstring | other | hamstrings
+Lying_High_Bench_Barbell_Curl | barbell | biceps
+Lying_Leg_Curls | machine | hamstrings
+Lying_Machine_Squat | machine | quadriceps
+Lying_One-Arm_Lateral_Raise | dumbbell | shoulders
+Lying_Prone_Quadriceps | body only | quadriceps
+Lying_Rear_Delt_Raise | dumbbell | shoulders
+Lying_Supine_Dumbbell_Curl | dumbbell | biceps
+Lying_T-Bar_Row | machine | middle back
+Lying_Triceps_Press | e-z curl bar | triceps
+Machine_Bench_Press | machine | chest
+Machine_Bicep_Curl | machine | biceps
+Machine_Preacher_Curls | machine | biceps
+Machine_Shoulder_Military_Press | machine | shoulders
+Machine_Triceps_Extension | machine | triceps
+Medicine_Ball_Chest_Pass | medicine ball | chest
+Medicine_Ball_Full_Twist | medicine ball | abdominals
+Medicine_Ball_Scoop_Throw | medicine ball | shoulders
+Middle_Back_Shrug | dumbbell | middle back
+Middle_Back_Stretch | - | middle back
+Mixed_Grip_Chin | other | middle back
+Monster_Walk | bands | abductors
+Mountain_Climbers | - | quadriceps
+Moving_Claw_Series | - | hamstrings
+Muscle_Snatch | barbell | hamstrings
+Muscle_Up | other | lats
+Narrow_Stance_Hack_Squats | machine | quadriceps
+Narrow_Stance_Leg_Press | machine | quadriceps
+Narrow_Stance_Squats | barbell | quadriceps
+Natural_Glute_Ham_Raise | body only | hamstrings
+Neck-SMR | other | neck
+Neck_Press | barbell | chest
+Oblique_Crunches | body only | abdominals
+Oblique_Crunches_-_On_The_Floor | body only | abdominals
+Olympic_Squat | barbell | quadriceps
+On-Your-Back_Quad_Stretch | other | quadriceps
+On_Your_Side_Quad_Stretch | - | quadriceps
+One-Arm_Dumbbell_Row | dumbbell | middle back
+One-Arm_Flat_Bench_Dumbbell_Flye | dumbbell | chest
+One-Arm_High-Pulley_Cable_Side_Bends | cable | abdominals
+One-Arm_Incline_Lateral_Raise | dumbbell | shoulders
+One-Arm_Kettlebell_Clean | kettlebells | hamstrings
+One-Arm_Kettlebell_Clean_and_Jerk | kettlebells | shoulders
+One-Arm_Kettlebell_Floor_Press | kettlebells | chest
+One-Arm_Kettlebell_Jerk | kettlebells | shoulders
+One-Arm_Kettlebell_Military_Press_To_The_Side | kettlebells | shoulders
+One-Arm_Kettlebell_Para_Press | kettlebells | shoulders
+One-Arm_Kettlebell_Push_Press | kettlebells | shoulders
+One-Arm_Kettlebell_Row | kettlebells | middle back
+One-Arm_Kettlebell_Snatch | kettlebells | shoulders
+One-Arm_Kettlebell_Split_Jerk | kettlebells | shoulders
+One-Arm_Kettlebell_Split_Snatch | kettlebells | shoulders
+One-Arm_Kettlebell_Swings | kettlebells | hamstrings
+One-Arm_Long_Bar_Row | barbell | middle back
+One-Arm_Medicine_Ball_Slam | medicine ball | abdominals
+One-Arm_Open_Palm_Kettlebell_Clean | kettlebells | hamstrings
+One-Arm_Overhead_Kettlebell_Squats | kettlebells | quadriceps
+One-Arm_Side_Deadlift | barbell | quadriceps
+One-Arm_Side_Laterals | dumbbell | shoulders
+One-Legged_Cable_Kickback | cable | glutes
+One_Arm_Against_Wall | - | lats
+One_Arm_Chin-Up | other | middle back
+One_Arm_Dumbbell_Bench_Press | dumbbell | chest
+One_Arm_Dumbbell_Preacher_Curl | dumbbell | biceps
+One_Arm_Floor_Press | barbell | triceps
+One_Arm_Lat_Pulldown | cable | lats
+One_Arm_Pronated_Dumbbell_Triceps_Extension | dumbbell | triceps
+One_Arm_Supinated_Dumbbell_Triceps_Extension | dumbbell | triceps
+One_Half_Locust | - | quadriceps
+One_Handed_Hang | other | lats
+One_Knee_To_Chest | - | glutes
+One_Leg_Barbell_Squat | barbell | quadriceps
+Open_Palm_Kettlebell_Clean | kettlebells | hamstrings
+Otis-Up | other | abdominals
+Overhead_Cable_Curl | cable | biceps
+Overhead_Lat | other | lats
+Overhead_Slam | medicine ball | lats
+Overhead_Squat | barbell | quadriceps
+Overhead_Stretch | - | abdominals
+Overhead_Triceps | body only | triceps
+Pallof_Press | cable | abdominals
+Pallof_Press_With_Rotation | cable | abdominals
+Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench | dumbbell | forearms
+Palms-Down_Wrist_Curl_Over_A_Bench | barbell | forearms
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench | barbell | forearms
+Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench | dumbbell | forearms
+Parallel_Bar_Dip | other | triceps
+Pelvic_Tilt_Into_Bridge | - | lower back
+Peroneals-SMR | foam roll | calves
+Peroneals_Stretch | other | calves
+Physioball_Hip_Bridge | exercise ball | glutes
+Pin_Presses | barbell | triceps
+Piriformis-SMR | foam roll | glutes
+Plank | body only | abdominals
+Plate_Pinch | other | forearms
+Plate_Twist | other | abdominals
+Platform_Hamstring_Slides | other | hamstrings
+Plie_Dumbbell_Squat | dumbbell | quadriceps
+Plyo_Kettlebell_Pushups | kettlebells | chest
+Plyo_Push-up | body only | chest
+Posterior_Tibialis_Stretch | other | calves
+Power_Clean | barbell | hamstrings
+Power_Clean_from_Blocks | barbell | hamstrings
+Power_Jerk | barbell | quadriceps
+Power_Partials | dumbbell | shoulders
+Power_Snatch | barbell | hamstrings
+Power_Snatch_from_Blocks | barbell | quadriceps
+Power_Stairs | other | hamstrings
+Preacher_Curl | barbell | biceps
+Preacher_Hammer_Dumbbell_Curl | dumbbell | biceps
+Press_Sit-Up | barbell | abdominals
+Prone_Manual_Hamstring | - | hamstrings
+Prowler_Sprint | other | hamstrings
+Pull_Through | cable | glutes
+Pullups | body only | lats
+Push-Up_Wide | body only | chest
+Push-Ups_-_Close_Triceps_Position | body only | triceps
+Push-Ups_With_Feet_Elevated | body only | chest
+Push-Ups_With_Feet_On_An_Exercise_Ball | exercise ball | chest
+Push_Press | barbell | shoulders
+Push_Press_-_Behind_the_Neck | barbell | shoulders
+Push_Up_to_Side_Plank | body only | chest
+Pushups | body only | chest
+Pushups_Close_and_Wide_Hand_Positions | body only | chest
+Pyramid | exercise ball | lower back
+Quad_Stretch | other | quadriceps
+Quadriceps-SMR | foam roll | quadriceps
+Quick_Leap | other | quadriceps
+Rack_Delivery | barbell | shoulders
+Rack_Pull_with_Bands | barbell | lower back
+Rack_Pulls | barbell | lower back
+Rear_Leg_Raises | body only | quadriceps
+Recumbent_Bike | machine | quadriceps
+Return_Push_from_Stance | medicine ball | shoulders
+Reverse_Band_Bench_Press | barbell | triceps
+Reverse_Band_Box_Squat | barbell | quadriceps
+Reverse_Band_Deadlift | barbell | lower back
+Reverse_Band_Power_Squat | barbell | quadriceps
+Reverse_Band_Sumo_Deadlift | barbell | hamstrings
+Reverse_Barbell_Curl | barbell | biceps
+Reverse_Barbell_Preacher_Curls | e-z curl bar | biceps
+Reverse_Cable_Curl | cable | biceps
+Reverse_Crunch | body only | abdominals
+Reverse_Flyes | dumbbell | shoulders
+Reverse_Flyes_With_External_Rotation | dumbbell | shoulders
+Reverse_Grip_Bent-Over_Rows | barbell | middle back
+Reverse_Grip_Triceps_Pushdown | cable | triceps
+Reverse_Hyperextension | machine | hamstrings
+Reverse_Machine_Flyes | machine | shoulders
+Reverse_Plate_Curls | other | biceps
+Reverse_Triceps_Bench_Press | barbell | triceps
+Rhomboids-SMR | foam roll | middle back
+Rickshaw_Carry | other | forearms
+Rickshaw_Deadlift | other | quadriceps
+Ring_Dips | other | triceps
+Rocket_Jump | body only | quadriceps
+Rocking_Standing_Calf_Raise | barbell | calves
+Rocky_Pull-Ups_Pulldowns | other | lats
+Romanian_Deadlift | barbell | hamstrings
+Romanian_Deadlift_from_Deficit | barbell | hamstrings
+Rope_Climb | other | lats
+Rope_Crunch | cable | abdominals
+Rope_Jumping | other | quadriceps
+Rope_Straight-Arm_Pulldown | cable | lats
+Round_The_World_Shoulder_Stretch | other | shoulders
+Rowing_Stationary | machine | quadriceps
+Runners_Stretch | - | hamstrings
+Running_Treadmill | machine | quadriceps
+Russian_Twist | body only | abdominals
+Sandbag_Load | other | quadriceps
+Scapular_Pull-Up | - | traps
+Scissor_Kick | body only | abdominals
+Scissors_Jump | body only | quadriceps
+Seated_Band_Hamstring_Curl | other | hamstrings
+Seated_Barbell_Military_Press | barbell | shoulders
+Seated_Barbell_Twist | barbell | abdominals
+Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension | dumbbell | triceps
+Seated_Bent-Over_Rear_Delt_Raise | dumbbell | shoulders
+Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension | dumbbell | triceps
+Seated_Biceps | body only | biceps
+Seated_Cable_Rows | cable | middle back
+Seated_Cable_Shoulder_Press | cable | shoulders
+Seated_Calf_Raise | machine | calves
+Seated_Calf_Stretch | - | calves
+Seated_Close-Grip_Concentration_Barbell_Curl | barbell | biceps
+Seated_Dumbbell_Curl | dumbbell | biceps
+Seated_Dumbbell_Inner_Biceps_Curl | dumbbell | biceps
+Seated_Dumbbell_Palms-Down_Wrist_Curl | dumbbell | forearms
+Seated_Dumbbell_Palms-Up_Wrist_Curl | dumbbell | forearms
+Seated_Dumbbell_Press | dumbbell | shoulders
+Seated_Flat_Bench_Leg_Pull-In | body only | abdominals
+Seated_Floor_Hamstring_Stretch | - | hamstrings
+Seated_Front_Deltoid | body only | shoulders
+Seated_Glute | body only | glutes
+Seated_Good_Mornings | barbell | lower back
+Seated_Hamstring | - | hamstrings
+Seated_Hamstring_and_Calf_Stretch | other | hamstrings
+Seated_Head_Harness_Neck_Resistance | other | neck
+Seated_Leg_Curl | machine | hamstrings
+Seated_Leg_Tucks | body only | abdominals
+Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl | dumbbell | forearms
+Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl | dumbbell | forearms
+Seated_One-arm_Cable_Pulley_Rows | cable | middle back
+Seated_Overhead_Stretch | - | abdominals
+Seated_Palm-Up_Barbell_Wrist_Curl | barbell | forearms
+Seated_Palms-Down_Barbell_Wrist_Curl | barbell | forearms
+Seated_Side_Lateral_Raise | dumbbell | shoulders
+Seated_Triceps_Press | dumbbell | triceps
+Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl | cable | forearms
+See-Saw_Press_Alternating_Side_Press | dumbbell | shoulders
+Shadow_Boxing | body only | shoulders
+Shotgun_Row | cable | lats
+Shoulder_Circles | - | shoulders
+Shoulder_Press_-_With_Bands | bands | shoulders
+Shoulder_Raise | - | shoulders
+Shoulder_Stretch | - | shoulders
+Side-Lying_Floor_Stretch | - | lats
+Side_Bridge | body only | abdominals
+Side_Hop-Sprint | other | quadriceps
+Side_Jackknife | body only | abdominals
+Side_Lateral_Raise | dumbbell | shoulders
+Side_Laterals_to_Front_Raise | dumbbell | shoulders
+Side_Leg_Raises | body only | adductors
+Side_Lying_Groin_Stretch | - | adductors
+Side_Neck_Stretch | - | neck
+Side_Standing_Long_Jump | - | quadriceps
+Side_To_Side_Chins | other | lats
+Side_Wrist_Pull | - | shoulders
+Side_to_Side_Box_Shuffle | other | quadriceps
+Single-Arm_Cable_Crossover | cable | chest
+Single-Arm_Linear_Jammer | barbell | shoulders
+Single-Arm_Push-Up | body only | chest
+Single-Cone_Sprint_Drill | other | quadriceps
+Single-Leg_High_Box_Squat | other | quadriceps
+Single-Leg_Hop_Progression | other | quadriceps
+Single-Leg_Lateral_Hop | other | quadriceps
+Single-Leg_Leg_Extension | machine | quadriceps
+Single-Leg_Stride_Jump | other | quadriceps
+Single_Dumbbell_Raise | dumbbell | shoulders
+Single_Leg_Butt_Kick | body only | quadriceps
+Single_Leg_Glute_Bridge | body only | glutes
+Single_Leg_Push-off | other | quadriceps
+Sit-Up | body only | abdominals
+Sit_Squats | - | quadriceps
+Skating | other | quadriceps
+Sled_Drag_-_Harness | other | quadriceps
+Sled_Overhead_Backward_Walk | other | shoulders
+Sled_Overhead_Triceps_Extension | other | triceps
+Sled_Push | other | quadriceps
+Sled_Reverse_Flye | other | shoulders
+Sled_Row | other | middle back
+Sledgehammer_Swings | other | abdominals
+Smith_Incline_Shoulder_Raise | barbell | shoulders
+Smith_Machine_Behind_the_Back_Shrug | machine | traps
+Smith_Machine_Bench_Press | machine | chest
+Smith_Machine_Bent_Over_Row | machine | middle back
+Smith_Machine_Calf_Raise | machine | calves
+Smith_Machine_Close-Grip_Bench_Press | machine | triceps
+Smith_Machine_Decline_Press | machine | chest
+Smith_Machine_Hang_Power_Clean | machine | hamstrings
+Smith_Machine_Hip_Raise | machine | abdominals
+Smith_Machine_Incline_Bench_Press | machine | chest
+Smith_Machine_Leg_Press | machine | quadriceps
+Smith_Machine_One-Arm_Upright_Row | machine | shoulders
+Smith_Machine_Overhead_Shoulder_Press | machine | shoulders
+Smith_Machine_Pistol_Squat | machine | quadriceps
+Smith_Machine_Reverse_Calf_Raises | machine | calves
+Smith_Machine_Squat | machine | quadriceps
+Smith_Machine_Stiff-Legged_Deadlift | machine | hamstrings
+Smith_Machine_Upright_Row | machine | traps
+Smith_Single-Leg_Split_Squat | machine | quadriceps
+Snatch | barbell | quadriceps
+Snatch_Balance | barbell | quadriceps
+Snatch_Deadlift | barbell | hamstrings
+Snatch_Pull | barbell | hamstrings
+Snatch_Shrug | barbell | traps
+Snatch_from_Blocks | barbell | quadriceps
+Speed_Band_Overhead_Triceps | bands | triceps
+Speed_Box_Squat | barbell | quadriceps
+Speed_Squats | barbell | quadriceps
+Spell_Caster | dumbbell | abdominals
+Spider_Crawl | body only | abdominals
+Spider_Curl | e-z curl bar | biceps
+Spinal_Stretch | - | middle back
+Split_Clean | barbell | quadriceps
+Split_Jerk | barbell | quadriceps
+Split_Jump | body only | quadriceps
+Split_Snatch | barbell | hamstrings
+Split_Squat_with_Dumbbells | dumbbell | quadriceps
+Split_Squats | - | hamstrings
+Squat_Jerk | barbell | quadriceps
+Squat_with_Bands | barbell | quadriceps
+Squat_with_Chains | barbell | quadriceps
+Squat_with_Plate_Movers | barbell | quadriceps
+Squats_-_With_Bands | bands | quadriceps
+Stairmaster | machine | quadriceps
+Standing_Alternating_Dumbbell_Press | dumbbell | shoulders
+Standing_Barbell_Calf_Raise | barbell | calves
+Standing_Barbell_Press_Behind_Neck | barbell | shoulders
+Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension | dumbbell | triceps
+Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension | dumbbell | triceps
+Standing_Biceps_Cable_Curl | cable | biceps
+Standing_Biceps_Stretch | other | biceps
+Standing_Bradford_Press | barbell | shoulders
+Standing_Cable_Chest_Press | cable | chest
+Standing_Cable_Lift | cable | abdominals
+Standing_Cable_Wood_Chop | cable | abdominals
+Standing_Calf_Raises | machine | calves
+Standing_Concentration_Curl | dumbbell | biceps
+Standing_Dumbbell_Calf_Raise | dumbbell | calves
+Standing_Dumbbell_Press | dumbbell | shoulders
+Standing_Dumbbell_Reverse_Curl | dumbbell | biceps
+Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head | dumbbell | shoulders
+Standing_Dumbbell_Triceps_Extension | dumbbell | triceps
+Standing_Dumbbell_Upright_Row | dumbbell | traps
+Standing_Elevated_Quad_Stretch | other | quadriceps
+Standing_Front_Barbell_Raise_Over_Head | barbell | shoulders
+Standing_Gastrocnemius_Calf_Stretch | - | calves
+Standing_Hamstring_and_Calf_Stretch | other | hamstrings
+Standing_Hip_Circles | body only | abductors
+Standing_Hip_Flexors | - | quadriceps
+Standing_Inner-Biceps_Curl | dumbbell | biceps
+Standing_Lateral_Stretch | - | abdominals
+Standing_Leg_Curl | machine | hamstrings
+Standing_Long_Jump | body only | quadriceps
+Standing_Low-Pulley_Deltoid_Raise | cable | shoulders
+Standing_Low-Pulley_One-Arm_Triceps_Extension | cable | triceps
+Standing_Military_Press | barbell | shoulders
+Standing_Olympic_Plate_Hand_Squeeze | other | forearms
+Standing_One-Arm_Cable_Curl | cable | biceps
+Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench | dumbbell | biceps
+Standing_One-Arm_Dumbbell_Triceps_Extension | dumbbell | triceps
+Standing_Overhead_Barbell_Triceps_Extension | barbell | triceps
+Standing_Palm-In_One-Arm_Dumbbell_Press | dumbbell | shoulders
+Standing_Palms-In_Dumbbell_Press | dumbbell | shoulders
+Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl | barbell | forearms
+Standing_Pelvic_Tilt | - | lower back
+Standing_Rope_Crunch | cable | abdominals
+Standing_Soleus_And_Achilles_Stretch | - | calves
+Standing_Toe_Touches | - | hamstrings
+Standing_Towel_Triceps_Extension | body only | triceps
+Standing_Two-Arm_Overhead_Throw | medicine ball | shoulders
+Star_Jump | body only | quadriceps
+Step-up_with_Knee_Raise | body only | glutes
+Step_Mill | machine | quadriceps
+Stiff-Legged_Barbell_Deadlift | barbell | hamstrings
+Stiff-Legged_Dumbbell_Deadlift | dumbbell | hamstrings
+Stiff_Leg_Barbell_Good_Morning | barbell | lower back
+Stomach_Vacuum | body only | abdominals
+Straight-Arm_Dumbbell_Pullover | dumbbell | chest
+Straight-Arm_Pulldown | cable | lats
+Straight_Bar_Bench_Mid_Rows | barbell | middle back
+Straight_Raises_on_Incline_Bench | barbell | shoulders
+Stride_Jump_Crossover | other | quadriceps
+Sumo_Deadlift | barbell | hamstrings
+Sumo_Deadlift_with_Bands | barbell | hamstrings
+Sumo_Deadlift_with_Chains | barbell | hamstrings
+Superman | body only | lower back
+Supine_Chest_Throw | medicine ball | triceps
+Supine_One-Arm_Overhead_Throw | medicine ball | abdominals
+Supine_Two-Arm_Overhead_Throw | medicine ball | abdominals
+Suspended_Fallout | other | abdominals
+Suspended_Push-Up | other | chest
+Suspended_Reverse_Crunch | other | abdominals
+Suspended_Row | other | middle back
+Suspended_Split_Squat | other | quadriceps
+Svend_Press | other | chest
+T-Bar_Row_with_Handle | barbell | middle back
+Tate_Press | dumbbell | triceps
+The_Straddle | - | hamstrings
+Thigh_Abductor | machine | abductors
+Thigh_Adductor | machine | adductors
+Tire_Flip | other | quadriceps
+Toe_Touchers | body only | abdominals
+Torso_Rotation | exercise ball | abdominals
+Trail_Running_Walking | - | quadriceps
+Trap_Bar_Deadlift | other | quadriceps
+Tricep_Dumbbell_Kickback | dumbbell | triceps
+Tricep_Side_Stretch | - | triceps
+Triceps_Overhead_Extension_with_Rope | cable | triceps
+Triceps_Pushdown | cable | triceps
+Triceps_Pushdown_-_Rope_Attachment | cable | triceps
+Triceps_Pushdown_-_V-Bar_Attachment | cable | triceps
+Triceps_Stretch | - | triceps
+Tuck_Crunch | body only | abdominals
+Two-Arm_Dumbbell_Preacher_Curl | dumbbell | biceps
+Two-Arm_Kettlebell_Clean | kettlebells | shoulders
+Two-Arm_Kettlebell_Jerk | kettlebells | shoulders
+Two-Arm_Kettlebell_Military_Press | kettlebells | shoulders
+Two-Arm_Kettlebell_Row | kettlebells | middle back
+Underhand_Cable_Pulldowns | cable | lats
+Upper_Back-Leg_Grab | - | hamstrings
+Upper_Back_Stretch | - | middle back
+Upright_Barbell_Row | barbell | shoulders
+Upright_Cable_Row | cable | traps
+Upright_Row_-_With_Bands | bands | traps
+Upward_Stretch | - | shoulders
+V-Bar_Pulldown | cable | lats
+V-Bar_Pullup | body only | lats
+Vertical_Swing | dumbbell | hamstrings
+Walking_Treadmill | machine | quadriceps
+Weighted_Ball_Hyperextension | exercise ball | lower back
+Weighted_Ball_Side_Bend | exercise ball | abdominals
+Weighted_Bench_Dip | other | triceps
+Weighted_Crunches | medicine ball | abdominals
+Weighted_Jump_Squat | barbell | quadriceps
+Weighted_Pull_Ups | other | lats
+Weighted_Sissy_Squat | barbell | quadriceps
+Weighted_Sit-Ups_-_With_Bands | other | abdominals
+Weighted_Squat | other | quadriceps
+Wide-Grip_Barbell_Bench_Press | barbell | chest
+Wide-Grip_Decline_Barbell_Bench_Press | barbell | chest
+Wide-Grip_Decline_Barbell_Pullover | barbell | chest
+Wide-Grip_Lat_Pulldown | cable | lats
+Wide-Grip_Pulldown_Behind_The_Neck | cable | lats
+Wide-Grip_Rear_Pull-Up | body only | lats
+Wide-Grip_Standing_Barbell_Curl | barbell | biceps
+Wide_Stance_Barbell_Squat | barbell | quadriceps
+Wide_Stance_Stiff_Legs | barbell | hamstrings
+Wind_Sprints | body only | abdominals
+Windmills | - | abductors
+Worlds_Greatest_Stretch | - | hamstrings
+Wrist_Circles | body only | forearms
+Wrist_Roller | other | forearms
+Wrist_Rotations_with_Straight_Bar | barbell | forearms
+Yoke_Walk | other | quadriceps
+Zercher_Squats | barbell | quadriceps
+Zottman_Curl | dumbbell | biceps
+Zottman_Preacher_Curl | dumbbell | biceps

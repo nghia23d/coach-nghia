@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Banana, boiled eggs and water bottle on a gym bench, early morning light, Asian gym, no text" },
+  { "file": "truoc-tap.webp", "type": "table", "title": "Ăn gì trước khi tập", "head": ["Còn bao lâu", "Nên ăn"], "rows": [["2–3 giờ", "Cơm, gà hoặc cá, rau"], ["1–2 giờ", "Bánh mì trứng, phở nhỏ"], ["30–60 phút", "Chuối, bánh mì mật ong"], ["Không ăn được", "Nước, nước dừa"]], "note": "Ví dụ món Việt, thử trước ở buổi nhẹ" },
+  { "file": "tap-sang.webp", "type": "steps", "title": "Tập buổi sáng", "items": ["Buổi nhẹ dưới 45 phút: tập đói được", "Tạ nặng: ăn nhẹ 30–60 phút trước", "Sau tập: bữa 25–40 g đạm trong vài giờ", "Chóng mặt, run: dừng và ăn"] }
+]

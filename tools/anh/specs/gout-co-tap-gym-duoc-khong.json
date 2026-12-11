@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian man sitting on gym bench holding water bottle and rubbing foot, dark moody gym, warm light, no text" },
+  { "file": "lich-tuan.webp", "type": "table", "title": "Lịch tuần khi gout đang yên", "head": ["Ngày", "Nội dung", "Thời lượng"], "rows": [["Thứ 2", "Đạp xe nhẹ / đi bộ", "20–30 phút"], ["Thứ 3", "Tạ nhẹ", "25 phút"], ["Thứ 5", "Bơi / đạp xe", "20–30 phút"], ["Thứ 6", "Tạ nhẹ", "25 phút"], ["Thứ 7", "Đi bộ nhẹ", "30 phút"]], "note": "Khớp đang sưng đau: nghỉ và đi khám" },
+  { "file": "dap-xe.webp", "type": "exercise", "id": "Bicycling_Stationary", "label": "Đạp xe tại chỗ", "cues": ["Yên vừa tầm, gối không khóa", "Mức nói chuyện được"] }
+]

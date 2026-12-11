@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Black coffee cup next to a gym bag and a towel on a bench in a dim gym at evening, Asian setting, moody warm light, no text" },
+  { "file": "lieu-theo-can-nang.webp", "type": "table", "title": "Caffeine theo cân nặng (ISSN 2021)", "head": ["Cân nặng", "2 mg/kg", "3 mg/kg", "6 mg/kg"], "rows": [["50 kg", "100 mg", "150 mg", "300 mg"], ["60 kg", "120 mg", "180 mg", "360 mg"], ["70 kg", "140 mg", "210 mg", "420 mg"], ["80 kg", "160 mg", "240 mg", "480 mg"]], "note": "Tổng cả ngày không quá khoảng 400 mg (FDA)" },
+  { "file": "caffeine-do-uong.webp", "type": "bars", "title": "Caffeine ước lượng mỗi khẩu phần", "unit": "mg", "items": [{ "label": "Pre-workout (xem nhãn)", "value": 225 }, { "label": "Cà phê phin sữa đá", "value": 140 }, { "label": "Nước tăng lực lon nhỏ", "value": 75 }, { "label": "Espresso 1 shot", "value": 70 }, { "label": "Trà 1 tách", "value": 38 }], "note": "Trung điểm khoảng ước lượng, thay đổi theo cách pha" },
+  { "file": "cac-buoc-dung-caffeine.webp", "type": "steps", "title": "Dùng caffeine trước tập", "items": ["Tính liều: cân nặng × 2 đến 3 mg", "Cộng caffeine đã uống trong ngày", "Uống khoảng 60 phút trước tập", "Tập chiều tối: giảm liều hoặc bỏ", "Ghi lại buổi tập và giấc ngủ đêm đó"], "note": "Bệnh tim, huyết áp, mang thai: hỏi bác sĩ" }
+]

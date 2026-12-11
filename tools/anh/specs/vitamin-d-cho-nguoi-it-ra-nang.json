@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Morning sunlight streaming through an office window onto a desk with a laptop and a cup of coffee, Ho Chi Minh City skyline blurred outside, warm moody tones, no text" },
+  { "file": "muc-25-oh-d.webp", "type": "table", "title": "Mức 25(OH)D trong máu", "head": ["Mức 25(OH)D", "Ý nghĩa (NIH ODS)"], "rows": [["Dưới 12 ng/mL (30 nmol/L)", "Thiếu hụt"], ["12–20 ng/mL", "Có thể chưa đủ"], ["Từ 20 ng/mL (50 nmol/L)", "Đủ cho đa số người"], ["Trên 50 ng/mL (125 nmol/L)", "Nguy cơ bất lợi tăng"]], "note": "1 ng/mL = 2.5 nmol/L. Hỏi bác sĩ để đọc kết quả" },
+  { "file": "nguon-vitamin-d.webp", "type": "bars", "title": "Vitamin D trong khẩu phần (ước lượng)", "unit": "IU", "items": [{ "label": "Cá hồi chín 85 g", "value": 500 }, { "label": "Sữa tăng cường 1 cốc", "value": 110 }, { "label": "Trứng 1 quả", "value": 40 }, { "label": "Nhu cầu mỗi ngày (RDA)", "value": 600 }], "note": "Nguồn: NIH ODS, làm tròn" },
+  { "file": "cac-buoc-quyet-dinh.webp", "type": "steps", "title": "Có nên bổ sung vitamin D?", "items": ["Ít ra nắng, da sẫm, thừa cân: có nguy cơ", "Khỏe, liều thường 600–1.000 IU: có thể không cần xét nghiệm", "Muốn dùng liều cao: xét nghiệm 25(OH)D trước", "Không vượt 4.000 IU nếu bác sĩ chưa chỉ định", "Buồn nôn, khát nhiều, táo bón: ngưng, đi khám"], "note": "Không thay thế tư vấn y tế" }
+]

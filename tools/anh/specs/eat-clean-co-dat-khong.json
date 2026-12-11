@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Woven basket of fresh vegetables, eggs, tofu and fish at a Vietnamese traditional market stall, warm daylight, no text" },
+  { "file": "20g-dam.webp", "type": "table", "title": "Cần bao nhiêu để có 20 g đạm", "head": ["Thực phẩm", "Khẩu phần"], "rows": [["Ức gà nấu chín", "khoảng 65–70 g"], ["Cá thu, cá basa chín", "khoảng 80–100 g"], ["Trứng gà", "khoảng 3 quả"], ["Đậu hũ trắng", "khoảng 200–250 g"], ["Đậu xanh khô", "khoảng 85–95 g"], ["Sữa chua không đường", "khoảng 400–500 g"]], "note": "Ước lượng: USDA, Viện Dinh dưỡng" },
+  { "file": "di-cho.webp", "type": "steps", "title": "Đi chợ ăn lành mạnh", "items": ["Viết danh sách trước khi đi", "Chọn 3 loại đạm, luân phiên", "Mua rau trái cây đang mùa", "So giá trên mỗi 20 g đạm", "Mua một lần cho cả tuần"] }
+]

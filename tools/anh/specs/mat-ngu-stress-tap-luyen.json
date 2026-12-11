@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person awake at night in dark bedroom looking at phone, blue light, moody cinematic, no text" },
+  { "file": "gio-tap.webp", "type": "table", "title": "Giờ tập và giấc ngủ", "head": ["Khung giờ", "Ghi nhận chung"], "rows": [["Sáng", "Ánh sáng giúp ổn định nhịp ngủ"], ["Chiều", "Thường dễ tập nhất"], ["Tối sớm", "Thường ổn, hạ nhiệt kỹ"], ["Sát giờ ngủ, nặng", "Có thể khó vào giấc"]], "note": "Stutz 2019. Mỗi người khác nhau: thử và ghi lại" },
+  { "file": "lich-4-tuan.webp", "type": "steps", "title": "4 tuần làm quen", "items": ["Tuần 1: đi bộ 20 phút x4, giờ dậy cố định", "Tuần 2: đi bộ nhanh 25 phút, 1 buổi tạ nhẹ", "Tuần 3: 30 phút x4, bớt caffeine sau trưa", "Tuần 4: 30–40 phút, 2 buổi tạ, đánh giá lại"] },
+  { "file": "meo-gian-lung.webp", "type": "exercise", "id": "Cat_Stretch", "label": "Mèo giãn lưng", "cues": ["Chuyển động chậm", "Thở ra 6 nhịp"] }
+]

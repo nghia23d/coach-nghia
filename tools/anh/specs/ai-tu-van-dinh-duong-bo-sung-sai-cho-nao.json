@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Several supplement tubs and bottles next to a laptop with a chat window on a dark table, moody gym office lighting, no readable text, no logo" },
+  { "file": "nghien-cuu-ai-bo-sung.webp", "type": "table", "title": "AI trả lời về bổ sung: số liệu nghiên cứu", "head": ["Chỉ số", "Kết quả", "Ghi chú"], "rows": [["Số câu hỏi", "180", "30 loại bổ sung"], ["Độ chính xác", "32–36%", "Tùy chế độ trả lời"], ["Nhắc hỏi chuyên gia", "48,5%", "Dưới một nửa"], ["Ngôn ngữ thử", "Tiếng Nhật", "Một công cụ AI"], ["Người chấm", "Bác sĩ", "Theo bằng chứng"]], "note": "Nguồn: JMIR AI 2025. Không suy ra cho mọi chatbot" },
+  { "file": "kiem-chung-3-buoc.webp", "type": "steps", "title": "3 bước kiểm chứng lời khuyên AI", "items": ["Hỏi AI nêu rõ nguồn", "Tra ở ISSN, Examine, NIH ODS", "Có thuốc hay bệnh nền: hỏi bác sĩ"], "note": "Không thay thế tư vấn y tế" }
+]

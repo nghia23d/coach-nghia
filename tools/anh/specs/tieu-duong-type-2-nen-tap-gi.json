@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian adult walking briskly at a park in early morning, glucose meter in pocket, dark moody cinematic light, no text" },
+  { "file": "lich-mau.webp", "type": "table", "title": "Lịch mẫu 4 tuần đầu", "head": ["Ngày", "Tuần 1–2", "Tuần 3–4"], "rows": [["Thứ 2", "Đi bộ 20 phút", "Đi bộ nhanh 25 phút"], ["Thứ 3", "Nghỉ hoặc đi dạo", "Tạ nhẹ 20 phút"], ["Thứ 4", "Đi bộ 20 phút", "Đi bộ nhanh 30 phút"], ["Thứ 6", "Tạ nhẹ 15 phút", "Tạ nhẹ 25 phút"], ["Thứ 7", "Đi bộ 25 phút", "Đi bộ nhanh 30 phút"]], "note": "Mục tiêu dần tới 150 phút/tuần (ADA)" },
+  { "file": "cau-mong.webp", "type": "exercise", "id": "Butt_Lift_Bridge", "label": "Cầu mông", "cues": ["Siết mông khi nâng", "Thở ra khi lên"] },
+  { "file": "xu-ly-ha-duong.webp", "type": "steps", "title": "Nghi hạ đường huyết: xử lý", "items": ["Dừng tập, ngồi xuống", "Dùng 15–20 g đường nhanh", "Đo lại sau 15 phút", "Chưa đỡ hoặc lú lẫn: gọi cấp cứu", "Báo bác sĩ sau đó"] }
+]

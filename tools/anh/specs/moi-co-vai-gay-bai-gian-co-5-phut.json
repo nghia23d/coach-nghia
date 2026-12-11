@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker rubbing neck and shoulder at desk in the evening, laptop glow, dark moody office, no text" },
+  { "file": "nghieng-co.webp", "type": "exercise", "id": "Side_Neck_Stretch", "label": "Nghiêng cổ sang bên", "cues": ["Vai thả thấp", "Giữ 30 giây mỗi bên"] },
+  { "file": "ha-cam.webp", "type": "exercise", "id": "Chin_To_Chest_Stretch", "label": "Hạ cằm về phía ngực", "cues": ["Cúi nhẹ, không ép", "Thở chậm"] },
+  { "file": "gian-nguc.webp", "type": "exercise", "id": "Chest_And_Front_Of_Shoulder_Stretch", "label": "Giãn ngực và mặt trước vai", "cues": ["Khuỷu ngang vai", "Xoay thân ra xa từ từ"] }
+]

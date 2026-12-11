@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Laptop screen showing a spreadsheet with a weight trend line chart beside a handwritten workout notebook and a dumbbell on a dark desk, moody lighting, no readable text, no logo" },
+  { "file": "bang-7-cot.webp", "type": "table", "title": "Nhật ký tập luyện: 7 cột", "head": ["Cột", "Ghi gì", "Mẹo"], "rows": [["Ngày", "dd/mm", "Mỗi ngày một dòng"], ["Cân nặng sáng", "Kg, trước khi ăn", "Cùng cân, cùng giờ"], ["Giờ ngủ", "Ngủ và thức dậy", "Ước lượng được"], ["Số bước", "Từ điện thoại", "Xem xu hướng"], ["Buổi tập", "Bài chính, mức tạ", "Ví dụ squat 3x8"], ["Đạm đạt mục tiêu", "Có, gần đủ, không", "Không cần ghi gram"], ["Cảm giác (1 đến 5)", "Năng lượng, đau", "Thêm ghi chú ngắn"]], "note": "Càng ít cột càng giữ được lâu" },
+  { "file": "vong-lap.webp", "type": "steps", "title": "Vòng lặp 2 tuần", "items": ["Mỗi ngày: nhập 1 dòng", "Mỗi 14 ngày: xem trung bình tuần", "Dán cho AI đọc, tự kiểm phép tính", "Chọn đúng 1 thay đổi để thử", "Hai tuần sau so lại"], "note": "Đổi một thứ mỗi lần" }
+]

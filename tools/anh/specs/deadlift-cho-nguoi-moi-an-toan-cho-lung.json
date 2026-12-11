@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man lifting barbell deadlift off the floor, dark moody gym, dramatic side lighting, no text" },
+ { "file": "romanian-deadlift.webp", "type": "exercise", "id": "Romanian_Deadlift", "label": "Romanian deadlift (RDL)", "cues": ["Hông đẩy ra sau", "Đòn sát đùi", "Lưng trung tính"] },
+ { "file": "barbell-deadlift.webp", "type": "exercise", "id": "Barbell_Deadlift", "label": "Deadlift từ sàn", "cues": ["Căng đòn trước khi kéo", "Đẩy sàn bằng chân", "Khóa hông ở trên"] }
+]

@@ -1,0 +1,49 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config.mjs';
+import '@fontsource/kanit/700-italic.css';
+import '@fontsource/kanit/800-italic.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '../styles/global.css';
+
+// title/description: mỗi trang tự truyền. image: ảnh chia sẻ (mặc định ảnh bìa web).
+const { title, description = SITE.description, page = '', image = '/assets/og.jpg', type = 'website' } = Astro.props;
+const fullTitle = page === 'home' ? title : `${title} | ${SITE.name}`;
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const abs = (p) => new URL(B + p, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'Nghĩa (Coach Nghĩa)', jobTitle: 'Huấn luyện viên cá nhân', url: abs('/'), telephone: '+84' + SITE.phone.slice(1), sameAs: [SITE.facebook, SITE.instagram].filter(Boolean) };
+---
+<!DOCTYPE html>
+<html lang="vi" data-base={import.meta.env.BASE_URL}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {page !== '404' && <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#0E1116">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content={type}>
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={abs(image)}>
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua menu</a>
+  <Header page={page} />
+  <main id="main"><slot /></main>
+  <Footer />
+  <script>import '../scripts/main.js';</script>
+</body>
+</html>

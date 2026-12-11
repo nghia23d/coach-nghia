@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Red-tinted drink bottle beside a plate of grilled chicken breast, boiled eggs and tofu on a dark kitchen counter, moody lighting, no text, no logo" },
+  { "file": "bcaa-trong-thuc-an.webp", "type": "bars", "title": "BCAA ước lượng mỗi khẩu phần", "unit": "g", "items": [{ "label": "Bột BCAA 1 khẩu phần", "value": 7.5 }, { "label": "Ức gà chín 100 g", "value": 6 }, { "label": "Whey 1 muỗng", "value": 5.5 }, { "label": "Cá hồi chín 100 g", "value": 4.5 }, { "label": "Trứng 3 quả", "value": 3.5 }, { "label": "Sữa tươi 250 ml", "value": 1.8 }], "note": "Ước lượng thô, trung điểm khoảng 18–25% của đạm" },
+  { "file": "co-can-mua-khong.webp", "type": "steps", "title": "Có cần mua BCAA không?", "items": ["Đạm đủ 1.4–2.0 g/kg? Có: không cần", "Chưa đủ: thêm thức ăn hoặc 1 muỗng whey", "Ăn chay: chọn đạm thực vật hỗn hợp", "Vẫn muốn thử: thử 4 tuần, ghi lại", "Có bệnh nền: hỏi bác sĩ trước"], "note": "Nguồn: ISSN 2017, Wolfe 2017" }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person doing a bodyweight workout on a yoga mat in a small apartment living room at night, warm lamp light, no text" },
+  { "file": "bodyweight-squat.webp", "type": "exercise", "id": "Bodyweight_Squat", "label": "Squat trọng lượng cơ thể", "cues": ["Chân rộng hơn vai", "Gối theo mũi chân", "Gót chân chạm sàn"] },
+  { "file": "glute-bridge.webp", "type": "exercise", "id": "Single_Leg_Glute_Bridge", "label": "Cầu mông một chân", "cues": ["Đẩy bằng gót chân", "Siết mông ở trên cùng", "Không ưỡn lưng"] }
+]

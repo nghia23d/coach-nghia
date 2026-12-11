@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dan-van-phong",
+    "name": "Dân văn phòng",
+    "desc": "Đau lưng, mỏi cổ, ngồi nhiều: tập và sửa thói quen để bớt đau."
+  },
+  {
+    "id": "lich-tap",
+    "name": "Lịch tập",
+    "desc": "Push Pull Legs, Upper Lower, Full Body: chọn lịch hợp với thời gian của bạn."
+  },
+  {
+    "id": "dinh-duong",
+    "name": "Dinh dưỡng",
+    "desc": "Ăn sao cho đủ đạm, giảm mỡ mà không bỏ bữa, từ low carb đến eat clean."
+  },
+  {
+    "id": "thuc-pham-bo-sung",
+    "name": "Thực phẩm bổ sung",
+    "desc": "Creatine, whey, magie, kẽm: cái nào đáng tiền, uống bao nhiêu là đủ."
+  },
+  {
+    "id": "ai-tap-luyen",
+    "name": "AI & Tập luyện",
+    "desc": "Dùng ChatGPT và AI để lên lịch, tính calo, theo dõi tiến độ: chỗ nào AI giỏi, chỗ nào vẫn cần người."
+  },
+  {
+    "id": "the-hinh",
+    "name": "Thể hình & Kỹ thuật",
+    "desc": "Body fat, tăng cơ, ngực trên, lưng xô: kỹ thuật từng bài và cách tập cho ra cơ."
+  },
+  {
+    "id": "suc-khoe",
+    "name": "Sức khỏe & Bệnh lý",
+    "desc": "Tập an toàn khi có huyết áp, tiểu đường, gout, đau khớp: khi nào tập được và cần hỏi bác sĩ gì."
+  },
+  {
+    "id": "hoi-dap",
+    "name": "Hỏi nhanh đáp gọn",
+    "desc": "Ăn mấy quả trứng, đổ mồ hôi có giảm mỡ không: câu hỏi ai cũng gặp, trả lời ngắn gọn có nguồn."
+  }
+]

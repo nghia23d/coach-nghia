@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Low carb meal on a plate: grilled meat, fried eggs, leafy greens and avocado, dark moody table, top view, no text" },
+  { "file": "thang-carb.webp", "type": "bars", "title": "Mốc carb trên của mỗi mức (g/ngày)", "unit": "g", "items": [{ "label": "Vừa (130–230)", "value": 230 }, { "label": "Low carb (dưới 130)", "value": 130 }, { "label": "Keto (20–50)", "value": 50 }], "note": "Nguồn: Feinman 2015. Mốc có thể khác tùy tài liệu" },
+  { "file": "so-sanh.webp", "type": "table", "title": "Low carb và keto", "head": ["", "Low carb", "Keto"], "rows": [["Carb mỗi ngày", "dưới 130 g", "20–50 g"], ["Ketosis", "thường không", "có"], ["Độ khắt khe", "vừa phải", "rất cao"], ["Tác dụng phụ đầu", "ít gặp", "hay gặp (cúm keto)"], ["Dễ duy trì", "dễ hơn", "khó hơn"]], "note": "Giảm cân phụ thuộc vào thâm hụt calo" }
+]

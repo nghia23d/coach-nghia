@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker in his 30s doing dumbbell row in an evening gym, dark moody lighting, city lights through window, no text" },
+  { "file": "goblet-squat.webp", "type": "exercise", "id": "Goblet_Squat", "label": "Goblet squat", "cues": ["Ôm tạ trước ngực", "Gối theo hướng mũi chân", "Lưng thẳng, xuống sâu vừa tầm"] },
+  { "file": "row.webp", "type": "exercise", "id": "One-Arm_Dumbbell_Row", "label": "Row một tay với tạ đơn", "cues": ["Lưng phẳng", "Kéo khuỷu về phía hông", "Không xoay người"] }
+]

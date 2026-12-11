@@ -1,0 +1,48 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Person massaging thigh after leg day in a dark gym, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-muc-dau.webp",
+  "type": "table",
+  "title": "Tập tiếp hay nghỉ theo mức đau",
+  "head": [
+   "Mức đau",
+   "Nên làm"
+  ],
+  "rows": [
+   [
+    "Ê nhẹ",
+    "Tập thường, giảm 10 đến 20%"
+   ],
+   [
+    "Đau vừa",
+    "Tập nhóm khác hoặc tập nhẹ"
+   ],
+   [
+    "Đau nhiều",
+    "Nghỉ nhóm cơ đó, đi bộ nhẹ"
+   ],
+   [
+    "Đau nhói, sưng, tê",
+    "Dừng tập, đi khám"
+   ]
+  ],
+  "note": "DOMS đỉnh khoảng 24 đến 72 giờ"
+ },
+ {
+  "file": "cac-buoc.webp",
+  "type": "steps",
+  "title": "Khi cơ đau sau buổi tập",
+  "items": [
+   "Khởi động kỹ 5 đến 10 phút",
+   "Đi bộ hoặc đạp xe nhẹ",
+   "Ngủ đủ, ăn đủ đạm",
+   "Tập nhóm cơ khác",
+   "Đau tăng sau 1 tuần: đi khám"
+  ],
+  "note": "Nguồn: Cheung 2003"
+ }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian adult power walking outdoors at dusk, moody warm light, athletic shoes, no text" },
+  { "file": "lich-8-tuan.webp", "type": "table", "title": "Lịch 8 tuần tăng dần", "head": ["Giai đoạn", "Aerobic", "Tạ"], "rows": [["Tuần 1–2", "Đi bộ 20 phút x4", "Chưa"], ["Tuần 3–4", "30 phút x4", "1 buổi"], ["Tuần 5–6", "30–40 phút x4", "2 buổi"], ["Tuần 7–8", "40 phút x4", "2 buổi"]], "note": "Mục tiêu 150 phút/tuần. Hỏi bác sĩ trước khi tập." },
+  { "file": "ngoi-ghe.webp", "type": "exercise", "id": "Chair_Squat", "label": "Ngồi xuống đứng lên khỏi ghế", "cues": ["Hạ chậm, thở đều", "Gối theo hướng mũi chân"] }
+]

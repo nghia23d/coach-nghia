@@ -1,0 +1,19 @@
+---
+import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
+import '../../styles/home/Cta.css';
+---
+<section class="cta-end">
+  <div class="wrap">
+    <div class="cta-box" data-rv>
+      <img src="/assets/nhan-vat/khoanh-tay.webp" alt="" width="700" height="788" loading="lazy" class="cta-peep">
+      <p class="eyebrow">Bước đầu tiên</p>
+      <h2>Đứng dậy khỏi ghế.<br><span class="hl">Nhắn mình</span>.</h2>
+      <p class="lead">Nói rõ giờ làm, chỗ đau, mục tiêu. Mình trả lời trong ngày và nói thẳng bạn cần gì.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
+        <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Thử giáo án miễn phí</a>
+      </div>
+    </div>
+  </div>
+</section>

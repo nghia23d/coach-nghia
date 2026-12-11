@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian person tying running shoes at doorstep in the morning, gentle return to exercise, dark moody warm light, no text" },
+  { "file": "lich-4-tuan.webp", "type": "table", "title": "Lịch quay lại 4 tuần", "head": ["Tuần", "Aerobic", "Cảm giác (RPE)"], "rows": [["1", "Đi bộ 10–15 phút x3–4", "3–4"], ["2", "Đi bộ 20 phút x4", "3–4"], ["3", "Đi nhanh 25–30 phút", "4–5"], ["4", "30 phút x4", "4–6"]], "note": "Hôm sau mệt hơn nhiều: lặp lại tuần trước" },
+  { "file": "ngoi-ghe.webp", "type": "exercise", "id": "Chair_Squat", "label": "Ngồi xuống đứng lên khỏi ghế", "cues": ["Chậm, thở đều", "Đứng lên không nín thở"] },
+  { "file": "dau-hieu-dung.webp", "type": "steps", "title": "Dừng tập và đi khám khi có", "items": ["Đau tức ngực, tim đập loạn", "Khó thở bất thường, choáng, ngất", "Sốt trở lại, ho nặng thêm", "Mệt nặng hơn nhiều hôm sau", "Bắp chân sưng đau một bên"] }
+]

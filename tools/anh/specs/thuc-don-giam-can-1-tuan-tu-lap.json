@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Three balanced Vietnamese meals laid out on a table: egg and bread breakfast, rice with fish and vegetables lunch, tofu tomato dinner, soft daylight, no text" },
+  { "file": "khuon-4-buoc.webp", "type": "steps", "title": "Khuôn lập thực đơn 4 bước", "items": ["Ngân sách calo: TDEE trừ 300–500", "Đạm khoảng 1,6 g/kg, chia các bữa", "Nửa đĩa là rau ở mỗi bữa", "Tinh bột và chất béo cho đủ calo"] },
+  { "file": "lap-thuc-don.webp", "type": "table", "title": "Khuôn một ngày, khoảng 1.400 kcal", "head": ["Bữa", "Cấu trúc", "Calo"], "rows": [["Sáng", "Trứng, bánh mì, sữa chua", "300–350"], ["Trưa", "Cá, rau, 1 chén cơm", "450–500"], ["Xế", "Trái cây, ít hạt", "100–150"], ["Tối", "Đậu hũ, rau, ít cơm", "400–450"]], "note": "Calo là ước lượng" }
+]

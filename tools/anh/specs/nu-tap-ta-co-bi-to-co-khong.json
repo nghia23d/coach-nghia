@@ -1,0 +1,56 @@
+[
+ {
+  "file": "cover.webp",
+  "type": "cover",
+  "prompt": "Woman lifting dumbbells in a dark gym with focused posture, dark moody lighting, Asian person, no text"
+ },
+ {
+  "file": "bang-nguyen-tac.webp",
+  "type": "table",
+  "title": "Tập tạ cho nữ để săn chắc",
+  "head": [
+   "Nguyên tắc",
+   "Gợi ý"
+  ],
+  "rows": [
+   [
+    "Tần suất",
+    "2 đến 3 buổi toàn thân/tuần"
+   ],
+   [
+    "Bài chính",
+    "Squat, hip thrust, kéo, đẩy"
+   ],
+   [
+    "Số lần lặp",
+    "8 đến 15 lần mỗi hiệp"
+   ],
+   [
+    "Tăng tải",
+    "Tăng nhẹ khi làm dễ dàng"
+   ],
+   [
+    "Đạm",
+    "1.4 đến 2.0 g/kg"
+   ],
+   [
+    "Ngủ",
+    "Từ 7 giờ"
+   ]
+  ],
+  "note": "Nguồn: ISSN 2017"
+ },
+ {
+  "file": "cac-buoc-bat-dau.webp",
+  "type": "steps",
+  "title": "Bắt đầu tập tạ cho nữ",
+  "items": [
+   "Chọn 2 đến 3 buổi toàn thân",
+   "Học kỹ thuật với tạ nhẹ",
+   "Tăng tải từ từ",
+   "Ăn đủ đạm, không dư calo",
+   "Đo vòng thay vì chỉ nhìn cân"
+  ],
+  "note": "Nguồn: Roberts 2020"
+ }
+]

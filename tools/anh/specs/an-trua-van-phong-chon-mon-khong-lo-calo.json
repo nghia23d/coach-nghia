@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Vietnamese office lunch box with rice, braised pork, stir-fried vegetables and soup on a desk, Asian office background, natural light, no text" },
+  { "file": "calo-mon.webp", "type": "bars", "title": "Calo ước lượng, giá trị giữa khoảng", "unit": "kcal", "items": [{ "label": "Phở bò tô vừa", "value": 450 }, { "label": "Bánh mì thịt", "value": 475 }, { "label": "Bún bò Huế", "value": 575 }, { "label": "Bún thịt nướng", "value": 625 }, { "label": "Cơm văn phòng", "value": 700 }, { "label": "Cơm tấm sườn", "value": 725 }, { "label": "Cơm gà xối mỡ", "value": 850 }], "note": "Ước lượng, mỗi quán mỗi khác" },
+  { "file": "chon-mon.webp", "type": "steps", "title": "Chọn món trong 30 giây", "items": ["Có đạm rõ ràng chưa?", "Có rau hoặc canh không?", "Bớt dầu mỡ, sốt, cơm", "Uống nước lọc hoặc trà không đường", "Ăn chậm, dừng ở 80% no"] }
+]

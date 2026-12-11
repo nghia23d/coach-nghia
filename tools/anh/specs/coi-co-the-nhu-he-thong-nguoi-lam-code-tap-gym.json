@@ -1,0 +1,5 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Desk with laptop showing lines of code next to a dumbbell and water bottle, dark moody evening lighting, warm accent light, no readable text, no logo" },
+  { "file": "code-va-co-the.webp", "type": "table", "title": "Debug phần mềm và theo dõi cơ thể", "head": ["Trong lập trình", "Với tập luyện", "Lưu ý"], "rows": [["Ghi log", "Nhật ký 7 cột", "Mỗi ngày 1 phút"], ["Đổi một biến", "Một thay đổi/2 tuần", "Đổi nhiều thì không biết"], ["Dùng trung bình", "Cân nặng tuần", "Đừng đọc từng ngày"], ["Điều kiện dừng", "Đau nhói, tê, chóng mặt", "Dừng và đi khám"], ["Bản mặc định", "3 buổi full body đều", "Tinh chỉnh để sau"]], "note": "Cơ thể có nhiễu và độ trễ" },
+  { "file": "cac-buoc-debug.webp", "type": "steps", "title": "Quy trình 4 tuần cho người mới", "items": ["Tuần 1: chỉ ghi log, chưa đổi gì", "Tuần 2: chọn đúng một thay đổi", "Tuần 3-4: giữ nguyên và theo dõi", "Cuối tuần 4: đọc xu hướng, quyết định"], "note": "Đau nhói, tê: không phải việc tối ưu" }
+]

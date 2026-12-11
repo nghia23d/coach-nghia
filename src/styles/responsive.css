@@ -1,0 +1,29 @@
+/* Mọi breakpoint ở đây */
+@media (max-width:1024px){
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .sec{padding:84px 0}
+  .burger{display:grid}
+  .hd-cta{display:none}
+  #menu{position:fixed;inset:76px 0 auto;flex-direction:column;gap:2px;padding:14px 20px 24px;background:rgba(14,17,22,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+  #menu.open{transform:none;opacity:1;visibility:visible}
+  #menu a{min-height:50px;font-size:17px;padding:0 14px}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;position:fixed;left:12px;right:12px;bottom:10px;z-index:60;padding:5px;border-radius:16px;background:rgba(23,27,34,.92);backdrop-filter:blur(12px);border:1px solid var(--line-2);box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.06)}
+  .mbar a.go{background:var(--accent);color:#fff}
+  .mbar .icon{width:18px;height:18px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .sec{padding:68px 0}
+  .lead{font-size:17px}
+  .ft-grid{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+/* Trang chủ: thêm "html" để thắng CSS của từng section (nạp sau file này) */
+@media (max-width:1024px){html .hero-grid,html .why-grid,html .method-grid,html .faq-grid{grid-template-columns:1fr;gap:40px}html .why-side,html .method-side{position:static}html .hero-vis{min-height:520px;max-width:560px;width:100%;margin-inline:auto}html .pg-grid,html .tl-grid{grid-template-columns:1fr 1fr}html .pg-free{transform:none}html .tl{grid-template-columns:repeat(3,1fr);row-gap:28px}html .cta-peep{width:260px;opacity:.35}
+}
+@media (max-width:560px){html .hero{padding-top:110px}html .hero-h{font-size:36px}html .hero-facts{gap:18px;flex-wrap:wrap}html .hero-facts li{flex:1 1 40%}html .hero-vis{min-height:430px}html .sit{top:0;width:210px;padding:16px}html .sit-v{font-size:32px}html .code{left:0;bottom:16px;font-size:12px;padding:14px 16px}html .hero-peep{width:78%}html .marquee{margin-top:44px}html .mq-track span{font-size:17px}html .pain-grid,html .pg-grid,html .tl-grid{grid-template-columns:1fr}html .pain{padding:22px}html .story-nav{display:none}html .commit,html .pcard{flex-basis:82%}html .tl{grid-template-columns:1fr;row-gap:0}html .tl::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}html .tl li{padding:0 0 22px 36px}html .tl li::before{top:6px}html .tl p{min-height:3.4em}html .seg{width:100%}html .seg button{flex:1}html .step{grid-template-columns:1fr;gap:6px;padding:24px}html .step-n{font-size:40px}html .why-item{grid-template-columns:1fr;padding:24px}html .why-peep{width:220px}html .faq-list summary{font-size:18px}html .cta-box{padding:44px 22px 220px;border-radius:26px}html .cta-peep{opacity:1;width:220px;right:50%;translate:50% 0}
+}

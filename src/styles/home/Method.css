@@ -1,0 +1,9 @@
+.method-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.method-side{position:sticky;top:110px;align-self:start}
+.never{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.never li{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.never .icon{color:var(--accent);flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:rgba(229,32,43,.12)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s}
+.step{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:30px}
+.step-n{font:800 54px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--accent);letter-spacing:-.04em}
+.step h3{font-size:25px;margin-bottom:8px}.step p{color:var(--muted);margin:0}

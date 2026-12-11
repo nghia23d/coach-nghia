@@ -11,7 +11,9 @@ const { page } = Astro.props;
       {NAV.map((n) => <a href={n.href} aria-current={n.id === page ? 'page' : undefined}>{n.label}{n.badge && <span class="nav-badge">{n.badge}</span>}</a>)}
     </nav>
     <a class="hd-tel" href={`tel:${SITE.phone}`}><Icon name="phone" size={16} />{SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
-    <a class="btn btn-main hd-cta" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án free</a>
+    {Astro.url.pathname.includes('/cong-cu/giao-an')
+      ? <a class="btn btn-main hd-cta" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hẹn buổi đầu</a>
+      : <a class="btn btn-main hd-cta" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án free</a>}
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><Icon name="menu" /></button>
   </div>
 </header>

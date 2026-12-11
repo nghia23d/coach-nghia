@@ -130,3 +130,5 @@
 .bt-loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}.bt-loc>span{color:var(--muted);font-size:14.5px;margin-right:4px}
 .bt-loc button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;font:inherit}.bt-loc button[aria-pressed=true]{border-color:var(--accent);background:rgba(52,226,127,.1)}.bt-loc .sao{font-size:13px}
 @media print{.sao{color:#bbb}.sao i{color:#111}}
+.bt-more{display:none}
+@media (max-width:560px){.bt-sec:not(.open) .bt-card:nth-child(n+5){display:none}.bt-more{display:flex;width:100%;justify-content:center;align-items:center;min-height:44px;margin-top:10px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:600 15px var(--body);cursor:pointer}}

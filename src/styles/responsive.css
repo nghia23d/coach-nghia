@@ -58,3 +58,12 @@
 @media (max-width:560px){html .ss-row>span{padding:12px 14px;font-size:14.5px}}
 @media (max-width:640px){html .bn{display:none}}
 @media (max-width:560px){html .cta-peep{display:none}html .cta-box{padding-bottom:44px}html .cta-form .btn{justify-self:stretch}}
+/* Hero điện thoại: 2 số liệu đầu, đỡ đẩy ảnh xuống quá xa */
+@media (max-width:560px){html .hero-facts li:nth-child(n+3){display:none}}
+/* Cảnh quét tư thế: ngắn hơn trên điện thoại */
+@media (max-width:640px){html .scan{height:240vh}}
+/* Thư viện bài tập: 2 cột trên điện thoại */
+@media (max-width:560px){html .bt-grid{grid-template-columns:1fr 1fr;gap:10px}html .bt-body{padding:10px 10px 12px}html .bt-body h3{font-size:14.5px}html .bt-vi{font-size:12.5px}html .bt-cue{display:none}html .bt-tags span{font-size:11.5px;padding:2px 8px}html .sao{font-size:12px}html .sao small{display:none}}
+/* Trang liên hệ: form lên sớm hơn */
+html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){html body:has(.contact) .page-hd{padding-top:120px}}
+@media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav a,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}

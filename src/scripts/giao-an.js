@@ -159,6 +159,8 @@ function render(d) {
     <li>Ghi mức tạ và số rep mỗi buổi. Tiến bộ là tạ hoặc rep tăng dần.</li>
     <li>Ngủ đủ 7 tiếng. Thiếu ngủ thì tập nhẹ đi, đừng bỏ hẳn.</li>
   </ul></section>
+  <div class="calc-cta card go-book"><div><b>Muốn có người đứng cạnh sửa từng rep?</b><p>Buổi đầu mình xem tư thế, chỉnh giáo án này theo cơ thể bạn. Không ép mua gói.</p></div>
+    <div class="calc-cta-btns"><a class="btn btn-main" href="${$('#ga').dataset.zalo}" target="_blank" rel="noopener">Nhắn Zalo hẹn buổi đầu</a></div></div>
   <p class="go-legal">Giáo án tạo tự động từ nguyên tắc tập phổ biến, không thay thế tư vấn y tế. Có bệnh tim mạch, huyết áp, tiểu đường, thoát vị đĩa đệm hoặc đang mang thai: hỏi bác sĩ trước khi tập. Ảnh và clip động tác: free-exercise-db (public domain), gymatlas-media (CC0).</p>`;
   initClips(out);
   out.querySelector('.go-tabs')?.addEventListener('click', (e) => {

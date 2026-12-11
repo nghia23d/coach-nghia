@@ -43,6 +43,7 @@ const V = import.meta.env.PUBLIC_BUILD || '';
           </article>
         ))}
       </div>
+      {list.length > 4 && <button type="button" class="bt-more" aria-expanded="false">Xem thêm {list.length - 4} bài</button>}
     </section>
   ))}
   <section class="bt-sec" id="sua-tu-the">
@@ -65,9 +66,11 @@ const V = import.meta.env.PUBLIC_BUILD || '';
 import { initClips } from '../../scripts/clip.js';
 initClips();
 // Lọc theo độ khó: ẩn bài khó hơn mức chọn, ẩn nhóm không còn bài nào
+document.querySelectorAll('.bt-more').forEach((b) => b.addEventListener('click', () => { b.closest('.bt-sec').classList.add('open'); b.remove(); }));
 const btns = document.querySelectorAll('.bt-loc button');
 btns.forEach((b) => b.addEventListener('click', () => {
   const max = +b.dataset.max;
+  document.querySelectorAll('.bt-sec').forEach((s) => s.classList.add('open')); document.querySelectorAll('.bt-more').forEach((m) => m.remove());
   btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.querySelectorAll('.bt-card').forEach((c) => { c.hidden = +c.dataset.kho > max; });
   document.querySelectorAll('.bt-sec').forEach((s) => { s.hidden = !s.querySelector('.bt-card:not([hidden])'); });

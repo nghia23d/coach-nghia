@@ -65,3 +65,6 @@
 .b-top{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin:24px 0 48px}
 .b-top-side{display:grid;gap:24px}.b-top .pcard{flex:auto}
 @media (max-width:900px){.b-top{grid-template-columns:1fr}}
+.b-results[hidden]{display:none}
+@media (min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
+@media (max-width:899px){.chips{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}

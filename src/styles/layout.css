@@ -1,5 +1,5 @@
 /* Header */
-.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid var(--line);background:rgba(10,12,10,.72);backdrop-filter:blur(14px) saturate(1.4)}
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid var(--line);background:rgba(23,25,28,.82);backdrop-filter:blur(14px) saturate(1.4)}
 .hd.solid{background:rgba(14,17,22,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:.01em}

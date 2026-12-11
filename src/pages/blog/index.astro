@@ -6,7 +6,7 @@ import '../../styles/blog.css';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
 ---
 <Base page="blog" title="Blog tập luyện và dinh dưỡng cho dân văn phòng" description="Lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và cách dùng AI để tập: bài viết có nguồn, làm theo được ngay.">
-  <div class="light lp"><section class="page-hd wrap">
+  <div class="lp"><section class="page-hd wrap">
     <p class="eyebrow">Blog</p>
     <h1>Đọc 5 phút,<br><span class="hl">dùng được ngay</span></h1>
     <p class="lead">{posts.length} bài về tập luyện, ăn uống và sức khỏe cho người ngồi nhiều. Có nguồn, có số liệu, không hứa hẹn.</p>

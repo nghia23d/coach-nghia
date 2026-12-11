@@ -45,8 +45,3 @@ p{margin:0 0 1em}
 .btn-main{transition:transform .25s ease-out,background .3s,box-shadow .3s}
 #scrollBar{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.split .w>span{transform:none;animation:none}.js .h2[data-rv],.js [data-rv=img]{clip-path:none}#scrollBar{display:none}}
-/* Section sáng xen kẽ: đổi biến màu trong phạm vi section (component dùng biến nên tự đổi theo) */
-.light{--bg:#F4F6F0;--bg-2:#FFFFFF;--surface:#FFFFFF;--surface-2:#ECEFE7;--line:rgba(10,12,10,.09);--line-2:rgba(10,12,10,.18);--text:#121512;--muted:#596055;--gold:#4A6600;--accent-ink:#4A6600;background:var(--bg);color:var(--text)}
-.light .hl{color:inherit;background:linear-gradient(transparent 62%,var(--accent) 62%);padding:0 .06em}
-.light .card{box-shadow:0 10px 30px -18px rgba(10,12,10,.25)}
-.light .btn-ghost{background:#fff}

@@ -80,10 +80,10 @@ const BANNERS = [
     <img class="ab" src="${img('nhan-vat/hero.webp')}" style="right:40px;bottom:0;height:560px">` },
   // Banner ảnh thật kiểu poster (ảnh gốc ở brand/anh-goc/, nguồn ở brand/anh-goc/NGUON.md)
   ...[
-    { file: 'web-1', img: '1-lift.jpg', side: 'r', bright: 1.9, h1: 'PT cho<br><b>dân văn phòng</b>', sub: 'Từng ngồi code AI 10 năm. Giờ là PT.', feats: [['dumbbell', 'Kèm 1-1<br>TP.HCM'], ['smartphone', 'Coaching<br>online'], ['clipboard-list', 'Giáo án<br>cá nhân hóa']], cta: 'Nhận giáo án miễn phí' },
-    { file: 'web-2', img: '3-office.jpg', side: 'r', h1: 'Ngồi 8 tiếng?<br><b>Lưng trả giá</b>', sub: 'Đau lưng, mỏi cổ, bụng to dần. Sửa từ gốc.', feats: [['scan-line', 'Quét<br>tư thế'], ['activity', 'Giảm<br>đau mỏi'], ['calendar-check', '3 buổi<br>mỗi tuần']], cta: 'Xem cổ bạn đang gánh gì' },
-    { file: 'web-3', img: '2-coach.jpg', side: 'l', h1: 'Không áp lực.<br><b>Đồng hành</b> từng tuần', sub: 'Nói chuyện bằng kết quả, không bằng KPI.', feats: [['message-circle', 'Check-in<br>qua Zalo'], ['chart-line', 'Chỉnh theo<br>số đo'], ['utensils', 'Ăn theo<br>món Việt']], cta: 'Tư vấn qua Zalo' },
-    { file: 'web-4', img: '5-meal.jpg', side: 'r', h1: 'Ăn ngoài<br><b>vẫn giảm mỡ</b>', sub: 'Cơm tấm, phở, cơm văn phòng. Chọn đúng là được.', feats: [['flame', 'Tính<br>TDEE'], ['beef', 'Đủ<br>đạm'], ['ban', 'Không<br>nhịn đói']], cta: 'Tính calo miễn phí' },
+    { file: 'web-1', img: 'bn-1.jpg', side: 'r', h1: 'PT cho<br><b>dân văn phòng</b>', sub: 'Từng ngồi code AI 10 năm. Giờ là PT.', feats: [['dumbbell', 'Kèm 1-1<br>TP.HCM'], ['smartphone', 'Coaching<br>online'], ['clipboard-list', 'Giáo án<br>cá nhân hóa']], cta: 'Nhận giáo án miễn phí' },
+    { file: 'web-2', img: 'bn-2.jpg', side: 'r', h1: 'Ngồi 8 tiếng?<br><b>Lưng trả giá</b>', sub: 'Đau lưng, mỏi cổ, bụng to dần. Sửa từ gốc.', feats: [['scan-line', 'Quét<br>tư thế'], ['activity', 'Giảm<br>đau mỏi'], ['calendar-check', '3 buổi<br>mỗi tuần']], cta: 'Xem cổ bạn đang gánh gì' },
+    { file: 'web-3', img: 'bn-3.jpg', side: 'l', h1: 'Không áp lực.<br><b>Đồng hành</b> từng tuần', sub: 'Nói chuyện bằng kết quả, không bằng KPI.', feats: [['message-circle', 'Check-in<br>qua Zalo'], ['chart-line', 'Chỉnh theo<br>số đo'], ['utensils', 'Ăn theo<br>món Việt']], cta: 'Tư vấn qua Zalo' },
+    { file: 'web-4', img: 'bn-4.jpg', side: 'r', h1: 'Ăn ngoài<br><b>vẫn giảm mỡ</b>', sub: 'Cơm tấm, phở, cơm văn phòng. Chọn đúng là được.', feats: [['flame', 'Tính<br>TDEE'], ['beef', 'Đủ<br>đạm'], ['ban', 'Không<br>nhịn đói']], cta: 'Tính calo miễn phí' },
   ].map((b) => ({ file: b.file, web: true, need: b.img, w: 1920, h: 760, html: () => `
     <img class="ph" src="${photo(b.img)}" style="${b.bright ? `filter:brightness(${b.bright}) contrast(1.1)` : ''}">
     <div class="shade ${b.side === 'l' ? 'l' : ''}"></div>

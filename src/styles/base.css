@@ -65,3 +65,6 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.btn-main::after,.btn-main .icon,.hd-cta{animation:none}}
 .new-ver{position:fixed;left:50%;bottom:90px;translate:-50% 0;z-index:90;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:99px;background:var(--surface-2);border:1px solid var(--accent);box-shadow:0 12px 30px -10px rgba(0,0,0,.6);font-size:14.5px;font-weight:600}
 .new-ver button{min-height:38px;padding:0 16px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font:700 14px var(--body);cursor:pointer}
+/* Ảnh nhân vật AI có nền chữ nhật tối: làm mờ mép cho hòa vào nền trang (trừ avatar tròn và khung trước/sau) */
+img[src*="/assets/nhan-vat/"]:not([src*="avatar"]):not(.cmp img){-webkit-mask-image:radial-gradient(ellipse 62% 68% at 50% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 68% at 50% 52%,#000 72%,transparent 100%)}
+.cmp img{-webkit-mask-image:none;mask-image:none}

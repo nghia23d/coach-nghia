@@ -46,19 +46,21 @@ td{padding:18px;border-top:1px solid rgba(242,239,232,.1)}td:first-child{font-we
 `;
 const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:${w}px;padding:56px 60px">${inner}<div class="brand" style="margin-top:34px;font-size:18px;color:#9AA3AF">NGHĨA PT<b>.</b></div></div>`;
 
+// Ảnh nhân vật AI theo danh mục (public/assets/nhan-vat/<tên>.webp). Thiếu ảnh thì dùng Open Peeps như cũ.
+const AI_POSE = { 'dan-van-phong': ['ban-lam-viec', 'ca-phe', 'truoc'], 'lich-tap': ['squat', 'ta-don', 'khoanh-tay'], 'dinh-duong': ['an-uong', 'ca-phe', 'chi-tay'], 'thuc-pham-bo-sung': ['shaker', 'chi-tay'], 'ai-tap-luyen': ['laptop-ai', 'dien-thoai'], 'the-hinh': ['flex', 'ta-don', 'squat'], 'suc-khoe': ['gian-co', 'so-tay'], 'hoi-dap': ['chi-tay', 'so-tay', 'dien-thoai'], 'kien-thuc': ['so-tay', 'chi-tay'] };
 function cover(post, i) {
+  const list = (AI_POSE[post.category] || []).filter((n) => existsSync(`public/assets/nhan-vat/${n}.webp`));
+  const t = post.title.length > 52 ? 52 : 62;
+  const head = `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column"><div class="grid"></div>`;
+  const foot = `<h1 style="position:relative;width:640px;margin-top:auto;font-size:${t}px">${esc(post.title)}</h1><div class="brand" style="position:relative;margin-top:30px">NGHĨA PT<b>.</b></div></div>`;
+  if (list.length) {
+    const src = `data:image/webp;base64,${readFileSync(`public/assets/nhan-vat/${list[i % list.length]}.webp`).toString('base64')}`;
+    return `${head}<img src="${src}" style="position:absolute;right:0;bottom:0;height:675px;width:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)">${foot}`;
+  }
   const [body, face] = POSES[post.category][i % 4];
   const svg = peep({ body, face }).replace('<svg', '<svg id="pp" style="width:100%;height:100%;overflow:visible"');
-  const t = post.title.length > 52 ? 52 : 62;
-  return `<!doctype html><meta charset="utf-8"><style>${CSS}</style>
-<div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column">
-<div class="grid"></div>
-<div style="position:absolute;right:-60px;bottom:-170px;width:560px;height:560px;border-radius:50%;background:#C8F031"></div>
-<div style="position:absolute;right:20px;bottom:0;width:420px;height:560px">${svg}</div>
-
-<h1 style="position:relative;width:640px;margin-top:auto;font-size:${t}px">${esc(post.title)}</h1>
-<div class="brand" style="position:relative;margin-top:30px">NGHĨA PT<b>.</b></div></div>
-<script>/* cắt sát nhân vật */const s=document.getElementById('pp'),b=s.getBBox();const h=Math.min(b.height,b.width*1.25);s.setAttribute('viewBox',[b.x,b.y,b.width,h].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')</script>`;
+  return `${head}<div style="position:absolute;right:-60px;bottom:-170px;width:560px;height:560px;border-radius:50%;background:#C8F031"></div><div style="position:absolute;right:20px;bottom:0;width:420px;height:560px">${svg}</div>${foot}
+<script>const s=document.getElementById('pp'),b=s.getBBox();const h=Math.min(b.height,b.width*1.25);s.setAttribute('viewBox',[b.x,b.y,b.width,h].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')</script>`;
 }
 const table = (s) => frame(`<h2>${esc(s.title)}</h2><table><tr>${s.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${s.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}`);
 function bars(s) {

@@ -3,28 +3,31 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { SITE, NAV } from '../config.mjs';
 import CATS from '../data/categories.json';
+const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 const social = [
-  { href: SITE.zalo, icon: 'message-circle', label: 'Zalo' },
   { href: SITE.facebook, icon: 'brand:facebook', label: 'Facebook' },
   { href: SITE.instagram, icon: 'brand:instagram', label: 'Instagram' },
 ].filter((s) => s.href);
 ---
 <footer class="ft">
   <div class="wrap">
-    <div class="ft-grid">
-      <div>
-        <a class="logo" href="/"><Logo /><span>COACH NGHĨA<b>.</b></span></a>
-        <p style="margin-top:16px;max-width:340px">Từng ngồi code hơn 10 năm. Giờ giúp dân văn phòng tập đều, ăn được, bớt đau lưng. Kèm 1-1 tại {SITE.area} và online.</p>
+    <div class="ft-top">
+      <div class="ft-id">
+        <a class="logo" href="/"><Logo size={30} /><span>COACH NGHĨA<b>.</b></span></a>
+        <p>PT cho dân văn phòng. Kèm 1-1 tại {SITE.area} và online.</p>
       </div>
-      <div><h4>Trang</h4>{NAV.map((n) => <a href={n.href}>{n.label}</a>)}</div>
-      <div><h4>Blog</h4>{CATS.map((c) => <a href={`/blog/${c.id}/`}>{c.name}</a>)}</div>
-      <div><h4>Liên hệ</h4>
-        <a href={`tel:${SITE.phone}`}><Icon name="phone" />{SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
-        {social.map((s) => <a href={s.href} target="_blank" rel="noopener"><Icon name={s.icon} />{s.label}</a>)}
-        <a href="/cong-cu/giao-an/"><Icon name="sparkles" />Giáo án miễn phí</a>
+      <div class="ft-contact">
+        <a href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Zalo {phone}</a>
+        <a href={`tel:${SITE.phone}`}><Icon name="phone" size={18} />Gọi</a>
+        {social.map((s) => <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={18} /></a>)}
       </div>
     </div>
-    <div class="ft-big" aria-hidden="true">RỜI GHẾ. LÊN TẠ.</div>
+    <nav class="ft-links" aria-label="Chân trang">
+      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <nav class="ft-cats" aria-label="Danh mục blog">
+      {CATS.map((c) => <a href={`/blog/${c.id}/`}>{c.name}</a>)}
+    </nav>
     <div class="ft-bot"><span>© {new Date().getFullYear()} {SITE.name}</span><span>Nội dung trên web không thay thế tư vấn y tế.</span></div>
   </div>
 </footer>

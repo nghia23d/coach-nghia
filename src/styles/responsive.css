@@ -1,7 +1,5 @@
 /* Mọi breakpoint ở đây */
-@media (max-width:1024px){
-  .ft-grid{grid-template-columns:1fr 1fr}
-}
+
 @media (max-width:900px){
   .sec{padding:84px 0}
   .burger{display:grid}
@@ -19,7 +17,6 @@
   .wrap{width:calc(100% - 32px)}
   .sec{padding:68px 0}
   .lead{font-size:17px}
-  .ft-grid{grid-template-columns:1fr}
   .btn{width:100%}
 }
 /* Trang chủ: thêm "html" để thắng CSS của từng section (nạp sau file này) */
@@ -44,3 +41,4 @@
 }
 @media (max-width:1024px){html .cta-form{grid-template-columns:1fr 1fr;max-width:none}html .cta-form .btn{grid-column:1/-1}}
 @media (max-width:560px){html .cta-form{grid-template-columns:1fr}}
+@media (max-width:900px){html .ft{padding-bottom:96px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:40px}}

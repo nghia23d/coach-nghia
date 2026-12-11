@@ -50,6 +50,16 @@ const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>
 // Bể ảnh nhân vật theo danh mục: đọc từ src/data/nhan-vat.json (một nguồn dùng chung với web và CMS)
 const POSE_LIB = JSON.parse(readFileSync('src/data/nhan-vat.json', 'utf8'));
 const AI_POSE = Object.fromEntries(Object.keys(CATS).map((c) => [c, POSE_LIB.filter((p) => p.danhMuc.includes(c)).map((p) => p.id)]));
+// Ảnh minh họa riêng cho từng bài: brand/thumb/<slug>.webp (tạo bằng AI, cảnh bên phải, trái để trống cho tiêu đề)
+function coverThumb(post, slug) {
+  const f = `brand/thumb/${slug}.webp`;
+  if (!existsSync(f)) return null;
+  const t = post.title.length > 52 ? 52 : 60;
+  return `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column;background:#17191C">
+<img src="data:image/webp;base64,${readFileSync(f).toString('base64')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,28,.95) 0%,rgba(23,25,28,.82) 38%,rgba(23,25,28,0) 62%)"></div>
+<h1 style="position:relative;width:560px;margin-top:auto;font-size:${t}px;text-shadow:0 2px 16px rgba(0,0,0,.5)">${esc(post.title)}</h1><div class="brand" style="position:relative;margin-top:28px">NGHĨA PT<b>.</b></div></div>`;
+}
 function cover(post, i, pose) {
   const list = (pose ? [pose] : AI_POSE[post.category] || []).filter((n) => existsSync(`public/assets/nhan-vat/${n}.webp`));
   const t = post.title.length > 52 ? 52 : 62;
@@ -101,7 +111,7 @@ for (const [pi, slug] of posts.entries()) {
     const file = `${out}/${s.file}`;
     if (!force && existsSync(file)) continue;
     try {
-      const html = s.type === 'cover' ? cover(post, pi, s.pose || post.pose) : s.type === 'table' ? table(s) : s.type === 'bars' ? bars(s) : s.type === 'steps' ? steps(s) : await exercise(s);
+      const html = s.type === 'cover' ? (coverThumb(post, slug) || cover(post, pi, s.pose || post.pose)) : s.type === 'table' ? table(s) : s.type === 'bars' ? bars(s) : s.type === 'steps' ? steps(s) : await exercise(s);
       await page.setContent(html, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const png = await page.locator('#c').screenshot();

@@ -18,3 +18,13 @@ for (const f of readdirSync(SRC)) {
   if (/^bn-\d\.(png|webp)$/.test(f)) { await sharp(p).resize(1920, 760, { fit: 'cover' }).jpeg({ quality: 88 }).toFile(`brand/anh-goc/${f.replace(/\.(png|webp)$/, '.jpg')}`); n++; }
 }
 console.log(`Đã nạp ${n} ảnh.`);
+// Ảnh minh họa riêng từng bài: brand/thumb-goc/<slug>.png → brand/thumb/<slug>.webp (1600 rộng, đủ nét cho ảnh bìa)
+import { mkdirSync as mk2 } from 'node:fs';
+mk2('brand/thumb', { recursive: true });
+let t = 0;
+if (existsSync('brand/thumb-goc')) for (const f of readdirSync('brand/thumb-goc').filter((x) => /\.(png|webp)$/.test(x))) {
+  const out = `brand/thumb/${f.replace(/\.(png|webp)$/, '.webp')}`;
+  if (existsSync(out)) continue;
+  await sharp(`brand/thumb-goc/${f}`).resize(1600, 900, { fit: 'cover' }).webp({ quality: 82 }).toFile(out); t++;
+}
+console.log(`Đã nạp ${t} ảnh minh họa bài viết.`);

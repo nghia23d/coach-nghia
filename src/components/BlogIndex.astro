@@ -19,7 +19,7 @@ const suffix = page > 1 ? ` (trang ${page})` : '';
   <div class="lp"><section class="page-hd page-ph wrap">
     <p class="eyebrow">Blog{page > 1 && ` · Trang ${page}/${pages}`}</p>
     <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc 5 phút,<br><span class="hl">dùng được ngay</span></>}</h1>
-    {page === 1 && <p class="lead">{posts.length} bài về tập luyện, ăn uống và sức khỏe cho người ngồi nhiều. Có nguồn, có số liệu, không hứa hẹn.</p>}
+    
   </section>
   <section class="wrap blog-list">
     <div class="b-search"><Icon name="search" size={20} /><input type="search" id="bSearch" placeholder={`Tìm trong ${posts.length} bài: creatine, đau lưng, lịch tập…`} aria-label="Tìm bài viết" data-index={index}></div>

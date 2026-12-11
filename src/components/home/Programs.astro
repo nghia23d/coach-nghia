@@ -16,7 +16,7 @@ import '../../styles/home/Programs.css';
           <h3>{p.name}</h3>
           <p class="pg-where">{p.where}</p>
           <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-          <p class="pg-price">Học phí: báo qua Zalo theo số buổi</p>
+          <p class="pg-price">Học phí: hỏi qua Zalo</p>
           <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch trống</a>
         </article>
       ))}
@@ -29,7 +29,6 @@ import '../../styles/home/Programs.css';
           <li><Icon name="check" size={18} strokeWidth={3} />Theo giới tính, tuổi, thể trạng</li>
           <li><Icon name="check" size={18} strokeWidth={3} />Lịch từng buổi, số hiệp, thời gian nghỉ</li>
           <li><Icon name="check" size={18} strokeWidth={3} />Calo, đạm và thực đơn mẫu</li>
-          <li><Icon name="check" size={18} strokeWidth={3} />Tải về PDF</li>
         </ul>
         <p class="pg-price">0đ, không cần đăng ký</p>
         <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án</a>

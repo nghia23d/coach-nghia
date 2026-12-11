@@ -1,16 +1,10 @@
 ---
-// Thẻ bài viết: ảnh 16:9 có nhãn danh mục, tiêu đề 2 dòng, đoạn tóm tắt, ngày và thời gian đọc. big = thẻ nổi bật.
-import CATS from '../data/categories.json';
+// Thẻ bài viết: ảnh bìa 16:9 + tiêu đề (chủ web muốn gọn, không mô tả, ngày, danh mục). big = thẻ nổi bật.
 import CoverArt from './CoverArt.astro';
 import '../styles/post-card.css';
 const { post, big = false } = Astro.props;
-const cat = CATS.find((c) => c.id === post.data.category);
-const mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));
-const date = post.data.date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
 <a class:list={['pcard', { big }]} href={`/blog/${post.id}/`}>
-  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async"> : <CoverArt post={post} big={big} />}<span class="pcard-cat">{cat?.name}</span></span>
+  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async"> : <CoverArt post={post} big={big} />}</span>
   <span class="pcard-t">{post.data.title}</span>
-  <span class="pcard-x">{post.data.description}</span>
-  <span class="pcard-meta"><time datetime={post.data.date.toISOString()}>{date}</time><span>· {mins} phút đọc</span></span>
 </a>

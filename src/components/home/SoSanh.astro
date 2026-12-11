@@ -4,11 +4,10 @@ import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/SoSanh.css';
 const ROWS = [
-  ['Kỹ thuật', 'Xem video rồi tự đoán. Dễ lệch tư thế mà không ai nhắc, tập mãi chưa thấy đỡ.', 'Có người đứng cạnh sửa từng rep ngay buổi đầu.'],
-  ['Giáo án', 'Tập theo cảm hứng, đổi bài liên tục, không biết khi nào tăng tạ.', 'Giáo án theo giờ làm của bạn, tăng tạ có kế hoạch.'],
-  ['Ăn uống', 'Đoán calo, ăn kiêng vài tuần rồi bỏ.', 'Chỉnh theo chính món bạn ăn ngoài mỗi ngày.'],
-  ['Khi chững lại', 'Không biết vì sao, dễ nản.', 'Xem số đo mỗi tuần, chỉnh ngay chỗ chưa đúng.'],
-  ['Duy trì', 'Ai cũng có tuần mất nhịp. Một mình thì quay lại khó hơn.', 'Có người nhắn, có lịch, có bản 20 phút cho tuần bận.'],
+  ['Kỹ thuật', 'Xem video, tự đoán.', 'Có người sửa từng rep.'],
+  ['Giáo án', 'Tập theo cảm hứng.', 'Theo giờ làm, tăng tạ có kế hoạch.'],
+  ['Ăn uống', 'Ăn kiêng vài tuần rồi bỏ.', 'Chỉnh theo món bạn ăn ngoài.'],
+  ['Duy trì', 'Mất nhịp, khó quay lại.', 'Có người nhắn, có bản 20 phút.'],
 ];
 ---
 <section class="sec sosanh">
@@ -21,7 +20,7 @@ const ROWS = [
         <div class="ss-row" role="row"><span role="rowheader">{k}</span><span role="cell"><Icon name="x" size={16} strokeWidth={3} />{a}</span><span role="cell" class="pt"><Icon name="check" size={16} strokeWidth={3} />{b}</span></div>
       ))}
     </div>
-    <p class="ss-note" data-rv>Tổng hợp nghiên cứu cho thấy tập có người hướng dẫn thường tiến bộ sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.51224/srxiv.18" target="_blank" rel="noopener">Fisher và cộng sự</a>). Với mình, quan trọng hơn: có người đồng hành thì dễ giữ lịch tập.</p>
+    <p class="ss-note" data-rv>Có người hướng dẫn thường tiến bộ sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.51224/srxiv.18" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
     <div class="hero-cta" data-rv><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch tập 1-1</a><a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tự tập trước với giáo án free</a></div>
   </div>
 </section>

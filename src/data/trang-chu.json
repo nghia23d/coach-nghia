@@ -43,31 +43,31 @@
       "hash": "a1c0de",
       "type": "init",
       "title": "Hơn 10 năm ngồi code",
-      "text": "Code AI hơn 10 năm. Cái ghế ngày càng dính."
+      "text": "Code AI, ghế ngày càng dính."
     },
     {
       "hash": "7f3e21",
       "type": "feat",
       "title": "Tan làm là nằm",
-      "text": "Tan làm là nằm lướt TikTok. Sáng dậy vẫn mệt."
+      "text": "Tối lướt TikTok, sáng vẫn mệt."
     },
     {
       "hash": "b4d9a0",
       "type": "bug",
       "title": "Cơ thể báo lỗi",
-      "text": "Lưng mỏi, cổ cứng, bụng to dần."
+      "text": "Lưng mỏi, cổ cứng, bụng to."
     },
     {
       "hash": "e85f1c",
       "type": "fix",
       "title": "Sửa từng dòng nhỏ",
-      "text": "Mỗi lần sửa một thói quen nhỏ. Rồi mới tới 3 buổi tập mỗi tuần."
+      "text": "Mỗi lần một thói quen nhỏ."
     },
     {
       "hash": "c0ac4e",
       "type": "refactor",
       "title": "Đổi môi trường, thành PT",
-      "text": "Cách đó chạy được. Mình rời bàn phím, làm PT."
+      "text": "Mình rời bàn phím, làm PT."
     }
   ],
   "why": [
@@ -145,7 +145,6 @@
   "never": [
     "Không ép KPI giảm bao nhiêu ký",
     "Không bán kèm thực phẩm bổ sung",
-    "Không bắt ăn kiêng khổ sở",
     "Không hứa kết quả trong 2 tuần"
   ],
   "programs": [
@@ -157,8 +156,7 @@
       "items": [
         "Tập trực tiếp, sửa tư thế từng rep",
         "Giáo án và thực đơn riêng",
-        "Check-in Zalo giữa các buổi",
-        "Đo chỉ số mỗi tháng"
+        "Check-in Zalo giữa các buổi"
       ],
       "img": "kem-1-1"
     },
@@ -170,8 +168,7 @@
       "items": [
         "Giáo án theo tuần, có video mẫu",
         "Gửi video để mình xem kỹ thuật",
-        "Thực đơn theo món bạn hay ăn",
-        "Cùng xem kết quả mỗi tuần qua Zalo"
+        "Thực đơn theo món bạn hay ăn"
       ],
       "img": "online"
     }
@@ -194,24 +191,12 @@
       "a": "Được. Tuần đầu học động tác, tạ nhẹ, không ép sức."
     },
     {
-      "q": "Mỗi tuần cần tập bao nhiêu buổi?",
-      "a": "3 buổi là đủ bắt đầu. Đều đặn quan trọng hơn tập dồn."
-    },
-    {
       "q": "Đang đau lưng thì có tập được không?",
       "a": "Mỏi do ngồi lâu thì tập đúng sẽ đỡ. Đau lan chân, tê, đã chẩn đoán thoát vị: gặp bác sĩ trước."
     },
     {
       "q": "Ăn ngoài cả tuần thì giảm mỡ được không?",
       "a": "Được. Mình chỉnh theo chính các món bạn hay ăn."
-    },
-    {
-      "q": "Online và offline khác nhau thế nào?",
-      "a": "Offline: mình đứng cạnh sửa từng động tác. Online: bạn gửi video, mình xem và chỉnh mỗi tuần."
-    },
-    {
-      "q": "Giáo án miễn phí trên web có dùng được thật không?",
-      "a": "Dùng được để bắt đầu đúng hướng. Muốn sửa tư thế kỹ thì cần người xem trực tiếp."
     }
   ],
   "coach": {
@@ -243,10 +228,6 @@
         "a": "Bản 20 phút, 3 bài. Giữ nhịp là đủ."
       },
       {
-        "q": "Cuối tuần có đám cưới, tiệc công ty.",
-        "a": "Cứ ăn vui. Hôm sau quay lại nhịp, không nhịn bù."
-      },
-      {
         "q": "Tập 3 tuần mà cân không nhúc nhích.",
         "a": "Xem cân trung bình tuần, vòng eo, mức tạ. Đúng hướng thì đi tiếp."
       },
@@ -257,10 +238,6 @@
       {
         "q": "Đau lưng tái lại.",
         "a": "Đổi bài ngay. Đau lan chân hay tê thì đi khám trước."
-      },
-      {
-        "q": "Ngại vào phòng gym đông người.",
-        "a": "Buổi đầu đi giờ vắng, mình chỉ từng máy."
       }
     ],
     "rhythm": [

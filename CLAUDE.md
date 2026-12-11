@@ -21,5 +21,5 @@
 - Hiệu ứng tôn trọng `prefers-reduced-motion`. Focus rõ, vùng chạm ≥ 44px trên mobile.
 
 ## Kiểm tra trước khi push
-- `npm run build` không lỗi, `npm run kiem-tra` đạt hết.
+- `npm run build` không lỗi, `npm run kiem-tra` và `npm run seo` đạt hết.
 - Chụp màn hình 1440px và 390px (Playwright): không tràn ngang, không lỗi console.

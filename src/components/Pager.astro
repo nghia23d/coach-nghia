@@ -1,0 +1,14 @@
+---
+// Thanh phân trang: ← Trước 1 2 3 … Sau →
+import Icon from './Icon.astro';
+import { pageUrl } from '../data/blog.js';
+const { page, pages } = Astro.props;
+const nums = Array.from({ length: pages }, (_, i) => i + 1);
+---
+{pages > 1 && (
+  <nav class="pager" aria-label="Phân trang">
+    {page > 1 ? <a href={pageUrl(page - 1)} rel="prev"><Icon name="arrow-left" size={18} />Trước</a> : <span aria-hidden="true"></span>}
+    <div class="pager-n">{nums.map((n) => <a href={pageUrl(n)} aria-current={n === page ? 'page' : undefined} aria-label={`Trang ${n}`}>{n}</a>)}</div>
+    {page < pages ? <a href={pageUrl(page + 1)} rel="next">Sau<Icon name="arrow-right" size={18} /></a> : <span aria-hidden="true"></span>}
+  </nav>
+)}

@@ -19,3 +19,5 @@ import { initScan } from './scan.js';
 initScan();
 import { initBanners } from './banners.js';
 initBanners();
+import { initVersion } from './version.js';
+initVersion();

@@ -10,11 +10,16 @@ import '@fontsource/be-vietnam-pro/700.css';
 import '../styles/global.css';
 
 // title/description: mỗi trang tự truyền. image: ảnh chia sẻ (mặc định ảnh bìa web).
-const { title, description = SITE.description, page = '', image = '/assets/og.jpg', type = 'website' } = Astro.props;
-const fullTitle = page === 'home' ? title : `${title} | ${SITE.name}`;
+// crumbs: [{ name, url }] → BreadcrumbList cho Google. prev/next: đường dẫn trang trước/sau khi phân trang. robots: vd 'noindex'.
+const { title, description = SITE.description, page = '', image = '/assets/og.jpg', type = 'website', crumbs, prev, next, robots } = Astro.props;
+// Chỉ gắn " | Coach Nghĩa" khi cả tiêu đề vẫn ≤ 60 ký tự, để Google không cắt chữ
+const withSuffix = `${title} | ${SITE.name}`;
+const fullTitle = page === 'home' || withSuffix.length > 60 ? title : withSuffix;
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const abs = (p) => new URL(B + p, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const trail = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Trang chủ', url: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })) };
+const site = page === 'home' && { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/'), inLanguage: 'vi' };
 const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'Nghĩa (Coach Nghĩa)', jobTitle: 'Huấn luyện viên cá nhân', url: abs('/'), telephone: '+84' + SITE.phone.slice(1), sameAs: [SITE.facebook, SITE.instagram].filter(Boolean) };
 ---
 <!DOCTYPE html>
@@ -25,9 +30,13 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'N
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   {page !== '404' && <link rel="canonical" href={canonical}>}
+  {robots && <meta name="robots" content={robots}>}
+  {prev && <link rel="prev" href={abs(prev)}>}
+  {next && <link rel="next" href={abs(next)}>}
   <!-- CSP: chỉ chạy script của chính web (+ đúng 1 dòng nội tuyến bên dưới, khớp mã băm). Đổi dòng đó thì phải tính lại sha256. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="build" content={import.meta.env.PUBLIC_BUILD}>
   <meta name="theme-color" content="#17191C">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content={type}>
@@ -38,7 +47,10 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'N
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={abs(image)}>
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content={abs(image)}>
   <script type="application/ld+json" set:html={JSON.stringify(person)} />
+  {trail && <script type="application/ld+json" set:html={JSON.stringify(trail)} />}
+  {site && <script type="application/ld+json" set:html={JSON.stringify(site)} />}
   <script is:inline>document.documentElement.classList.add('js')</script>
   <slot name="head" />
 </head>

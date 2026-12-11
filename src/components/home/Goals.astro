@@ -1,0 +1,26 @@
+---
+// Lưới 4 mục tiêu bằng ảnh (ảnh stock Unsplash, nguồn ở brand/anh-goc/NGUON.md)
+import Icon from '../Icon.astro';
+import '../../styles/home/Goals.css';
+const GOALS = [
+  { img: 'dau-lung', t: 'Hết đau lưng', s: 'Ngồi thẳng tới cuối ngày.', href: '/blog/dan-van-phong/' },
+  { img: 'giam-mo', t: 'Giảm mỡ', s: 'Ăn ngoài vẫn được.', href: '/blog/dinh-duong/' },
+  { img: 'tang-co', t: 'Tăng cơ', s: 'Tập đúng, lên tạ đều.', href: '/blog/the-hinh/' },
+  { img: 'nu-tap-ta', t: 'Nữ tập tạ', s: 'Săn chắc, không to cơ.', href: '/blog/lich-tap/' },
+];
+---
+<section class="sec goals">
+  <div class="wrap">
+    <p class="eyebrow">Bạn muốn gì</p>
+    <h2 class="h2">Chọn mục tiêu. <span class="hl">Bắt đầu.</span></h2>
+    <div class="goal-grid">
+      {GOALS.map((g, i) => (
+        <a class="goal" href={g.href} data-rv style={`--d:${i}`}>
+          <img src={`/assets/anh/${g.img}.webp`} alt={g.t} width="900" height="1100" loading="lazy">
+          <span class="goal-t"><b>{g.t}</b><small>{g.s}</small></span>
+          <span class="goal-go" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -43,3 +43,6 @@
 @media (max-width:560px){html .cta-form{grid-template-columns:1fr}}
 @media (max-width:900px){html .ft{padding-bottom:96px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:40px}}
 @media (max-width:560px){html .bn-arr{display:none}html .bn{margin-top:36px}}
+@media (max-width:1024px){html .goal-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){html .goal-grid{gap:10px}html .goal-t b{font-size:20px}html .goal-t small{font-size:13px}html .goal-t{left:12px;right:12px;bottom:12px}}
+@media (max-width:560px){html .pain-grid{grid-template-columns:1fr 1fr;gap:10px}html .pain{padding:16px;gap:8px}html .pain-t{font-size:17px}html .pain-ic{width:40px;height:40px}html .pain-ck{top:12px;right:12px;width:24px;height:24px}}

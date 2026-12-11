@@ -2,46 +2,46 @@
   {
     "id": "dan-van-phong",
     "name": "Dân văn phòng",
-    "desc": "Đau lưng, mỏi cổ, ngồi nhiều: tập và sửa thói quen để bớt đau."
+    "desc": "Ngồi nhiều đau lưng, mỏi cổ vai gáy, sai tư thế máy tính: bài tập ngắn và thói quen sửa từ gốc cho dân văn phòng."
   },
   {
     "id": "lich-tap",
     "name": "Lịch tập",
-    "desc": "Push Pull Legs, Upper Lower, Full Body: chọn lịch hợp với thời gian của bạn."
+    "desc": "Lịch tập gym 3, 4, 6 buổi mỗi tuần: Push Pull Legs, Upper Lower, Full Body. Có số hiệp, rep, thời gian nghỉ, cách tăng tạ."
   },
   {
     "id": "dinh-duong",
     "name": "Dinh dưỡng",
-    "desc": "Ăn sao cho đủ đạm, giảm mỡ mà không bỏ bữa, từ low carb đến eat clean."
+    "desc": "Ăn để giảm mỡ, tăng cơ mà không bỏ bữa: tính TDEE, macro, low carb, keto, nhịn ăn gián đoạn, ăn trưa văn phòng."
   },
   {
     "id": "thuc-pham-bo-sung",
     "name": "Thực phẩm bổ sung",
-    "desc": "Creatine, whey, magie, kẽm: cái nào đáng tiền, uống bao nhiêu là đủ."
+    "desc": "Creatine, whey, magie, kẽm, vitamin D, omega-3: loại nào đáng tiền, uống bao nhiêu, ai không nên dùng. Có nguồn nghiên cứu."
   },
   {
     "id": "ai-tap-luyen",
     "name": "AI & Tập luyện",
-    "desc": "Dùng ChatGPT và AI để lên lịch, tính calo, theo dõi tiến độ: chỗ nào AI giỏi, chỗ nào vẫn cần người."
+    "desc": "Dùng ChatGPT và AI để lên lịch tập, thực đơn, đếm calo, theo dõi tiến độ: chỗ nào AI giỏi, chỗ nào vẫn cần người."
   },
   {
     "id": "the-hinh",
     "name": "Thể hình & Kỹ thuật",
-    "desc": "Body fat, tăng cơ, ngực trên, lưng xô: kỹ thuật từng bài và cách tập cho ra cơ."
+    "desc": "Body fat, tăng cơ, tập ngực trên, lưng xô, vai, tay, squat, deadlift: kỹ thuật từng bài, lỗi hay gặp và cách tập cho ra cơ."
   },
   {
     "id": "suc-khoe",
     "name": "Sức khỏe & Bệnh lý",
-    "desc": "Tập an toàn khi có huyết áp, tiểu đường, gout, đau khớp: khi nào tập được và cần hỏi bác sĩ gì."
+    "desc": "Tập an toàn khi có cao huyết áp, tiểu đường, gout, gan nhiễm mỡ, đau khớp gối: khi nào tập được và cần hỏi bác sĩ gì."
   },
   {
     "id": "hoi-dap",
     "name": "Hỏi nhanh đáp gọn",
-    "desc": "Ăn mấy quả trứng, đổ mồ hôi có giảm mỡ không: câu hỏi ai cũng gặp, trả lời ngắn gọn có nguồn."
+    "desc": "Một ngày ăn mấy quả trứng, đổ mồ hôi có giảm mỡ không, ăn khuya có béo không: câu hỏi ai cũng gặp, trả lời ngắn có nguồn."
   },
   {
     "id": "kien-thuc",
     "name": "Kiến thức nền",
-    "desc": "Testosterone, insulin, trao đổi chất, phì đại cơ: hiểu đúng khái niệm để không bị dắt mũi."
+    "desc": "Testosterone, insulin, cortisol, trao đổi chất, phì đại cơ, VO2 max: hiểu đúng khái niệm nền tảng để tập và ăn không bị dắt mũi."
   }
 ]

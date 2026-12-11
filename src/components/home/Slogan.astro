@@ -1,0 +1,15 @@
+---
+// Dải khẩu hiệu chữ lớn chạy ngang
+const W = ['Tập đúng', 'Ngồi thẳng', 'Ăn đủ', 'Ngủ sâu', 'Sống khỏe'];
+---
+<section class="slogan" aria-label="Tập đúng, ngồi thẳng, ăn đủ, ngủ sâu, sống khỏe">
+  <div class="sl-track" aria-hidden="true">{[0, 1].map(() => W.map((w, i) => <span class:list={{ o: i % 2 }}>{w}<i>✦</i></span>))}</div>
+</section>
+<style>
+  .slogan{overflow:hidden;padding:30px 0;border-block:1px solid var(--line);background:var(--bg-2)}
+  .sl-track{display:flex;width:max-content;animation:mq 34s linear infinite}
+  .sl-track span{font:italic 800 clamp(48px,7vw,104px)/1.1 var(--display);text-transform:uppercase;white-space:nowrap;padding-right:28px;color:var(--accent)}
+  .sl-track span.o{color:transparent;-webkit-text-stroke:2px var(--text)}
+  .sl-track i{font-style:normal;color:var(--accent);margin-left:28px;-webkit-text-stroke:0;font-size:.5em;vertical-align:middle}
+  @media (prefers-reduced-motion:reduce){.sl-track{animation:none}}
+</style>

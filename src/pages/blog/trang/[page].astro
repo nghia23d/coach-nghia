@@ -1,0 +1,11 @@
+---
+// Trang 2 trở đi của danh sách blog
+import BlogIndex from '../../../components/BlogIndex.astro';
+import { sortedPosts, PER } from '../../../data/blog.js';
+export async function getStaticPaths() {
+  const posts = await sortedPosts(), pages = Math.ceil(posts.length / PER);
+  return Array.from({ length: pages - 1 }, (_, i) => ({ params: { page: String(i + 2) }, props: { posts, page: i + 2 } }));
+}
+const { posts, page } = Astro.props;
+---
+<BlogIndex posts={posts} page={page} />

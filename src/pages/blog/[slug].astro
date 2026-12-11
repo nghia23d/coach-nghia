@@ -18,17 +18,22 @@ export async function getStaticPaths() {
 }
 const { cat, posts, post, related } = Astro.props;
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
-let Content, headings = [], pc, mins = 0, ld;
+let Content, headings = [], pc, mins = 0, ld, faq;
 if (post) {
   ({ Content, headings } = await render(post));
   pc = CATS.find((c) => c.id === post.data.category);
   mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));
-  ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), image: new URL(B + post.data.cover, Astro.site).href, author: { '@type': 'Person', name: 'Coach Nghĩa' }, inLanguage: 'vi' };
+  const url = new URL(B + `/blog/${post.id}/`, Astro.site).href;
+  ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: post.data.date.toISOString(), image: new URL(B + post.data.cover, Astro.site).href, author: { '@type': 'Person', name: 'Coach Nghĩa', url: new URL(B + '/gioi-thieu/', Astro.site).href }, publisher: { '@type': 'Person', name: 'Coach Nghĩa' }, mainEntityOfPage: url, articleSection: pc.name, inLanguage: 'vi', wordCount: post.body.split(/\s+/).length };
+  // FAQPage từ mục "## Câu hỏi thường gặp" (mỗi "### câu hỏi" + đoạn trả lời)
+  const faqMd = (post.body.split(/^## Câu hỏi thường gặp\s*$/m)[1] || '').split(/^## /m)[0];
+  const qa = [...faqMd.matchAll(/^### (.+)\n+([\s\S]*?)(?=^### |$(?![\s\S]))/gm)].map((m) => ({ '@type': 'Question', name: m[1].trim(), acceptedAnswer: { '@type': 'Answer', text: m[2].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').trim() } }));
+  faq = qa.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa } : null;
 }
 const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
 {cat ? (
-  <Base page="blog" title={`${cat.name}: bài viết`} description={cat.desc}>
+  <Base page="blog" title={`${cat.name}: ${posts.length} bài viết`} description={cat.desc} crumbs={[{ name: 'Blog', url: '/blog/' }, { name: cat.name, url: `/blog/${cat.id}/` }]}>
     <div class="lp"><section class="page-hd wrap">
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
       <h1>{cat.name}</h1>
@@ -37,8 +42,9 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
     <section class="wrap blog-list"><BlogList posts={posts} current={cat.id} /></section></div>
   </Base>
 ) : (
-  <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover}>
+  <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover} crumbs={[{ name: 'Blog', url: '/blog/' }, { name: pc.name, url: `/blog/${pc.id}/` }, { name: post.data.title, url: `/blog/${post.id}/` }]}>
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+    {faq && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />}
     <div class="read-bar" aria-hidden="true"><i id="readBar"></i></div>
     <article class="art lp">
       <header class="art-hd wrap">

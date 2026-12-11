@@ -1,7 +1,7 @@
 // Công thức dùng chung cho các công cụ. Nguồn: Mifflin-St Jeor 1990 (BMR); WHO 2004 ngưỡng BMI châu Á;
 // ISSN 2017 (đạm 1,4–2,0 g/kg) và Morton 2018 (~1,6 g/kg) cho mức đạm.
 export const bmi = (kg, cm) => kg / (cm / 100) ** 2;
-export const bmiClass = (b) => (b < 18.5 ? ['Thiếu cân', 'warn'] : b < 23 ? ['Bình thường', 'ok'] : b < 25 ? ['Thừa cân', 'warn'] : b < 30 ? ['Béo phì độ I (chuẩn châu Á)', 'bad'] : ['Béo phì độ II', 'bad']);
+export const bmiClass = (b) => (b < 18.5 ? ['Thiếu cân', 'warn'] : b < 23 ? ['Bình thường', 'ok'] : b < 25 ? ['Thừa cân', 'warn'] : b < 30 ? ['Béo phì độ I (chuẩn châu Á)', 'warn'] : ['Béo phì độ II', 'warn']);
 export const bmr = ({ sex, kg, cm, age }) => 10 * kg + 6.25 * cm - 5 * age + (sex === 'nu' ? -161 : 5);
 // Hệ số vận động: công việc + số buổi tập
 export const activity = (job, sessions) => Math.min(1.9, ({ ngoi: 1.2, vua: 1.35, nang: 1.5 }[job] || 1.2) + (sessions >= 4 ? 0.25 : sessions >= 2 ? 0.175 : 0));
@@ -15,5 +15,5 @@ export function targets({ sex, kg, cm, age, job, sessions, goal }) {
   const protein = Math.round(refKg * ({ giam: 2, tang: 1.8 }[goal] ?? 1.6));
   const fat = Math.round((kcal * 0.27) / 9);
   const carb = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
-  return { bmr: Math.round(base), tdee: Math.round(tdee), kcal, protein, fat, carb, water: Math.round(kg * 0.035 * 10) / 10 };
+  return { bmr: Math.round(base), tdee: Math.round(tdee), kcal, protein, fat, carb, water: Math.round(Math.min(3.2, Math.max(1.6, kg * 0.033)) * 10) / 10 };
 }

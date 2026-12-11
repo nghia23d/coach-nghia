@@ -15,11 +15,13 @@ export const EX = {
   hinge: [
     { n: 'Barbell Romanian Deadlift', vi: 'RDL thanh đòn', img: 'Romanian_Deadlift', place: 'g', lv: 2, c: 'Thanh sát đùi, hông lùi ra sau' },
     { n: 'Dumbbell Romanian Deadlift', vi: 'RDL tạ đơn, gập hông', img: 'Stiff-Legged_Dumbbell_Deadlift', place: 'gh', lv: 1, c: 'Đẩy hông ra sau, lưng thẳng', easy: 1 },
+    { n: 'Cable Pull-Through', vi: 'kéo cáp gập hông', img: 'Pull_Through', place: 'g', lv: 1, c: 'Đẩy hông ra sau, siết mông kéo lên', easy: 1 },
     { n: 'Barbell Hip Thrust', vi: 'đẩy hông với thanh đòn', img: 'Barbell_Hip_Thrust', place: 'g', lv: 1, c: 'Siết mông ở đỉnh, cằm hơi cúi' },
     { n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', place: 'gh', lv: 1, c: 'Ép gót, nâng hông thành đường thẳng', easy: 1 },
   ],
   pushH: [
     { n: 'Barbell Bench Press', vi: 'đẩy ngực thanh đòn', img: 'Barbell_Bench_Press_-_Medium_Grip', place: 'g', lv: 2, c: 'Hạ chạm ngực dưới, chân bám sàn' },
+    { n: 'Machine Chest Press', vi: 'đẩy ngực trên máy', img: 'Leverage_Chest_Press', place: 'g', lv: 1, c: 'Lưng áp ghế, đẩy thẳng ra trước', easy: 1 },
     { n: 'Dumbbell Bench Press', vi: 'đẩy ngực tạ đơn', img: 'Dumbbell_Bench_Press', place: 'gh', lv: 1, c: 'Vai ép xuống ghế, khuỷu chếch 45°', easy: 1 },
     { n: 'Incline Dumbbell Press', vi: 'đẩy ngực dốc lên tạ đơn', img: 'Incline_Dumbbell_Press', place: 'gh', lv: 1, c: 'Ghế 30°, đẩy thẳng lên trên', easy: 1 },
     { n: 'Incline Push-Up', vi: 'hít đất dựa ghế', img: 'Incline_Push-Up', place: 'gh', lv: 1, c: 'Tay chống ghế, thân thẳng', easy: 1 },
@@ -34,6 +36,7 @@ export const EX = {
     { n: 'Pull-Up', vi: 'hít xà', img: 'Pullups', place: 'g', lv: 2, c: 'Kéo ngực về xà, không đu người' },
     { n: 'Lat Pulldown', vi: 'kéo xô trên máy', img: 'Wide-Grip_Lat_Pulldown', place: 'g', lv: 1, c: 'Kéo về ngực trên, ép bả vai', easy: 1 },
     { n: 'Close-Grip Lat Pulldown', vi: 'kéo xô tay hẹp', img: 'Close-Grip_Front_Lat_Pulldown', place: 'g', lv: 1, c: 'Khuỷu tay kéo xuống sát sườn', easy: 1 },
+    { n: 'Dumbbell Pullover', vi: 'kéo tạ đơn qua đầu, tập xô', img: 'Bent-Arm_Dumbbell_Pullover', place: 'gh', lv: 1, c: 'Khuỷu hơi cong, hạ tạ ra sau đầu chậm', easy: 1 },
     { n: 'Chest-Supported Dumbbell Row', vi: 'chèo tạ đơn nằm sấp ghế dốc', img: 'Dumbbell_Incline_Row', place: 'h', lv: 1, c: 'Nằm sấp ghế, kéo tạ về hông', easy: 1 },
   ],
   pullH: [
@@ -47,10 +50,11 @@ export const EX = {
     { n: 'Dumbbell Lunge', vi: 'bước chùng chân tạ đơn', img: 'Dumbbell_Lunges', place: 'gh', lv: 1, c: 'Bước dài, thân thẳng' },
   ],
   curl: [
+    { n: 'Seated Leg Curl', vi: 'móc đùi sau ngồi trên máy', img: 'Seated_Leg_Curl', place: 'g', lv: 1, c: 'Cuốn chậm, đùi ép ghế', easy: 1 },
     { n: 'Lying Leg Curl', vi: 'móc đùi sau trên máy', img: 'Lying_Leg_Curls', place: 'g', lv: 1, c: 'Cuốn chậm, không nhấc hông', easy: 1 },
     { n: 'Single-Leg Glute Bridge', vi: 'nâng hông một chân', img: 'Single_Leg_Glute_Bridge', place: 'h', lv: 1, c: 'Hông ngang bằng, siết mông' },
   ],
-  calf: [{ n: 'Standing Calf Raise', vi: 'nhón bắp chân', img: 'Standing_Calf_Raises', place: 'gh', lv: 1, c: 'Nhón cao, hạ chậm', easy: 1 }],
+  calf: [{ n: 'Standing Calf Raise', vi: 'nhón bắp chân', img: 'Standing_Calf_Raises', place: 'gh', lv: 1, c: 'Nhón cao, hạ chậm', easy: 1, dose: '2 × 12–15' }],
   side: [
     { n: 'Dumbbell Lateral Raise', vi: 'nâng tạ đơn sang ngang', img: 'Side_Lateral_Raise', place: 'gh', lv: 1, c: 'Nâng ngang vai, khuỷu hơi cong', easy: 1 },
     { n: 'Face Pull', vi: 'kéo dây cáp về mặt', img: 'Face_Pull', place: 'g', lv: 1, c: 'Kéo dây về trán, mở khuỷu', easy: 1 },
@@ -65,10 +69,10 @@ export const EX = {
     { n: 'Bench Dip', vi: 'chống đẩy ghế tay sau', img: 'Bench_Dips', place: 'h', lv: 1, c: 'Vai không nhô lên tai' },
   ],
   core: [
-    { n: 'Plank', vi: 'giữ thẳng người trên khuỷu tay', img: 'Plank', place: 'gh', lv: 1, c: 'Siết bụng mông, lưng thẳng', easy: 1 },
-    { n: 'Dead Bug', vi: 'nằm ngửa duỗi tay chân đối bên', img: 'Dead_Bug', place: 'gh', lv: 1, c: 'Lưng dưới luôn dính sàn', easy: 1 },
-    { n: 'Side Plank', vi: 'plank nghiêng', img: 'Side_Bridge', place: 'gh', lv: 1, c: 'Hông không võng xuống' },
-    { n: 'Pallof Press', vi: 'đẩy cáp chống xoay', img: 'Pallof_Press', place: 'g', lv: 1, c: 'Giữ thân không xoay', easy: 1 },
+    { n: 'Plank', vi: 'giữ thẳng người trên khuỷu tay', img: 'Plank', place: 'gh', lv: 1, c: 'Siết bụng mông, lưng thẳng', easy: 1, dose: '2 × 20–40 giây' },
+    { n: 'Dead Bug', vi: 'nằm ngửa duỗi tay chân đối bên', img: 'Dead_Bug', place: 'gh', lv: 1, c: 'Lưng dưới luôn dính sàn', easy: 1, dose: '2 × 8 mỗi bên' },
+    { n: 'Side Plank', vi: 'plank nghiêng', img: 'Side_Bridge', place: 'gh', lv: 1, c: 'Hông không võng xuống', dose: '2 × 15–30 giây mỗi bên' },
+    { n: 'Pallof Press', vi: 'đẩy cáp chống xoay', img: 'Pallof_Press', place: 'g', lv: 1, c: 'Giữ thân không xoay', easy: 1, dose: '2 × 10 mỗi bên' },
   ],
 };
 
@@ -80,21 +84,21 @@ export const FIX = {
   bung: [{ n: 'Plank', vi: 'giữ thẳng người trên khuỷu tay', img: 'Plank', d: '2 × 30 giây' }],
   pin: [{ n: 'Bike Warm-Up', vi: 'đạp xe nhẹ khởi động', img: 'Air_Bike', d: '3 phút' }],
   ngu: [{ n: 'Kneeling Hip Flexor Stretch', vi: 'giãn cơ gập hông', img: 'Kneeling_Hip_Flexor', d: '2 × 30 giây mỗi bên' }],
-  goi: [{ n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', d: '2 × 12' }, { n: 'Dumbbell Step-Up', vi: 'bước lên bục tạ đơn', img: 'Dumbbell_Step_Ups', d: '2 × 8 mỗi chân' }],
+  goi: [{ n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', d: '2 × 12' }, { n: 'Box Squat', vi: 'squat ngồi chạm ghế, nửa biên độ', img: 'Bodyweight_Squat', d: '2 × 10, không đau thì xuống sâu dần' }],
 };
 
 // Ngày tập: danh sách [nhóm động tác, biến thể]. Buổi ngắn chỉ lấy các bài đầu.
 export const DAYS = {
   A: { name: 'Toàn thân A', slots: [['squat', 0], ['pushH', 0], ['pullH', 0], ['hinge', 0], ['side', 0], ['core', 0], ['bi', 0]] },
   B: { name: 'Toàn thân B', slots: [['hinge', 2], ['pushV', 0], ['pullV', 0], ['lunge', 0], ['tri', 0], ['core', 1], ['calf', 0]] },
-  C: { name: 'Toàn thân C', slots: [['squat', 1], ['pushH', 2], ['pullV', 1], ['lunge', 1], ['side', 2], ['core', 2], ['bi', 1]] },
+  C: { name: 'Toàn thân C', slots: [['squat', 1], ['pushH', 2], ['pullV', 1], ['hinge', 1], ['side', 2], ['core', 2], ['bi', 1]] },
   UA: { name: 'Thân trên A', slots: [['pushH', 0], ['pullH', 0], ['pushV', 0], ['pullV', 0], ['side', 0], ['bi', 0], ['tri', 0]] },
   LA: { name: 'Thân dưới A', slots: [['squat', 0], ['hinge', 0], ['lunge', 0], ['curl', 0], ['calf', 0], ['core', 0], ['core', 2]] },
   UB: { name: 'Thân trên B', slots: [['pushH', 2], ['pullV', 1], ['pushV', 2], ['pullH', 1], ['side', 1], ['bi', 1], ['tri', 1]] },
   LB: { name: 'Thân dưới B', slots: [['hinge', 2], ['squat', 1], ['lunge', 1], ['curl', 1], ['calf', 0], ['core', 1], ['core', 3]] },
-  PU: { name: 'Đẩy (ngực, vai, tay sau)', slots: [['pushH', 0], ['pushV', 0], ['pushH', 2], ['side', 0], ['tri', 0], ['tri', 1], ['core', 0]] },
+  PU: { name: 'Đẩy (ngực, vai, tay sau)', slots: [['pushH', 2], ['pushV', 2], ['pushH', 3], ['side', 2], ['tri', 1], ['core', 2]] },
   PL: { name: 'Kéo (lưng, tay trước)', slots: [['pullV', 0], ['pullH', 0], ['pullH', 1], ['side', 1], ['bi', 0], ['bi', 1], ['core', 1]] },
-  LG: { name: 'Chân', slots: [['squat', 1], ['hinge', 0], ['lunge', 0], ['curl', 0], ['calf', 0], ['core', 2], ['core', 3]] },
+  LG: { name: 'Chân', slots: [['squat', 2], ['hinge', 2], ['lunge', 1], ['curl', 1], ['calf', 0], ['core', 3]] },
 };
 // Số buổi/tuần → các ngày tập và thứ trong tuần
 export const SPLITS = {
@@ -128,6 +132,12 @@ export const MENUS = [
     ['Trưa', '1 chén cơm, 150 g ức gà hoặc cá kho, rau luộc, canh'],
     ['Xế', '1 hũ sữa chua không đường, 1 trái chuối'],
     ['Tối', '1 chén cơm nhỏ, đậu hũ sốt cà, 100 g thịt nạc, rau xào ít dầu'],
+  ] },
+  { kcal: 1650, p: 100, meals: [
+    ['Sáng', '2 trứng luộc, 1 ổ bánh mì nhỏ, 1 ly sữa tươi không đường'],
+    ['Trưa', '1 chén cơm, 120 g cá hoặc thịt nạc, nhiều rau, canh'],
+    ['Xế', '1 hũ sữa chua, 1 trái chuối'],
+    ['Tối', '1 chén cơm, đậu hũ sốt cà, 100 g ức gà, rau xào ít dầu'],
   ] },
   { kcal: 1800, p: 125, meals: [
     ['Sáng', '2 trứng + 1 lòng trắng, 1 ổ bánh mì, 1 ly sữa tươi không đường'],

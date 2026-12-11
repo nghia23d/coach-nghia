@@ -108,3 +108,8 @@
 body:has(#ga) .mbar{display:none}
 .go-gloss{font-size:14px;color:var(--muted);margin:-6px 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--line-2)}.go-gloss b{color:var(--text)}
 @media (min-width:1100px){.go-day ol{display:grid;grid-template-columns:1fr 1fr}.go-day li{grid-template-columns:36px 140px 1fr;border-right:1px solid var(--line)}.go-day li:nth-child(2n){border-right:0}.go-day li:last-child{border-bottom:1px solid var(--line)}.go-day img{width:140px;height:100px}}
+.ga-err{color:#FF9B9B;font-weight:600;font-size:14.5px;margin:12px 0 0;min-height:0}.ga-err:empty{display:none}
+.go-alert{padding:14px 18px;border-radius:14px;background:rgba(245,181,71,.12);border:1px solid rgba(245,181,71,.4);color:#F7D08A;font-size:15px;margin:12px 0}
+#gaDone{white-space:nowrap}.ga-nav .btn{padding:0 20px}
+.calc-cta[hidden]{display:none}
+@media print{.go-day img,.go-fix img{width:70px!important;height:48px!important}.go-day li{grid-template-columns:28px 70px 1fr!important;padding:6px 10px!important}.go-ex em{margin:2px 0 4px}.go-sec{margin:18px 0}.calc-cta,.tool-more,.go-gloss{display:none!important}.go::before{content:"Giáo án Nghĩa PT · nghia23d.github.io/coach-nghia";display:block;font-weight:700;margin-bottom:8px}}

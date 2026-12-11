@@ -11,7 +11,7 @@ const STEPS = [
   { q: 'Công việc hằng ngày?', auto: true, opts: [opt('job', 'ngoi', 'Ngồi văn phòng', 'Phần lớn thời gian ngồi'), opt('job', 'vua', 'Đi lại vừa', 'Bán hàng, giáo viên…'), opt('job', 'nang', 'Lao động chân tay', 'Mang vác, đứng cả ngày')] },
   { q: 'Bạn đã tập tạ bao lâu?', auto: true, opts: [opt('level', 'moi', 'Mới bắt đầu', 'Chưa tập hoặc dưới 3 tháng'), opt('level', 'vua', '3 đến 12 tháng', 'Biết các bài cơ bản'), opt('level', 'lau', 'Trên 1 năm', 'Tập đều, nắm kỹ thuật')] },
   { q: 'Bạn đang gặp vấn đề nào?', hint: 'Chọn nhiều được', opts: [opt('issue', 'lung', 'Đau lưng dưới', '', 'checkbox'), opt('issue', 'co', 'Mỏi cổ vai gáy', '', 'checkbox'), opt('issue', 'vai', 'Vai tròn, gù', '', 'checkbox'), opt('issue', 'goi', 'Đau gối', '', 'checkbox'), opt('issue', 'bung', 'Bụng mỡ', '', 'checkbox'), opt('issue', 'pin', 'Hay mệt, cạn pin', '', 'checkbox'), opt('issue', 'ngu', 'Ngủ kém', '', 'checkbox'), opt('issue', 'khong', 'Không có', '', 'checkbox')] },
-  { q: 'Bạn tập ở đâu?', auto: true, opts: [opt('place', 'gym', 'Phòng gym', 'Có máy và thanh đòn'), opt('place', 'nha', 'Tại nhà', 'Có tạ đơn và ghế')] },
+  { q: 'Bạn tập ở đâu?', auto: true, opts: [opt('place', 'gym', 'Phòng gym', 'Có máy và thanh đòn'), opt('place', 'nha', 'Tại nhà', 'Tạ đơn, ghế tập (thêm dây kháng lực nếu có)')] },
   { q: 'Mỗi tuần tập mấy buổi, mỗi buổi bao lâu?', groups: [
     { label: 'Số buổi', opts: [2, 3, 4, 5].map((n) => opt('sessions', n, `${n} buổi`, '', 'radio', n === 3)) },
     { label: 'Thời gian', opts: [45, 60, 90].map((n) => opt('minutes', n, `${n} phút`, '', 'radio', n === 60)) },

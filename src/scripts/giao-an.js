@@ -39,8 +39,11 @@ export function initGiaoAn() {
   show(0);
 }
 
-function pick(slot, v, place, lv) {
-  const list = EX[slot].filter((e) => e.place.includes(place) && (lv > 1 || e.lv === 1));
+// Người mới (lv 1): chỉ chọn trong các bài easy nếu có; người đã tập: mọi bài hợp nơi tập
+function pick(slot, v, place, lv, beginner) {
+  const ok = EX[slot].filter((e) => e.place.includes(place) && (lv > 1 || e.lv === 1));
+  const easy = ok.filter((e) => e.easy);
+  const list = beginner && easy.length ? easy : ok;
   return list[v % list.length] || EX[slot][0];
 }
 
@@ -49,7 +52,7 @@ function plan(d) {
   const sp = SPLITS[d.sessions], n = PER_SESSION[d.minutes] + (d.level === 'lau' ? 1 : 0);
   // Người đang đau lưng hoặc mục tiêu khỏe lưng: tháng đầu tránh bài thanh đòn nặng
   const safeLv = d.issues.includes('lung') || d.goal === 'lung' ? 1 : lv;
-  const days = sp.days.map((k, j) => ({ when: sp.when[j], name: DAYS[k].name, ex: DAYS[k].slots.slice(0, n).map(([s, v], q) => ({ ...pick(s, v, place, safeLv), slot: s, main: q < 2 })) }));
+  const days = sp.days.map((k, j) => ({ when: sp.when[j], name: DAYS[k].name, ex: DAYS[k].slots.slice(0, n).map(([s, v], q) => ({ ...pick(s, v, place, safeLv, d.level === 'moi'), slot: s, main: q < 2 })) }));
   const fixes = [...new Map(d.issues.flatMap((x) => FIX[x] || []).map((x) => [x.n, x])).values()].slice(0, 4);
   // Số hiệp mỗi nhóm cơ mỗi tuần, tính theo giai đoạn Tăng tiến (bài chính 4 hiệp, bài phụ 3 hiệp; nhóm cơ phụ tính nửa)
   const vol = {};
@@ -58,7 +61,8 @@ function plan(d) {
 }
 
 // Ước lượng thời gian một buổi: khởi động 10 phút, mỗi bài chính ~12 phút, bài phụ ~8 phút, giãn cơ 5 phút
-const time = (min, n) => `Khởi động 10' · ${n >= 2 ? `2 bài chính ~24'` : ''} · ${Math.max(0, n - 2)} bài phụ ~${Math.max(0, n - 2) * 8}' · giãn cơ 5' ≈ ${10 + 24 + Math.max(0, n - 2) * 8 + 5} phút`;
+// Ước lượng: bài chính 3 hiệp × (45 giây tập + 2 phút nghỉ) + chuẩn bị ≈ 11 phút; bài phụ 2 hiệp × (40 giây + 90 giây) + đổi máy ≈ 7 phút
+const time = (min, n) => `<span>Khởi động 10'</span><span>2 bài chính ~22'</span><span>${Math.max(0, n - 2)} bài phụ ~${Math.max(0, n - 2) * 7}'</span><span>Giãn cơ 5'</span><span class="hot">≈ ${10 + 22 + Math.max(0, n - 2) * 7 + 5} phút</span>`;
 
 function render(d) {
   const { sp, days, fixes, vol, phases, t } = plan(d), p1 = PHASES[0], b = bmi(d.kg, d.cm), [bc, bk] = bmiClass(b);
@@ -88,12 +92,19 @@ function render(d) {
   </div><p class="go-note">Tuần thứ 4 của mỗi tháng là tuần giảm tải: bớt 1 hiệp mỗi bài, tạ nhẹ đi khoảng 10%, để cơ thể hồi phục.</p></section>
   <section class="go-sec"><h3>Khởi động mỗi buổi (8–10 phút)</h3><ul class="go-warm">
     <li>5 phút đi bộ nhanh hoặc đạp xe nhẹ.</li><li>2 hiệp nhẹ của bài đầu tiên với tạ khoảng 50%.</li>
-    ${fixes.map((x) => `<li class="go-fix"><img src="${img(x.img)}" alt="" loading="lazy" width="120" height="80"><span><b>${x.n}</b> ${x.d}</span></li>`).join('')}
+    ${fixes.map((x) => `<li class="go-fix"><img src="${img(x.img)}" alt="" loading="lazy" width="120" height="80"><span><b>${x.n}</b> <small>${x.vi}</small> · ${x.d}</span></li>`).join('')}
   </ul></section>
-  <section class="go-sec"><h3>Lịch tập mỗi tuần</h3><div class="go-days">
-    ${days.map((day) => `<article class="go-day"><header><span>${day.when}</span><h4>${day.name}</h4></header><ol>
-      ${day.ex.map((e) => `<li><img src="${img(e.img)}" alt="" loading="lazy" width="120" height="80"><div><b>${e.n}</b><span>${e.main ? `Bài chính · ${p1.main} · nghỉ 90 giây` : `Bài phụ · ${p1.acc} · nghỉ 60 giây`}</span></div></li>`).join('')}
-    </ol><p class="go-time">${time(d.minutes, day.ex.length)}</p></article>`).join('')}
+  <section class="go-sec"><h3>Lịch tập mỗi tuần</h3>
+    <div class="go-tabs" role="tablist" aria-label="Chọn ngày tập">${days.map((day, i) => `<button type="button" role="tab" id="gt${i}" aria-controls="gp${i}" aria-selected="${i === 0}"><b>${day.when}</b><span>${day.name}</span></button>`).join('')}</div>
+    ${days.map((day, i) => `<article class="go-day" role="tabpanel" id="gp${i}" aria-labelledby="gt${i}" ${i ? 'hidden' : ''}>
+      <header><h4>${day.when} · ${day.name}</h4><div class="go-chips">${time(d.minutes, day.ex.length)}</div></header>
+      <ol>${day.ex.map((e, k) => `<li>
+        <span class="go-num">${k + 1}</span>
+        <img src="${img(e.img)}" alt="${e.n}" loading="lazy" width="180" height="120">
+        <div class="go-ex"><b>${e.n}</b><small>${e.vi}</small>${e.c ? `<em>${e.c}</em>` : ''}
+          <div class="go-chips"><span class="${e.main ? 'hot' : ''}">${e.main ? 'Bài chính' : 'Bài phụ'}</span><span>${e.main ? p1.main : p1.acc} rep</span><span>Nghỉ ${e.main ? p1.restMain : p1.restAcc}</span></div>
+        </div></li>`).join('')}</ol>
+    </article>`).join('')}
   </div><p class="go-note">Số hiệp và rep ở trên là của tháng 1. Từ tháng 2, theo bảng lộ trình. Ngày không tập: ${steps}.</p>
   <h3 class="go-sub">Mỗi nhóm cơ được tập bao nhiêu hiệp mỗi tuần</h3><div class="go-vol">
     ${Object.entries(vol).sort((a, b) => b[1] - a[1]).map(([m, v]) => `<div><span>${m}</span><i style="--w:${Math.min(100, (v / 20) * 100)}%"></i><b>${Math.round(v)}</b></div>`).join('')}
@@ -108,6 +119,11 @@ function render(d) {
     <li>Ngủ đủ 7 tiếng. Thiếu ngủ thì tập nhẹ đi, đừng bỏ hẳn.</li>
   </ul></section>
   <p class="go-legal">Giáo án tạo tự động từ nguyên tắc tập phổ biến, không thay thế tư vấn y tế. Có bệnh tim mạch, huyết áp, tiểu đường, thoát vị đĩa đệm hoặc đang mang thai: hỏi bác sĩ trước khi tập. Ảnh động tác: free-exercise-db (public domain).</p>`;
+  out.querySelector('.go-tabs')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[role=tab]'); if (!b) return;
+    out.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', t === b));
+    out.querySelectorAll('.go-day').forEach((p) => (p.hidden = p.id !== b.getAttribute('aria-controls')));
+  });
   $('#ga').hidden = true; out.hidden = false;
   out.scrollIntoView({ behavior: 'smooth' });
 }

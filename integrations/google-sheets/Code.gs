@@ -1,5 +1,5 @@
 /**
- * Nhận dữ liệu từ website Coach Nghĩa → ghi vào Google Sheet, và phục vụ trang quản trị /admin/.
+ * Nhận dữ liệu từ website Nghĩa PT → ghi vào Google Sheet, và phục vụ trang quản trị /admin/.
  * - Form liên hệ (/lien-he/, cuối trang chủ): tab đầu tiên, email báo nếu điền NOTIFY_EMAIL.
  * - Lượt tạo giáo án (/cong-cu/giao-an/): tab "Giáo án", chỉ số liệu chung, không tên/SĐT.
  * - doGet ?report=1: số liệu tổng hợp (không có thông tin cá nhân), ai cũng xem được.

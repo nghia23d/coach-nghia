@@ -57,3 +57,11 @@
 .pager-n a:hover{color:var(--text);border-color:var(--line-2)}
 .pager-n a[aria-current]{background:var(--accent);color:var(--on-accent)}
 @media (max-width:560px){.pager>a{padding:0 12px;font-size:14px}.pager-n a{min-width:38px;height:40px}}
+.b-search{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);margin-bottom:12px}
+.b-search .icon{color:var(--accent)}.b-search input{flex:1;background:none;border:0;color:var(--text);font:16px var(--body);outline:none}
+.b-results{list-style:none;margin:0 0 24px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);display:grid;gap:2px}
+.b-results a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none}.b-results a:hover,.b-results a:focus{background:var(--surface-2);outline:none}
+.b-results b{display:block;font-size:15.5px}.b-results span{font-size:13px;color:var(--muted)}
+.b-top{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin:24px 0 48px}
+.b-top-side{display:grid;gap:24px}.b-top .pcard{flex:auto}
+@media (max-width:900px){.b-top{grid-template-columns:1fr}}

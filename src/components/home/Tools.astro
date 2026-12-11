@@ -1,17 +1,15 @@
 ---
 import Icon from '../Icon.astro';
 import '../../styles/home/Tools.css';
-const TOOLS = [
-  { href: '/cong-cu/giao-an/', icon: 'sparkles', name: 'Giáo án 3 · 6 · 9 tháng', text: '8 câu hỏi, ra lịch tập và thực đơn. Tải PDF.', main: true },
-  { href: '/cong-cu/tdee/', icon: 'flame', name: 'Tính TDEE & macro', text: 'Calo và đạm bạn cần mỗi ngày.' },
-  { href: '/cong-cu/bmi/', icon: 'scale', name: 'BMI & vòng eo', text: 'Chuẩn châu Á, kèm vòng eo.' },
-];
+import { TOOLS as ALL } from '../../data/tools.js';
+// Trang chủ hiện 3 công cụ đầu, trang /cong-cu/ hiện tất cả (prop all)
+const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
 ---
 <section class="sec tools">
   <div class="wrap">
     <p class="eyebrow" data-rv>Công cụ miễn phí</p>
     <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2>
-    <div class="tl-grid">
+    <div class:list={['tl-grid', { all: Astro.props.all }]}>
       {TOOLS.map((t, i) => (
         <a class:list={['tool card glow tilt', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>
           <span class="tool-ic"><Icon name={t.icon} /></span>

@@ -12,7 +12,7 @@ import '../styles/global.css';
 // title/description: mỗi trang tự truyền. image: ảnh chia sẻ (mặc định ảnh bìa web).
 // crumbs: [{ name, url }] → BreadcrumbList cho Google. prev/next: đường dẫn trang trước/sau khi phân trang. robots: vd 'noindex'.
 const { title, description = SITE.description, page = '', image = '/assets/og.jpg', type = 'website', crumbs, prev, next, robots } = Astro.props;
-// Chỉ gắn " | Coach Nghĩa" khi cả tiêu đề vẫn ≤ 60 ký tự, để Google không cắt chữ
+// Chỉ gắn " | Nghĩa PT" khi cả tiêu đề vẫn ≤ 60 ký tự, để Google không cắt chữ
 const withSuffix = `${title} | ${SITE.name}`;
 const fullTitle = page === 'home' || withSuffix.length > 60 ? title : withSuffix;
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -20,7 +20,7 @@ const abs = (p) => new URL(B + p, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const trail = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Trang chủ', url: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.url) })) };
 const site = page === 'home' && { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: abs('/'), inLanguage: 'vi' };
-const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'Nghĩa (Coach Nghĩa)', jobTitle: 'Huấn luyện viên cá nhân', url: abs('/'), telephone: '+84' + SITE.phone.slice(1), sameAs: [SITE.facebook, SITE.instagram].filter(Boolean) };
+const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'Lê Trọng Nghĩa (Nghĩa PT)', jobTitle: 'Huấn luyện viên cá nhân', url: abs('/'), telephone: '+84' + SITE.phone.slice(1), sameAs: [SITE.facebook, SITE.instagram].filter(Boolean) };
 ---
 <!DOCTYPE html>
 <html lang="vi" data-base={import.meta.env.BASE_URL}>

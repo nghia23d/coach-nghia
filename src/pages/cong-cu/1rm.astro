@@ -1,0 +1,13 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+---
+<ToolPage id="1rm" title="Tính 1RM và mức tạ theo phần trăm" h1='1RM & <span class="hl">mức tạ</span>' lead="Nhập mức tạ và số rep bạn làm được. Biết sức tối đa ước tính và nên tập bao nhiêu kg cho từng mục tiêu." description="Ước tính 1RM (sức tối đa một lần) theo Epley và Brzycki từ mức tạ và số rep. Có bảng mức tạ theo % 1RM cho sức mạnh, tăng cơ, sức bền. Miễn phí." src="Công thức: Epley 1985, Brzycki 1993; lấy trung bình. Chính xác nhất khi số rep từ 1 đến 10. Bảng % là quy ước thông dụng, mỗi người lệch vài rep.">
+  <form id="calc" data-tool="orm" class="calc card" novalidate>
+    <label class="num"><span>Bài tập</span><select name="lift"><option>Squat</option><option>Đẩy ngực (bench press)</option><option>Deadlift</option><option>Đẩy vai</option><option>Chèo tạ</option><option>Bài khác</option></select></label>
+    <div class="num-row two">
+      <label class="num"><span>Mức tạ (kg)</span><input name="w" type="number" inputmode="decimal" step="0.5" min="1" max="400" required placeholder="60"></label>
+      <label class="num"><span>Số rep làm được</span><input name="reps" type="number" inputmode="numeric" min="1" max="12" required placeholder="8"></label>
+    </div>
+  </form>
+  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
+</ToolPage>

@@ -23,3 +23,5 @@ import { initVersion } from './version.js';
 initVersion();
 import { initAdmin } from './admin.js';
 initAdmin();
+import { initBlogSearch } from './blog-search.js';
+initBlogSearch();

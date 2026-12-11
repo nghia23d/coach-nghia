@@ -31,7 +31,7 @@ ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fon
 .big{font:700 1em/1.04 O;text-transform:uppercase;letter-spacing:.005em}.big b{color:#C8F031;font-weight:700}
 .feats{display:flex;gap:1.6em}.feats svg{width:1.6em;height:1.6em;flex:none}.feats div{display:flex;align-items:center;gap:.55em;font:700 .8em/1.15 O;text-transform:uppercase}
 .cta{display:inline-block;padding:.5em 1.4em;background:#C8F031;color:#0A0C0A;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
-const BRAND = `<div class="brand">${logo}<span>COACH NGHĨA<i>.</i></span></div>`;
+const BRAND = `<div class="brand">${logo}<span>NGHĨA PT<i>.</i></span></div>`;
 // Bộ xương tư thế (cùng toạ độ với mục Quét tư thế trên web)
 const POSE = {
   bad: { head: [252, 126], ear: [241, 140], c7: [216, 160], sh: [224, 170], t8: [190, 206], l3: [196, 250], hip: [214, 276], knee: [290, 280], ank: [286, 344], elb: [242, 226], wri: [292, 212] },

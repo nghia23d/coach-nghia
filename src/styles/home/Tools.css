@@ -6,3 +6,4 @@
 .tool.main{background:radial-gradient(120% 120% at 100% 0,rgba(200,240,49,.3),transparent 55%),var(--surface)}
 .tool.main .tool-ic{background:var(--accent);color:var(--on-accent)}
 .tool-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink)}
+.tl-grid.all{grid-template-columns:repeat(3,1fr)}.tl-grid.all .tool.main{grid-row:span 2}

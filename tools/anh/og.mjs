@@ -14,7 +14,7 @@ body{margin:0;width:1200px;height:630px;background:radial-gradient(90% 100% at 8
 h1{position:absolute;left:64px;top:150px;margin:0;font:italic 800 78px/1.15 K;text-transform:uppercase;width:680px}h1 b{color:#C8F031}
 p{position:absolute;left:64px;top:430px;width:620px;font-size:28px;line-height:1.4;color:#9AA6BF;margin:0}.l{position:absolute;left:64px;top:60px;font:italic 800 30px K}.l b{color:#C8F031}
 img{position:absolute;right:20px;bottom:0;height:600px}</style>
-<div class="l">COACH NGHĨA<b>.</b></div><h1>PT cho <b>dân văn phòng</b></h1><p>Từng ngồi code 10 năm. Giờ là PT. TP.HCM & online.</p><img src="${hero}">`);
+<div class="l">NGHĨA PT<b>.</b></div><h1>PT cho <b>dân văn phòng</b></h1><p>Từng ngồi code 10 năm. Giờ là PT. TP.HCM & online.</p><img src="${hero}">`);
 await p.evaluate(() => document.fonts.ready);
 await sharp(await p.screenshot()).jpeg({ quality: 84 }).toFile('public/assets/og.jpg');
 await b.close();

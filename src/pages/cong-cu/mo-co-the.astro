@@ -1,0 +1,15 @@
+---
+import ToolPage from '../../components/ToolPage.astro';
+import BodyFields from '../../components/BodyFields.astro';
+---
+<ToolPage id="mo" title="Tính % mỡ cơ thể bằng thước dây" h1='% mỡ <span class="hl">cơ thể</span>' lead="Chỉ cần thước dây: đo cổ, eo (và mông nếu là nữ). Biết % mỡ, khối mỡ và khối nạc của bạn." description="Tính % mỡ cơ thể theo công thức Hải quân Mỹ bằng số đo cổ, eo, mông. Ra khối mỡ, khối nạc và bảng phân loại theo ACE cho nam và nữ. Miễn phí." src="Công thức: Hodgdon & Beckett 1984 (Hải quân Mỹ), sai số khoảng ±3–4%. Bảng phân loại: ACE (American Council on Exercise). Đo eo ngang rốn, cổ ngay dưới yết hầu, mông chỗ to nhất.">
+  <form id="calc" data-tool="bodyfat" class="calc card" novalidate>
+    <BodyFields age={false} />
+    <div class="num-row">
+      <label class="num"><span>Vòng cổ (cm)</span><input name="neck" type="number" inputmode="decimal" step="0.5" min="25" max="60" required placeholder="37"></label>
+      <label class="num"><span>Vòng eo ngang rốn (cm)</span><input name="waist" type="number" inputmode="decimal" step="0.5" min="50" max="170" required placeholder="84"></label>
+      <label class="num"><span>Vòng mông (cm, nữ)</span><input name="hip" type="number" inputmode="decimal" step="0.5" min="60" max="170" placeholder="96"></label>
+    </div>
+  </form>
+  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
+</ToolPage>

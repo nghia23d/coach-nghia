@@ -34,7 +34,7 @@ ${[400, 700].map((w) => `@font-face{font-family:B;font-weight:${w};src:${font(BV
 #c{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 90% 20%,#1c2607 0,#0A0C0A 58%)}
 .brand{font:italic 800 24px D;letter-spacing:.02em}.brand b{color:#C8F031}
 .pill{display:inline-block;padding:9px 18px;border-radius:99px;background:rgba(200,240,49,.14);color:#DDF57F;font:700 20px B}
-h1{font:italic 800 62px/1.18 D;text-transform:uppercase}h2{font:italic 800 44px/1.2 D;text-transform:uppercase;margin-bottom:28px}
+h1{font:italic 800 60px/1.18 D}h2{font:italic 800 44px/1.2 D;text-transform:uppercase;margin-bottom:28px}
 .note{color:#9AA3AF;font-size:20px;margin-top:22px}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(242,239,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,232,.05) 1px,transparent 1px);background-size:60px 60px;mask:linear-gradient(90deg,transparent,#000 60%)}
 table{width:100%;border-collapse:collapse;font-size:24px}th{text-align:left;color:#DDF57F;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.06em;padding:0 18px 14px}
@@ -44,7 +44,7 @@ td{padding:18px;border-top:1px solid rgba(242,239,232,.1)}td:first-child{font-we
 .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}.ex figure{position:relative;border-radius:18px;overflow:hidden;background:#fff}.ex img{width:100%;display:block}.ex figcaption{position:absolute;left:14px;top:14px;background:#0A0C0A;color:#F2EFE8;padding:8px 14px;border-radius:99px;font:700 18px B}
 .cues{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cues span{padding:10px 16px;border:1px solid rgba(242,239,232,.18);border-radius:99px;font-size:20px}.cues span::before{content:"✓ ";color:#C8F031;font-weight:800}
 `;
-const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:${w}px;padding:56px 60px">${inner}<div class="brand" style="margin-top:34px;font-size:18px;color:#9AA3AF">COACH NGHĨA<b>.</b></div></div>`;
+const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:${w}px;padding:56px 60px">${inner}<div class="brand" style="margin-top:34px;font-size:18px;color:#9AA3AF">NGHĨA PT<b>.</b></div></div>`;
 
 function cover(post, i) {
   const [body, face] = POSES[post.category][i % 4];
@@ -55,9 +55,9 @@ function cover(post, i) {
 <div class="grid"></div>
 <div style="position:absolute;right:-60px;bottom:-170px;width:560px;height:560px;border-radius:50%;background:#C8F031"></div>
 <div style="position:absolute;right:20px;bottom:0;width:420px;height:560px">${svg}</div>
-<div style="position:relative;display:flex;justify-content:space-between;width:640px"><span class="pill">${esc(CATS[post.category].name)}</span></div>
+
 <h1 style="position:relative;width:640px;margin-top:auto;font-size:${t}px">${esc(post.title)}</h1>
-<div class="brand" style="position:relative;margin-top:30px">COACH NGHĨA<b>.</b></div></div>
+<div class="brand" style="position:relative;margin-top:30px">NGHĨA PT<b>.</b></div></div>
 <script>/* cắt sát nhân vật */const s=document.getElementById('pp'),b=s.getBBox();const h=Math.min(b.height,b.width*1.25);s.setAttribute('viewBox',[b.x,b.y,b.width,h].join(' '));s.setAttribute('preserveAspectRatio','xMidYMax meet')</script>`;
 }
 const table = (s) => frame(`<h2>${esc(s.title)}</h2><table><tr>${s.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${s.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}`);

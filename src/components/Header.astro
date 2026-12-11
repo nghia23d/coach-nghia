@@ -6,7 +6,7 @@ const { page } = Astro.props;
 ---
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="logo" href="/" aria-label={`${SITE.name}, về trang chủ`}><Logo /><span>COACH NGHĨA<b>.</b></span></a>
+    <a class="logo" href="/" aria-label={`${SITE.name}, về trang chủ`}><Logo /><span>NGHĨA PT<b>.</b></span></a>
     <nav id="menu" aria-label="Menu chính">
       {NAV.map((n) => <a href={n.href} aria-current={n.id === page ? 'page' : undefined}>{n.label}{n.badge && <span class="nav-badge">{n.badge}</span>}</a>)}
     </nav>

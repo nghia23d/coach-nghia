@@ -3,10 +3,16 @@
 import Base from '../layouts/Base.astro';
 import BlogList from './BlogList.astro';
 import Pager from './Pager.astro';
+import PostCard from './PostCard.astro';
+import Icon from './Icon.astro';
 import { PER, pageUrl } from '../data/blog.js';
 import '../styles/blog.css';
 const { posts, page } = Astro.props;
-const pages = Math.ceil(posts.length / PER), list = posts.slice((page - 1) * PER, page * PER);
+// Trang 1: 3 bài nổi bật mới nhất ở đầu (1 lớn + 2 nhỏ), phần còn lại phân trang như thường
+const top = page === 1 ? posts.filter((p) => p.data.featured).slice(0, 3) : [];
+const rest = posts.filter((p) => !top.includes(p));
+const pages = Math.ceil(rest.length / PER), list = rest.slice((page - 1) * PER, page * PER);
+const index = JSON.stringify(posts.map((p) => [p.data.title, p.id, p.data.description]));
 const suffix = page > 1 ? ` (trang ${page})` : '';
 ---
 <Base page="blog" title={`Blog tập gym, dinh dưỡng cho dân văn phòng${suffix}`} description={`${posts.length} bài về lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và dùng AI để tập. Có nguồn, có số liệu, làm theo được ngay${suffix}.`} crumbs={[{ name: 'Blog', url: '/blog/' }, ...(page > 1 ? [{ name: `Trang ${page}`, url: pageUrl(page) }] : [])]} prev={page > 1 ? pageUrl(page - 1) : undefined} next={page < pages ? pageUrl(page + 1) : undefined}>
@@ -15,5 +21,10 @@ const suffix = page > 1 ? ` (trang ${page})` : '';
     <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc 5 phút,<br><span class="hl">dùng được ngay</span></>}</h1>
     {page === 1 && <p class="lead">{posts.length} bài về tập luyện, ăn uống và sức khỏe cho người ngồi nhiều. Có nguồn, có số liệu, không hứa hẹn.</p>}
   </section>
-  <section class="wrap blog-list"><BlogList posts={list} /><Pager page={page} pages={pages} /></section></div>
+  <section class="wrap blog-list">
+    <div class="b-search"><Icon name="search" size={20} /><input type="search" id="bSearch" placeholder={`Tìm trong ${posts.length} bài: creatine, đau lưng, lịch tập…`} aria-label="Tìm bài viết" data-index={index}></div>
+    <ul class="b-results" id="bResults" hidden></ul>
+    {top.length === 3 && <div class="b-top"><PostCard post={top[0]} big /><div class="b-top-side"><PostCard post={top[1]} /><PostCard post={top[2]} /></div></div>}
+    <BlogList posts={list} /><Pager page={page} pages={pages} />
+  </section></div>
 </Base>

@@ -1,4 +1,4 @@
-# Coach Nghĩa: web PT cho dân văn phòng
+# Nghĩa PT: web PT cho dân văn phòng
 
 Web giới thiệu PT Lê Trọng Nghĩa (hơn 10 năm lập trình viên AI, giờ làm PT): landing kể chuyện, blog 9 danh mục, công cụ miễn phí (giáo án 3/6/9 tháng, TDEE, BMI), trang kết quả và liên hệ. Astro 7, web tĩnh, deploy GitHub Pages. Toàn bộ tiếng Việt.
 
@@ -56,7 +56,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Hướng dẫn viết bài, chấm điểm | | `docs/viet-blog.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
 
 ## SEO
-- Mỗi trang: title ≤ 60–65 ký tự (tự thêm "| Coach Nghĩa" khi còn chỗ), description 120–170, 1 thẻ h1, canonical, Open Graph, sitemap, robots.txt.
+- Mỗi trang: title ≤ 60–65 ký tự (tự thêm "| Nghĩa PT" khi còn chỗ), description 120–170, 1 thẻ h1, canonical, Open Graph, sitemap, robots.txt.
 - JSON-LD: Person (mọi trang), WebSite (trang chủ), BreadcrumbList (blog, danh mục, bài), BlogPosting + FAQPage (bài viết, lấy từ mục "Câu hỏi thường gặp"), FAQPage (hỏi đáp trang chủ).
 - Phân trang blog có rel prev/next. Chạy `npm run build && npm run seo` trước khi deploy.
 

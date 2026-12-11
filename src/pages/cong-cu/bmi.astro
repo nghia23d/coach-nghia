@@ -2,10 +2,10 @@
 import ToolPage from '../../components/ToolPage.astro';
 import BodyFields from '../../components/BodyFields.astro';
 ---
-<ToolPage title="Tính BMI chuẩn châu Á và tỉ lệ vòng eo" h1='BMI & <span class="hl">vòng eo</span>' lead="BMI theo ngưỡng cho người châu Á, kèm tỉ lệ eo trên chiều cao để biết mỡ bụng có đáng lo không." description="Tính BMI theo ngưỡng châu Á (WHO 2004) và tỉ lệ vòng eo trên chiều cao. Biết ngay cân nặng hợp lý với chiều cao của bạn." src="Ngưỡng BMI châu Á: WHO Expert Consultation, Lancet 2004. Tỉ lệ eo/chiều cao dưới 0,5: Ashwell 2012. BMI không phân biệt cơ và mỡ; người tập tạ nhiều cơ có thể bị xếp thừa cân.">
+<ToolPage id="bmi" title="Tính BMI chuẩn châu Á và tỉ lệ vòng eo" h1='BMI & <span class="hl">vòng eo</span>' lead="BMI theo ngưỡng cho người châu Á, kèm tỉ lệ eo trên chiều cao để biết mỡ bụng có đáng lo không." description="Tính BMI theo ngưỡng châu Á (WHO 2004) và tỉ lệ vòng eo trên chiều cao. Biết ngay cân nặng hợp lý với chiều cao của bạn." src="Ngưỡng BMI châu Á: WHO Expert Consultation, Lancet 2004. Tỉ lệ eo/chiều cao dưới 0,5: Ashwell 2012. BMI không phân biệt cơ và mỡ; người tập tạ nhiều cơ có thể bị xếp thừa cân.">
   <form id="calc" data-tool="bmi" class="calc card">
     <BodyFields sex={false} age={false} />
     <label class="num"><span>Vòng eo ngang rốn (cm, không bắt buộc)</span><input name="waist" type="number" inputmode="numeric" min="40" max="200" placeholder="82"></label>
   </form>
-  <div id="calcOut" hidden aria-live="polite"></div>
+  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
 </ToolPage>

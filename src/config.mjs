@@ -1,8 +1,8 @@
 // Thông tin chung của web. Sửa ở đây, không viết cứng vào trang.
 export const SITE = {
-  name: 'Coach Nghĩa',
+  name: 'Nghĩa PT',
   tagline: 'PT cho dân văn phòng',
-  description: 'Coach Nghĩa: từng làm lập trình viên AI hơn 10 năm, giờ là PT cho dân văn phòng. Kèm 1-1 tại TP.HCM và coaching online.',
+  description: 'Nghĩa PT: từng làm lập trình viên AI hơn 10 năm, giờ là PT cho dân văn phòng. Kèm 1-1 tại TP.HCM và coaching online.',
   url: 'https://nghia23d.github.io',
   phone: '0907754718',
   zalo: 'https://zalo.me/0907754718',

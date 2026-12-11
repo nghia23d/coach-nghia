@@ -6,7 +6,7 @@ import '../styles/pages.css';
 import '../styles/tools.css';
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 ---
-<Base page="lien-he" title="Liên hệ Coach Nghĩa: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc để lại số điện thoại. Coach Nghĩa trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
+<Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc để lại số điện thoại. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
   <section class="page-hd page-ph wrap">
     <p class="eyebrow">Liên hệ</p>
     <h1>Nói rõ mục tiêu.<br><span class="hl">Mình trả lời trong ngày</span>.</h1>
@@ -30,8 +30,8 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     <aside class="contact-side">
       <a class="card c-item" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Zalo</b>{phone}</span></a>
       <a class="card c-item" href={`tel:${SITE.phone}`}><Icon name="phone" /><span><b>Gọi điện</b>{phone}</span></a>
-      {SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" /><span><b>Facebook</b>Coach Nghĩa</span></a>}
-      {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" /><span><b>Instagram</b>Coach Nghĩa</span></a>}
+      {SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" /><span><b>Facebook</b>Nghĩa PT</span></a>}
+      {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" /><span><b>Instagram</b>Nghĩa PT</span></a>}
       <div class="card c-item"><Icon name="map-pin" /><span><b>Khu vực</b>Kèm 1-1 tại {SITE.area}, online toàn quốc</span></div>
     </aside>
   </section>

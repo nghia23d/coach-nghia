@@ -1,15 +1,20 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
 import BodyFields from '../../components/BodyFields.astro';
+import { ACT } from '../../scripts/tools.js';
 ---
-<ToolPage title="Tính TDEE, calo và macro mỗi ngày" h1='TDEE & <span class="hl">macro</span>' lead="Bạn đốt bao nhiêu calo mỗi ngày, nên ăn bao nhiêu để giảm mỡ hay tăng cơ, cần bao nhiêu gam đạm." description="Tính BMR theo Mifflin-St Jeor, TDEE theo mức vận động, calo mục tiêu và macro (đạm, béo, tinh bột) cho giảm mỡ, tăng cơ hoặc giữ cân." src="BMR: Mifflin-St Jeor 1990. Đạm: ISSN 2017 (1,4–2,0 g/kg), Morton 2018. Giảm mỡ: thâm hụt khoảng 20%. Kết quả là điểm xuất phát, theo dõi cân nặng 2–3 tuần rồi chỉnh.">
-  <form id="calc" data-tool="tdee" class="calc card">
+<ToolPage id="tdee" title="Tính TDEE, calo và macro mỗi ngày" h1='TDEE & <span class="hl">macro</span>' lead="Bạn đốt bao nhiêu calo mỗi ngày, nên ăn bao nhiêu để giảm mỡ hay tăng cơ, cần bao nhiêu gam đạm." description="Tính TDEE theo Mifflin-St Jeor hoặc Katch-McArdle, calo mục tiêu, đạm béo tinh bột, chia bữa và đổi ra món ăn quen thuộc. Miễn phí, kết quả ngay." src="BMR: Mifflin-St Jeor 1990; Katch-McArdle khi có % mỡ. Đạm: ISSN 2017 (1,4–2,0 g/kg), Morton 2018. Kết quả là điểm xuất phát, theo dõi cân nặng 2–3 tuần rồi chỉnh.">
+  <form id="calc" data-tool="tdee" class="calc card" novalidate>
     <BodyFields />
-    <div class="sel-row">
-      <label class="num"><span>Công việc</span><select name="job"><option value="ngoi">Ngồi văn phòng</option><option value="vua">Đi lại vừa</option><option value="nang">Lao động chân tay</option></select></label>
-      <label class="num"><span>Buổi tập mỗi tuần</span><select name="sessions"><option value="0">Không tập</option><option value="2">2–3 buổi</option><option value="4" selected>4–5 buổi</option></select></label>
-      <label class="num"><span>Mục tiêu</span><select name="goal"><option value="giam">Giảm mỡ</option><option value="khoe">Giữ cân</option><option value="tang">Tăng cơ</option></select></label>
+    <label class="num"><span>Mức vận động</span><select name="act"><option value="1.2">Ngồi văn phòng, gần như không tập</option><option value="1.375" selected>Tập nhẹ 1–3 buổi/tuần</option><option value="1.55">Tập vừa 3–5 buổi/tuần</option><option value="1.725">Tập nặng 6–7 buổi/tuần</option><option value="1.9">Lao động nặng hoặc tập 2 lần/ngày</option></select></label>
+    <p class="ga-hint">Mục tiêu</p>
+    <div class="opt-row"><label class="opt"><input type="radio" name="goal" value="giam" checked><span><b>Giảm mỡ</b></span></label><label class="opt"><input type="radio" name="goal" value="giu"><span><b>Giữ cân</b></span></label><label class="opt"><input type="radio" name="goal" value="tang"><span><b>Tăng cơ</b></span></label><label class="opt"><input type="radio" name="goal" value="recomp"><span><b>Vừa giảm mỡ vừa tăng cơ</b></span></label></div>
+    <p class="ga-hint">Tốc độ giảm mỡ</p>
+    <div class="opt-row"><label class="opt"><input type="radio" name="pace" value="nhe"><span><b>Nhẹ nhàng (−10%)</b></span></label><label class="opt"><input type="radio" name="pace" value="vua" checked><span><b>Vừa (−20%)</b></span></label><label class="opt"><input type="radio" name="pace" value="nhanh"><span><b>Nhanh (−25%)</b></span></label></div>
+    <div class="num-row">
+      <label class="num"><span>Cân nặng mong muốn (kg, tùy chọn)</span><input name="target" type="number" inputmode="decimal" min="35" max="200" placeholder="62"></label>
+      <label class="num"><span>% mỡ nếu biết (tùy chọn)</span><input name="bf" type="number" inputmode="decimal" min="4" max="60" placeholder="22"></label>
     </div>
   </form>
-  <div id="calcOut" hidden aria-live="polite"></div>
+  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
 </ToolPage>

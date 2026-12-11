@@ -1,0 +1,23 @@
+---
+// Slider banner ngay dưới hero. Ảnh tạo bằng `npm run banner` (mục web: true trong tools/banner/tao-banner.mjs).
+import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
+import '../../styles/home/Banners.css';
+const SLIDES = [
+  { img: '/assets/banner/web-giao-an.webp', alt: 'Giáo án tập 3, 6, 9 tháng miễn phí, tải PDF', href: '/cong-cu/giao-an/' },
+  { img: '/assets/banner/web-ngoi-8-tieng.webp', alt: 'Ngồi 8 tiếng, cổ có thể gánh tới 24 kg khi cúi đầu', href: '#quet-tu-the' },
+  { img: '/assets/banner/web-dong-hanh.webp', alt: 'Không áp lực, đồng hành từng tuần, tư vấn qua Zalo', href: SITE.zalo, ext: true },
+];
+---
+<section class="bn wrap" aria-roledescription="carousel" aria-label="Banner">
+  <div class="bn-track" id="bnTrack">
+    {SLIDES.map((s, i) => (
+      <a class="bn-slide" href={s.href} target={s.ext ? '_blank' : undefined} rel={s.ext ? 'noopener' : undefined} aria-label={`${i + 1}/${SLIDES.length}: ${s.alt}`}>
+        <img src={s.img} alt={s.alt} width="1600" height="640" loading={i ? 'lazy' : 'eager'}>
+      </a>
+    ))}
+  </div>
+  <button class="bn-arr prev" type="button" data-bn="-1" aria-label="Banner trước"><Icon name="chevron-left" /></button>
+  <button class="bn-arr next" type="button" data-bn="1" aria-label="Banner sau"><Icon name="chevron-right" /></button>
+  <div class="bn-dots" id="bnDots">{SLIDES.map((_, i) => <button type="button" aria-label={`Banner ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+</section>

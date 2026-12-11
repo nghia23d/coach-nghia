@@ -4,9 +4,9 @@
 .story-nav{display:flex;gap:10px}
 .rnd{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;transition:.3s}
 .rnd:hover{background:var(--text);color:var(--bg)}
-.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,(100vw - var(--wrap))/2);padding:8px max(20px,(100vw - var(--wrap))/2) 24px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,(100% - var(--wrap))/2);padding:8px max(20px,(100% - var(--wrap))/2) 24px;align-items:stretch;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.commit{flex:0 0 340px;scroll-snap-align:start;padding:28px 28px 34px;position:relative}
+.commit{flex:0 0 340px;scroll-snap-align:start;padding:26px 26px 28px;position:relative;min-height:190px}
 .commit h3{font-size:25px;margin:16px 0 10px}
 .commit p{color:var(--muted);font-size:16px;margin:0}
 .cm-meta{display:flex;align-items:center;gap:12px;margin:0!important}
@@ -14,6 +14,6 @@
 .t-bug{background:rgba(200,240,49,.15);color:#DDF57F}.t-fix,.t-refactor{background:rgba(91,214,138,.12);color:var(--ok)}.t-head{background:var(--accent);color:var(--on-accent)}
 .cm-dot{position:absolute;left:28px;right:-18px;bottom:14px;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
 .commit.head{background:linear-gradient(160deg,rgba(200,240,49,.2),var(--bg-2) 70%);border-color:rgba(200,240,49,.4)}
-.commit.head .btn{margin-top:22px}
+.commit.head .btn{margin-top:16px;min-height:44px;padding:0 20px;font-size:15px}
 .track-bar{height:3px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
 .track-bar i{display:block;height:100%;width:20%;background:var(--accent);border-radius:9px;transition:width .2s}

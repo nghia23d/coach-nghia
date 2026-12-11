@@ -17,3 +17,5 @@ import { initFx } from './fx.js';
 initFx();
 import { initScan } from './scan.js';
 initScan();
+import { initBanners } from './banners.js';
+initBanners();

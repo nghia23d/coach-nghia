@@ -42,3 +42,4 @@
 @media (max-width:1024px){html .cta-form{grid-template-columns:1fr 1fr;max-width:none}html .cta-form .btn{grid-column:1/-1}}
 @media (max-width:560px){html .cta-form{grid-template-columns:1fr}}
 @media (max-width:900px){html .ft{padding-bottom:96px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:40px}}
+@media (max-width:560px){html .bn-arr{display:none}html .bn{margin-top:36px}}

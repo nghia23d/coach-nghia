@@ -13,7 +13,6 @@ import '../../styles/home/Pains.css';
         <button class="pain card tilt" type="button" aria-pressed="false" data-id={p.id} data-rv style={`--d:${i % 3}`}>
           <span class="pain-ic"><Icon name={p.icon} /></span>
           <span class="pain-t">{p.title}</span>
-          <span class="pain-x">{p.text}</span>
           <span class="pain-ck" aria-hidden="true"><Icon name="check" size={16} strokeWidth={3} /></span>
         </button>
       ))}

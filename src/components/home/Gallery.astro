@@ -1,0 +1,15 @@
+---
+// Dải ảnh động tác thật (free-exercise-db) chạy ngang, bấm vào để tạo giáo án.
+import { EX } from '../../data/giao-an.js';
+import '../../styles/home/Gallery.css';
+const all = [...new Map(Object.values(EX).flat().map((e) => [e.img, e])).values()];
+const rows = [all.slice(0, Math.ceil(all.length / 2)), all.slice(Math.ceil(all.length / 2))];
+---
+<section class="gal" aria-label="Thư viện động tác">
+  <div class="wrap gal-hd"><p class="eyebrow">Thư viện động tác</p><a class="btn btn-main" href="/cong-cu/giao-an/">Ghép thành giáo án của bạn</a></div>
+  {rows.map((r, k) => (
+    <div class:list={['gal-row', { rev: k }]} aria-hidden={k ? 'true' : undefined}>
+      <div class="gal-track">{[...r, ...r].map((e) => <figure><img src={`/assets/bai-tap/${e.img}.webp`} alt={k ? '' : e.n} loading="lazy" width="360" height="240"><figcaption>{e.n}</figcaption></figure>)}</div>
+    </div>
+  ))}
+</section>

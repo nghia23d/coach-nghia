@@ -7,20 +7,19 @@ import '../../styles/home/Story.css';
   <div class="wrap story-head">
     <div>
       <p class="eyebrow" data-rv>Câu chuyện</p>
-      <h2 class="h2" data-rv style="--d:1"><code>git log</code> của một dân văn phòng</h2>
+      <h2 class="h2" data-rv style="--d:1"><span class="hl">Git log</span> của một dân văn phòng</h2>
     </div>
     <div class="story-nav" data-rv style="--d:2">
       <button type="button" class="rnd" data-dir="-1" aria-label="Lùi"><Icon name="arrow-left" /></button>
       <button type="button" class="rnd" data-dir="1" aria-label="Tiếp"><Icon name="arrow-right" /></button>
     </div>
   </div>
-  <div class="track" id="storyTrack" tabindex="0" aria-label="Các mốc câu chuyện, cuộn ngang">
+  <div class="track" id="storyTrack" data-auto tabindex="0" aria-label="Các mốc câu chuyện, cuộn ngang">
     {D.story.map((s, i) => (
       <article class="commit card" data-rv style={`--d:${i}`}>
         <p class="cm-meta"><span class={`cm-type t-${s.type}`}>{s.type}</span><code>{s.hash}</code></p>
         <h3>{s.title}</h3>
         <p>{s.text}</p>
-        <span class="cm-dot" aria-hidden="true"></span>
       </article>
     ))}
     <article class="commit card head" data-rv style={`--d:${D.story.length}`}>

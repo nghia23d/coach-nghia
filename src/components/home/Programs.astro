@@ -11,6 +11,7 @@ import '../../styles/home/Programs.css';
     <div class="pg-grid">
       {D.programs.map((p, i) => (
         <article class="pg card glow tilt" data-rv style={`--d:${i}`}>
+          <img class="pg-img" src={`/assets/anh/${p.img}.webp`} alt={p.name} width="900" height="560" loading="lazy">
           <span class="pg-ic"><Icon name={p.icon} /></span>
           <h3>{p.name}</h3>
           <p class="pg-where">{p.where}</p>
@@ -20,6 +21,7 @@ import '../../styles/home/Programs.css';
         </article>
       ))}
       <article class="pg card pg-free" data-rv style="--d:2">
+        <img class="pg-img" src="/assets/anh/giao-an.webp" alt="Giáo án tập miễn phí" width="900" height="560" loading="lazy">
         <span class="pg-ic"><Icon name="gift" /></span>
         <h3>Giáo án miễn phí</h3>
         <p class="pg-where">Tự tập, 3 · 6 · 9 tháng</p>

@@ -159,7 +159,8 @@
         "Giáo án và thực đơn riêng",
         "Check-in Zalo giữa các buổi",
         "Đo chỉ số mỗi tháng"
-      ]
+      ],
+      "img": "kem-1-1"
     },
     {
       "id": "online",
@@ -171,7 +172,8 @@
         "Gửi video để mình xem kỹ thuật",
         "Thực đơn theo món bạn hay ăn",
         "Cùng xem kết quả mỗi tuần qua Zalo"
-      ]
+      ],
+      "img": "online"
     }
   ],
   "faq": [

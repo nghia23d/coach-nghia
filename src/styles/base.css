@@ -45,3 +45,10 @@ p{margin:0 0 1em}
 .btn-main{transition:transform .25s ease-out,background .3s,box-shadow .3s}
 #scrollBar{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.split .w>span{transform:none;animation:none}.js .h2[data-rv],.js [data-rv=img]{clip-path:none}#scrollBar{display:none}}
+/* Đầu trang con có ảnh nền phòng tập (thêm class .page-ph vào .page-hd) */
+.page-ph{position:relative;isolation:isolate}
+.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(23,25,28,.55),var(--bg) 92%),linear-gradient(90deg,var(--bg) 10%,rgba(23,25,28,.3)),url(/assets/anh/phong-tap.webp) center/cover}
+/* Đầu trang con (dùng chung mọi trang) */
+.page-hd{padding:150px 0 40px}
+.page-hd h1{font-size:clamp(48px,7vw,92px)}
+.page-hd .eyebrow a{text-decoration:none}

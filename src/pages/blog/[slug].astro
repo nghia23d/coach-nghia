@@ -34,7 +34,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
 ---
 {cat ? (
   <Base page="blog" title={`${cat.name}: ${posts.length} bài viết`} description={cat.desc} crumbs={[{ name: 'Blog', url: '/blog/' }, { name: cat.name, url: `/blog/${cat.id}/` }]}>
-    <div class="lp"><section class="page-hd wrap">
+    <div class="lp"><section class="page-hd page-ph wrap">
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
       <h1>{cat.name}</h1>
       <p class="lead">{cat.desc}</p>

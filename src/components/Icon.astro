@@ -13,6 +13,7 @@ if (!raw) throw new Error(`Không có icon "${name}"`);
 const attrs = `class="icon ${cls}" aria-hidden="true" focusable="false" width="${size}" height="${size}"`;
 const svg = brand
   ? String(raw).replace('<svg ', `<svg ${attrs} fill="currentColor" `).replace(/<title>.*?<\/title>/, '')
-  : String(raw).replace(/<!--.*?-->\s*/s, '').replace(/class="[^"]*"/, attrs).replace(/ width="24"| height="24"/g, '').replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`);
+  // bỏ width/height gốc TRƯỚC rồi mới gắn attrs (có width/height mới), tránh xóa nhầm khi size = 24
+  : String(raw).replace(/<!--.*?-->\s*/s, '').replace(/ width="24"| height="24"/g, '').replace(/class="[^"]*"/, attrs).replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`);
 ---
 <Fragment set:html={svg} />

@@ -29,18 +29,18 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
 ---
 {cat ? (
   <Base page="blog" title={`${cat.name}: bài viết`} description={cat.desc}>
-    <section class="page-hd wrap">
+    <div class="light lp"><section class="page-hd wrap">
       <p class="eyebrow"><a href="/blog/">Blog</a></p>
       <h1>{cat.name}</h1>
       <p class="lead">{cat.desc}</p>
     </section>
-    <section class="wrap blog-list"><BlogList posts={posts} current={cat.id} /></section>
+    <section class="wrap blog-list"><BlogList posts={posts} current={cat.id} /></section></div>
   </Base>
 ) : (
   <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover}>
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
     <div class="read-bar" aria-hidden="true"><i id="readBar"></i></div>
-    <article class="art">
+    <article class="art light lp">
       <header class="art-hd wrap">
         <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href={`/blog/${pc.id}/`}>{pc.name}</a></nav>
         <h1>{post.data.title}</h1>

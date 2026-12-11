@@ -29,7 +29,7 @@ ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fon
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,10,.0) 0%,rgba(10,12,10,.55) 45%,rgba(10,12,10,.92) 70%)}
 .shade.l{background:linear-gradient(270deg,rgba(10,12,10,.0) 0%,rgba(10,12,10,.55) 45%,rgba(10,12,10,.92) 70%)}
 .big{font:700 1em/1.04 O;text-transform:uppercase;letter-spacing:.005em}.big b{color:#C8F031;font-weight:700}
-.feats{display:flex;gap:1.6em}.feats div{display:flex;align-items:center;gap:.55em;font:700 .8em/1.15 O;text-transform:uppercase}
+.feats{display:flex;gap:1.6em}.feats svg{width:1.6em;height:1.6em;flex:none}.feats div{display:flex;align-items:center;gap:.55em;font:700 .8em/1.15 O;text-transform:uppercase}
 .cta{display:inline-block;padding:.5em 1.4em;background:#C8F031;color:#0A0C0A;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
 const BRAND = `<div class="brand">${logo}<span>COACH NGHĨA<i>.</i></span></div>`;
 // Bộ xương tư thế (cùng toạ độ với mục Quét tư thế trên web)
@@ -78,33 +78,18 @@ const BANNERS = [
     <p class="ab muted" style="left:70px;top:340px;font-size:26px;width:640px">PT từng là dân code. Giáo án theo giờ làm, ăn theo món bạn ăn ngoài.</p>
     <div class="ab" style="left:70px;top:470px;font-size:24px;display:flex;gap:14px"><span class="btn">Tư vấn qua Zalo</span><span class="pill">1-1 TP.HCM · Online</span></div>
     <img class="ab" src="${img('nhan-vat/hero.webp')}" style="right:40px;bottom:0;height:560px">` },
-  // Banner ngang cho trang chủ (web: true → public/assets/banner/<file>.webp)
-  { file: 'web-giao-an', web: true, w: 1600, h: 640, html: `
-    <span class="ab pill" style="left:90px;top:90px;font-size:28px">MIỄN PHÍ · TẢI PDF</span>
-    <div class="ab h" style="left:90px;top:170px;font-size:110px;width:900px">Giáo án<br><b>3 · 6 · 9</b> tháng</div>
-    <span class="ab btn" style="left:90px;top:470px;font-size:32px">Tạo giáo án trong 1 phút →</span>
-    <img class="ab" src="${img('nhan-vat/chi-tay.webp')}" style="right:120px;bottom:0;height:620px">` },
-  { file: 'web-ngoi-8-tieng', web: true, w: 1600, h: 640, html: `
-    <div class="ab h" style="left:90px;top:120px;font-size:96px;width:720px">Ngồi <b>8 tiếng</b>?<br>Cổ đang gánh<br><b>24 kg</b></div>
-    <p class="ab muted" style="left:90px;top:500px;font-size:26px">*Ước tính theo mô hình Hansraj 2014 khi cúi cổ khoảng 50°</p>
-    <div class="ab" style="left:820px;top:60px;width:340px;height:520px;border:2px solid rgba(255,92,122,.5);border-radius:28px;background:rgba(255,92,122,.06)">${skel(POSE.bad, '#FF5C7A', true)}</div>
-    <div class="ab" style="left:1190px;top:60px;width:340px;height:520px;border:2px solid rgba(200,240,49,.5);border-radius:28px;background:rgba(200,240,49,.06)">${skel(POSE.good, '#C8F031')}</div>` },
-  { file: 'web-dong-hanh', web: true, w: 1600, h: 640, html: `
-    <div class="ab h" style="left:90px;top:130px;font-size:104px;width:900px">Không áp lực.<br><b>Đồng hành</b><br>từng tuần.</div>
-    <div class="ab" style="left:90px;top:500px;font-size:28px;display:flex;gap:14px"><span class="btn">Tư vấn qua Zalo</span><span class="pill">1-1 TP.HCM · Online</span></div>
-    <img class="ab" src="${img('nhan-vat/khoanh-tay.webp')}" style="right:120px;bottom:0;height:620px">` },
   // Banner ảnh thật kiểu poster (ảnh gốc ở brand/anh-goc/, nguồn ở brand/anh-goc/NGUON.md)
   ...[
-    { file: 'web-1', img: '1-lift.jpg', side: 'r', h1: 'PT cho<br><b>dân văn phòng</b>', sub: 'Từng ngồi code AI 10 năm. Giờ là PT.', feats: [['dumbbell', 'Kèm 1-1<br>TP.HCM'], ['smartphone', 'Coaching<br>online'], ['clipboard-list', 'Giáo án<br>cá nhân hóa']], cta: 'Nhận giáo án miễn phí' },
-    { file: 'web-2', img: '3-office.jpg', side: 'r', h1: 'Ngồi 8 tiếng?<br><b>Lưng đang trả giá</b>', sub: 'Đau lưng, mỏi cổ, bụng to dần. Sửa từ gốc.', feats: [['scan-line', 'Quét<br>tư thế'], ['activity', 'Giảm<br>đau mỏi'], ['calendar-check', '3 buổi<br>mỗi tuần']], cta: 'Xem cơ thể bạn đang gánh gì' },
-    { file: 'web-3', img: '2-coach.jpg', side: 'l', h1: 'Không áp lực.<br><b>Đồng hành</b><br>từng tuần', sub: 'Nói chuyện bằng kết quả, không bằng KPI.', feats: [['message-circle', 'Check-in<br>qua Zalo'], ['chart-line', 'Chỉnh theo<br>số đo'], ['utensils', 'Ăn theo<br>món Việt']], cta: 'Tư vấn qua Zalo' },
+    { file: 'web-1', img: '1-lift.jpg', side: 'r', bright: 1.9, h1: 'PT cho<br><b>dân văn phòng</b>', sub: 'Từng ngồi code AI 10 năm. Giờ là PT.', feats: [['dumbbell', 'Kèm 1-1<br>TP.HCM'], ['smartphone', 'Coaching<br>online'], ['clipboard-list', 'Giáo án<br>cá nhân hóa']], cta: 'Nhận giáo án miễn phí' },
+    { file: 'web-2', img: '3-office.jpg', side: 'r', h1: 'Ngồi 8 tiếng?<br><b>Lưng trả giá</b>', sub: 'Đau lưng, mỏi cổ, bụng to dần. Sửa từ gốc.', feats: [['scan-line', 'Quét<br>tư thế'], ['activity', 'Giảm<br>đau mỏi'], ['calendar-check', '3 buổi<br>mỗi tuần']], cta: 'Xem cổ bạn đang gánh gì' },
+    { file: 'web-3', img: '2-coach.jpg', side: 'l', h1: 'Không áp lực.<br><b>Đồng hành</b> từng tuần', sub: 'Nói chuyện bằng kết quả, không bằng KPI.', feats: [['message-circle', 'Check-in<br>qua Zalo'], ['chart-line', 'Chỉnh theo<br>số đo'], ['utensils', 'Ăn theo<br>món Việt']], cta: 'Tư vấn qua Zalo' },
     { file: 'web-4', img: '5-meal.jpg', side: 'r', h1: 'Ăn ngoài<br><b>vẫn giảm mỡ</b>', sub: 'Cơm tấm, phở, cơm văn phòng. Chọn đúng là được.', feats: [['flame', 'Tính<br>TDEE'], ['beef', 'Đủ<br>đạm'], ['ban', 'Không<br>nhịn đói']], cta: 'Tính calo miễn phí' },
   ].map((b) => ({ file: b.file, web: true, need: b.img, w: 1920, h: 760, html: () => `
-    <img class="ph" src="${photo(b.img)}">
+    <img class="ph" src="${photo(b.img)}" style="${b.bright ? `filter:brightness(${b.bright}) contrast(1.1)` : ''}">
     <div class="shade ${b.side === 'l' ? 'l' : ''}"></div>
-    <div class="ab" style="${b.side === 'l' ? 'left' : 'right'}:110px;top:70px;width:900px;text-align:${b.side === 'l' ? 'left' : 'right'}">
+    <div class="ab" style="${b.side === 'l' ? 'left' : 'right'}:110px;top:60px;width:940px;text-align:${b.side === 'l' ? 'left' : 'right'}">
       <div style="font-size:30px;display:inline-block;margin-bottom:34px">${BRAND}</div>
-      <div class="big" style="font-size:118px">${b.h1}</div>
+      <div class="big" style="font-size:108px">${b.h1}</div>
       <p style="font:400 30px V;color:#D7DBD2;margin:22px 0 34px">${b.sub}</p>
       <div class="feats" style="font-size:34px;justify-content:${b.side === 'l' ? 'flex-start' : 'flex-end'}">${b.feats.map(([i, t]) => `<div>${ico(i)}<span>${t}</span></div>`).join('')}</div>
       <div style="margin-top:40px;font-size:34px"><span class="cta">${b.cta}</span></div>

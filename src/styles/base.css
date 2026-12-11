@@ -24,7 +24,7 @@ p{margin:0 0 1em}
 .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.03)}
 .btn-ghost:hover{border-color:var(--text);transform:translateY(-2px)}
 .card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--r-lg)}
-.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(200,240,49,.12);color:#DDF57F}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(200,240,49,.12);color:var(--accent-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}
 .skip:focus{left:8px}
@@ -45,3 +45,8 @@ p{margin:0 0 1em}
 .btn-main{transition:transform .25s ease-out,background .3s,box-shadow .3s}
 #scrollBar{position:fixed;left:0;right:0;top:0;height:3px;z-index:80;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.split .w>span{transform:none;animation:none}.js .h2[data-rv],.js [data-rv=img]{clip-path:none}#scrollBar{display:none}}
+/* Section sáng xen kẽ: đổi biến màu trong phạm vi section (component dùng biến nên tự đổi theo) */
+.light{--bg:#F4F6F0;--bg-2:#FFFFFF;--surface:#FFFFFF;--surface-2:#ECEFE7;--line:rgba(10,12,10,.09);--line-2:rgba(10,12,10,.18);--text:#121512;--muted:#596055;--gold:#4A6600;--accent-ink:#4A6600;background:var(--bg);color:var(--text)}
+.light .hl{color:inherit;background:linear-gradient(transparent 62%,var(--accent) 62%);padding:0 .06em}
+.light .card{box-shadow:0 10px 30px -18px rgba(10,12,10,.25)}
+.light .btn-ghost{background:#fff}

@@ -4,16 +4,17 @@ import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/Banners.css';
 const SLIDES = [
-  { img: '/assets/banner/web-giao-an.webp', alt: 'Giáo án tập 3, 6, 9 tháng miễn phí, tải PDF', href: '/cong-cu/giao-an/' },
-  { img: '/assets/banner/web-ngoi-8-tieng.webp', alt: 'Ngồi 8 tiếng, cổ có thể gánh tới 24 kg khi cúi đầu', href: '#quet-tu-the' },
-  { img: '/assets/banner/web-dong-hanh.webp', alt: 'Không áp lực, đồng hành từng tuần, tư vấn qua Zalo', href: SITE.zalo, ext: true },
+  { img: '/assets/banner/web-1.webp', alt: 'PT cho dân văn phòng: kèm 1-1 TP.HCM, coaching online, giáo án cá nhân hóa', href: '/cong-cu/giao-an/' },
+  { img: '/assets/banner/web-2.webp', alt: 'Ngồi 8 tiếng, lưng trả giá: quét tư thế, giảm đau mỏi', href: '#quet-tu-the' },
+  { img: '/assets/banner/web-3.webp', alt: 'Không áp lực, đồng hành từng tuần: tư vấn qua Zalo', href: SITE.zalo, ext: true },
+  { img: '/assets/banner/web-4.webp', alt: 'Ăn ngoài vẫn giảm mỡ: tính calo miễn phí', href: '/cong-cu/tdee/' },
 ];
 ---
 <section class="bn wrap" aria-roledescription="carousel" aria-label="Banner">
   <div class="bn-track" id="bnTrack">
     {SLIDES.map((s, i) => (
       <a class="bn-slide" href={s.href} target={s.ext ? '_blank' : undefined} rel={s.ext ? 'noopener' : undefined} aria-label={`${i + 1}/${SLIDES.length}: ${s.alt}`}>
-        <img src={s.img} alt={s.alt} width="1600" height="640" loading={i ? 'lazy' : 'eager'}>
+        <img src={s.img} alt={s.alt} width="1920" height="760" loading={i ? 'lazy' : 'eager'}>
       </a>
     ))}
   </div>

@@ -11,7 +11,7 @@
 .commit p{color:var(--muted);font-size:16px;margin:0}
 .cm-meta{display:flex;align-items:center;gap:12px;margin:0!important}
 .cm-type{font:700 12px/1 ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--text);text-transform:uppercase;letter-spacing:.06em}
-.t-bug{background:rgba(200,240,49,.15);color:#DDF57F}.t-fix,.t-refactor{background:rgba(91,214,138,.12);color:var(--ok)}.t-head{background:var(--accent);color:var(--on-accent)}
+.t-bug{background:rgba(200,240,49,.15);color:var(--accent-ink)}.t-fix,.t-refactor{background:rgba(91,214,138,.12);color:var(--ok)}.t-head{background:var(--accent);color:var(--on-accent)}
 .cm-dot{position:absolute;left:28px;right:-18px;bottom:14px;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
 .commit.head{background:linear-gradient(160deg,rgba(200,240,49,.2),var(--bg-2) 70%);border-color:rgba(200,240,49,.4)}
 .commit.head .btn{margin-top:16px;min-height:44px;padding:0 20px;font-size:15px}

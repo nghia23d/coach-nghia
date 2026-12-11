@@ -40,7 +40,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Kết quả, trước/sau, chứng chỉ, giải thưởng | `/ket-qua/` | `src/pages/ket-qua.astro`, `components/Compare.astro`, `scripts/compare.js` | `src/data/ket-qua.json` |
 | Blog: danh sách, danh mục, bài viết | `/blog/`, `/blog/<danh-muc>/`, `/blog/<slug>/` | `src/pages/blog/index.astro`, `[slug].astro`, `components/BlogList.astro`, `PostCard.astro`, `scripts/article.js` | `src/content/blog/*.md`, `src/data/categories.json` |
 | Ảnh blog (bìa có nhân vật, infographic, ảnh động tác) | `/assets/blog/<slug>/` | `tools/anh/tao-anh.mjs` | `tools/anh/specs/<slug>.json` |
-| Banner mạng xã hội (cover FB, post, story, quảng cáo) | `brand/banner/` (không đưa lên web) | `tools/banner/tao-banner.mjs`, chạy `npm run banner` | chữ nằm trong mảng `BANNERS` |
+| Banner: slider trang chủ (ảnh thật) và mạng xã hội | `/assets/banner/web-*.webp` (slider, `components/home/Banners.astro`), `brand/banner/` (mạng xã hội) | `tools/banner/tao-banner.mjs`, chạy `npm run banner` | chữ nằm trong mảng `BANNERS`; ảnh gốc ở `brand/anh-goc/` (nguồn: `NGUON.md`) |
 | Nhân vật Gym Nghĩa | `/assets/nhan-vat/` | `tools/nhan-vat/peep.cjs`, `tao-nhan-vat.mjs` | |
 | Công cụ: trang chung | `/cong-cu/` | `src/pages/cong-cu/index.astro` | |
 | Giáo án 3/6/9 tháng (form nhiều bước → giáo án + PDF) | `/cong-cu/giao-an/` | `src/pages/cong-cu/giao-an.astro`, `scripts/giao-an.js`, `scripts/calc.js` | `src/data/giao-an.js` (bài tập, ngày tập, giai đoạn, thực đơn) |

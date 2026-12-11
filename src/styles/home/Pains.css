@@ -9,6 +9,6 @@
 .pain[aria-pressed=true] .pain-ic{background:var(--accent);color:var(--on-accent)}
 .pain[aria-pressed=true] .pain-ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.1)}
 .pain-out{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding:20px 24px;border-radius:var(--r);border:1px dashed rgba(200,240,49,.5);background:rgba(200,240,49,.06);animation:pop .5s var(--ease)}
-.pain-out p{margin:0}.pain-out b{color:var(--accent);font-size:22px}
+.pain-out p{margin:0}.pain-out b{color:var(--accent-ink);font-size:22px}
 @keyframes pop{from{opacity:0;transform:translateY(10px)}}
 .pain-out[hidden]{display:none}

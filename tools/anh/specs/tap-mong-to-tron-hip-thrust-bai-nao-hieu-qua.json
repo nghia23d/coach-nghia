@@ -1,0 +1,6 @@
+[
+  { "file": "cover.webp", "type": "cover", "prompt": "Asian woman doing barbell hip thrust on a bench in a modern gym, soft dramatic lighting, dark moody tones, no text" },
+  { "file": "hip-thrust.webp", "type": "exercise", "id": "Barbell_Hip_Thrust", "label": "Hip thrust", "cues": ["Lưng trên tựa ghế", "Đẩy hông bằng gót", "Dừng 1 nhịp ở trên"] },
+  { "file": "rdl.webp", "type": "exercise", "id": "Romanian_Deadlift", "label": "Romanian deadlift", "cues": ["Lưng thẳng", "Đẩy hông ra sau", "Thanh đòn sát đùi"] },
+  { "file": "khoi-luong.webp", "type": "table", "title": "Mông cho người mới: khởi điểm", "head": ["Thông số", "Gợi ý"], "rows": [["Số buổi", "2 buổi/tuần"], ["Hiệp mông/tuần", "khoảng 10"], ["Số rep", "8–12"], ["Nghỉ giữa hiệp", "1,5–2 phút"], ["Tăng tạ", "khi đủ 3 × 12 sạch"]], "note": "Ước lượng khởi điểm, chỉnh theo hồi phục" }
+]

@@ -42,7 +42,8 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Blog: danh sách (12 bài/trang), danh mục, bài viết | `/blog/`, `/blog/trang/<n>/`, `/blog/<danh-muc>/`, `/blog/<slug>/` | `src/pages/blog/index.astro`, `trang/[page].astro`, `[slug].astro`, `components/BlogIndex.astro`, `Pager.astro`, `data/blog.js`, `components/BlogList.astro`, `PostCard.astro`, `scripts/article.js` | `src/content/blog/*.md`, `src/data/categories.json` |
 | Ảnh blog (bìa có nhân vật, infographic, ảnh động tác) | `/assets/blog/<slug>/` | `tools/anh/tao-anh.mjs` | `tools/anh/specs/<slug>.json` |
 | Banner: slider trang chủ (ảnh thật) và mạng xã hội | `/assets/banner/web-*.webp` (slider, `components/home/Banners.astro`), `brand/banner/` (mạng xã hội) | `tools/banner/tao-banner.mjs`, chạy `npm run banner` | chữ nằm trong mảng `BANNERS`; ảnh gốc ở `brand/anh-goc/` (nguồn: `NGUON.md`) |
-| Nhân vật Gym Nghĩa | `/assets/nhan-vat/` | `tools/nhan-vat/peep.cjs`, `tao-nhan-vat.mjs` | |
+| Nhân vật Nghĩa PT (ảnh AI theo ảnh thật) | `/assets/nhan-vat/` | `tools/nhan-vat/nap-anh-ai.mjs` (`npm run nap-anh`); ảnh gốc ở `brand/nhan-vat-ai/` | danh sách dáng + danh mục: `src/data/nhan-vat.json` (dùng chung cho web, CMS, tạo ảnh bìa) |
+| Ảnh bìa tự ghép (bài không có cover) | thẻ bài, đầu bài | `components/CoverArt.astro`, `data/pose.js` | `pose` trong frontmatter |
 | Công cụ: trang chung | `/cong-cu/` | `src/pages/cong-cu/index.astro` | |
 | Giáo án 3/6/9 tháng (form nhiều bước → giáo án + PDF) | `/cong-cu/giao-an/` | `src/pages/cong-cu/giao-an.astro`, `scripts/giao-an.js`, `scripts/calc.js` | `src/data/giao-an.js` (bài tập, ngày tập, giai đoạn, thực đơn) |
 | TDEE & macro, BMI & vòng eo | `/cong-cu/tdee/`, `/cong-cu/bmi/` | `src/pages/cong-cu/*.astro`, `scripts/tools.js`, `scripts/calc.js` | |
@@ -54,6 +55,12 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | CSS theo khu vực | | `src/styles/base.css`, `layout.css`, `home/<Section>.css`, `blog.css`, `tools.css`, `pages.css`; breakpoint chung ở `responsive.css` | |
 | JS | | `src/scripts/main.js` gọi từng module; module tự thoát nếu trang không có phần tử của nó | |
 | Hướng dẫn viết bài, chấm điểm | | `docs/viet-blog.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
+
+## Thêm bài viết mới (không cần tạo ảnh)
+1. Vào Pages CMS → Bài viết blog → Thêm. Điền tiêu đề, mô tả, danh mục, nội dung.
+2. **Ảnh bìa**: chọn một dáng ở ô "Ảnh nhân vật cho bìa" (danh sách trong `src/data/nhan-vat.json`), hoặc để trống để web tự chọn dáng hợp danh mục. Web tự ghép ảnh nhân vật + tiêu đề, không cần chạy lệnh tạo ảnh.
+3. Muốn ảnh bìa có chữ "in sẵn" (đẹp hơn khi chia sẻ Facebook): thêm `tools/anh/specs/<slug>.json` có mục `cover` (có thể ghi `"pose": "squat"`), chạy `npm run anh`, rồi điền `cover: /assets/blog/<slug>/cover.webp`.
+4. Thêm dáng nhân vật mới: tạo ảnh (ChatGPT/Codex, theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`), lưu `brand/nhan-vat-ai/nv-<ten>.webp`, chạy `npm run nap-anh`, thêm 1 dòng vào `src/data/nhan-vat.json`.
 
 ## SEO
 - Mỗi trang: title ≤ 60–65 ký tự (tự thêm "| Nghĩa PT" khi còn chỗ), description 120–170, 1 thẻ h1, canonical, Open Graph, sitemap, robots.txt.

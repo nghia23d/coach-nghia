@@ -1,0 +1,11 @@
+---
+// Ảnh bìa ghép bằng HTML/CSS khi bài không có file cover: ảnh nhân vật + tiêu đề. Dùng ở thẻ bài và đầu bài viết.
+import { poseOf } from '../data/pose.js';
+const { post, big = false } = Astro.props;
+const pose = poseOf(post);
+---
+<span class:list={['cover-art', { big }]}>
+  <img src={`/assets/nhan-vat/${pose}.webp`} alt="" loading="lazy" width="700" height="760">
+  <span class="cover-art-t">{post.data.title}</span>
+  <span class="cover-art-b">NGHĨA PT<b>.</b></span>
+</span>

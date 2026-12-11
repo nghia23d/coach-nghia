@@ -21,10 +21,15 @@ content:
         type: select
         required: true
         options:
-          values: [dan-van-phong, lich-tap, dinh-duong, thuc-pham-bo-sung, the-hinh, suc-khoe, ai-tap-luyen, hoi-dap, kien-thuc]
+          values: [dan-van-phong, lich-tap, dinh-duong, thuc-pham-bo-sung, the-hinh, suc-khoe, ai-tap-luyen, hoi-dap, kien-thuc, gym-nu]
       - { name: date, label: Ngày đăng, type: date, required: true }
-      - { name: cover, label: Ảnh bìa (1200×675), type: image, required: true }
-      - { name: coverAlt, label: Mô tả ảnh bìa, type: string, required: true }
+      - name: pose
+        label: Ảnh nhân vật cho bìa (để trống = tự chọn theo danh mục; xem tên ở src/data/nhan-vat.json)
+        type: select
+        options:
+          values: [khoanh-tay, hero, ban-lam-viec, dau-lung, gian-co-co, ngoi-thang, ca-phe, truoc, sau, squat, ta-vai, keo-xa, ta-don, flex, chay-bo, uong-nuoc, an-uong, bua-sang, do-eo, can-nang, shaker, vien-uong, chi-tay, laptop-ai, dien-thoai, bang-bieu-do, so-tay, suy-nghi, gian-co, ngu-ngon, nghieng, avatar, nu-hip-thrust, nu-ta-don, nu-day-khang-luc, nu-do-eo, nu-uong-nuoc, nu-tu-tin]
+      - { name: cover, label: Ảnh bìa riêng (tùy chọn, 1200×675; để trống thì web tự ghép nhân vật + tiêu đề), type: image }
+      - { name: coverAlt, label: Mô tả ảnh bìa riêng, type: string }
       - { name: featured, label: Nổi bật, type: boolean, default: false }
       - { name: body, label: Nội dung, type: rich-text }
   - name: ket-qua

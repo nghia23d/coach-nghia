@@ -5,6 +5,8 @@ import Base from '../../layouts/Base.astro';
 import BlogList from '../../components/BlogList.astro';
 import PostCard from '../../components/PostCard.astro';
 import Icon from '../../components/Icon.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import { poseOf } from '../../data/pose.js';
 import CATS from '../../data/categories.json';
 import { SITE } from '../../config.mjs';
 import '../../styles/blog.css';
@@ -24,7 +26,7 @@ if (post) {
   pc = CATS.find((c) => c.id === post.data.category);
   mins = Math.max(3, Math.round(post.body.split(/\s+/).length / 230));
   const url = new URL(B + `/blog/${post.id}/`, Astro.site).href;
-  ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: post.data.date.toISOString(), image: new URL(B + post.data.cover, Astro.site).href, author: { '@type': 'Person', name: 'Nghĩa PT', url: new URL(B + '/gioi-thieu/', Astro.site).href }, publisher: { '@type': 'Person', name: 'Nghĩa PT' }, mainEntityOfPage: url, articleSection: pc.name, inLanguage: 'vi', wordCount: post.body.split(/\s+/).length };
+  ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title, description: post.data.description, datePublished: post.data.date.toISOString(), dateModified: post.data.date.toISOString(), image: new URL(B + (post.data.cover || `/assets/nhan-vat/${poseOf(post)}.webp`), Astro.site).href, author: { '@type': 'Person', name: 'Nghĩa PT', url: new URL(B + '/gioi-thieu/', Astro.site).href }, publisher: { '@type': 'Person', name: 'Nghĩa PT' }, mainEntityOfPage: url, articleSection: pc.name, inLanguage: 'vi', wordCount: post.body.split(/\s+/).length };
   // FAQPage từ mục "## Câu hỏi thường gặp" (mỗi "### câu hỏi" + đoạn trả lời)
   const faqMd = (post.body.split(/^## Câu hỏi thường gặp\s*$/m)[1] || '').split(/^## /m)[0];
   const qa = [...faqMd.matchAll(/^### (.+)\n+([\s\S]*?)(?=^### |$(?![\s\S]))/gm)].map((m) => ({ '@type': 'Question', name: m[1].trim(), acceptedAnswer: { '@type': 'Answer', text: m[2].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`>]/g, '').trim() } }));
@@ -42,7 +44,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
     <section class="wrap blog-list"><BlogList posts={posts} current={cat.id} /></section></div>
   </Base>
 ) : (
-  <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover} crumbs={[{ name: 'Blog', url: '/blog/' }, { name: pc.name, url: `/blog/${pc.id}/` }, { name: post.data.title, url: `/blog/${post.id}/` }]}>
+  <Base page="blog" type="article" title={post.data.title} description={post.data.description} image={post.data.cover || `/assets/nhan-vat/${poseOf(post)}.webp`} crumbs={[{ name: 'Blog', url: '/blog/' }, { name: pc.name, url: `/blog/${pc.id}/` }, { name: post.data.title, url: `/blog/${post.id}/` }]}>
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
     {faq && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />}
     <div class="read-bar" aria-hidden="true"><i id="readBar"></i></div>
@@ -52,7 +54,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
         <h1>{post.data.title}</h1>
         <p class="art-meta"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40"><span><b>Nghĩa PT</b> · {fmt(post.data.date)} · {mins} phút đọc</span></p>
       </header>
-      <div class="wrap art-cover"><img src={post.data.cover} alt={post.data.coverAlt} width="1200" height="675" fetchpriority="high"></div>
+      <div class="wrap art-cover">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} width="1200" height="675" fetchpriority="high"> : <CoverArt post={post} big />}</div>
       <div class="wrap art-grid">
         <aside class="toc">
           <p>Trong bài</p>

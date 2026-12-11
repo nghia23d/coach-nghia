@@ -43,5 +43,10 @@
     "id": "kien-thuc",
     "name": "Kiến thức nền",
     "desc": "Testosterone, insulin, cortisol, trao đổi chất, phì đại cơ, VO2 max: hiểu đúng khái niệm nền tảng để tập và ăn không bị dắt mũi."
+  },
+  {
+    "id": "gym-nu",
+    "name": "Gym cho nữ",
+    "desc": "Tập mông, giảm mỡ bụng đùi, tập khi đến kỳ, sau sinh, PCOS: hướng dẫn tập gym cho nữ có nguồn, không áp lực, phù hợp người mới."
   }
 ]

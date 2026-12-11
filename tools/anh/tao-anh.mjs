@@ -47,9 +47,11 @@ td{padding:18px;border-top:1px solid rgba(242,239,232,.1)}td:first-child{font-we
 const frame = (inner, w = 1200) => `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:${w}px;padding:56px 60px">${inner}<div class="brand" style="margin-top:34px;font-size:18px;color:#9AA3AF">NGHĨA PT<b>.</b></div></div>`;
 
 // Ảnh nhân vật AI theo danh mục (public/assets/nhan-vat/<tên>.webp). Thiếu ảnh thì dùng Open Peeps như cũ.
-const AI_POSE = { 'dan-van-phong': ['ban-lam-viec', 'ca-phe', 'truoc'], 'lich-tap': ['squat', 'ta-don', 'khoanh-tay'], 'dinh-duong': ['an-uong', 'ca-phe', 'chi-tay'], 'thuc-pham-bo-sung': ['shaker', 'chi-tay'], 'ai-tap-luyen': ['laptop-ai', 'dien-thoai'], 'the-hinh': ['flex', 'ta-don', 'squat'], 'suc-khoe': ['gian-co', 'so-tay'], 'hoi-dap': ['chi-tay', 'so-tay', 'dien-thoai'], 'kien-thuc': ['so-tay', 'chi-tay'] };
-function cover(post, i) {
-  const list = (AI_POSE[post.category] || []).filter((n) => existsSync(`public/assets/nhan-vat/${n}.webp`));
+// Bể ảnh nhân vật theo danh mục: đọc từ src/data/nhan-vat.json (một nguồn dùng chung với web và CMS)
+const POSE_LIB = JSON.parse(readFileSync('src/data/nhan-vat.json', 'utf8'));
+const AI_POSE = Object.fromEntries(Object.keys(CATS).map((c) => [c, POSE_LIB.filter((p) => p.danhMuc.includes(c)).map((p) => p.id)]));
+function cover(post, i, pose) {
+  const list = (pose ? [pose] : AI_POSE[post.category] || []).filter((n) => existsSync(`public/assets/nhan-vat/${n}.webp`));
   const t = post.title.length > 52 ? 52 : 62;
   const head = `<!doctype html><meta charset="utf-8"><style>${CSS}</style><div id="c" style="width:1200px;height:675px;padding:56px 60px;display:flex;flex-direction:column"><div class="grid"></div>`;
   const foot = `<h1 style="position:relative;width:640px;margin-top:auto;font-size:${t}px">${esc(post.title)}</h1><div class="brand" style="position:relative;margin-top:30px">NGHĨA PT<b>.</b></div></div>`;
@@ -92,14 +94,14 @@ for (const [pi, slug] of posts.entries()) {
   const md = `src/content/blog/${slug}.md`;
   if (!existsSync(md)) { console.log(`bỏ qua ${slug}: chưa có bài`); continue; }
   const fm = readFileSync(md, 'utf8').split('---')[1];
-  const post = { title: (fm.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1], category: (fm.match(/^category:\s*(\S+)/m) || [])[1] };
+  const post = { title: (fm.match(/^title:\s*"?(.*?)"?\s*$/m) || [])[1], category: (fm.match(/^category:\s*(\S+)/m) || [])[1], pose: (fm.match(/^pose:\s*(\S+)/m) || [])[1] };
   const out = `public/assets/blog/${slug}`;
   mkdirSync(out, { recursive: true });
   for (const s of JSON.parse(readFileSync(`tools/anh/specs/${slug}.json`, 'utf8'))) {
     const file = `${out}/${s.file}`;
     if (!force && existsSync(file)) continue;
     try {
-      const html = s.type === 'cover' ? cover(post, pi) : s.type === 'table' ? table(s) : s.type === 'bars' ? bars(s) : s.type === 'steps' ? steps(s) : await exercise(s);
+      const html = s.type === 'cover' ? cover(post, pi, s.pose || post.pose) : s.type === 'table' ? table(s) : s.type === 'bars' ? bars(s) : s.type === 'steps' ? steps(s) : await exercise(s);
       await page.setContent(html, { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       const png = await page.locator('#c').screenshot();

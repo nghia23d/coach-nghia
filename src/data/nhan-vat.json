@@ -1,0 +1,282 @@
+[
+  {
+    "id": "khoanh-tay",
+    "ten": "Khoanh tay, cười nghiêng",
+    "danhMuc": [
+      "the-hinh",
+      "kien-thuc",
+      "hoi-dap"
+    ]
+  },
+  {
+    "id": "hero",
+    "ten": "Khoanh tay, nhìn thẳng",
+    "danhMuc": []
+  },
+  {
+    "id": "ban-lam-viec",
+    "ten": "Ngồi bàn làm việc, mỏi cổ",
+    "danhMuc": [
+      "dan-van-phong"
+    ]
+  },
+  {
+    "id": "dau-lung",
+    "ten": "Tay chống lưng, đau lưng",
+    "danhMuc": [
+      "dan-van-phong",
+      "suc-khoe"
+    ]
+  },
+  {
+    "id": "gian-co-co",
+    "ten": "Giãn cổ tại bàn",
+    "danhMuc": [
+      "dan-van-phong"
+    ]
+  },
+  {
+    "id": "ngoi-thang",
+    "ten": "Ngồi thẳng lưng, laptop kê cao",
+    "danhMuc": [
+      "dan-van-phong"
+    ]
+  },
+  {
+    "id": "ca-phe",
+    "ten": "Cầm ly cà phê",
+    "danhMuc": [
+      "dan-van-phong",
+      "dinh-duong"
+    ]
+  },
+  {
+    "id": "truoc",
+    "ten": "Trước khi tập (mập, mệt)",
+    "danhMuc": [
+      "dan-van-phong"
+    ]
+  },
+  {
+    "id": "sau",
+    "ten": "Sau khi tập (gọn, khỏe)",
+    "danhMuc": []
+  },
+  {
+    "id": "squat",
+    "ten": "Cầm tạ trước ngực, chuẩn bị squat",
+    "danhMuc": [
+      "lich-tap",
+      "the-hinh"
+    ]
+  },
+  {
+    "id": "ta-vai",
+    "ten": "Thanh đòn trên vai",
+    "danhMuc": [
+      "lich-tap",
+      "the-hinh"
+    ]
+  },
+  {
+    "id": "keo-xa",
+    "ten": "Nắm xà, chuẩn bị kéo",
+    "danhMuc": [
+      "lich-tap",
+      "the-hinh"
+    ]
+  },
+  {
+    "id": "ta-don",
+    "ten": "Cuốn tạ đơn",
+    "danhMuc": [
+      "lich-tap",
+      "the-hinh"
+    ]
+  },
+  {
+    "id": "flex",
+    "ten": "Gồng tay",
+    "danhMuc": [
+      "the-hinh"
+    ]
+  },
+  {
+    "id": "chay-bo",
+    "ten": "Chạy bộ, đeo tai nghe",
+    "danhMuc": [
+      "lich-tap",
+      "suc-khoe"
+    ]
+  },
+  {
+    "id": "uong-nuoc",
+    "ten": "Uống nước sau tập",
+    "danhMuc": [
+      "lich-tap",
+      "thuc-pham-bo-sung"
+    ]
+  },
+  {
+    "id": "an-uong",
+    "ten": "Hộp cơm healthy",
+    "danhMuc": [
+      "dinh-duong"
+    ]
+  },
+  {
+    "id": "bua-sang",
+    "ten": "Ăn sáng trứng, bánh mì",
+    "danhMuc": [
+      "dinh-duong"
+    ]
+  },
+  {
+    "id": "do-eo",
+    "ten": "Đo vòng eo",
+    "danhMuc": [
+      "dinh-duong"
+    ]
+  },
+  {
+    "id": "can-nang",
+    "ten": "Điện thoại biểu đồ cân nặng",
+    "danhMuc": [
+      "dinh-duong",
+      "ai-tap-luyen"
+    ]
+  },
+  {
+    "id": "shaker",
+    "ten": "Bình whey, giơ ngón cái",
+    "danhMuc": [
+      "thuc-pham-bo-sung"
+    ]
+  },
+  {
+    "id": "vien-uong",
+    "ten": "Hũ viên uống bổ sung",
+    "danhMuc": [
+      "thuc-pham-bo-sung"
+    ]
+  },
+  {
+    "id": "chi-tay",
+    "ten": "Chỉ tay giải thích",
+    "danhMuc": [
+      "thuc-pham-bo-sung",
+      "hoi-dap",
+      "kien-thuc"
+    ]
+  },
+  {
+    "id": "laptop-ai",
+    "ten": "Laptop, biểu đồ AI",
+    "danhMuc": [
+      "ai-tap-luyen"
+    ]
+  },
+  {
+    "id": "dien-thoai",
+    "ten": "Cầm điện thoại xem app",
+    "danhMuc": [
+      "ai-tap-luyen",
+      "hoi-dap"
+    ]
+  },
+  {
+    "id": "bang-bieu-do",
+    "ten": "Bảng biểu đồ",
+    "danhMuc": [
+      "ai-tap-luyen",
+      "kien-thuc"
+    ]
+  },
+  {
+    "id": "so-tay",
+    "ten": "Cầm sổ tay giải thích",
+    "danhMuc": [
+      "suc-khoe",
+      "hoi-dap",
+      "kien-thuc"
+    ]
+  },
+  {
+    "id": "suy-nghi",
+    "ten": "Suy nghĩ, dấu hỏi",
+    "danhMuc": [
+      "hoi-dap",
+      "kien-thuc"
+    ]
+  },
+  {
+    "id": "gian-co",
+    "ten": "Giãn cơ tay qua đầu",
+    "danhMuc": [
+      "suc-khoe"
+    ]
+  },
+  {
+    "id": "ngu-ngon",
+    "ten": "Buổi tối cất điện thoại, ngủ ngon",
+    "danhMuc": [
+      "suc-khoe"
+    ]
+  },
+  {
+    "id": "nghieng",
+    "ten": "Khoanh tay, cười nghiêng (bản 2)",
+    "danhMuc": [
+      "the-hinh",
+      "kien-thuc",
+      "hoi-dap"
+    ]
+  },
+  {
+    "id": "avatar",
+    "ten": "Ảnh đại diện cận mặt",
+    "danhMuc": []
+  },
+  {
+    "id": "nu-hip-thrust",
+    "ten": "Nữ: tạ ở hông, tập mông",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  },
+  {
+    "id": "nu-ta-don",
+    "ten": "Nữ: cuốn tạ đơn",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  },
+  {
+    "id": "nu-day-khang-luc",
+    "ten": "Nữ: dây kháng lực",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  },
+  {
+    "id": "nu-do-eo",
+    "ten": "Nữ: đo vòng eo",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  },
+  {
+    "id": "nu-uong-nuoc",
+    "ten": "Nữ: uống nước sau tập",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  },
+  {
+    "id": "nu-tu-tin",
+    "ten": "Nữ: khoanh tay tự tin",
+    "danhMuc": [
+      "gym-nu"
+    ]
+  }
+]

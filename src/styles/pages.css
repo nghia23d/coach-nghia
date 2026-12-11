@@ -3,7 +3,7 @@
 .about-hd img{width:100%;max-width:420px;justify-self:end}
 .ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
 .ai-item{padding:26px}.ai-item h3{font-size:21px;margin:18px 0 8px}.ai-item p{color:var(--muted);font-size:15px;margin:0}
-.why-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(229,32,43,.12);color:#FF6B73}
+.why-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(43,106,245,.12);color:#7AA7FF}
 /* So sánh trước/sau */
 .cmp{--p:50%;position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--surface);border:1px solid var(--line);user-select:none}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -28,10 +28,10 @@
 .num-row.two{grid-template-columns:1fr 1fr}
 .num textarea{border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);padding:14px 16px;font:16px var(--body);resize:vertical}
 .num [aria-invalid=true]{border-color:var(--accent)}
-.form-err{color:#FF6B73;min-height:1.2em;margin:6px 0 0;font-size:15px}.form-ok{color:var(--ok);margin:10px 0 0}
+.form-err{color:#7AA7FF;min-height:1.2em;margin:6px 0 0;font-size:15px}.form-ok{color:var(--ok);margin:10px 0 0}
 .contact-side{display:grid;gap:12px}
 .c-item{display:flex;align-items:center;gap:16px;padding:20px;text-decoration:none;transition:border-color .2s}
 a.c-item:hover{border-color:var(--accent)}
-.c-item .icon{color:#FF6B73;flex:none}.c-item span{display:grid;color:var(--muted);font-size:15px}.c-item b{color:var(--text);font-size:17px}
+.c-item .icon{color:#7AA7FF;flex:none}.c-item span{display:grid;color:var(--muted);font-size:15px}.c-item b{color:var(--text);font-size:17px}
 @media (max-width:1024px){.about-hd,.kq-me,.contact{grid-template-columns:1fr}.about-hd img{justify-self:center;max-width:300px}.ai-grid{grid-template-columns:1fr 1fr}.kq-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ai-grid,.kq-grid,.num-row.two{grid-template-columns:1fr}}

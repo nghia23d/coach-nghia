@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
 import '../../styles/home/Hero.css';
 ---
 <section class="hero">
@@ -7,20 +8,20 @@ import '../../styles/home/Hero.css';
   <div class="wrap hero-grid">
     <div class="hero-txt">
       <p class="eyebrow" data-rv>PT cho dân văn phòng · TP.HCM & Online</p>
-      <h1 class="hero-h" data-rv style="--d:1">Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
+      <h1 class="hero-h" data-split>Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
       <p class="lead" data-rv style="--d:2">Hơn 10 năm làm lập trình viên AI, 8 tiếng mỗi ngày dính ghế. Lưng mỏi lúc 4 giờ chiều, cơm tấm ăn vội, tối về chỉ muốn nằm: mình trải qua hết. Giờ mình là PT. Lịch tập và cách ăn viết cho đúng nhịp sống đó, không lý thuyết suông.</p>
       <div class="hero-cta" data-rv style="--d:3">
         <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
-        <a class="btn btn-ghost" href="#cau-chuyen"><Icon name="play" />Nghe câu chuyện</a>
+        <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Tư vấn 1-1 qua Zalo</a>
       </div>
       <ul class="hero-facts" data-rv style="--d:4">
-        <li><b>10+ năm</b><span>ngồi bàn code AI</span></li>
+        <li><b data-count="10">10+ năm</b><span>ngồi bàn code AI</span></li>
         <li><b>3–4 buổi</b><span>mỗi tuần là đủ bắt đầu</span></li>
         <li><b>1-1</b><span>offline TP.HCM & online</span></li>
       </ul>
     </div>
     <div class="hero-vis" data-rv style="--d:2">
-      <img class="hero-peep" src="/assets/nhan-vat/hero.webp" alt="Nhân vật Coach Nghĩa" width="560" height="640" fetchpriority="high">
+      <img data-rv="img" class="hero-peep" src="/assets/nhan-vat/hero.webp" alt="Nhân vật Coach Nghĩa" width="560" height="640" fetchpriority="high">
       <div class="sit card" aria-live="off">
         <p class="sit-k">Hôm nay bạn đã ngồi khoảng</p>
         <p class="sit-v" id="sitClock">--:--:--</p>

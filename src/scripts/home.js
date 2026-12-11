@@ -1,6 +1,6 @@
 // Trang chủ: đồng hồ "đã ngồi", chọn vấn đề, chuyển phiên bản một ngày.
 export function initHome() {
-  sitClock(); pains(); day();
+  sitClock(); pains(); day(); hard();
 }
 
 function sitClock() {
@@ -40,5 +40,12 @@ function day() {
     seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     seg.classList.toggle('r', b.dataset.v === 'new');
     tl.dataset.v = b.dataset.v;
+  });
+}
+
+// Thẻ "những ngày khó": bấm để lật xem cách xử lý
+function hard() {
+  document.getElementById('hardGrid')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.hard'); if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
   });
 }

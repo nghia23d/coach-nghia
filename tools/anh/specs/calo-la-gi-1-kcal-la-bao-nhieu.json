@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Plate of Vietnamese broken rice with grilled pork chop next to a smartphone, dark moody table, warm light, no text" },
+ { "file": "bang-kcal-moi-gram.webp", "type": "bars", "title": "Năng lượng trong 1 gram", "unit": "kcal", "items": [{ "label": "Chất béo", "value": 9 }, { "label": "Cồn", "value": 7 }, { "label": "Tinh bột", "value": 4 }, { "label": "Đạm", "value": 4 }], "note": "Nguồn: hệ số Atwater chung" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 bước dùng calo không cuồng", "items": ["Tính TDEE bằng công cụ", "Giảm mỡ: trừ 300–500 kcal", "Ghi 1–2 tuần rồi dừng", "Nhìn xu hướng cân và vòng eo", "Chỉnh 100–200 kcal, không cắt mạnh"] }
+]

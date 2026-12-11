@@ -53,7 +53,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Hướng dẫn viết bài, chấm điểm | | `docs/viet-blog.md` | điểm từng bài: `docs/cham-diem/<danh-muc>.md` |
 
 ## Thiết kế
-- Tông tối đỏ đen theo poster gym: nền `#0B0B0D`, đỏ `#E5202B`, chữ kem `#F5F3F0`.
+- Tông "Electric": nền navy `#070B16`, xanh điện `#2B6AF5`, điểm nhấn xanh ngọc `#3EE6C3`, chữ `#EEF2FA`. Hợp chất "PT biết code, dùng AI".
 - Tiêu đề: Kanit ExtraBold Italic, viết hoa. Chữ thường: Be Vietnam Pro. Cả hai đủ dấu tiếng Việt.
 - Hiệu ứng: hiện dần khi cuộn, chữ chạy, thẻ cuộn ngang có thanh tiến độ, viền sáng theo chuột, đồng hồ "đã ngồi", chuyển phiên bản một ngày, thanh kéo trước/sau. Tắt hết khi máy bật giảm chuyển động.
 - Nhân vật Gym Nghĩa ghép từ Open Peeps (CC0): đeo kính, dáng thon. Ảnh động tác: free-exercise-db (Unlicense).

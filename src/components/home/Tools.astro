@@ -13,7 +13,7 @@ const TOOLS = [
     <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2>
     <div class="tl-grid">
       {TOOLS.map((t, i) => (
-        <a class:list={['tool card glow', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>
+        <a class:list={['tool card glow tilt', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>
           <span class="tool-ic"><Icon name={t.icon} /></span>
           <h3>{t.name}</h3><p>{t.text}</p>
           <span class="tool-go">Dùng thử <Icon name="arrow-up-right" size={18} /></span>

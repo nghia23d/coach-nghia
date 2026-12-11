@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Office lunch box with grilled chicken, eggs and vegetables beside a keyboard, moody warm light, Asian office setting, no text" },
+ { "file": "bang-luong-dam.webp", "type": "table", "title": "Đạm mỗi ngày, ví dụ người 65 kg", "head": ["Mục tiêu", "g/kg/ngày", "Người 65 kg"], "rows": [["Tối thiểu (RDA)", "0,8", "52 g"], ["Người tập tạ đều", "1,6", "104 g"], ["Biên trên ISSN", "2,0", "130 g"], ["Mỗi bữa", "0,25", "khoảng 16–30 g"]], "note": "Nguồn: IOM 2005, ISSN 2017, Morton 2018" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 bước đưa đạm vào bữa ăn", "items": ["Tính cân nặng × 1,6", "Chia 3–4 bữa, 20–30 g mỗi bữa", "Thêm đạm vào bữa sáng", "Ưu tiên thức ăn thật", "Theo dõi 2–4 tuần rồi chỉnh"] }
+]

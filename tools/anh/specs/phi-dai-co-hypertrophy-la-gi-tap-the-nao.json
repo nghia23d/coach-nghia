@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian man pressing dumbbell on an incline bench in a dark gym, side lighting, sweat, moody, no text" },
+ { "file": "bang-bien-so.webp", "type": "table", "title": "Biến số tăng cơ và bằng chứng gộp", "head": ["Biến số", "Kết quả chính", "Nguồn"], "rows": [["Khối lượng", "+0,37% mỗi set thêm", "Schoenfeld 2017"], ["Tạ nhẹ vs nặng", "Phì đại tương đương", "Schoenfeld 2017"], ["Tần suất", "2 lần mỗi tuần hơn 1 lần", "Schoenfeld 2016"], ["Hormone sau tập", "Không dự đoán tăng cơ", "Morton 2016"]], "note": "Tạ nhẹ chỉ hiệu quả khi tập gần thất bại" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 bước để cơ có lý do to lên", "items": ["Mỗi nhóm cơ tập 2 lần mỗi tuần", "Khoảng 10 set mỗi cơ lớn mỗi tuần", "Dừng khi còn 0–3 rep dư", "Tăng tạ hoặc rep đều đặn", "Ăn đủ đạm, đủ năng lượng, ngủ đủ"] }
+]

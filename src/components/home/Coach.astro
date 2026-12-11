@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro';
+import D from '../../data/trang-chu.json';
+import '../../styles/home/Coach.css';
+const C = D.coach;
+---
+<section class="sec coach" id="kem-1-1">
+  <div class="wrap">
+    <p class="eyebrow" data-rv>Kèm 1-1</p>
+    <h2 class="h2" data-rv style="--d:1">Không chỉ đưa giáo án.<br><span class="hl">Đi cùng bạn</span> từng tuần.</h2>
+    <div class="coach-grid">
+      <div class="coach-personal">
+        <h3 class="coach-sub" data-rv>Cá nhân hóa thật sự</h3>
+        {C.personal.map((p, i) => (
+          <article class="cp" data-rv style={`--d:${i}`}>
+            <span class="cp-ic"><Icon name={p.icon} /></span>
+            <div><h4>{p.title}</h4><p>{p.text}</p></div>
+          </article>
+        ))}
+      </div>
+      <div class="coach-hard">
+        <h3 class="coach-sub" data-rv>Những ngày khó, mình xử lý thế nào</h3>
+        <p class="coach-hint" data-rv>Bấm vào từng tình huống.</p>
+        <div class="hard-grid" id="hardGrid">
+          {C.hard.map((h, i) => (
+            <button type="button" class="hard card" aria-expanded="false" data-rv style={`--d:${i % 2}`}>
+              <span class="hard-in">
+                <span class="hard-f"><Icon name="message-square-quote" size={22} /><b>{h.q}</b><i>Nghĩa làm gì?</i></span>
+                <span class="hard-b"><Icon name="check-circle-2" size={22} /><span>{h.a}</span></span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+    <ul class="rhythm" data-rv>{C.rhythm.map((r) => <li><Icon name="check" size={16} strokeWidth={3} />{r}</li>)}</ul>
+  </div>
+</section>

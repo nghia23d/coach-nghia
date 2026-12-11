@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker sitting down carefully holding thigh, gym bag beside the chair, moody office light, no text" },
+ { "file": "bang-phuc-hoi.webp", "type": "table", "title": "Cách phục hồi và DOMS (99 nghiên cứu)", "head": ["Cách", "Giảm DOMS?", "Ghi chú"], "rows": [["Massage", "Có, mạnh nhất", "Cả mệt mỏi"], ["Vận động nhẹ", "Có", "Giảm tạm thời"], ["Nén ép, ngâm nước", "Có, vừa", "Dupuy 2018"], ["Liệu pháp lạnh", "Có, vừa", "Cheung: chưa thấy"], ["Giãn cơ", "Chưa rõ", "Cheung 2003"]], "note": "Nguồn: Dupuy 2018, Cheung 2003" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 việc khi bị đau cơ muộn", "items": ["Đi bộ hoặc đạp xe nhẹ 15–20 phút", "Massage hoặc lăn nhẹ", "Ngủ đủ, ăn đủ đạm", "Giảm cường độ 1–2 ngày", "Lần sau tăng tải từ từ"] }
+]

@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian athlete sprinting on an outdoor track at dusk, motion blur, dramatic orange light, no text" },
+ { "file": "bang-hiit-vs-cardio.webp", "type": "table", "title": "HIIT và cardio vừa: 13 thử nghiệm", "head": ["Chỉ số", "HIIT", "Cardio vừa"], "rows": [["Giảm mỡ toàn thân", "Có", "Có"], ["Giảm vòng eo", "Có", "Có"], ["Khác biệt giữa hai kiểu", "Không đáng kể", "Không đáng kể"], ["Thời gian cần", "ít hơn khoảng 40%", "Nhiều hơn"], ["Chạy so với đạp xe", "Chạy: giảm mỡ rõ", "Đạp xe: chưa thấy"]], "note": "Nguồn: Wewege 2017, người thừa cân 18–45 tuổi, 10 tuần" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "Một buổi HIIT mẫu cho người mới", "items": ["Khởi động 5 phút", "6 lần: 30 giây nhanh, 90 giây nhẹ", "Giữ kỹ thuật, không tập đến kiệt", "Hạ nhiệt 5 phút", "Chỉ 1–2 buổi mỗi tuần"] }
+]

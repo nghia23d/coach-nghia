@@ -23,30 +23,30 @@
 .toc nav{display:grid;gap:2px;border-left:1px solid var(--line);margin-bottom:22px}
 .toc nav a{padding:6px 0 6px 14px;text-decoration:none;color:var(--muted);line-height:1.4;border-left:2px solid transparent;margin-left:-1px}
 .toc nav a:hover,.toc nav a.on{color:var(--text);border-color:var(--accent)}
-.toc-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(229,32,43,.12);color:#FF6B73;text-decoration:none;font-weight:700}
+.toc-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(43,106,245,.12);color:#7AA7FF;text-decoration:none;font-weight:700}
 .prose{font-size:18px;line-height:1.8;color:#E2DFDA}
 .prose h2{font-size:clamp(30px,3.4vw,40px);margin:2.2em 0 .6em;scroll-margin-top:100px;color:var(--text)}
 .prose h3{font-size:24px;margin:1.8em 0 .5em;scroll-margin-top:100px;color:var(--text)}
-.prose a{color:#FF6B73;text-underline-offset:3px}
+.prose a{color:#7AA7FF;text-underline-offset:3px}
 .prose strong{color:var(--text)}
 .prose ul,.prose ol{padding-left:1.3em}.prose li{margin:.4em 0}.prose li::marker{color:var(--accent)}
-.prose blockquote{margin:1.6em 0;padding:20px 24px;border-radius:var(--r);background:linear-gradient(135deg,rgba(229,32,43,.12),var(--surface));border:1px solid rgba(229,32,43,.3)}
+.prose blockquote{margin:1.6em 0;padding:20px 24px;border-radius:var(--r);background:linear-gradient(135deg,rgba(43,106,245,.12),var(--surface));border:1px solid rgba(43,106,245,.3)}
 .prose blockquote p:last-child{margin:0}
 .prose img{width:100%;border-radius:var(--r);border:1px solid var(--line);margin:1.8em 0}
 .prose table{width:100%;border-collapse:collapse;margin:1.6em 0;font-size:16px;display:block;overflow-x:auto}
-.prose th{text-align:left;color:#FF6B73;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.prose th{text-align:left;color:#7AA7FF;font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 .prose td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 .prose code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
 .prose pre{background:#0f0f12;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;white-space:pre-wrap}
 .prose pre code{background:none;padding:0;font-size:14.5px;line-height:1.7}
 .art-end{max-width:1040px;padding-bottom:120px}
-.promo{position:relative;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:end;padding:40px 40px 0;border-radius:var(--r-lg);overflow:hidden;background:radial-gradient(80% 120% at 0 100%,rgba(229,32,43,.4),transparent 60%),var(--surface);border:1px solid rgba(229,32,43,.35);margin:24px 0 32px}
+.promo{position:relative;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:end;padding:40px 40px 0;border-radius:var(--r-lg);overflow:hidden;background:radial-gradient(80% 120% at 0 100%,rgba(43,106,245,.4),transparent 60%),var(--surface);border:1px solid rgba(43,106,245,.35);margin:24px 0 32px}
 .promo img{width:220px}
 .promo>div{padding-bottom:40px}
 .promo h2{font-size:clamp(28px,3.4vw,42px)}
 .author{display:flex;gap:20px;align-items:center;padding:24px;border-radius:var(--r);border:1px solid var(--line);margin-bottom:64px}
 .author img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top;background:var(--accent);flex:none}
-.author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:#FF6B73}
+.author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:#7AA7FF}
 .rel-h{font-size:40px;margin-bottom:24px}
 @media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.pgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>div{padding-bottom:0}}

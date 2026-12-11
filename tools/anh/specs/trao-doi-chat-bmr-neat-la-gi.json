@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker glancing at wall clock, running shoes under the desk, moody warm light, no text" },
+ { "file": "bang-tdee.webp", "type": "table", "title": "4 phần của tổng tiêu hao năng lượng", "head": ["Phần", "Là gì", "Ghi chú"], "rows": [["BMR", "Duy trì sự sống lúc nghỉ", "Phần lớn nhất"], ["TEF", "Tiêu hóa thức ăn", "Khoảng 5–15%"], ["Vận động", "Tập gym, chạy bộ", "Tùy lịch tập"], ["NEAT", "Đi lại, đứng, việc vặt", "Dân ngồi bàn hay mất"]], "note": "Nguồn: Westerterp 2004, Levine 2005, Pontzer 2021" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 việc tăng tiêu hao mỗi ngày", "items": ["Tính TDEE làm điểm bắt đầu", "Đứng dậy mỗi 45 phút", "Tập tạ 2–3 buổi mỗi tuần", "Ăn đủ đạm mỗi bữa", "Theo dõi cân 2–3 tuần rồi chỉnh"] }
+]

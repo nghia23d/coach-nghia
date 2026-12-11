@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian runner on a treadmill wearing a breathing mask for VO2 testing in a dark lab or gym, dramatic light, no text" },
+ { "file": "bang-nguy-co.webp", "type": "table", "title": "Thể lực tim phổi và nguy cơ tử vong", "head": ["So sánh", "Nguy cơ", "Nguồn"], "rows": [["Mỗi MET tăng thêm", "thấp hơn 13%", "Kodama 2009"], ["Thấp vs cao", "cao hơn 70%", "Kodama 2009"], ["Thấp vs elite", "HR 5,04", "Mandsager 2018"], ["Dưới vs trên TB", "HR 1,41", "Mandsager 2018"]], "note": "Nghiên cứu quan sát, cho thấy liên quan, không chứng minh nhân quả" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 bước nâng thể lực tim phổi", "items": ["Chọn cardio chịu được, 2–3 buổi", "Tăng thời gian trước, mục tiêu 150 phút", "Chen 1 buổi interval khi đã đều", "Đo lại sau 8–12 tuần", "Giữ 2 buổi tạ, ăn đủ"] }
+]

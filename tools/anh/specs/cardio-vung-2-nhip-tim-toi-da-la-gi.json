@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian person brisk walking in a park at dawn checking a smartwatch, soft moody light, no text" },
+ { "file": "bang-vung-nhip-tim.webp", "type": "table", "title": "Vùng nhịp tim, người 35 tuổi (HRmax 185)", "head": ["Cường độ", "% HRmax", "Nhịp/phút"], "rows": [["Vừa", "64–76%", "khoảng 118–141"], ["Mạnh", "77–93%", "khoảng 142–172"], ["Talk test", "nói được cả câu", "không hát được"]], "note": "Nguồn: CDC. HRmax ước lượng có thể lệch tới 15 nhịp (Harvard Health)" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "4 bước tập cardio vùng 2", "items": ["Tính HRmax bằng hai công thức", "Dùng talk test làm chính", "Mục tiêu 150 phút mỗi tuần", "Chen 1–2 buổi nặng hơn khi đã quen"] }
+]

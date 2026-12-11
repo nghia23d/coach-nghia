@@ -51,7 +51,7 @@ Nếu bạn có nhiều triệu chứng kéo dài hơn vài tuần, đi khám n�
 
 Testosterone giảm dần theo tuổi. Nghiên cứu theo dõi dọc Baltimore (Harman và cộng sự, 2001, J Clin Endocrinol Metab) trên 890 nam giới cho thấy total testosterone giảm trung bình khoảng 0,12 nmol/L mỗi năm, và tỷ lệ nam có mức thấp theo tiêu chí total T tăng lên khoảng 20% ở người trên 60, 30% trên 70 và 50% trên 80 tuổi. Nghĩa là rơi chậm, không rơi vực ở tuổi 30.
 
-Mỡ thừa là yếu tố bạn tác động được. Corona và cộng sự (2013, Eur J Endocrinol) gộp 24 nghiên cứu và thấy cả ăn kiêng thấp calo lẫn phẫu thuật giảm cân đều làm tăng total testosterone, với phẫu thuật tăng nhiều hơn (khoảng 8,7 so với 2,9 nmol/L). Mức tăng lớn hơn ở người giảm được nhiều cân hơn. Tức là phần lớn nam giới béo bụng và testosterone thấp có thể cải thiện bằng cách giảm mỡ. Muốn biết mình ở đâu, thử [máy tính BMI](/cong-cu/bmi/) và đọc bài [body fat](/blog/body-fat-la-gi-muc-body-fat-va-cach-do/).
+Mỡ thừa là yếu tố bạn tác động được. Corona và cộng sự (2013, Eur J Endocrinol) gộp 24 nghiên cứu và thấy cả ăn kiêng thấp calo lẫn phẫu thuật giảm cân đều làm tăng total testosterone, với phẫu thuật tăng nhiều hơn (khoảng 8,7 so với 2,9 nmol/L). Mức tăng lớn hơn ở người giảm được nhiều cân hơn. Tức là phần lớn nam giới béo bụng và testosterone thấp có thể cải thiện bằng cách giảm mỡ. Muốn biết mình ở đâu, thử [máy tính BMI](/cong-cu/bmi/).
 
 ## Ngủ: yếu tố bị đánh giá thấp nhất
 
@@ -61,7 +61,7 @@ Leproult và Van Cauter (2011, JAMA) cho 10 nam trẻ khỏe mạnh ngủ khoả
 
 Sau buổi tập tạ nặng, testosterone trong máu có thể tăng nhẹ trong thời gian ngắn. Nhiều người nhảy từ đó ra kết luận "phải tập bài nào đó để kích hormone mới to". Dữ liệu không ủng hộ. Morton và cộng sự (2016, J Appl Physiol) cho 49 nam đã có kinh nghiệm tập tạ tập 12 tuần. Không có tương quan nào giữa mức hormone tăng sau buổi tập và mức tăng cơ hay sức mạnh. Các tác giả kết luận lượng hormone tăng cấp tính này không dự đoán được kết quả tập.
 
-Ý nghĩa cho bạn: đừng chọn bài tập hay thêm giờ tập vì "kích testosterone". Chọn theo khối lượng đủ, tăng tạ dần và ăn đủ đạm. Xem [progressive overload](/blog/progressive-overload-cach-tang-tai-de-tang-co/) nếu chưa rõ.
+Ý nghĩa cho bạn: đừng chọn bài tập hay thêm giờ tập vì "kích testosterone". Chọn theo khối lượng đủ, tăng tạ dần và ăn đủ đạm. Cơ chế tăng cơ nằm ở bài [phì đại cơ](/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/).
 
 ## Những lầm tưởng cần bỏ
 

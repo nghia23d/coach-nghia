@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Bubble tea and a pastry next to a keyboard on an office desk, afternoon light, moody, shallow depth of field, no text" },
+ { "file": "bang-moc.webp", "type": "table", "title": "Mốc đường huyết và HbA1c", "head": ["Nhóm", "Đường huyết đói", "HbA1c"], "rows": [["Bình thường", "dưới 100 mg/dL", "dưới 5,7%"], ["Tiền đái tháo đường", "100–125 mg/dL", "5,7–6,4%"], ["Đái tháo đường", "từ 126 mg/dL", "từ 6,5%"]], "note": "Nguồn: ADA Standards of Care, CDC. Cần xác nhận bằng bác sĩ" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "6 việc giúp tế bào nhạy insulin hơn", "items": ["Đi bộ 10–15 phút sau bữa chính", "Tập tạ 2–3 buổi mỗi tuần", "Đứng dậy mỗi 45–60 phút", "Theo dõi vòng eo", "Ăn đều bữa, đủ đạm và rau", "Xét nghiệm nếu có nguy cơ"] }
+]

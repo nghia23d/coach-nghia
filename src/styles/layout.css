@@ -3,7 +3,7 @@
 .hd.solid{background:rgba(14,17,22,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:28px;height:76px}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:.01em}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-style:normal;color:#fff;font-size:17px;box-shadow:0 8px 22px -8px rgba(229,32,43,.9)}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-style:normal;color:#fff;font-size:17px;box-shadow:0 8px 22px -8px rgba(43,106,245,.9)}
 .logo b{color:var(--accent)}
 #menu{display:flex;gap:4px;margin-left:auto}
 #menu a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s,background .2s}

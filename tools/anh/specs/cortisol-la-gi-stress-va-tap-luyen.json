@@ -1,0 +1,5 @@
+[
+ { "file": "cover.webp", "type": "cover", "prompt": "Asian office worker rubbing neck in front of laptop late evening, dim office, tired expression, moody light, no text" },
+ { "file": "bang-cortisol.webp", "type": "table", "title": "Cortisol máu lúc 8 giờ sáng", "head": ["Kết quả", "Có thể gặp", "Việc cần làm"], "rows": [["5–25 mcg/dL", "Trong khoảng bình thường", "Đọc theo phiếu lab"], ["Cao hơn", "Cushing, stress cấp", "Khám nội tiết"], ["Thấp hơn", "Addison, dùng corticoid", "Khám, không tự ngưng thuốc"]], "note": "Nguồn: MedlinePlus (NIH). Khoảng bình thường khác nhau giữa các lab" },
+ { "file": "cac-buoc.webp", "type": "steps", "title": "5 việc kiểm soát stress hằng ngày", "items": ["Giờ dậy cố định, ngủ đủ", "Tập nặng 1–2 buổi, còn lại vừa", "Không bỏ bữa khi căng thẳng", "Đứng dậy mỗi 45 phút", "Lịch tập vừa sức, đều đặn"] }
+]

@@ -13,3 +13,5 @@ initGiaoAn(); initCalc();
 import { initLead } from './lead.js';
 import { initCompare } from './compare.js';
 initLead(); initCompare();
+import { initFx } from './fx.js';
+initFx();

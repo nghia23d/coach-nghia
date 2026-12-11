@@ -10,7 +10,8 @@
     "kiem-tra": "node tools/kiem-tra.mjs",
     "anh": "node tools/anh/tao-anh.mjs",
     "nhan-vat": "node tools/nhan-vat/tao-nhan-vat.mjs",
-    "bai-tap": "node tools/anh/bai-tap.mjs"
+    "bai-tap": "node tools/anh/bai-tap.mjs",
+    "banner": "node tools/banner/tao-banner.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

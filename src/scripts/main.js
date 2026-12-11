@@ -21,3 +21,5 @@ import { initBanners } from './banners.js';
 initBanners();
 import { initVersion } from './version.js';
 initVersion();
+import { initAdmin } from './admin.js';
+initAdmin();

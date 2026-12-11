@@ -1,0 +1,49 @@
+---
+// Trang quản trị chăm sóc khách. Không có trong menu, không cho Google index.
+// Dữ liệu lấy từ Google Apps Script (integrations/google-sheets/Code.gs) bằng mã quản trị.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.mjs';
+import '../styles/admin.css';
+import '../styles/tools.css';
+---
+<Base page="admin" title="Quản trị khách hàng" description="Trang quản trị chăm sóc khách hàng của Coach Nghĩa." robots="noindex, nofollow">
+  <section class="wrap adm" id="adm" data-endpoint={SITE.sheetEndpoint}>
+    <header class="adm-hd">
+      <div><p class="eyebrow">Quản trị</p><h1>Chăm sóc khách</h1></div>
+      <div class="adm-act" id="admAct" hidden>
+        <span class="adm-upd" id="admUpd"></span>
+        <button class="btn btn-ghost" type="button" id="admReload"><Icon name="refresh-cw" size={18} />Tải lại</button>
+        <button class="btn btn-ghost" type="button" id="admOut"><Icon name="log-out" size={18} />Thoát</button>
+      </div>
+    </header>
+
+    <form class="card adm-login" id="admLogin" hidden>
+      <h2>Đăng nhập</h2>
+      <p class="muted">Nhập mã quản trị (ADMIN_KEY) đã đặt trong Apps Script. Mã chỉ lưu trên máy này.</p>
+      <label class="num"><span>Mã quản trị</span><input type="password" name="key" autocomplete="current-password" required minlength="12"></label>
+      <p class="form-err" id="admErr" role="alert"></p>
+      <button class="btn btn-main" type="submit"><Icon name="lock-open" size={18} />Vào trang quản trị</button>
+    </form>
+
+    <div class="card adm-setup" id="admSetup" hidden>
+      <h2>Chưa nối Google Sheet</h2>
+      <ol>
+        <li>Làm theo <code>integrations/google-sheets/README.md</code> để tạo Sheet và Apps Script.</li>
+        <li>Trong Apps Script: Cài đặt dự án → Thuộc tính tập lệnh → thêm <code>ADMIN_KEY</code> (từ 12 ký tự, tự đặt, giữ bí mật).</li>
+        <li>Dán URL ứng dụng web vào <code>sheetEndpoint</code> trong <code>src/config.mjs</code>, rồi <code>npm run deploy</code>.</li>
+      </ol>
+      <button class="btn btn-ghost" type="button" id="admDemo"><Icon name="eye" size={18} />Xem thử với dữ liệu mẫu</button>
+    </div>
+
+    <div id="admMain" hidden>
+      <p class="adm-demo" id="admDemoNote" hidden>Dữ liệu mẫu để xem thử giao diện, không phải khách thật.</p>
+      <div class="adm-stats" id="admStats"></div>
+      <div class="adm-tools">
+        <div class="chips" id="admFilter"></div>
+        <label class="adm-search"><Icon name="search" size={18} /><input type="search" id="admQ" placeholder="Tìm tên, SĐT, ghi chú…" aria-label="Tìm khách"></label>
+      </div>
+      <div class="adm-list" id="admList" aria-live="polite"></div>
+    </div>
+  </section>
+</Base>

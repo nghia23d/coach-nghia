@@ -47,6 +47,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Giáo án 3/6/9 tháng (form nhiều bước → giáo án + PDF) | `/cong-cu/giao-an/` | `src/pages/cong-cu/giao-an.astro`, `scripts/giao-an.js`, `scripts/calc.js` | `src/data/giao-an.js` (bài tập, ngày tập, giai đoạn, thực đơn) |
 | TDEE & macro, BMI & vòng eo | `/cong-cu/tdee/`, `/cong-cu/bmi/` | `src/pages/cong-cu/*.astro`, `scripts/tools.js`, `scripts/calc.js` | |
 | Liên hệ (form → Google Sheet hoặc Zalo) | `/lien-he/` | `src/pages/lien-he.astro`, `scripts/lead.js` | |
+| Trang quản trị chăm sóc khách (đăng nhập bằng ADMIN_KEY) | `/admin/` | `src/pages/admin.astro`, `scripts/admin.js`, `styles/admin.css` | Google Sheet qua Apps Script |
 | Lưu khách hàng, đếm lượt tạo giáo án | Google Sheet | `integrations/google-sheets/Code.gs` | xem `integrations/google-sheets/README.md` |
 | Sửa nội dung không cần code | app.pagescms.org | `.pages.yml` | blog, kết quả, chứng chỉ |
 | Màu, font, bo góc | | `src/styles/tokens.css` | |
@@ -71,7 +72,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 3. **Link Facebook, Instagram** vào `src/config.mjs`.
 4. **Giá gói tập**: hiện ghi "báo qua Zalo" ở `home/Programs.astro`.
 5. **Google Sheet**: làm theo `integrations/google-sheets/README.md`, dán URL vào `sheetEndpoint`.
-6. **Trang quản trị chăm sóc khách** (`/admin/`): đọc `?report=1` từ Apps Script, danh sách khách theo trạng thái (Mới → Đã gọi → Đang tập), nhắc lịch check-in.
+6. **Trang quản trị**: đã có bản cơ bản ở `/admin/`. Có thể thêm: lịch check-in hằng tuần cho khách đang tập, ghi số đo theo buổi, nhắc qua email.
 7. **Tiếng Anh**: route `/en/`, dịch trang chủ và bài nổi bật.
 8. **Tên miền riêng**: mua tên miền, trỏ về GitHub Pages hoặc Cloudflare Pages, sửa `SITE.url`.
 9. **Nhân vật cơ bắp hơn**: cần họa sĩ vẽ riêng hoặc khóa API tạo ảnh; Open Peeps không có thân cơ bắp.

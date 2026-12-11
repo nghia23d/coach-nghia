@@ -35,5 +35,5 @@ const prefixBase = {
 export default defineConfig({
   site: process.env.SITE_URL || SITE.url,
   base,
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') }), prefixBase],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin') }), prefixBase],
 });

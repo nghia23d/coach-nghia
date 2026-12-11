@@ -8,6 +8,7 @@ const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#3
 for (const f of pages) {
   const h = readFileSync(f, 'utf8'), u = '/' + f.slice(5).replace(/index\.html$/, '');
   const e = [];
+  if (/<meta name="robots" content="noindex/.test(h) && !u.includes('404')) continue; // trang không cho index (vd /admin/) thì bỏ qua
   const t = txt((h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
   const d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
   if (!t) e.push('thiếu title'); else if (t.length > 65) e.push(`title ${t.length} ký tự`);

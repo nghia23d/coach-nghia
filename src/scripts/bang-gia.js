@@ -1,11 +1,10 @@
-// Bảng giá: chọn mục tiêu, kéo số buổi/tuần và số tháng cam kết → giá đổi ngay, tô ô tương ứng trong bảng.
+// Bảng giá: chọn mục tiêu, kéo số buổi/tuần và số tháng cam kết → giá đổi ngay.
 import { G, vnd, gon, tinh } from '../data/gia.js';
 export function initBangGia() {
   const box = document.getElementById('bgCalc');
   if (!box) return;
   const K = G.kem11, $ = (id) => document.getElementById(id);
   const rB = $('rBuoi'), rT = $('rThang');
-  const cells = document.querySelectorAll('#bgTbl td');
   const ve = () => {
     const buoi = K.buoiTuan[+rB.value], thang = +rT.value, r = tinh(buoi, thang);
     rB.style.setProperty('--p', rB.value / rB.max);
@@ -24,8 +23,6 @@ export function initBangGia() {
     $('oSave').parentElement.hidden = !r.tietKiem;
     const ck = $('oCk'); ck.dataset.co = thang >= 3 ? '1' : '0';
     ck.lastElementChild.textContent = thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả';
-    const row = K.moc.indexOf(r.moc), col = +rB.value;
-    cells.forEach((td) => td.classList.toggle('on', +td.dataset.r === row && +td.dataset.c === col));
   };
   box.querySelectorAll('input[name=muc]').forEach((g) => g.addEventListener('change', () => {
     const m = K.mucTieu[+g.value];

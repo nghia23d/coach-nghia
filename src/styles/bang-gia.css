@@ -54,16 +54,6 @@
 .bg-gom-t{margin:0 0 4px;font-weight:700;font-size:14.5px}.bg-out .bg-gom{margin:6px 0 24px;gap:9px}.bg-out .bg-gom li{font-size:15px}
 .bg-out .btn{margin-top:auto}
 .bg-le{margin:14px 0 0;text-align:center;color:var(--muted);font-size:14px}.bg-le b{color:var(--text)}
-/* Bảng đầy đủ */
-.bg-tbl-wrap{overflow-x:auto;margin-top:24px}
-.bg-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
-.bg-tbl caption{text-align:left;color:var(--muted);font-size:14px;margin-bottom:10px}
-.bg-tbl th,.bg-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
-.bg-tbl thead th{color:var(--muted);font-weight:600;font-size:13.5px}
-.bg-tbl tbody th{font-weight:700;white-space:nowrap}
-.bg-tbl td b{display:block;font-size:16px}.bg-tbl td small{color:var(--muted);font-size:12.5px;white-space:nowrap}
-.bg-tbl td{transition:background .2s}
-.bg-tbl td.on{background:rgba(52,226,127,.14);box-shadow:inset 0 0 0 1px rgba(52,226,127,.6)}.bg-tbl td.on b{color:var(--accent)}
 /* Dòng cam kết trong khung giá: xanh khi ≥ 3 tháng, mờ khi dưới */
 .bg-ck{display:flex;gap:8px;align-items:center;margin:0 0 18px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14.5px;background:rgba(52,226,127,.12);color:var(--accent)}
 .bg-ck[data-co="0"]{background:rgba(255,255,255,.04);color:var(--muted);font-weight:600}

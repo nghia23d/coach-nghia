@@ -81,13 +81,6 @@ const ld = {
         <p class="bg-le">Tập thử 1 buổi: <b>{vnd(K.buoiLe)}</b></p>
       </div>
     </div>
-    <div class="bg-tbl-wrap">
-      <table class="bg-tbl" id="bgTbl">
-        <caption>Giá mỗi tháng theo thời gian cam kết và số buổi mỗi tuần</caption>
-        <thead><tr><th scope="col">Cam kết</th>{K.buoiTuan.map((b) => <th scope="col">{b} buổi</th>)}</tr></thead>
-        <tbody>{K.moc.map((m, r) => <tr><th scope="row">{khoang(m, r)}</th>{m.giaThang.map((g, c) => <td data-r={r} data-c={c}><b>{gon(g)}</b><small>{Math.round(g / (K.buoiTuan[c] * 4) / 1000)}k/buổi</small></td>)}</tr>)}</tbody>
-      </table>
-    </div>
     <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
   </section>
 

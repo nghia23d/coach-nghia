@@ -107,3 +107,11 @@
 .bg-fit-no{margin-top:6px}
 .bg-fit-x li{font-weight:500;color:var(--muted)}.bg-fit .bg-fit-x .icon{color:#FF8A80}
 .bg-cta{flex-direction:column;align-items:center;text-align:center;gap:16px}.bg-cta p{margin:0;max-width:560px;color:var(--muted)}
+.bg-on-side{display:grid;gap:14px}
+.bg-chat{padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:10px}
+.bg-chat-t{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14px}.bg-chat-t .icon{color:var(--accent)}
+.bg-chat-t span{margin-left:auto;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);font-size:11.5px;font-weight:600}
+.bg-chat-m{margin:0;max-width:88%;padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--surface-2);font-size:14.5px;line-height:1.5}
+.bg-chat-m b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
+.bg-chat-m.me{justify-self:end;border-radius:16px 16px 4px 16px;background:rgba(52,226,127,.14)}
+.bg-on-why{grid-column:1/-1;display:flex;gap:8px;margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}.bg-on-why .icon{flex:none;margin-top:3px}

@@ -2,7 +2,7 @@
 .hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid var(--line);background:rgba(23,25,28,.82);backdrop-filter:blur(14px) saturate(1.4)}
 .hd.solid{background:rgba(14,17,22,.78);backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:28px;height:76px}
-.logo{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:.01em}
+.logo{min-height:44px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--display);letter-spacing:.01em}
 .logo-mark{flex:none;border-radius:10px;box-shadow:0 8px 22px -8px rgba(52,226,127,.9);transition:transform .4s var(--ease)}.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
 .logo b{color:var(--accent)}
 #menu{display:flex;gap:4px;margin-left:auto}
@@ -27,3 +27,4 @@
 
 .hd-tel{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--text);white-space:nowrap}.hd-tel .icon{color:var(--accent)}
 @media (max-width:1360px){.hd-tel{display:none}}
+.ft-bot a{display:inline-block;padding:12px 4px;margin:-12px -4px}

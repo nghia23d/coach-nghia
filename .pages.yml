@@ -189,4 +189,12 @@ content:
               - { name: noiDung, label: Nội dung, type: text }
           - { name: hopVoi, label: Hợp với bạn nếu, type: string, list: true }
           - { name: chuaHop, label: Chưa hợp nếu, type: string, list: true }
+          - { name: viSao6Thang, label: Vì sao tối thiểu 6 tháng, type: text }
+          - name: tinMau
+            label: Tin nhắn mẫu (hiện nhãn Minh họa)
+            type: object
+            list: true
+            fields:
+              - { name: ai, label: "Người gửi (Nghĩa hoặc Bạn)", type: string }
+              - { name: noiDung, label: Nội dung, type: text }
           - { name: kyLuat, label: Lời nhắn về kỷ luật, type: text }

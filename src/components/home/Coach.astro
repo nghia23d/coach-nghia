@@ -14,7 +14,7 @@ const C = D.coach;
         {C.personal.map((p, i) => (
           <article class="cp" data-rv style={`--d:${i}`}>
             <span class="cp-ic"><Icon name={p.icon} /></span>
-            <h4>{p.title}</h4>
+            <div><h4>{p.title}</h4><p>{p.text}</p></div>
           </article>
         ))}
       </div>

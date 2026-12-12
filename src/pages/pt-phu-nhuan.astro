@@ -18,7 +18,7 @@ const FAQ = [
   { q: 'Thuê PT ở Phú Nhuận thì tập ở đâu?', a: 'Tập tại phòng gym trong khu Phú Nhuận hoặc gần nơi bạn làm việc, hai bên thống nhất khi tư vấn. Mình ưu tiên chỗ bạn đi lại tiện nhất, vì tiện mới tập đều được.' },
   { q: 'Mình ở Tân Bình, Bình Thạnh, Gò Vấp, Quận 3 có kèm được không?', a: 'Được. Đây là các quận giáp Phú Nhuận, đi lại ngắn. Nhắn Zalo cho mình biết khu bạn ở và giờ rảnh để xếp lịch.' },
   { q: 'Ở xa Phú Nhuận thì sao?', a: 'Chọn coaching online: giáo án theo tuần, gửi video để mình sửa kỹ thuật, check-in qua Zalo. Ở đâu cũng tập được.' },
-  { q: 'Một buổi kèm 1-1 kéo dài bao lâu?', a: 'Khoảng 60 phút: khởi động, bài chính, bài phụ, giãn cơ. Người mới tập 3 buổi mỗi tuần là đủ bắt đầu.' },
+  { q: 'Một buổi kèm 1-1 kéo dài bao lâu?', a: 'Khoảng 60–75 phút: khởi động, bài chính, bài phụ, giãn cơ và dặn ăn. Người mới tập 3 buổi mỗi tuần là đủ bắt đầu.' },
   { q: 'Thuê PT 1-1 ở Phú Nhuận giá bao nhiêu?', a: `Buổi lẻ ${vnd(G.kem11.buoiLe)}. Gói 1 tháng, 3 buổi/tuần là ${gon(G.kem11.moc[0].giaThang[0])}. Cam kết càng dài giá càng giảm, thấp nhất ${vnd(tuBuoi)} mỗi buổi. Trang Bảng giá có thanh kéo để tự tính. Không ép mua gói dài.` },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -46,7 +46,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec wrap">
     <p class="eyebrow">Kèm 1-1 gồm gì</p>
-    <h2 class="h2">Một buổi <span class="hl">60 phút</span>, đi cùng từng tuần</h2>
+    <h2 class="h2">Một buổi <span class="hl">60–75 phút</span>, đi cùng từng tuần</h2>
     <div class="area-grid">
       <article class="card area"><Icon name="scan-search" /><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
       <article class="card area"><Icon name="dumbbell" /><h3>Tập cùng tại phòng gym</h3><p>Sửa kỹ thuật từng rep, tăng tạ có kế hoạch.</p></article>

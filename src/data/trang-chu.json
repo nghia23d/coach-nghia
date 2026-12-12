@@ -79,7 +79,7 @@
     {
       "icon": "calendar-clock",
       "title": "Lịch theo giờ làm",
-      "text": "Buổi tập 45 đến 60 phút sau giờ làm. Tuần OT có bản rút gọn 20 phút để không đứt nhịp."
+      "text": "Buổi kèm 60–75 phút sau giờ làm. Tuần OT có bản rút gọn 20 phút để không đứt nhịp."
     },
     {
       "icon": "chart-line",
@@ -147,11 +147,11 @@
       "id": "offline",
       "icon": "dumbbell",
       "name": "Kèm 1-1 tại phòng gym",
-      "where": "Phú Nhuận và quận lân cận",
+      "where": "Phú Nhuận và quận lân cận, 60–75 phút mỗi buổi",
       "items": [
-        "Tập trực tiếp, sửa tư thế từng rep",
-        "Giáo án và thực đơn riêng",
-        "Check-in Zalo giữa các buổi"
+        "Mình đứng cạnh cả buổi, sửa tư thế từng rep tới khi bạn tự làm đúng",
+        "Giáo án xếp theo giờ làm, thực đơn từ chính món bạn đang ăn",
+        "Hỏi bài, hỏi món qua Zalo giữa các buổi, đo lại số đo mỗi tháng"
       ],
       "img": "kem-1-1"
     },
@@ -159,11 +159,11 @@
       "id": "online",
       "icon": "smartphone",
       "name": "Coaching online",
-      "where": "Ở đâu cũng tập được",
+      "where": "Tự tập ở gym hay ở nhà, mình theo sát qua Zalo",
       "items": [
-        "Giáo án theo tuần, có video mẫu",
-        "Gửi video để mình xem kỹ thuật",
-        "Thực đơn theo món bạn hay ăn"
+        "Giáo án mỗi tuần, có video mẫu từng bài",
+        "Quay hiệp nặng gửi Zalo, mình chỉ chỗ sai trong ngày",
+        "Báo cáo cuối tuần, mình chỉnh calo và bài cho tuần sau"
       ],
       "img": "online"
     }
@@ -173,22 +173,22 @@
       {
         "icon": "scan-search",
         "title": "Đánh giá kỹ từ buổi đầu",
-        "text": "Tư thế, giờ làm, món hay ăn, chỗ từng đau."
+        "text": "Xem tư thế, cách cúi, cách nhấc đồ. Hỏi giờ làm, món hay ăn, chỗ từng đau rồi mới cho bài."
       },
       {
         "icon": "bot",
         "title": "Giáo án riêng, AI hỗ trợ",
-        "text": "AI soạn nhanh, mình duyệt từng bài."
+        "text": "AI giúp soạn nhanh, mình duyệt và sửa từng bài theo đúng cơ thể bạn."
       },
       {
         "icon": "utensils",
         "title": "Thực đơn theo món bạn ăn",
-        "text": "Cơm tấm, phở, cơm văn phòng vẫn được."
+        "text": "Cơm tấm, phở, cơm văn phòng vẫn ăn được, chỉ chỉnh lượng và thêm đạm."
       },
       {
         "icon": "refresh-cw",
         "title": "Chỉnh mỗi tuần",
-        "text": "Số đo không đúng hướng thì đổi ngay."
+        "text": "Vòng eo, mức tạ không đi đúng hướng thì đổi ngay, không để bạn tập sai cả tháng."
       }
     ],
     "hard": [

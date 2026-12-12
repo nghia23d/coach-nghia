@@ -121,7 +121,13 @@ const ld = {
         <p class="bg-on-lead">{O.moTa}</p>
         <ol class="bg-week">{O.moiTuan.map((w) => <li><span class="bg-week-ic"><Icon name={w.icon} size={20} /></span><div><b>{w.ten}</b><p>{w.noiDung}</p></div></li>)}</ol>
       </div>
-      <figure class="bg-plan-img bg-on-img"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"><figcaption>Ảnh minh họa</figcaption></figure>
+      <div class="bg-on-side">
+        <figure class="bg-plan-img bg-on-img"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"><figcaption>Ảnh minh họa</figcaption></figure>
+        <div class="bg-chat" aria-label="Tin nhắn mẫu, minh họa">
+          <p class="bg-chat-t"><Icon name="message-circle" size={16} />Tin nhắn sửa form mẫu <span>Minh họa</span></p>
+          {O.tinMau.map((m) => <p class:list={['bg-chat-m', { me: m.ai !== 'Nghĩa' }]}><b>{m.ai}</b>{m.noiDung}</p>)}
+        </div>
+      </div>
     </div>
     <div class="bg-on">
       <div class="bg-grid bg-2">
@@ -130,10 +136,11 @@ const ld = {
             {g.nhan && <span class="bg-tag">{g.nhan}</span>}
             <h3>{g.ten}</h3>
             <p class="bg-price"><b>{gon(g.gia)}</b></p>
-            <p class="bg-sub">≈ <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}</p>
+            <p class="bg-sub">≈ <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
             <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Chọn gói {g.ten}</a>
           </article>
         ))}
+        <p class="bg-on-why"><Icon name="info" size={16} /><span>{O.viSao6Thang}</span></p>
         <div class="bg-on-gom">
           <p class="bg-gom-t">Gói nào cũng có</p>
           <ul class="bg-gom bg-gom-col">{O.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>

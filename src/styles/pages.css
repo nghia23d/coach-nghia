@@ -44,3 +44,10 @@ a.c-item:hover{border-color:var(--accent)}
 .area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
 .area{padding:24px}.area .icon{color:var(--accent)}.area h3{font-size:20px;margin:12px 0 6px}.area p{margin:0;color:var(--muted);font-size:15px}
 @media (max-width:900px){.area-grid{grid-template-columns:1fr 1fr}}@media (max-width:560px){.area-grid{grid-template-columns:1fr}}
+/* Kết quả: cách đo (khi chưa có học viên thật) */
+.kq-do{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.kq-do .card{padding:22px}.kq-do .icon{color:var(--accent)}
+.kq-do h3{font-size:18px;margin:12px 0 6px}.kq-do p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.kq-do-cta{margin-top:28px}
+@media (max-width:1024px){.kq-do{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.kq-do{grid-template-columns:1fr}.kq-do-cta{width:100%;justify-content:center}}

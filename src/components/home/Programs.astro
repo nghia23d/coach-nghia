@@ -20,7 +20,7 @@ import '../../styles/home/Programs.css';
           <p class="pg-where">{p.where}</p>
           <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
           <a class="pg-price" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>{TU[p.id]}<span>Xem bảng giá <Icon name="arrow-right" size={16} /></span></a>
-          <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch trống</a>
+          <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />{p.id === 'online' ? 'Hỏi gói online' : 'Hỏi lịch trống'}</a>
         </article>
       ))}
       <article class="pg card pg-free" data-rv style="--d:2">

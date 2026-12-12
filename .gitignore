@@ -5,3 +5,4 @@ dist/
 *.log
 tools/anh/.cache/
 brand/thumb-goc/
+.mat-khau

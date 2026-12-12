@@ -13,10 +13,13 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
 fi
 
 SITE_URL="https://$OWNER.github.io" BASE_PATH="/$REPO" npx astro build
+node tools/khoa-web.mjs dist # có file .mat-khau thì khóa web bằng mật khẩu
 OUT=$(mktemp -d)
 if git clone -q --depth 1 --branch gh-pages "$URL" "$OUT" 2>/dev/null; then :; else
   git -C "$OUT" init -q -b gh-pages
 fi
+# Xóa HTML cũ (trang đã bỏ, hoặc chưa khóa) rồi chép bản mới; CSS/JS/ảnh cũ vẫn giữ
+find "$OUT" -name "*.html" -not -path "*/.git/*" -delete
 cp -R dist/. "$OUT"
 touch "$OUT/.nojekyll"
 cd "$OUT"

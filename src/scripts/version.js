@@ -16,9 +16,12 @@ export function initVersion() {
   };
   const check = () => fetch(`${base}version.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.json()).then(({ v }) => {
     if (!v || v === cur) return;
-    const key = `reload-${v}`;
+    // Mỗi trang tự tải lại 1 lần (trước đây chỉ 1 lần cho cả phiên, nên trang thứ hai vẫn hiện bản cũ).
+    // GitHub Pages cho trình duyệt giữ HTML 10 phút: lấy bản mới bỏ qua bộ nhớ đệm rồi mới tải lại.
+    const key = `reload-${v}-${location.pathname}`;
     if (busy() || sessionStorage.getItem(key)) return toast();
-    sessionStorage.setItem(key, '1'); location.reload();
+    sessionStorage.setItem(key, '1');
+    fetch(location.href, { cache: 'reload' }).catch(() => {}).finally(() => location.reload());
   }).catch(() => {});
   check();
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());

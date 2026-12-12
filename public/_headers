@@ -1,0 +1,24 @@
+# Cloudflare Pages: header cho từng đường dẫn (GitHub Pages bỏ qua file này)
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+# JS/CSS/font có mã băm trong tên file: không bao giờ đổi
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+# Ảnh: HTML luôn gắn ?v= theo nội dung nên đổi file là đổi đường dẫn.
+# Liệt kê từng thư mục, không dùng /assets/*, vì Cloudflare nối (không thay) header khi nhiều luật cùng khớp.
+/assets/anh/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/assets/banner/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/assets/blog/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/assets/nhan-vat/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+# Ảnh/clip bài tập được JS gọi không có ?v=: giữ ngắn hơn
+/assets/bai-tap/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/version.json
+  Cache-Control: no-store

@@ -13,7 +13,8 @@
     "bai-tap": "node tools/anh/bai-tap.mjs",
     "banner": "node tools/banner/tao-banner.mjs",
     "seo": "node tools/seo-check.mjs",
-    "nap-anh": "node tools/nhan-vat/nap-anh-ai.mjs"
+    "nap-anh": "node tools/nhan-vat/nap-anh-ai.mjs",
+    "deploy:cf": "bash scripts/deploy-cf.sh"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

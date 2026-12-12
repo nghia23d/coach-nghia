@@ -82,6 +82,14 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 - Chuyển trang: Chrome/Android dựng sẵn trang khi rê/chạm link (`speculationrules` trong `Base.astro`, CSP có mã băm của đoạn này; sửa đoạn đó thì tính lại sha256), Safari/iPhone tải trước HTML link đang hiện (`prefetch` trong `astro.config.mjs`), chuyển trang mờ dần (`@view-transition`).
 - Font chỉ nạp gói latin + tiếng Việt (bỏ latin-ext, trùng chữ "đ"). Không preload font: đo thấy làm chữ hiện chậm hơn ~100ms.
 
+## Khóa web bằng mật khẩu (tạm thời)
+- Có file `.mat-khau` (1 dòng, đã gitignore, KHÔNG commit vì repo public) thì `npm run deploy` / `npm run deploy:cf` mã hóa mọi trang HTML (AES-256-GCM, khóa sinh từ mật khẩu bằng PBKDF2) qua `tools/khoa-web.mjs`. Người xem nhập đúng 1 lần, các trang khác tự mở. Trang khóa có `noindex`.
+- Gỡ khóa: xóa `.mat-khau` rồi deploy lại. Đổi mật khẩu: sửa file rồi deploy (máy nào cũng phải nhập lại).
+- Ảnh trong `/assets/` không bị khóa (ai có đúng đường dẫn vẫn mở được). Mã nguồn trên GitHub vẫn đọc được chừng nào repo còn public.
+
+## Deploy lên Cloudflare Pages
+`npm run deploy:cf` (build ở gốc "/", khóa nếu có `.mat-khau`, đẩy lên project `nghia-pt`). Lần đầu trên máy cần `npx wrangler login`. Header cache và bảo mật ở `public/_headers`.
+
 ## Thiết kế
 - Tông "xanh lá": nền than ánh xanh `#141A17` (không đen kịt), màu nhấn xanh lá `#34E27F` (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: sửa `src/styles/tokens.css` + `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca`. `npm run nap-anh` tự đổi màu ảnh mới nạp.
 - Bài tập: dữ liệu ở `src/data/giao-an.js` (EX, FIX), độ khó 1–5 sao ở `KHO` (thiếu là build báo lỗi). Clip: free-exercise-db (Unlicense) ghép 2 tư thế, hoặc video CC0 gymatlas-media (bảng `VIDEO`, `CUT` trong `tools/anh/bai-tap.mjs`).

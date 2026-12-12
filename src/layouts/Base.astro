@@ -47,8 +47,8 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'L
   {page !== '404' && <link rel="canonical" href={canonical}>}
   {prev && <link rel="prev" href={abs(prev)}>}
   {next && <link rel="next" href={abs(next)}>}
-  <!-- CSP: chỉ chạy script của chính web + 2 đoạn nội tuyến khớp mã băm (dòng gắn class "js" và speculationrules). Đổi đoạn nào thì tính lại sha256 của đoạn đó (Chrome báo mã đúng trong console). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-m97n8sPCTIUtEgtu89Q+dItwbB28m16aVLxYQrZoMfA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <!-- CSP: chỉ chạy script của chính web + đoạn nội tuyến khớp mã băm (dòng gắn class "js"). Đổi đoạn đó thì tính lại sha256 (Chrome báo mã đúng trong console). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content={robots || "index, follow, noai, noimageai"}>
   <meta name="tdm-reservation" content="1">
@@ -56,7 +56,6 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], name: 'L
   <meta name="copyright" content={`© ${SITE.name}`}>
   <meta name="build" content={import.meta.env.PUBLIC_BUILD}>
   <!-- Chrome/Edge/Android: rê chuột hoặc chạm vào link là dựng sẵn trang đó, bấm vào hiện ngay -->
-  <script type="speculationrules" is:inline set:html={JSON.stringify({ prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*admin*' } }, { not: { selector_matches: '[target=_blank], [download]' } }] }, eagerness: 'moderate' }] })}></script>
   <meta name="theme-color" content="#141A17">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content={type}>

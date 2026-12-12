@@ -103,7 +103,7 @@ content:
         type: object
         fields:
           - { name: ten, label: Tên, type: string }
-          - { name: moTa, label: Mô tả ngắn, type: string }
+          - { name: moTa, label: Mô tả, type: text }
           - { name: buoiLe, label: Giá buổi lẻ / tập thử (đồng), type: number }
           - { name: buoiTuan, label: "Các mức số buổi mỗi tuần trên thanh kéo (ví dụ 3, 4, 5)", type: number, list: true }
           - { name: thangToiDa, label: Số tháng tối đa trên thanh kéo, type: number }
@@ -124,15 +124,50 @@ content:
               - { name: icon, label: "Icon (tên trong lucide.dev/icons)", type: string }
               - { name: buoi, label: Số buổi/tuần gợi ý, type: number }
               - { name: thang, label: Số tháng gợi ý, type: number }
-              - { name: trongTam, label: Trọng tâm khi tập, type: string, list: true }
+              - { name: anh, label: "Ảnh minh họa (đường dẫn, ví dụ /assets/anh/giam-mo.webp)", type: string }
+              - { name: moDau, label: Câu mở đầu (nói trúng nỗi lo của khách), type: text }
+              - { name: chiTiet, label: Kế hoạch chi tiết (mỗi dòng một ý cụ thể, có con số), type: text, list: true }
+              - { name: nhip, label: "Nhịp hợp lý / lưu ý (khung vàng cuối kế hoạch)", type: text }
           - { name: gom, label: Gói gồm, type: string, list: true }
           - { name: luuY, label: Lưu ý nhỏ (khu vực, phí gym...), type: string, list: true }
+          - { name: sanBuoi, label: Giá sàn mỗi buổi (đồng). Gói nào dưới mức này thì build báo lỗi, type: number }
+          - name: motBuoi
+            label: Một buổi tập với mình (các bước)
+            type: object
+            list: true
+            fields:
+              - { name: phut, label: Thời lượng, type: string }
+              - { name: ten, label: Tên bước, type: string }
+              - { name: noiDung, label: Nội dung, type: text }
+          - name: camKet
+            label: Cam kết kết quả
+            type: object
+            fields:
+              - { name: tieuDe, label: Tiêu đề, type: string }
+              - { name: noiDung, label: Nội dung, type: text }
+              - { name: chiSo, label: Chỉ số theo dõi, type: string, list: true }
+              - { name: apDung, label: Áp dụng cho, type: string }
+          - name: viSao
+            label: "Vì sao nên đi từ 3 tháng ({caoNhat}, {thapNhat} tự thay bằng giá buổi cao nhất, thấp nhất)"
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: "Icon (lucide.dev/icons)", type: string }
+              - { name: tieuDe, label: Tiêu đề, type: string }
+              - { name: noiDung, label: Nội dung, type: text }
+          - name: hoiDap
+            label: Hỏi nhanh
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Câu hỏi, type: string }
+              - { name: a, label: Trả lời, type: text }
       - name: online
         label: Coaching online
         type: object
         fields:
           - { name: ten, label: Tên, type: string }
-          - { name: moTa, label: Mô tả ngắn, type: string }
+          - { name: moTa, label: Mô tả, type: text }
           - name: goi
             label: Các gói
             type: object
@@ -143,5 +178,15 @@ content:
               - { name: gia, label: Giá (đồng), type: number, required: true }
               - { name: nhan, label: Nhãn nổi bật, type: string }
           - { name: gom, label: Gói gồm, type: string, list: true }
+          - { name: anh, label: Ảnh minh họa, type: string }
+          - name: moiTuan
+            label: Một tuần coaching online (các bước)
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: "Icon (lucide.dev/icons)", type: string }
+              - { name: ten, label: Tên bước, type: string }
+              - { name: noiDung, label: Nội dung, type: text }
           - { name: hopVoi, label: Hợp với bạn nếu, type: string, list: true }
+          - { name: chuaHop, label: Chưa hợp nếu, type: string, list: true }
           - { name: kyLuat, label: Lời nhắn về kỷ luật, type: text }

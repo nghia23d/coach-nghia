@@ -1,7 +1,7 @@
 {
   "kem11": {
     "ten": "Kèm 1-1 trực tiếp",
-    "moTa": "Tập cạnh nhau, sửa tư thế từng rep. Buổi khoảng 60–75 phút. Lịch kèm 1-1 mỗi ngày có hạn, nên ưu tiên người đi đường dài.",
+    "moTa": "Mình đứng cạnh bạn cả buổi: đếm rep, chỉnh góc lưng, góc gối, nhắc thở. Bạn chỉ việc tập, còn chuyện chọn bài, tính tạ, tính calo để mình lo. Mỗi buổi 60–75 phút ở phòng gym gần nhà hoặc gần chỗ làm của bạn.",
     "buoiLe": 600000,
     "buoiTuan": [
       3,
@@ -48,11 +48,11 @@
       }
     ],
     "gom": [
-      "Sửa tư thế trực tiếp từng động tác",
-      "Giáo án riêng theo giờ làm của bạn",
-      "Thực đơn theo món bạn hay ăn",
-      "Nhắn Zalo hỏi bài giữa các buổi",
-      "Đo lại cân nặng, vòng eo mỗi 4 tuần"
+      "Đứng cạnh sửa tư thế từng rep, tới khi bạn tự làm đúng mà không cần nhắc",
+      "Giáo án riêng xếp theo giờ làm, đổi bài ngay khi bạn đau mỏi hay bận đột xuất",
+      "Thực đơn từ món bạn đang ăn: cơm tấm, phở, bún vẫn ăn được, chỉ chỉnh lượng",
+      "Nhắn Zalo hỏi bài, hỏi món giữa các buổi, mình trả lời trong ngày",
+      "Sổ theo dõi tạ, số đo và ảnh mỗi tháng, nhìn lại là thấy mình đã đi được bao xa"
     ],
     "luuY": [
       "Dạy tận nơi trong khoảng 8km quanh Phú Nhuận (Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1). Xa hơn thì nhắn để hỏi.",
@@ -65,61 +65,86 @@
         "icon": "flame",
         "buoi": 3,
         "thang": 6,
-        "trongTam": [
-          "Tập tạ giữ cơ, thêm đi bộ mỗi ngày",
-          "Ăn thâm hụt vừa phải, không nhịn",
-          "Theo dõi vòng eo, không chỉ nhìn cân"
-        ]
+        "anh": "/assets/anh/giam-mo.webp",
+        "moDau": "Nhịn ăn tối vài tuần, cân xuống rồi lại lên. Lần này mình giảm mỡ mà vẫn giữ cơ, và không phải bỏ cơm.",
+        "chiTiet": [
+          "Ăn thâm hụt khoảng 300–500 kcal mỗi ngày so với mức tiêu hao (TDEE), tính từ chính các món bạn đang ăn. Không cắt hẳn tinh bột, không bỏ bữa.",
+          "Đạm 1,6–2g cho mỗi kg cân nặng để giữ cơ trong lúc giảm. Mình gửi danh sách món dễ mua quanh văn phòng.",
+          "Tập tạ toàn thân 3 buổi mỗi tuần, để cơ thể lấy năng lượng từ mỡ chứ không lấy từ cơ. Cardio chỉ là phần phụ.",
+          "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Phần đốt calo âm thầm này thường nhiều hơn một buổi chạy bộ.",
+          "Mỗi tuần đo vòng eo và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, thước dây thì nói thật hơn."
+        ],
+        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: không tụt sức, không bị bật cân lại."
       },
       {
         "ten": "Tăng cơ",
         "icon": "dumbbell",
         "buoi": 4,
         "thang": 12,
-        "trongTam": [
-          "Tăng tạ dần mỗi tuần, ghi lại từng buổi",
-          "Đủ đạm, ăn dư nhẹ",
-          "Ngủ đủ để cơ kịp hồi"
-        ]
+        "anh": "/assets/anh/tang-co.webp",
+        "moDau": "Tập cả năm mà nhìn gương vẫn vậy? Thường là vì không tăng tạ và ăn chưa đủ, chứ không phải do cơ địa.",
+        "chiTiet": [
+          "Mỗi buổi ghi lại mức tạ và số rep. Tuần sau thêm 1–2 rep hoặc 1–2,5kg. Không tăng dần thì cơ không có lý do để lớn.",
+          "Ăn dư khoảng 300–500 kcal mỗi ngày, đủ để lên cơ mà không kéo theo quá nhiều mỡ bụng.",
+          "Đạm 1,6–2,2g cho mỗi kg cân nặng, chia 3–4 bữa. Mình gợi ý món cụ thể theo ngân sách của bạn.",
+          "Giáo án chia nhóm cơ, mỗi nhóm được tập 2 lần mỗi tuần, các hiệp cuối tập gần hết sức (còn 1–2 rep).",
+          "Ngủ 7–8 tiếng. Cơ lớn lên lúc bạn nghỉ, buổi tập chỉ là tín hiệu."
+        ],
+        "nhip": "Người mới tập đúng thường lên khoảng 0,5–1kg mỗi tháng. Lên nhanh hơn thì phần dư thường là mỡ."
       },
       {
         "ten": "Bớt đau lưng, cổ vai gáy",
         "icon": "activity",
         "buoi": 3,
         "thang": 3,
-        "trongTam": [
-          "Sửa tư thế ngồi và tư thế tập",
-          "Tập core, mông, lưng trên",
-          "Giãn hông, ngực cho dân ngồi nhiều"
-        ]
+        "anh": "/assets/anh/dau-lung.webp",
+        "moDau": "Ngồi 8 tiếng, chiều nào cũng mỏi cổ, cúi xuống là ê lưng. Phần lớn là do cơ yếu và ngồi sai, tập đúng sẽ đỡ dần.",
+        "chiTiet": [
+          "Buổi đầu kiểm tra cách bạn đứng, ngồi, cúi và nhấc đồ, tìm đúng chỗ yếu rồi mới cho bài.",
+          "Tập core, mông và lưng trên, những vùng dân văn phòng yếu nhất nhưng phải gánh cột sống nhiều nhất.",
+          "10 phút giãn hông, ngực, cổ sau mỗi buổi, kèm một bài 5 phút làm ngay tại bàn làm việc giữa giờ.",
+          "Bạn gửi ảnh góc làm việc, mình chỉnh độ cao ghế, màn hình, bàn phím cho đúng.",
+          "Mỗi tuần bạn tự chấm mức đau từ 0 đến 10, hai bên cùng thấy rõ đang đỡ hay chưa."
+        ],
+        "nhip": "Đau tê lan xuống chân hoặc đau sau chấn thương thì đi khám trước, mình tập theo chỉ định của bác sĩ."
       },
       {
         "ten": "Săn chắc, đẹp dáng",
         "icon": "sparkles",
         "buoi": 4,
         "thang": 6,
-        "trongTam": [
-          "Mông, đùi, lưng, vai theo tỷ lệ",
-          "Giảm mỡ nhẹ song song",
-          "Đo số đo mỗi 4 tuần"
-        ]
+        "anh": "/assets/anh/nu-tap-ta.webp",
+        "moDau": "Không cần to, chỉ muốn mông gọn, eo thon, bắp tay hết nhão. Muốn vậy thì phải tập tạ, chạy bộ không thôi chưa đủ.",
+        "chiTiet": [
+          "Ưu tiên mông, đùi sau, lưng và vai. Các vùng này săn lại thì dáng cân đối, eo trông nhỏ hơn.",
+          "Tăng tạ dần như tập tăng cơ, nhưng giữ calo ở mức duy trì hoặc thâm hụt nhẹ 200–300 kcal.",
+          "Đạm khoảng 1,6g cho mỗi kg cân nặng để cơ săn lại trong lúc mỡ giảm.",
+          "Hai tuần đo một lần vòng eo, vòng mông, bắp tay, chụp ảnh cùng góc, cùng ánh sáng để so cho công bằng.",
+          "Nữ tập tạ vừa phải chỉ thấy gọn và săn hơn, không bị to như vận động viên."
+        ],
+        "nhip": "Thay đổi trên ảnh và thước dây thường rõ hơn trên cân, vì mỡ giảm trong khi cơ tăng nhẹ."
       },
       {
         "ten": "Người mới, khỏe lên",
         "icon": "heart-pulse",
         "buoi": 3,
         "thang": 3,
-        "trongTam": [
-          "Học kỹ thuật nền cho đúng",
-          "Tạo thói quen 3 buổi mỗi tuần",
-          "Tăng sức bền, ngủ ngon hơn"
-        ]
+        "anh": "/assets/anh/kem-1-1.webp",
+        "moDau": "Chưa từng vào phòng gym, sợ tập sai, ngại bị nhìn. Ba tháng đầu mình đi cùng bạn từng bài.",
+        "chiTiet": [
+          "Học 6 kiểu động tác nền: ngồi xuống (squat), đẩy, kéo, gập hông, xách tạ đi bộ, giữ thân (plank). Đúng kỹ thuật rồi mới thêm tạ.",
+          "Bắt đầu nhẹ, tăng dần, để không đau nhức tới mức bỏ cuộc sau tuần đầu.",
+          "Xếp 3 buổi cố định theo giờ làm, biến tập thành lịch quen như đi làm.",
+          "Chỉ cách chỉnh máy, chỉnh ghế, tự khởi động, để sau này bạn tự tập được một mình.",
+          "Mỗi buổi tăng chút ít: thêm rep, thêm tạ, nghỉ ít hơn. Bạn thấy rõ mình khỏe lên từng tuần."
+        ],
+        "nhip": "Mục tiêu sau 3 tháng: tự vào phòng gym và tự tập đúng một buổi đầy đủ."
       }
     ],
     "sanBuoi": 300000,
     "camKet": {
       "tieuDe": "Cam kết kết quả sau 3 tháng",
-      "noiDung": "Bạn giữ phần của bạn, mình giữ phần của mình. Tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần trong 3 tháng mà chỉ số mục tiêu không tiến bộ, mình kèm thêm 1 tháng, không tính phí.",
+      "noiDung": "Bạn giữ phần của bạn, mình giữ phần của mình. Trong 3 tháng, bạn tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần. Nếu chỉ số của mục tiêu bạn chọn không tiến bộ, mình kèm thêm 1 tháng, không lấy thêm đồng nào.",
       "chiSo": [
         "Vòng eo, cân nặng",
         "Mức tạ các bài chính",
@@ -130,42 +155,72 @@
     "viSao": [
       {
         "icon": "calendar-check",
-        "tieuDe": "Cơ thể đổi theo tháng, không theo buổi",
-        "noiDung": "Vài buổi đầu là học động tác. Thay đổi trên thước dây, mức tạ và giấc ngủ đến từ nhiều tuần tập đều."
+        "tieuDe": "Tháng đầu là học, tháng thứ ba mới thấy rõ",
+        "noiDung": "Bốn tuần đầu cơ thể học động tác và quen tạ. Vòng eo nhỏ lại, mức tạ tăng, lưng bớt mỏi thường rõ dần từ tuần thứ 8 tới 12 nếu tập đều."
       },
       {
         "icon": "trending-down",
         "tieuDe": "Cam kết càng dài, mỗi buổi càng rẻ",
-        "noiDung": "Từ {caoNhat} xuống còn {thapNhat} một buổi. Cùng số buổi, trả ít hơn."
+        "noiDung": "Đóng từng tháng, mỗi buổi tới {caoNhat}. Cam kết dài nhất thì chỉ còn {thapNhat}. Vẫn là mình đứng cạnh, vẫn đủ 60–75 phút."
       },
       {
         "icon": "shield-check",
-        "tieuDe": "Có cam kết kết quả",
-        "noiDung": "Gói từ 3 tháng có cam kết: làm đủ phần mình mà chỉ số không tiến bộ thì được kèm thêm 1 tháng."
+        "tieuDe": "Mình chịu trách nhiệm cùng bạn",
+        "noiDung": "Gói từ 3 tháng có cam kết kết quả. Bạn làm đủ phần mình mà chỉ số không nhúc nhích thì mình kèm thêm 1 tháng, miễn phí."
       }
     ],
     "hoiDap": [
       {
         "q": "Chưa chắc có hợp không?",
-        "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm việc, nói thẳng bạn nên tập mấy buổi một tuần. Hợp thì mới đăng ký gói."
+        "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm việc và nói thẳng bạn nên tập mấy buổi một tuần, gói nào là đủ. Thấy hợp thì mới đăng ký."
       },
       {
-        "q": "Bận đột xuất thì sao?",
-        "a": "Nhắn Zalo để dời buổi. Lịch tập xếp theo giờ làm của bạn ngay từ đầu, nên ít khi phải dời."
+        "q": "Bận đột xuất, đi công tác thì sao?",
+        "a": "Nhắn Zalo trước để dời buổi. Đi công tác dài ngày thì mình gửi bài tập ở khách sạn hoặc ở nhà để không bị đứt nhịp."
       },
       {
         "q": "Tập ở đâu?",
-        "a": "Phòng gym gần nhà hoặc gần chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Hai bên chốt khi tư vấn."
+        "a": "Phòng gym gần nhà hoặc gần chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Hai bên chốt chỗ tập khi tư vấn."
+      },
+      {
+        "q": "Có phải uống whey, thực phẩm chức năng không?",
+        "a": "Không bắt buộc. Cơm, thịt, cá, trứng, sữa là đủ đạm nếu ăn đúng lượng. Whey chỉ là cách tiện khi bạn bận."
+      },
+      {
+        "q": "Coaching online khác gì tự tải giáo án trên mạng?",
+        "a": "Giáo án trên mạng không biết bạn ngồi 8 tiếng, đau lưng hay chỉ có 45 phút. Online với mình thì mỗi tuần có người xem số liệu, xem video và chỉnh bài theo đúng bạn."
       },
       {
         "q": "Thanh toán thế nào?",
         "a": "Trao đổi qua Zalo khi chốt gói. Không có phí ẩn ngoài vé phòng gym (nếu tập ở gym)."
       }
+    ],
+    "motBuoi": [
+      {
+        "phut": "10 phút",
+        "ten": "Khởi động đúng chỗ",
+        "noiDung": "Hỏi hôm nay mỏi đâu, ngủ thế nào. Khởi động theo bài chính của buổi, không làm cho có."
+      },
+      {
+        "phut": "35–45 phút",
+        "ten": "Bài chính",
+        "noiDung": "2–3 bài nặng, ghi tạ và rep vào sổ. Mình đứng cạnh từng hiệp, nặng quá hay sai form là dừng."
+      },
+      {
+        "phut": "10–15 phút",
+        "ten": "Bài phụ và core",
+        "noiDung": "Bù chỗ yếu riêng của bạn: lưng trên, mông, bụng sâu."
+      },
+      {
+        "phut": "5–10 phút",
+        "ten": "Giãn cơ và dặn ăn",
+        "noiDung": "Giãn vùng vừa tập, xem lại bữa ăn hôm qua, dặn việc cần làm tới buổi sau."
+      }
     ]
   },
   "online": {
     "ten": "Coaching online",
-    "moTa": "Bạn tự tập, mình lên kế hoạch, xem video sửa form và chỉnh lại mỗi tuần.",
+    "moTa": "Bạn tự tập ở gym hay ở nhà, mình đi cùng qua Zalo. Mỗi tuần mình xem số liệu, xem video của bạn rồi chỉnh kế hoạch. Giống có PT đứng phía sau, mà không phải trả tiền từng buổi.",
     "goi": [
       {
         "ten": "6 tháng",
@@ -181,17 +236,45 @@
       }
     ],
     "gom": [
-      "Giáo án riêng theo lịch và dụng cụ bạn có, chỉnh lại mỗi 4 tuần",
-      "Calo, đạm và thực đơn theo món Việt bạn hay ăn",
-      "Gửi video bài tập, mình sửa form chi tiết",
-      "Báo cáo mỗi tuần: cân nặng, số đo, ảnh, số buổi đã tập. Mình nhận xét và điều chỉnh",
-      "Nhắn tin Zalo hỏi đáp, trả lời trong ngày"
+      "Giáo án riêng theo lịch và dụng cụ bạn có (gym, ở nhà, chỉ có tạ đơn), chỉnh lại mỗi 4 tuần",
+      "Mức calo, đạm và thực đơn theo món Việt bạn hay ăn, kể cả khi ăn ngoài",
+      "Sửa form qua video: chỉ rõ sai ở đâu, sửa thế nào, có video mẫu đi kèm",
+      "Báo cáo mỗi tuần, có nhận xét và điều chỉnh rõ ràng, không trả lời chung chung",
+      "Nhắn Zalo hỏi bài, hỏi món, trả lời trong ngày"
     ],
     "hopVoi": [
       "Tự đi tập được 3 buổi mỗi tuần",
-      "Gửi báo cáo đúng hẹn mỗi tuần",
-      "Chịu quay video để sửa form"
+      "Chịu khó gửi báo cáo đúng hẹn mỗi tuần",
+      "Không ngại quay video để sửa form"
     ],
-    "kyLuat": "Gói online chạy được nhờ bạn đều đặn. Mình lo kế hoạch, sửa sai và điều chỉnh. Phần đi tập và ăn đúng là của bạn. Chưa chắc giữ nhịp được thì bắt đầu bằng giáo án miễn phí hoặc vài buổi 1-1 trước."
+    "kyLuat": "Gói online chạy được nhờ bạn đều đặn. Mình lo kế hoạch, sửa sai và điều chỉnh, còn phần đi tập và ăn đúng là của bạn. Chưa chắc giữ nhịp được thì thử giáo án miễn phí trước.",
+    "anh": "/assets/anh/online.webp",
+    "moiTuan": [
+      {
+        "icon": "clipboard-list",
+        "ten": "Đầu tuần",
+        "noiDung": "Nhận giáo án tuần mới: bài nào, mấy hiệp, mấy rep, tạ bao nhiêu. Có video mẫu từng bài."
+      },
+      {
+        "icon": "video",
+        "ten": "Trong tuần",
+        "noiDung": "Quay hiệp nặng nhất gửi Zalo. Mình xem và chỉ ra chỗ sai trong ngày, bằng tin nhắn hoặc ghi âm."
+      },
+      {
+        "icon": "ruler",
+        "ten": "Cuối tuần",
+        "noiDung": "Gửi báo cáo: cân nặng trung bình, vòng eo, ảnh, số buổi đã tập, bữa ăn khó nhất."
+      },
+      {
+        "icon": "sliders-horizontal",
+        "ten": "Mình chỉnh",
+        "noiDung": "Nhận xét từng điểm, chỉnh calo và bài cho tuần sau. Chững lại thì đổi cách, không để bạn tập mãi một kiểu."
+      }
+    ],
+    "chuaHop": [
+      "Chưa biết động tác cơ bản nào: nên kèm 1-1 vài buổi trước",
+      "Cần người nhắc mới chịu đi tập",
+      "Đang có chấn thương đau nhiều"
+    ]
   }
 }

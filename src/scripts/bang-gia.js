@@ -25,11 +25,9 @@ export function initBangGia() {
     ck.lastElementChild.textContent = thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả';
   };
   const muc = () => {
-    const m = K.mucTieu[+(box.querySelector('input[name=muc]:checked')?.value || 0)];
-    $('oMuc').textContent = m.ten.toLowerCase();
-    const ul = $('oFocus'), mau = ul.querySelector('li');
-    ul.replaceChildren(...m.trongTam.map((x) => { const li = mau.cloneNode(true); li.lastChild.textContent = x; return li; }));
-    return m;
+    const i = box.querySelector('input[name=muc]:checked')?.value || '0';
+    document.querySelectorAll('#bgPlans .bg-plan').forEach((a) => (a.hidden = a.dataset.i !== i));
+    return K.mucTieu[+i];
   };
   box.querySelectorAll('input[name=muc]').forEach((g) => g.addEventListener('change', () => {
     const m = muc();

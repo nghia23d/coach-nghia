@@ -75,5 +75,6 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav a,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
 
 /* Bảng giá */
-@media (max-width:1024px){html .bg-calc,html .bg-on,html .bg-why{grid-template-columns:1fr}}
-@media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-card{padding:22px 20px}html .bg-hd{align-items:flex-start}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{flex-direction:column;padding:24px 20px;gap:12px}}
+@media (max-width:1024px){html .bg-calc,html .bg-on,html .bg-why,html .bg-on-hd{grid-template-columns:1fr}html .bg-flow{grid-template-columns:1fr 1fr}html .bg-plan{grid-template-columns:220px 1fr;gap:24px}}
+@media (max-width:700px){html .bg-plan{grid-template-columns:1fr;padding:14px 14px 20px}html .bg-plan .bg-plan-img{aspect-ratio:16/10}html .bg-plan-img img{object-position:50% 20%}html .bg-plan-tx{padding:4px 6px 0}html .bg-plan-hook{font-size:17px}html .bg-on-img{aspect-ratio:16/10}}
+@media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-card{padding:22px 20px}html .bg-hd{flex-wrap:wrap;gap:12px 14px}html .bg-hd>div{display:contents}html .bg-hd h2{flex:1;margin:0}html .bg-hd p{flex-basis:100%}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{flex-direction:column;padding:24px 20px;gap:12px}html .bg-flow{grid-template-columns:1fr}html .bg-h3{margin-top:36px}}

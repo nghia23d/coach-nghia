@@ -68,3 +68,42 @@
 .bg-promise ul{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:8px 20px}.bg-promise li{display:flex;gap:6px;align-items:center;font-size:15px}.bg-promise li .icon{color:var(--accent)}
 .bg-promise-ap{color:var(--muted);font-size:14px!important;margin:0!important}
 .bg-faq .faq-list{max-width:820px;margin-top:20px}
+/* Gợi ý dưới thanh kéo */
+.bg-goi-y{display:flex;gap:8px;margin:0;color:var(--muted);font-size:14px;line-height:1.5}.bg-goi-y .icon{color:var(--gold);flex:none;margin-top:1px}
+/* Kế hoạch theo mục tiêu (đổi khi chọn mục tiêu) */
+.bg-plans{margin-top:18px}
+.bg-plan{display:grid;grid-template-columns:300px 1fr;gap:32px;padding:22px;align-items:start}
+.bg-plan[hidden]{display:none}
+.bg-plan-img{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--surface-2)}
+.bg-plan-img img{width:100%;height:100%;object-fit:cover;display:block}
+.bg-plan-img figcaption{position:absolute;left:10px;bottom:10px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600}
+.bg-plan-tx{padding:8px 8px 4px 0}
+.bg-plan-tx .eyebrow{margin-bottom:6px}
+.bg-plan h3{font-size:clamp(26px,3vw,34px);margin:0 0 12px}
+.bg-plan-hook{margin:0 0 20px;font-size:18px;line-height:1.6;color:var(--text)}
+.bg-plan ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:b;display:grid;gap:14px}
+.bg-plan li{counter-increment:b;position:relative;padding-left:44px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.bg-plan li::before{content:counter(b);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(52,226,127,.14);color:var(--accent);font-weight:800;font-size:14px}
+.bg-plan-nhip{display:flex;gap:10px;margin:0;padding:14px 16px;border-radius:12px;background:rgba(242,196,77,.08);border:1px solid rgba(242,196,77,.25);font-size:15px;line-height:1.55}.bg-plan-nhip .icon{color:var(--gold);flex:none;margin-top:2px}
+/* Một buổi tập */
+.bg-h3{font-size:clamp(22px,2.4vw,28px);margin:48px 0 16px}
+.bg-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bg-flow li{padding:20px}
+.bg-flow span{display:inline-block;font:italic 800 15px var(--display);color:var(--accent);margin-bottom:8px}
+.bg-flow b{display:block;font-size:17px;margin-bottom:6px}
+.bg-flow p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+/* Online */
+.bg-on-hd{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center;margin-bottom:32px}
+.bg-on-hd .bg-hd{margin-bottom:14px}.bg-on-hd .bg-hd h2{margin:0}
+.bg-on-lead{margin:0 0 22px;font-size:18px;line-height:1.6}
+.bg-on-img{aspect-ratio:9/7}
+.bg-week{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bg-week li{display:flex;gap:14px;align-items:flex-start}
+.bg-week-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(52,226,127,.12);color:var(--accent)}
+.bg-week b{display:block;margin-bottom:2px}.bg-week p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.bg-card .btn{margin-top:18px;justify-content:center}
+.bg-sub b{color:var(--text)}
+.bg-on-gom{grid-column:1/-1;margin-top:8px}.bg-on-gom .bg-gom{margin-top:8px}
+.bg-fit-no{margin-top:6px}
+.bg-fit-x li{font-weight:500;color:var(--muted)}.bg-fit .bg-fit-x .icon{color:#FF8A80}
+.bg-cta{flex-direction:column;align-items:center;text-align:center;gap:16px}.bg-cta p{margin:0;max-width:560px;color:var(--muted)}

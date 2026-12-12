@@ -79,7 +79,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 ## Tốc độ (tự động khi build)
 - `tools/anh/toi-uu-build.mjs` (gọi trong `astro.config.mjs`) xử lý mọi `<img>` trỏ vào `/assets/`, kể cả ảnh mới thêm qua CMS: tạo bản 160/480/720/960px + `srcset`/`sizes`, gắn `width/height`, `loading="lazy"`, `decoding="async"`, nền màu chủ đạo của ảnh làm chỗ giữ. Ảnh muốn tải ngay thì ghi `loading="eager"` hoặc `fetchpriority="high"`; muốn cỡ riêng thì ghi `sizes` (vd. `PostCard.astro`). Bản nhỏ lưu cache ở `tools/anh/.cache/build/`.
 - `?v=` của file trong `/assets/` là mã theo nội dung từng file: chỉ file đổi mới bắt khách tải lại. `version.json` vẫn theo lần build để trang tự tải lại khi có bản mới.
-- Chuyển trang: Chrome/Android dựng sẵn trang khi rê/chạm link (`speculationrules` trong `Base.astro`, CSP có mã băm của đoạn này; sửa đoạn đó thì tính lại sha256), Safari/iPhone tải trước HTML link đang hiện (`prefetch` trong `astro.config.mjs`). Không dùng `@view-transition` và không cho ảnh/khối trượt khi cuộn (trên điện thoại trông như bị lắc); `[data-rv]` chỉ mờ dần, ảnh hiện ngay, ảnh lazy được tải sớm 1,5 màn hình (`reveal.js`).
+- Chuyển trang: tải trước HTML các link đang hiện (`prefetch` trong `astro.config.mjs`). Đã bỏ `speculationrules` (dựng sẵn cả trang chạy ngầm): trên điện thoại thật có lúc bấm không ăn, không đáng đánh đổi. Không dùng `@view-transition` và không cho ảnh/khối trượt khi cuộn (trên điện thoại trông như bị lắc); `[data-rv]` chỉ mờ dần, ảnh hiện ngay, ảnh lazy được tải sớm 1,5 màn hình (`reveal.js`).
 - Font chỉ nạp gói latin + tiếng Việt (bỏ latin-ext, trùng chữ "đ"). Không preload font: đo thấy làm chữ hiện chậm hơn ~100ms.
 
 ## Khóa web bằng mật khẩu (tạm thời)

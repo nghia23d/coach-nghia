@@ -24,16 +24,22 @@ export function initBangGia() {
     const ck = $('oCk'); ck.dataset.co = thang >= 3 ? '1' : '0';
     ck.lastElementChild.textContent = thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả';
   };
-  box.querySelectorAll('input[name=muc]').forEach((g) => g.addEventListener('change', () => {
-    const m = K.mucTieu[+g.value];
-    rB.value = Math.max(0, K.buoiTuan.indexOf(m.buoi));
-    rT.value = m.thang;
+  const muc = () => {
+    const m = K.mucTieu[+(box.querySelector('input[name=muc]:checked')?.value || 0)];
     $('oMuc').textContent = m.ten.toLowerCase();
     const ul = $('oFocus'), mau = ul.querySelector('li');
     ul.replaceChildren(...m.trongTam.map((x) => { const li = mau.cloneNode(true); li.lastChild.textContent = x; return li; }));
+    return m;
+  };
+  box.querySelectorAll('input[name=muc]').forEach((g) => g.addEventListener('change', () => {
+    const m = muc();
+    rB.value = Math.max(0, K.buoiTuan.indexOf(m.buoi));
+    rT.value = m.thang;
     ve();
   }));
   rB.addEventListener('input', ve);
   rT.addEventListener('input', ve);
-  ve();
+  // Trình duyệt (nhất là Safari) có thể trả lại vị trí thanh kéo cũ sau khi script đã vẽ (F5, quay lại trang): vẽ lại theo giá trị thật
+  const dongBo = () => { muc(); ve(); };
+  dongBo(); addEventListener('load', dongBo); addEventListener('pageshow', dongBo);
 }

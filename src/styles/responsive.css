@@ -73,5 +73,5 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav a,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
 
 /* Bảng giá */
-@media (max-width:1024px){html .bg-calc,html .bg-on{grid-template-columns:1fr}}
-@media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-tbl th,html .bg-tbl td{padding:10px 8px}html .bg-tbl{font-size:14px}html .bg-card{padding:22px 20px}html .bg-hd{align-items:flex-start}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}}
+@media (max-width:1024px){html .bg-calc,html .bg-on,html .bg-why{grid-template-columns:1fr}}
+@media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-tbl th,html .bg-tbl td{padding:10px 8px}html .bg-tbl{font-size:14px}html .bg-card{padding:22px 20px}html .bg-hd{align-items:flex-start}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{flex-direction:column;padding:24px 20px;gap:12px}}

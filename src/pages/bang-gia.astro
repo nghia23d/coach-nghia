@@ -6,7 +6,14 @@ import { SITE } from '../config.mjs';
 import { G, vnd, gon, tinh, tuBuoi } from '../data/gia.js';
 import '../styles/pages.css';
 import '../styles/bang-gia.css';
+import '../styles/home/Faq.css';
 const K = G.kem11, O = G.online;
+// Chủ web chốt: không buổi nào dưới sàn (mặc định 300.000đ). Sửa giá trong CMS sai là build báo lỗi.
+const BUOI = K.moc.flatMap((m) => m.giaThang.map((g, c) => g / (K.buoiTuan[c] * 4)));
+const duoiSan = K.moc.flatMap((m) => m.giaThang.map((g, c) => ({ m: m.ten, b: K.buoiTuan[c], gia: g / (K.buoiTuan[c] * 4) }))).filter((x) => x.gia < K.sanBuoi);
+if (duoiSan.length) throw new Error(`Bảng giá: có buổi dưới ${K.sanBuoi}đ: ${duoiSan.map((x) => `${x.m}, ${x.b} buổi/tuần = ${Math.round(x.gia)}đ`).join('; ')}`);
+const chen = (t) => t.replace('{caoNhat}', vnd(Math.max(...BUOI))).replace('{thapNhat}', vnd(Math.min(...BUOI)));
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.hoiDap.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 // Mặc định theo mục tiêu đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
@@ -26,9 +33,11 @@ const ld = {
 ---
 <Base page="bang-gia" title="Bảng giá PT 1-1 Phú Nhuận và coaching online" description={`Giá PT kèm 1-1 Phú Nhuận: buổi lẻ ${vnd(K.buoiLe)}, gói tháng ${K.buoiTuan[0]} buổi/tuần ${gon(K.moc[0].giaThang[0])}, cam kết dài từ ${vnd(tuBuoi)}/buổi. Online ${gon(O.goi[0].gia)}/${O.goi[0].thang} tháng.`} crumbs={[{ name: 'Bảng giá', url: '/bang-gia/' }]}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd wrap">
     <p class="eyebrow">Bảng giá</p>
     <h1>Giá công khai. <span class="hl">Tập dài, giá mềm</span>.</h1>
+    <p class="lead">Không phí ẩn, không ép gói. Đi từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả.</p>
   </section>
 
   <section class="wrap bg-sec" id="kem-1-1">
@@ -65,6 +74,7 @@ const ld = {
           <div><dt>Tổng <span id="oThang2">{M0.thang}</span> tháng</dt><dd id="oTong">{gon(R0.tong)}</dd></div>
           <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đóng lẻ từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
         </dl>
+        <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
         <p class="bg-gom-t">Gói nào cũng gồm</p>
         <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
@@ -79,6 +89,21 @@ const ld = {
       </table>
     </div>
     <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
+  </section>
+
+  <section class="wrap bg-sec" id="cam-ket">
+    <h2 class="h2">Vì sao nên đi <span class="hl">từ 3 tháng</span></h2>
+    <div class="bg-why">{K.viSao.map((v) => <article class="card"><Icon name={v.icon} /><h3>{v.tieuDe}</h3><p>{chen(v.noiDung)}</p></article>)}</div>
+    <div class="bg-promise">
+      <span class="bg-ic"><Icon name="badge-check" /></span>
+      <div>
+        <h3>{K.camKet.tieuDe}</h3>
+        <p>{K.camKet.noiDung}</p>
+        <p class="bg-promise-k">Chỉ số theo dõi:</p>
+        <ul>{K.camKet.chiSo.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
+        <p class="bg-promise-ap">{K.camKet.apDung}</p>
+      </div>
+    </div>
   </section>
 
   <section class="wrap bg-sec" id="online">
@@ -105,6 +130,11 @@ const ld = {
         <a class="bg-link" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Thử giáo án miễn phí trước</a>
       </aside>
     </div>
+  </section>
+
+  <section class="wrap bg-sec bg-faq">
+    <h2 class="h2">Hỏi nhanh</h2>
+    <div class="faq-list">{K.hoiDap.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </section>
 
   <section class="wrap bg-cta">

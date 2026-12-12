@@ -48,5 +48,5 @@ const Opt = ({ o }) => null;
       <button type="submit" class="btn btn-main" id="gaDone" hidden><Icon name={SITE.sheetEndpoint ? 'send' : 'sparkles'} />{SITE.sheetEndpoint ? 'Gửi giáo án cho mình' : 'Tạo giáo án'}</button>
     </div>
   </form>
-  <div id="gaOut" class="go" hidden aria-live="polite"></div>
+  <div id="gaOut" class="go" hidden aria-live="polite" data-lien-he={`Zalo ${SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}`}></div>
 </ToolPage>

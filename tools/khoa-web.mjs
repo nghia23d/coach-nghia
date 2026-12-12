@@ -5,7 +5,7 @@
 // Chạy: node tools/khoa-web.mjs dist   (deploy.sh / deploy-cf.sh tự gọi sau khi build)
 // Gỡ khóa: xóa file .mat-khau rồi deploy lại.
 import { webcrypto as crypto, createHash } from 'node:crypto';
-import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { readFile, writeFile, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const ITER = 310000;
@@ -31,15 +31,16 @@ export async function sinhKhoa(pass, salt) {
 const vo = (d, csp, icon) => { const js = moKhoa(d); const h = createHash('sha256').update(js).digest('base64');
   return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141A17">${csp ? `<meta http-equiv="Content-Security-Policy" content="${csp.replace("script-src ", `script-src 'sha256-${h}' `)}">` : ''}${icon}<title>Nghĩa PT</title>
 <style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#141A17;color:#F2F5EE;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{min-height:100vh;display:grid;place-items:center;padding:24px}form{width:100%;max-width:360px;display:grid;gap:14px;padding:32px 26px;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:#202823}b{font:italic 800 26px/1 system-ui,sans-serif;letter-spacing:.02em}b i{color:#34E27F;font-style:normal}p{margin:0;color:#A9B3AC;font-size:15px}input,button{font:inherit;min-height:50px;border-radius:999px;padding:0 20px}input{border:1px solid rgba(255,255,255,.16);background:#141A17;color:#F2F5EE}input:focus{outline:2px solid #34E27F;outline-offset:2px}button{border:0;background:#34E27F;color:#111311;font-weight:700;cursor:pointer}button:focus-visible{outline:2px solid #F2F5EE;outline-offset:3px}#e{color:#FF8A80;min-height:1.5em;font-size:14px}</style></head>
-<body><main><form id="f" hidden><b>NGHĨA PT<i>.</i></b><p>Web đang khóa tạm thời. Nhập mật khẩu để xem.</p><label for="p" style="position:absolute;left:-9999px">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" placeholder="Mật khẩu" required autofocus><button>Mở khóa</button><p id="e" role="alert"></p></form></main>
+<body><main><form id="f" hidden><b>NGHĨA PT<i>.</i></b><p>Web đang khóa tạm thời. Nhập mật khẩu để xem.</p><label for="p" style="position:absolute;left:-9999px">Mật khẩu</label><input id="p" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Mật khẩu" required autofocus><button>Mở khóa</button><p id="e" role="alert"></p></form></main>
 <script>${js}</script></body></html>`; };
 const moKhoa = (d) => `(async()=>{const D=${JSON.stringify(d)},S=crypto.subtle,u=(s)=>Uint8Array.from(atob(s),(c)=>c.charCodeAt(0)),K='khoa-web-'+D.salt;
 const mo=async(raw)=>{const k=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);const h=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:u(D.iv)},k,u(D.ct)));document.open();document.write(h);document.close()};
 const luu=localStorage.getItem(K);if(luu){try{return await mo(u(luu))}catch{localStorage.removeItem(K)}}
 const f=document.getElementById('f'),e=document.getElementById('e');f.hidden=false;
-f.onsubmit=async(ev)=>{ev.preventDefault();e.textContent='';const b=await S.importKey('raw',new TextEncoder().encode(document.getElementById('p').value),'PBKDF2',false,['deriveKey']);
+const n=f.querySelector('button');if(!S){e.textContent='Trình duyệt này chưa hỗ trợ, mở bằng Chrome hoặc Safari.';return}
+f.onsubmit=async(ev)=>{ev.preventDefault();e.textContent='';n.disabled=true;n.textContent='Đang mở…';const b=await S.importKey('raw',new TextEncoder().encode(document.getElementById('p').value.trim()),'PBKDF2',false,['deriveKey']);
 const k=await S.deriveKey({name:'PBKDF2',salt:u(D.salt),iterations:D.iter,hash:'SHA-256'},b,{name:'AES-GCM',length:256},true,['decrypt']);const raw=new Uint8Array(await S.exportKey('raw',k));
-try{await mo(raw);localStorage.setItem(K,btoa(String.fromCharCode(...raw)))}catch{e.textContent='Sai mật khẩu, thử lại.'}}})()`;
+try{await mo(raw);localStorage.setItem(K,btoa(String.fromCharCode(...raw)))}catch{e.textContent='Sai mật khẩu, thử lại.';n.disabled=false;n.textContent='Mở khóa'}}})()`;
 
 async function matKhau() {
   if (process.env.SITE_PASSWORD) return process.env.SITE_PASSWORD;
@@ -55,5 +56,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const key = await sinhKhoa(pass, salt);
   const files = (await readdir(dir, { recursive: true })).filter((f) => f.endsWith('.html'));
   for (const f of files) await writeFile(join(dir, f), await khoaTrang(await readFile(join(dir, f), 'utf8'), key, salt));
+  // Khóa thì không cho tìm kiếm lập chỉ mục, bỏ sitemap (danh sách mọi trang)
+  await writeFile(join(dir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  for (const f of (await readdir(dir)).filter((f) => /^sitemap.*\.xml$/.test(f))) await rm(join(dir, f));
   console.log(`Đã khóa ${files.length} trang bằng mật khẩu.`);
 }

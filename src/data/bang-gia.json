@@ -1,7 +1,7 @@
 {
   "kem11": {
     "ten": "Kèm 1-1 trực tiếp",
-    "moTa": "Tập cạnh nhau, sửa tư thế từng rep. Buổi khoảng 60–75 phút.",
+    "moTa": "Tập cạnh nhau, sửa tư thế từng rep. Buổi khoảng 60–75 phút. Lịch kèm 1-1 mỗi ngày có hạn, nên ưu tiên người đi đường dài.",
     "buoiLe": 600000,
     "buoiTuan": [
       3,
@@ -14,36 +14,36 @@
         "tuThang": 1,
         "ten": "Linh hoạt",
         "giaThang": [
-          5000000,
-          6000000,
-          7000000
+          5400000,
+          6800000,
+          8000000
         ]
       },
       {
         "tuThang": 3,
         "ten": "Cam kết 3 tháng",
         "giaThang": [
-          4500000,
-          5500000,
-          6500000
+          4800000,
+          6000000,
+          7200000
         ]
       },
       {
         "tuThang": 6,
         "ten": "Cam kết 6 tháng",
         "giaThang": [
-          4000000,
-          5000000,
-          6000000
+          4200000,
+          5400000,
+          6600000
         ]
       },
       {
         "tuThang": 12,
         "ten": "Cam kết 12 tháng",
         "giaThang": [
-          3600000,
-          4600000,
-          5500000
+          3800000,
+          4900000,
+          6000000
         ]
       }
     ],
@@ -115,6 +115,52 @@
           "Tăng sức bền, ngủ ngon hơn"
         ]
       }
+    ],
+    "sanBuoi": 300000,
+    "camKet": {
+      "tieuDe": "Cam kết kết quả sau 3 tháng",
+      "noiDung": "Bạn giữ phần của bạn, mình giữ phần của mình. Tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần trong 3 tháng mà chỉ số mục tiêu không tiến bộ, mình kèm thêm 1 tháng, không tính phí.",
+      "chiSo": [
+        "Vòng eo, cân nặng",
+        "Mức tạ các bài chính",
+        "Mức đau lưng, cổ vai gáy (tự chấm 0–10)"
+      ],
+      "apDung": "Áp dụng cho gói từ 3 tháng."
+    },
+    "viSao": [
+      {
+        "icon": "calendar-check",
+        "tieuDe": "Cơ thể đổi theo tháng, không theo buổi",
+        "noiDung": "Vài buổi đầu là học động tác. Thay đổi trên thước dây, mức tạ và giấc ngủ đến từ nhiều tuần tập đều."
+      },
+      {
+        "icon": "trending-down",
+        "tieuDe": "Cam kết càng dài, mỗi buổi càng rẻ",
+        "noiDung": "Từ {caoNhat} xuống còn {thapNhat} một buổi. Cùng số buổi, trả ít hơn."
+      },
+      {
+        "icon": "shield-check",
+        "tieuDe": "Có cam kết kết quả",
+        "noiDung": "Gói từ 3 tháng có cam kết: làm đủ phần mình mà chỉ số không tiến bộ thì được kèm thêm 1 tháng."
+      }
+    ],
+    "hoiDap": [
+      {
+        "q": "Chưa chắc có hợp không?",
+        "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm việc, nói thẳng bạn nên tập mấy buổi một tuần. Hợp thì mới đăng ký gói."
+      },
+      {
+        "q": "Bận đột xuất thì sao?",
+        "a": "Nhắn Zalo để dời buổi. Lịch tập xếp theo giờ làm của bạn ngay từ đầu, nên ít khi phải dời."
+      },
+      {
+        "q": "Tập ở đâu?",
+        "a": "Phòng gym gần nhà hoặc gần chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Hai bên chốt khi tư vấn."
+      },
+      {
+        "q": "Thanh toán thế nào?",
+        "a": "Trao đổi qua Zalo khi chốt gói. Không có phí ẩn ngoài vé phòng gym (nếu tập ở gym)."
+      }
     ]
   },
   "online": {
@@ -124,13 +170,13 @@
       {
         "ten": "6 tháng",
         "thang": 6,
-        "gia": 3000000,
+        "gia": 3500000,
         "nhan": ""
       },
       {
         "ten": "12 tháng",
         "thang": 12,
-        "gia": 5000000,
+        "gia": 6000000,
         "nhan": "Tiết kiệm 1 triệu"
       }
     ],

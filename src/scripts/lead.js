@@ -1,6 +1,8 @@
 // Form liên hệ: có sheetEndpoint thì gửi vào Google Sheet, không thì chép nội dung và mở Zalo.
 // Kèm hàm logPlan: ghi lượt tạo giáo án (không thông tin cá nhân).
-import { SITE } from '../config.mjs';
+// Zalo và địa chỉ Google Sheet đọc từ <html data-zalo data-endpoint> (Base.astro), không import config.mjs:
+// file JS không bị khóa bằng mật khẩu, import vào là lộ số điện thoại.
+const SITE = { zalo: document.documentElement.dataset.zalo, sheetEndpoint: document.documentElement.dataset.endpoint };
 
 export function initLead() {
   const form = document.getElementById('lead'); if (!form) return;

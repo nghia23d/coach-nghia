@@ -1,0 +1,151 @@
+{
+  "kem11": {
+    "ten": "Kèm 1-1 trực tiếp",
+    "moTa": "Tập cạnh nhau, sửa tư thế từng rep. Buổi khoảng 60–75 phút.",
+    "buoiLe": 600000,
+    "buoiTuan": [
+      3,
+      4,
+      5
+    ],
+    "thangToiDa": 12,
+    "moc": [
+      {
+        "tuThang": 1,
+        "ten": "Linh hoạt",
+        "giaThang": [
+          5000000,
+          6000000,
+          7000000
+        ]
+      },
+      {
+        "tuThang": 3,
+        "ten": "Cam kết 3 tháng",
+        "giaThang": [
+          4500000,
+          5500000,
+          6500000
+        ]
+      },
+      {
+        "tuThang": 6,
+        "ten": "Cam kết 6 tháng",
+        "giaThang": [
+          4000000,
+          5000000,
+          6000000
+        ]
+      },
+      {
+        "tuThang": 12,
+        "ten": "Cam kết 12 tháng",
+        "giaThang": [
+          3600000,
+          4600000,
+          5500000
+        ]
+      }
+    ],
+    "gom": [
+      "Sửa tư thế trực tiếp từng động tác",
+      "Giáo án riêng theo giờ làm của bạn",
+      "Thực đơn theo món bạn hay ăn",
+      "Nhắn Zalo hỏi bài giữa các buổi",
+      "Đo lại cân nặng, vòng eo mỗi 4 tuần"
+    ],
+    "luuY": [
+      "Dạy tận nơi trong khoảng 8km quanh Phú Nhuận (Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1). Xa hơn thì nhắn để hỏi.",
+      "Giá chưa gồm vé phòng gym, nếu tập ở gym.",
+      "Lịch tập, đổi buổi và cách thanh toán trao đổi qua Zalo."
+    ],
+    "mucTieu": [
+      {
+        "ten": "Giảm mỡ",
+        "icon": "flame",
+        "buoi": 3,
+        "thang": 6,
+        "trongTam": [
+          "Tập tạ giữ cơ, thêm đi bộ mỗi ngày",
+          "Ăn thâm hụt vừa phải, không nhịn",
+          "Theo dõi vòng eo, không chỉ nhìn cân"
+        ]
+      },
+      {
+        "ten": "Tăng cơ",
+        "icon": "dumbbell",
+        "buoi": 4,
+        "thang": 12,
+        "trongTam": [
+          "Tăng tạ dần mỗi tuần, ghi lại từng buổi",
+          "Đủ đạm, ăn dư nhẹ",
+          "Ngủ đủ để cơ kịp hồi"
+        ]
+      },
+      {
+        "ten": "Bớt đau lưng, cổ vai gáy",
+        "icon": "activity",
+        "buoi": 3,
+        "thang": 3,
+        "trongTam": [
+          "Sửa tư thế ngồi và tư thế tập",
+          "Tập core, mông, lưng trên",
+          "Giãn hông, ngực cho dân ngồi nhiều"
+        ]
+      },
+      {
+        "ten": "Săn chắc, đẹp dáng",
+        "icon": "sparkles",
+        "buoi": 4,
+        "thang": 6,
+        "trongTam": [
+          "Mông, đùi, lưng, vai theo tỷ lệ",
+          "Giảm mỡ nhẹ song song",
+          "Đo số đo mỗi 4 tuần"
+        ]
+      },
+      {
+        "ten": "Người mới, khỏe lên",
+        "icon": "heart-pulse",
+        "buoi": 3,
+        "thang": 3,
+        "trongTam": [
+          "Học kỹ thuật nền cho đúng",
+          "Tạo thói quen 3 buổi mỗi tuần",
+          "Tăng sức bền, ngủ ngon hơn"
+        ]
+      }
+    ]
+  },
+  "online": {
+    "ten": "Coaching online",
+    "moTa": "Bạn tự tập, mình lên kế hoạch, xem video sửa form và chỉnh lại mỗi tuần.",
+    "goi": [
+      {
+        "ten": "6 tháng",
+        "thang": 6,
+        "gia": 3000000,
+        "nhan": ""
+      },
+      {
+        "ten": "12 tháng",
+        "thang": 12,
+        "gia": 5000000,
+        "nhan": "Tiết kiệm 1 triệu"
+      }
+    ],
+    "gom": [
+      "Giáo án riêng theo lịch và dụng cụ bạn có, chỉnh lại mỗi 4 tuần",
+      "Calo, đạm và thực đơn theo món Việt bạn hay ăn",
+      "Gửi video bài tập, mình sửa form chi tiết",
+      "Báo cáo mỗi tuần: cân nặng, số đo, ảnh, số buổi đã tập. Mình nhận xét và điều chỉnh",
+      "Nhắn tin Zalo hỏi đáp, trả lời trong ngày"
+    ],
+    "hopVoi": [
+      "Tự đi tập được 3 buổi mỗi tuần",
+      "Gửi báo cáo đúng hẹn mỗi tuần",
+      "Chịu quay video để sửa form"
+    ],
+    "kyLuat": "Gói online chạy được nhờ bạn đều đặn. Mình lo kế hoạch, sửa sai và điều chỉnh. Phần đi tập và ăn đúng là của bạn. Chưa chắc giữ nhịp được thì bắt đầu bằng giáo án miễn phí hoặc vài buổi 1-1 trước."
+  }
+}

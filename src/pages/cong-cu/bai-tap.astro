@@ -16,7 +16,6 @@ const thieu = [...seen].filter((id) => !(KHO[id] >= 1 && KHO[id] <= 5));
 if (thieu.length) throw new Error(`Thiếu độ khó (KHO trong src/data/giao-an.js): ${thieu.join(', ')}`);
 const tong = seen.size;
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
-const V = import.meta.env.PUBLIC_BUILD || '';
 ---
 <ToolPage id="bai-tap" title={`Thư viện ${tong} bài tập gym có clip động tác`} h1={`Thư viện <span class="hl">${tong} bài tập</span>`} lead="Mỗi bài có clip động tác, tên tiếng Anh để tra cứu và một lưu ý kỹ thuật quan trọng nhất. Đây cũng là các bài trong giáo án miễn phí." description={`${tong} bài tập gym và tại nhà có clip động tác: squat, deadlift, đẩy ngực, kéo xô, vai, tay, bụng, bài sửa tư thế. Tên tiếng Anh, lưu ý kỹ thuật, nhóm cơ chính.`} src="Ảnh và clip động tác: free-exercise-db (Unlicense, public domain) và gymatlas-media (CC0 1.0). Clip chỉ minh họa biên độ, không thay cho người hướng dẫn kỹ thuật tại chỗ.">
   <div class="bt-loc" role="group" aria-label="Lọc theo độ khó">
@@ -33,7 +32,7 @@ const V = import.meta.env.PUBLIC_BUILD || '';
       <div class="bt-grid">
         {list.map((e) => (
           <article class="bt-card" data-kho={KHO[e.img]}>
-            <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp?v=${V}`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4?v=${V}`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+            <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
             <div class="bt-body">
               <h3>{e.n}</h3><p class="bt-vi">{e.vi}</p>
               <span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span>
@@ -51,7 +50,7 @@ const V = import.meta.env.PUBLIC_BUILD || '';
     <div class="bt-grid">
       {sua.map((e) => (
         <article class="bt-card" data-kho={KHO[e.img]}>
-          <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp?v=${V}`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4?v=${V}`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+          <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
           <div class="bt-body"><h3>{e.n}</h3><p class="bt-vi">{e.vi}</p><span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span><p class="bt-tags"><span>{e.d}</span></p></div>
         </article>
       ))}

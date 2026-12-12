@@ -25,3 +25,5 @@ import { initAdmin } from './admin.js';
 initAdmin();
 import { initBlogSearch } from './blog-search.js';
 initBlogSearch();
+import { initBangGia } from './bang-gia.js';
+initBangGia();

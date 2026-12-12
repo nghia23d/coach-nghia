@@ -3,6 +3,8 @@ import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
 import H from '../../data/hoi-dap.json';
 import { SITE } from '../../config.mjs';
+import { vnd, tuBuoi, tuOnline } from '../../data/gia.js';
+const TU = { offline: `Từ ${vnd(tuBuoi)}/buổi`, online: `Từ ${vnd(tuOnline)}/tháng` };
 import '../../styles/home/Programs.css';
 ---
 <section class="sec programs" id="goi-tap">
@@ -17,7 +19,7 @@ import '../../styles/home/Programs.css';
           <h3>{p.name}</h3>
           <p class="pg-where">{p.where}</p>
           <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-          <p class="pg-price">Học phí: hỏi qua Zalo</p>
+          <a class="pg-price" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>{TU[p.id]}<span>Xem bảng giá <Icon name="arrow-right" size={16} /></span></a>
           <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch trống</a>
         </article>
       ))}

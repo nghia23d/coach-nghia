@@ -9,6 +9,11 @@ const { page } = Astro.props;
     <a class="logo" href="/" aria-label={`${SITE.name}, về trang chủ`}><Logo /><span>NGHĨA PT<b>.</b></span></a>
     <nav id="menu" aria-label="Menu chính">
       {NAV.map((n) => <a href={n.href} aria-current={n.id === page ? 'page' : undefined}>{n.label}{n.badge && <span class="nav-badge">{n.badge}</span>}</a>)}
+      <!-- Điện thoại: nút ở thanh trên bị ẩn cho gọn, nên đưa vào cuối menu -->
+      <div class="menu-cta">
+        <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án free</a>
+        <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
+      </div>
     </nav>
     <a class="hd-tel" href={`tel:${SITE.phone}`}><Icon name="phone" size={16} />{SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
     {Astro.url.pathname.includes('/cong-cu/giao-an')

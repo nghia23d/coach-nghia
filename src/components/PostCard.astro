@@ -3,7 +3,8 @@
 import CoverArt from './CoverArt.astro';
 import '../styles/post-card.css';
 const { post, big = false } = Astro.props;
+// sizes cố ý để điện thoại màn 3x lấy ảnh cỡ 2x (mắt không phân biệt ở thẻ nhỏ, nhẹ hơn ~40%). srcset do tools/anh/toi-uu-build.mjs tự thêm.
 ---
 <a class:list={['pcard', { big }]} href={`/blog/${post.id}/`} title={post.data.title}>
-  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async"> : <CoverArt post={post} big={big} />}</span>
+  <span class="pcard-img">{post.data.cover ? <img src={post.data.cover} alt={post.data.title} width="1200" height="675" loading={big ? 'eager' : 'lazy'} decoding="async" sizes={big ? '(max-width: 900px) 67vw, 800px' : '(max-width: 560px) 67vw, (max-width: 1024px) 50vw, 400px'}> : <CoverArt post={post} big={big} />}</span>
 </a>

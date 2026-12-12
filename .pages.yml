@@ -92,3 +92,56 @@ content:
         list: true
         fields: [{ name: q, label: Câu hỏi, type: string, required: true }, { name: a, label: Trả lời, type: text, required: true }]
       - { name: camKet, label: Cam kết (hiện dưới gói tập, nên 3 dòng), type: string, list: true }
+  - name: bang-gia
+    label: Bảng giá
+    type: file
+    path: src/data/bang-gia.json
+    format: json
+    fields:
+      - name: kem11
+        label: Kèm 1-1 trực tiếp
+        type: object
+        fields:
+          - { name: ten, label: Tên, type: string }
+          - { name: moTa, label: Mô tả ngắn, type: string }
+          - { name: buoiLe, label: Giá buổi lẻ / tập thử (đồng), type: number }
+          - { name: buoiTuan, label: "Các mức số buổi mỗi tuần trên thanh kéo (ví dụ 3, 4, 5)", type: number, list: true }
+          - { name: thangToiDa, label: Số tháng tối đa trên thanh kéo, type: number }
+          - name: moc
+            label: "Mốc giá theo thời gian cam kết. Giá mỗi tháng ghi theo đúng thứ tự các mức số buổi ở trên"
+            type: object
+            list: true
+            fields:
+              - { name: tuThang, label: Áp dụng từ tháng thứ, type: number, required: true }
+              - { name: ten, label: "Tên mốc (ví dụ: Cam kết 6 tháng)", type: string, required: true }
+              - { name: giaThang, label: Giá mỗi tháng (đồng), type: number, list: true }
+          - name: mucTieu
+            label: Mục tiêu (chọn thì thanh kéo nhảy về số buổi và số tháng gợi ý)
+            type: object
+            list: true
+            fields:
+              - { name: ten, label: Tên mục tiêu, type: string, required: true }
+              - { name: icon, label: "Icon (tên trong lucide.dev/icons)", type: string }
+              - { name: buoi, label: Số buổi/tuần gợi ý, type: number }
+              - { name: thang, label: Số tháng gợi ý, type: number }
+              - { name: trongTam, label: Trọng tâm khi tập, type: string, list: true }
+          - { name: gom, label: Gói gồm, type: string, list: true }
+          - { name: luuY, label: Lưu ý nhỏ (khu vực, phí gym...), type: string, list: true }
+      - name: online
+        label: Coaching online
+        type: object
+        fields:
+          - { name: ten, label: Tên, type: string }
+          - { name: moTa, label: Mô tả ngắn, type: string }
+          - name: goi
+            label: Các gói
+            type: object
+            list: true
+            fields:
+              - { name: ten, label: Tên gói, type: string, required: true }
+              - { name: thang, label: Số tháng, type: number, required: true }
+              - { name: gia, label: Giá (đồng), type: number, required: true }
+              - { name: nhan, label: Nhãn nổi bật, type: string }
+          - { name: gom, label: Gói gồm, type: string, list: true }
+          - { name: hopVoi, label: Hợp với bạn nếu, type: string, list: true }
+          - { name: kyLuat, label: Lời nhắn về kỷ luật, type: text }

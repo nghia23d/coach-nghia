@@ -20,6 +20,7 @@ export const NAV = [
   { id: 'home', href: '/', label: 'Trang chủ' },
   { id: 'gioi-thieu', href: '/gioi-thieu/', label: 'Về Nghĩa' },
   { id: 'ket-qua', href: '/ket-qua/', label: 'Kết quả' },
+  { id: 'bang-gia', href: '/bang-gia/', label: 'Bảng giá' },
   { id: 'blog', href: '/blog/', label: 'Blog' },
   { id: 'cong-cu', href: '/cong-cu/', label: 'Công cụ', badge: 'Free' },
   { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },

@@ -8,6 +8,7 @@
 #menu{display:flex;gap:4px;margin-left:auto}
 #menu a{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s,background .2s}
 #menu a:hover,#menu a[aria-current]{color:var(--text);background:rgba(255,255,255,.06)}
+.menu-cta{display:none}
 .nav-badge{padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:10.5px;font-weight:700;line-height:1.3}
 .hd-cta{min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap;flex:none}.burger{flex:none}
 .burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;place-items:center}

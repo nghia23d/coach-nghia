@@ -38,6 +38,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | · Cách làm 4 bước | | `home/Method.astro` | `method`, `never` |
 | · Gói tập | | `home/Programs.astro` | `programs` |
 | · Công cụ, Blog (slider), FAQ, CTA | | `home/Tools.astro`, `Posts.astro`, `Faq.astro`, `Cta.astro` | `faq` |
+| Bảng giá: chọn mục tiêu, kéo số buổi/tuần và số tháng → giá đổi ngay, bảng giá đầy đủ | `/bang-gia/` | `src/pages/bang-gia.astro`, `scripts/bang-gia.js`, `styles/bang-gia.css`, tính giá ở `src/data/gia.js` (dùng chung cho thẻ Gói tập, FAQ trang PT Phú Nhuận) | `src/data/bang-gia.json` |
 | Về Nghĩa | `/gioi-thieu/` | `src/pages/gioi-thieu.astro` | |
 | Kết quả, trước/sau, chứng chỉ, giải thưởng | `/ket-qua/` | `src/pages/ket-qua.astro`, `components/Compare.astro`, `scripts/compare.js` | `src/data/ket-qua.json` |
 | Blog: danh sách (12 bài/trang), danh mục, bài viết | `/blog/`, `/blog/trang/<n>/`, `/blog/<danh-muc>/`, `/blog/<slug>/` | `src/pages/blog/index.astro`, `trang/[page].astro`, `[slug].astro`, `components/BlogIndex.astro`, `Pager.astro`, `data/blog.js`, `components/BlogList.astro`, `PostCard.astro`, `scripts/article.js` | `src/content/blog/*.md`, `src/data/categories.json` |
@@ -60,6 +61,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 ## Sửa nội dung bằng CMS (không cần code)
 Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit vào main; sau đó `git pull && npm run deploy` để lên web. Trang `/admin/` có lối tắt.
 - **Kết quả & chứng chỉ** (`src/data/ket-qua.json`): hành trình của Nghĩa, học viên trước/sau, chứng chỉ, giải thưởng. Học viên chỉ hiện khi tích "đã đồng ý". Có học viên đồng ý hoặc có giải thưởng thì trang chủ tự hiện mục "Kết quả thật" (`KetQua.astro`); chưa có thì ẩn, không dùng ảnh minh họa ở trang chủ.
+- **Bảng giá** (`src/data/bang-gia.json`): giá buổi lẻ, các mức số buổi/tuần, mốc giá theo số tháng cam kết (giá mỗi tháng ghi đúng thứ tự mức số buổi), mục tiêu gợi ý, quyền lợi, lưu ý. Thẻ Gói tập và trang PT Phú Nhuận tự lấy giá từ đây; riêng câu FAQ giá trong `hoi-dap.json` là chữ viết tay, đổi giá thì sửa cả câu đó.
 - **Hỏi đáp & cam kết** (`src/data/hoi-dap.json`): FAQ trang chủ (cũng là FAQPage cho SEO) và 3 dòng cam kết dưới gói tập.
 - **Bài viết blog**: như mục dưới.
 
@@ -73,6 +75,12 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 - Mỗi trang: title ≤ 60–65 ký tự (tự thêm "| Nghĩa PT" khi còn chỗ), description 120–170, 1 thẻ h1, canonical, Open Graph, sitemap, robots.txt.
 - JSON-LD: Person (mọi trang), WebSite (trang chủ), BreadcrumbList (blog, danh mục, bài), BlogPosting + FAQPage (bài viết, lấy từ mục "Câu hỏi thường gặp"), FAQPage (hỏi đáp trang chủ).
 - Phân trang blog có rel prev/next. Chạy `npm run build && npm run seo` trước khi deploy.
+
+## Tốc độ (tự động khi build)
+- `tools/anh/toi-uu-build.mjs` (gọi trong `astro.config.mjs`) xử lý mọi `<img>` trỏ vào `/assets/`, kể cả ảnh mới thêm qua CMS: tạo bản 160/480/720/960px + `srcset`/`sizes`, gắn `width/height`, `loading="lazy"`, `decoding="async"`, nền màu chủ đạo của ảnh làm chỗ giữ. Ảnh muốn tải ngay thì ghi `loading="eager"` hoặc `fetchpriority="high"`; muốn cỡ riêng thì ghi `sizes` (vd. `PostCard.astro`). Bản nhỏ lưu cache ở `tools/anh/.cache/build/`.
+- `?v=` của file trong `/assets/` là mã theo nội dung từng file: chỉ file đổi mới bắt khách tải lại. `version.json` vẫn theo lần build để trang tự tải lại khi có bản mới.
+- Chuyển trang: Chrome/Android dựng sẵn trang khi rê/chạm link (`speculationrules` trong `Base.astro`, CSP có mã băm của đoạn này; sửa đoạn đó thì tính lại sha256), Safari/iPhone tải trước HTML link đang hiện (`prefetch` trong `astro.config.mjs`), chuyển trang mờ dần (`@view-transition`).
+- Font chỉ nạp gói latin + tiếng Việt (bỏ latin-ext, trùng chữ "đ"). Không preload font: đo thấy làm chữ hiện chậm hơn ~100ms.
 
 ## Thiết kế
 - Tông "xanh lá": nền than ánh xanh `#141A17` (không đen kịt), màu nhấn xanh lá `#34E27F` (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: sửa `src/styles/tokens.css` + `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca`. `npm run nap-anh` tự đổi màu ảnh mới nạp.

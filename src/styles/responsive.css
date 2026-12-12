@@ -3,13 +3,17 @@
 /* Menu chuyển sang nút ☰ từ 1180px (7 mục + nút không vừa 1 hàng) */
 @media (max-width:1180px){
   .burger{display:grid}
-  #menu{position:fixed;inset:76px 0 auto;flex-direction:column;gap:2px;padding:14px 20px 24px;background:rgba(23,25,28,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+  #menu{position:fixed;inset:76px 0 auto;flex-direction:column;gap:2px;padding:14px 20px 24px;background:var(--bg);box-shadow:0 30px 60px rgba(0,0,0,.5);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
   #menu.open{transform:none;opacity:1;visibility:visible}
   #menu a{min-height:50px;font-size:17px;padding:0 14px}
 }
 @media (max-width:900px){
   .sec{padding:84px 0}
   .hd-cta{display:none}
+  #menu .menu-cta{display:grid;gap:10px;margin-top:12px;padding-top:16px;border-top:1px solid var(--line)}
+  #menu .menu-cta .btn{justify-content:center;font-size:16px}
+  #menu .menu-cta .btn-main,#menu .menu-cta .btn-main:hover{color:var(--on-accent);background:var(--accent)}
+  #menu .menu-cta .btn-ghost{color:var(--text)}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -67,3 +71,7 @@
 /* Trang liên hệ: form lên sớm hơn */
 html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){html body:has(.contact) .page-hd{padding-top:120px}}
 @media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav a,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
+
+/* Bảng giá */
+@media (max-width:1024px){html .bg-calc,html .bg-on{grid-template-columns:1fr}}
+@media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-tbl th,html .bg-tbl td{padding:10px 8px}html .bg-tbl{font-size:14px}html .bg-card{padding:22px 20px}html .bg-hd{align-items:flex-start}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}}

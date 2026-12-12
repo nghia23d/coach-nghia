@@ -4,12 +4,13 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './src/config.mjs';
+import { toiUuHtml, maPhienBan } from './tools/anh/toi-uu-build.mjs';
 
 // SITE_URL / BASE_PATH do GitHub Actions truyền vào khi deploy lên GitHub Pages (web nằm trong thư mục con).
 // Khi dùng tên miền riêng hoặc Cloudflare Pages thì không cần đặt, web chạy ở gốc "/".
 const base = process.env.BASE_PATH || '/';
-// Mã phiên bản mỗi lần build: gắn ?v= vào ảnh trong /assets/ và ghi dist/version.json,
-// để trình duyệt lấy bản mới ngay sau khi deploy (scripts/version.js tự tải lại trang khi có bản mới).
+// Mã mỗi lần build ghi vào dist/version.json để scripts/version.js tự tải lại trang khi có bản mới.
+// File trong /assets/ thì gắn ?v= theo nội dung từng file: chỉ file đổi mới phải tải lại.
 const BUILD = String(Date.now());
 process.env.PUBLIC_BUILD = BUILD;
 
@@ -21,16 +22,18 @@ const prefixBase = {
       const b = base.replace(/\/$/, '');
       const root = fileURLToPath(dir);
       await writeFile(join(root, 'version.json'), JSON.stringify({ v: BUILD }));
-      // Ảnh gọi trong CSS (url(...)) cũng gắn ?v= để đổi ảnh là trình duyệt tải lại
+      // Ảnh gọi trong CSS (url(...)) cũng gắn ?v= theo nội dung
       for (const f of (await readdir(join(root, '_astro'))).filter((f) => f.endsWith('.css')).map((f) => join(root, '_astro', f))) {
         const css = await readFile(f, 'utf8');
-        await writeFile(f, css.replace(/url\(([^)"']*\/assets\/[^)"'?]+\.(?:webp|jpg|png|svg))\)/g, `url($1?v=${BUILD})`));
+        await writeFile(f, await maPhienBan(root, css.replace(/url\(([^)"']*\/assets\/[^)"'?]+)\)/g, 'url("$1")')));
       }
       const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
       for (const f of files) {
-        const html = (await readFile(f, 'utf8')).replace(/((?:src|href|poster|content)="[^"]*\/assets\/[^"?]+\.(?:webp|jpg|png|svg))"/g, `$1?v=${BUILD}"`);
+        // Ảnh: bản nhỏ + srcset + lazy + màu giữ chỗ; mọi file /assets/ khác gắn ?v= theo nội dung (tools/anh/toi-uu-build.mjs)
+        let html = await maPhienBan(root, await toiUuHtml(root, await readFile(f, 'utf8')));
         if (!b) { await writeFile(f, html); continue; }
-        const out = html.replace(/\b(href|src|action|poster)="\/(?!\/)/g, (m, attr, i) => (html.startsWith(b + '/', i + attr.length + 2) ? m : `${attr}="${b}/`));
+        const out = html.replace(/\b(href|src|action|poster)="\/(?!\/)/g, (m, attr, i) => (html.startsWith(b + '/', i + attr.length + 2) ? m : `${attr}="${b}/`))
+          .replace(/\bsrcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|, )\/(?!\/)/g, `$1${b}/`)}"`);
         await writeFile(f, out);
       }
     },
@@ -40,5 +43,7 @@ const prefixBase = {
 export default defineConfig({
   site: process.env.SITE_URL || SITE.url,
   base,
+  // Tải trước HTML các link đang hiện trên màn hình (Safari/iPhone cũng chạy); Chrome còn dựng sẵn trang qua speculationrules ở Base.astro
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin') }), prefixBase],
 });

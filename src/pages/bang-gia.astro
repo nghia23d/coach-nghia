@@ -1,0 +1,113 @@
+---
+// Bảng giá. Giá và quyền lợi ở src/data/bang-gia.json (sửa trong Pages CMS), định dạng ở src/data/gia.js.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.mjs';
+import { G, vnd, gon, tinh, tuBuoi } from '../data/gia.js';
+import '../styles/pages.css';
+import '../styles/bang-gia.css';
+const K = G.kem11, O = G.online;
+// Mặc định theo mục tiêu đầu tiên; scripts/bang-gia.js cập nhật khi kéo
+const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
+const pos = (t) => (t - 1) / (K.thangToiDa - 1);
+const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
+const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
+const offer = (name, price, description) => ({ '@type': 'Offer', name, price, priceCurrency: 'VND', description, availability: 'https://schema.org/InStock' });
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `${SITE.name}: bảng giá PT 1-1 và coaching online`, serviceType: 'Huấn luyện viên cá nhân (PT)',
+  provider: { '@type': 'Person', name: 'Lê Trọng Nghĩa (Nghĩa PT)', telephone: '+84' + SITE.phone.slice(1) },
+  areaServed: SITE.areas.map((a) => ({ '@type': 'AdministrativeArea', name: `${a}, TP. Hồ Chí Minh` })),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Gói tập', itemListElement: [
+    offer(`${K.ten}: buổi lẻ`, K.buoiLe, 'Tập thử hoặc lịch không cố định'),
+    ...K.moc.flatMap((m, r) => m.giaThang.map((g, c) => offer(`${K.ten}: ${K.buoiTuan[c]} buổi/tuần, ${khoang(m, r)}`, g, `${gon(g)} mỗi tháng, khoảng ${vnd(g / (K.buoiTuan[c] * 4))} mỗi buổi`))),
+    ...O.goi.map((g) => offer(`${O.ten}: ${g.ten}`, g.gia, `${gon(g.gia)} cho ${g.thang} tháng`)),
+  ] },
+};
+---
+<Base page="bang-gia" title="Bảng giá PT 1-1 Phú Nhuận và coaching online" description={`Giá PT kèm 1-1 Phú Nhuận: buổi lẻ ${vnd(K.buoiLe)}, gói tháng ${K.buoiTuan[0]} buổi/tuần ${gon(K.moc[0].giaThang[0])}, cam kết dài từ ${vnd(tuBuoi)}/buổi. Online ${gon(O.goi[0].gia)}/${O.goi[0].thang} tháng.`} crumbs={[{ name: 'Bảng giá', url: '/bang-gia/' }]}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <section class="page-hd wrap">
+    <p class="eyebrow">Bảng giá</p>
+    <h1>Giá công khai. <span class="hl">Tập dài, giá mềm</span>.</h1>
+  </section>
+
+  <section class="wrap bg-sec" id="kem-1-1">
+    <div class="bg-hd">
+      <span class="bg-ic"><Icon name="dumbbell" /></span>
+      <div><h2>{K.ten}</h2><p>{K.moTa}</p></div>
+    </div>
+    <div class="bg-calc" id="bgCalc">
+      <div class="bg-in card">
+        <fieldset class="bg-goals">
+          <legend>Mục tiêu của bạn</legend>
+          {K.mucTieu.map((g, i) => <label class="bg-goal"><input type="radio" name="muc" value={i} checked={i === 0} data-buoi={g.buoi} data-thang={g.thang}><Icon name={g.icon} size={18} /><span>{g.ten}</span></label>)}
+        </fieldset>
+        <div class="bg-range">
+          <label for="rBuoi">Số buổi mỗi tuần <output id="oBuoi">{M0.buoi} buổi</output></label>
+          <input type="range" id="rBuoi" min="0" max={K.buoiTuan.length - 1} step="1" value={K.buoiTuan.indexOf(M0.buoi)} style={`--p:${K.buoiTuan.indexOf(M0.buoi) / (K.buoiTuan.length - 1)}`}>
+          <div class="bg-ticks">{K.buoiTuan.map((b, i) => <span style={`--x:${i / (K.buoiTuan.length - 1)}`}>{b}</span>)}</div>
+        </div>
+        <div class="bg-range">
+          <label for="rThang">Thời gian cam kết <output id="oThang">{M0.thang} tháng</output></label>
+          <input type="range" id="rThang" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
+          <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang} th</span>)}</div>
+        </div>
+        <div class="bg-focus">
+          <p>Trọng tâm khi tập <b id="oMuc">{M0.ten.toLowerCase()}</b></p>
+          <ul id="oFocus">{M0.trongTam.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="bg-out card" aria-live="polite">
+        <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
+        <p class="bg-price"><b id="oGia">{gon(R0.giaThang)}</b><span>/tháng</span></p>
+        <p class="bg-sub">≈ <b id="oGiaBuoi">{vnd(R0.giaBuoi)}</b>/buổi · <span id="oSo">{R0.soBuoi}</span> buổi mỗi tháng</p>
+        <dl class="bg-sum">
+          <div><dt>Tổng <span id="oThang2">{M0.thang}</span> tháng</dt><dd id="oTong">{gon(R0.tong)}</dd></div>
+          <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đóng lẻ từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
+        </dl>
+        <p class="bg-gom-t">Gói nào cũng gồm</p>
+        <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
+        <p class="bg-le">Tập thử 1 buổi: <b>{vnd(K.buoiLe)}</b></p>
+      </div>
+    </div>
+    <div class="bg-tbl-wrap">
+      <table class="bg-tbl" id="bgTbl">
+        <caption>Giá mỗi tháng theo thời gian cam kết và số buổi mỗi tuần</caption>
+        <thead><tr><th scope="col">Cam kết</th>{K.buoiTuan.map((b) => <th scope="col">{b} buổi</th>)}</tr></thead>
+        <tbody>{K.moc.map((m, r) => <tr><th scope="row">{khoang(m, r)}</th>{m.giaThang.map((g, c) => <td data-r={r} data-c={c}><b>{gon(g)}</b><small>{Math.round(g / (K.buoiTuan[c] * 4) / 1000)}k/buổi</small></td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
+  </section>
+
+  <section class="wrap bg-sec" id="online">
+    <div class="bg-hd">
+      <span class="bg-ic"><Icon name="smartphone" /></span>
+      <div><h2>{O.ten}</h2><p>{O.moTa}</p></div>
+    </div>
+    <div class="bg-on">
+      <div class="bg-grid bg-2">
+        {O.goi.map((g, i) => (
+          <article class:list={['bg-card card', { hot: i === O.goi.length - 1 }]}>
+            {g.nhan && <span class="bg-tag">{g.nhan}</span>}
+            <h3>{g.ten}</h3>
+            <p class="bg-price"><b>{gon(g.gia)}</b></p>
+            <p class="bg-sub">≈ {vnd(g.gia / g.thang)}/tháng</p>
+          </article>
+        ))}
+        <ul class="bg-gom bg-gom-col">{O.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+      </div>
+      <aside class="bg-fit card">
+        <p class="eyebrow">Hợp với bạn nếu</p>
+        <ul>{O.hopVoi.map((x) => <li><Icon name="circle-check" size={20} />{x}</li>)}</ul>
+        <p>{O.kyLuat}</p>
+        <a class="bg-link" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Thử giáo án miễn phí trước</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap bg-cta">
+    <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone} hỏi lịch trống</a>
+  </section>
+</Base>

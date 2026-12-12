@@ -28,8 +28,10 @@ p{margin:0 0 1em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:10px}
 .skip:focus{left:8px}
+/* Chuyển trang mượt (Chrome, Safari 18+) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 /* Hiện dần khi cuộn tới (reveal.js gắn .in) */
-.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--d,0) * 60ms)}
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-rv]{opacity:1;transform:none}}
 /* fx.js: chữ bay lên từng từ */
@@ -39,7 +41,7 @@ p{margin:0 0 1em}
 /* Chữ không chạy hiệu ứng (đọc cho đỡ mỏi mắt) */
 .js :is(h1,h2,h3,p,ul,ol)[data-rv]{opacity:1;transform:none;transition:none}
 /* Ảnh nhân vật trồi lên */
-.js [data-rv=img]{clip-path:inset(100% 0 0 0);transform:translateY(40px) scale(.96);transition:clip-path 1.2s var(--ease),transform 1.2s var(--ease),opacity .4s}
+.js [data-rv=img]{clip-path:inset(100% 0 0 0);transform:translateY(40px) scale(.96);transition:clip-path .7s var(--ease),transform .7s var(--ease),opacity .3s}
 .js [data-rv=img].in{clip-path:inset(-20% -20% 0 -20%);transform:none}
 .tilt{transition:transform .25s ease-out,border-color .3s;will-change:transform}
 .btn-main{transition:transform .25s ease-out,background .3s,box-shadow .3s}

@@ -116,7 +116,7 @@
     {
       "time": "18:30",
       "now": "Về nhà nằm, hẹn mai tập.",
-      "new": "Buổi tập 50 phút, 3 đến 4 buổi mỗi tuần."
+      "new": "Buổi tập 60–75 phút, 3 đến 4 buổi mỗi tuần."
     },
     {
       "time": "23:30",
@@ -161,7 +161,7 @@
       "name": "Coaching online",
       "where": "Tự tập ở gym hay ở nhà, mình theo sát qua Zalo",
       "items": [
-        "Giáo án mỗi tuần, có video mẫu từng bài",
+        "Giáo án theo chu kỳ 4 tuần, có video mẫu từng bài",
         "Quay hiệp nặng gửi Zalo, mình chỉ chỗ sai trong ngày",
         "Báo cáo cuối tuần, mình chỉnh calo và bài cho tuần sau"
       ],

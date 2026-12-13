@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 const SRC_HUE = 73;
-export const ACCENT_HUE = 172; // màu nhấn #24E2C8 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
+export const ACCENT_HUE = 214; // màu nhấn #3F87E5 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
 // src: hue gốc cần dịch (mặc định lime 73° của ảnh AI mới); dải ảnh hưởng là src−23° … src+32°
 // satK: nhân độ bão hòa trong dải (1 = giữ nguyên; < 1 = dịu màu)
 export async function doiMau(input, output, hue, src = SRC_HUE, satK = 1) {

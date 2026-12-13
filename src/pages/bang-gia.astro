@@ -25,7 +25,7 @@ const ld = {
   provider: { '@type': 'Person', name: 'Lê Trọng Nghĩa (Nghĩa PT)', telephone: '+84' + SITE.phone.slice(1) },
   areaServed: SITE.areas.map((a) => ({ '@type': 'AdministrativeArea', name: `${a}, TP. Hồ Chí Minh` })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Gói tập', itemListElement: [
-    offer(`${K.ten}: buổi lẻ`, K.buoiLe, 'Tập thử hoặc lịch không cố định'),
+    offer(`${K.ten}: buổi lẻ`, K.buoiLe, 'Check form, sửa kỹ thuật từng bài'),
     ...K.moc.flatMap((m, r) => m.giaThang.map((g, c) => offer(`${K.ten}: ${K.buoiTuan[c]} buổi/tuần, ${khoang(m, r)}`, g, `${gon(g)} mỗi tháng, khoảng ${vnd(g / (K.buoiTuan[c] * 4))} mỗi buổi`))),
     ...O.goi.map((g) => offer(`${O.ten}: ${g.ten}`, g.gia, `${gon(g.gia)} cho ${g.thang} tháng`)),
   ] },
@@ -76,7 +76,7 @@ const ld = {
         <p class="bg-gom-t">Gói nào cũng có</p>
         <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
-        <p class="bg-le">Chưa chắc? Tập thử 1 buổi: <b>{vnd(K.buoiLe)}</b></p>
+        <p class="bg-le">Chỉ cần check form? Buổi lẻ: <b>{vnd(K.buoiLe)}</b></p>
       </div>
     </div>
 

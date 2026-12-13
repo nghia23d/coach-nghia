@@ -68,7 +68,7 @@ Chưa có cách nào làm DOMS biến mất ngay. Cheung tổng hợp như sau: 
 
 1. **Tăng tải từ từ.** Mỗi tuần tăng một chút số hiệp hoặc mức tạ. Đừng nhảy vọt.
 2. **Bài mới thì bắt đầu nhẹ.** Tuần đầu của một bài lạ tập dưới sức, nhất là bài có pha hạ chậm.
-3. **Giữ đều đặn.** Nghỉ cả tháng rồi quay lại tập mạnh ngay dễ khiến bạn đau nhức.
+3. **Giữ đều đặn.** Nghỉ cả tháng rồi quay lại tập mạnh ngay là cách chắc chắn nhất để đau.
 4. **Khởi động có mục đích.** 5 đến 10 phút, vài hiệp nhẹ của chính bài sắp tập.
 
 Ví dụ một tuần: thứ Hai bạn tập chân nặng, thứ Ba chân ê vừa. Hôm đó tập thân trên như lịch, chân chỉ đi bộ nhẹ 20 đến 30 phút. Thứ Tư ê giảm thì tập chân lại với tạ nhẹ hơn 10 đến 20%. Tuần sau cùng bài đó sẽ đỡ đau hẳn, đó là cơ đã thích nghi.

@@ -97,7 +97,7 @@ Không bắt buộc, nhưng 1–2 buổi để kiểm tra tư thế squat và k�
 
 ### Tập 4 tuần thì thấy thay đổi chưa?
 
-Bạn có thể thấy sức mạnh và cảm giác khỏe hơn trước, còn thay đổi về hình dáng thì khác nhau nhiều giữa mỗi người và phụ thuộc ăn uống, giấc ngủ. Đừng lấy ảnh trước và sau 4 tuần làm thước đo duy nhất.
+Bạn sẽ thấy sức mạnh và cảm giác khỏe hơn trước, còn thay đổi về hình dáng thì khác nhau nhiều giữa mỗi người và phụ thuộc ăn uống, giấc ngủ. Đừng lấy ảnh trước và sau 4 tuần làm thước đo duy nhất.
 
 Bài viết mang tính tham khảo, không thay thế tư vấn y tế. Nếu bạn có bệnh nền, đang đau lưng hoặc chấn thương, hãy hỏi bác sĩ trước khi tập. Muốn mình xem tư thế hoặc xếp lịch theo giờ làm của bạn, nhắn Zalo cho mình.
 

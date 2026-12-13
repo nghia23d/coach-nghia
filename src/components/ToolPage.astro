@@ -14,6 +14,7 @@ const { title, h1, lead, description, src, id, page = 'cong-cu' } = Astro.props;
     <p class="lead">{lead}</p>
   </section>
   <section class="wrap tool-body">
+    <div class="tool-main">
     <slot />
     <div class="calc-cta card" id="calcCta" hidden>
       <div><b>Muốn Nghĩa chỉnh theo cơ thể bạn?</b><p>Chép kết quả, dán vào Zalo. Mình xem và trả lời trong ngày.</p></div>
@@ -21,6 +22,7 @@ const { title, h1, lead, description, src, id, page = 'cong-cu' } = Astro.props;
         <button class="btn btn-ghost" type="button" id="copyRes"><Icon name="copy" size={18} /><span>Chép kết quả</span></button>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a>
       </div>
+    </div>
     </div>
     <nav class="tool-more" aria-label="Công cụ khác">
       <p class="eyebrow">Công cụ khác</p>

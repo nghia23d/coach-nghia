@@ -5,10 +5,10 @@ import { TOOLS as ALL } from '../../data/tools.js';
 // Trang chủ hiện 3 công cụ đầu, trang /cong-cu/ hiện tất cả (prop all)
 const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
 ---
-<section class="sec tools">
+<section class:list={['sec tools', { 'tools-all': Astro.props.all }]}>
   <div class="wrap">
-    <p class="eyebrow" data-rv>Công cụ miễn phí</p>
-    <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2>
+    {!Astro.props.all && <><p class="eyebrow" data-rv>Công cụ miễn phí</p>
+    <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2></>}
     <div class:list={['tl-grid', { all: Astro.props.all }]}>
       {TOOLS.map((t, i) => (
         <a class:list={['tool card glow tilt', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>

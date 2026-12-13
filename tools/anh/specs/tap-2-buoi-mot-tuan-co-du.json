@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ta-don",
+    "prompt": "Asian office worker strength training after work in a dark gym, no text"
+  },
+  {
+    "file": "goblet.webp",
+    "type": "exercise",
+    "id": "Goblet_Squat",
+    "label": "Goblet squat",
+    "cues": [
+      "Ôm tạ trước ngực",
+      "Gối theo mũi chân"
+    ]
+  },
+  {
+    "file": "row.webp",
+    "type": "exercise",
+    "id": "One-Arm_Dumbbell_Row",
+    "label": "Kéo tạ đơn một tay",
+    "cues": [
+      "Tựa tay chắc",
+      "Kéo khuỷu về hông"
+    ]
+  }
+]

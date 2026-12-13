@@ -1,6 +1,6 @@
 ---
 title: "Tập gym có làm lùn? 5 câu hỏi ngại hỏi"
-description: "Tập gym có làm lùn không? Giải đáp chuyện chiều cao, tạ nặng, nữ tập cơ, đau nhức và whey bằng bằng chứng dễ hiểu."
+description: "Tập gym có làm lùn không? Giải đáp chuyện chiều cao, tạ nặng, nữ tập cơ, đau nhức và whey bằng bằng chứng dễ hiểu cho người mới tập."
 category: hoi-dap
 date: 2026-12-13
 cover: /assets/blog/tap-gym-co-lam-lun-cau-hoi-ngai/cover.webp
@@ -58,6 +58,8 @@ Nếu muốn dùng whey vì lịch làm việc bận, kiểm tra thành phần v
 
 Muốn chọn động tác dễ thực hành, xem [thư viện bài tập](/cong-cu/bai-tap/) rồi bắt đầu với mức vừa sức. Nếu cần người quan sát và chỉnh kỹ thuật trực tiếp, bạn có thể tìm hiểu [PT ở Phú Nhuận](/pt-phu-nhuan/).
 
+Khi chọn người hướng dẫn cho trẻ, hãy quan sát họ có điều chỉnh bài theo khả năng và giải thích dễ hiểu hay không. Phụ huynh có thể hỏi cách xử lý khi trẻ mệt hoặc đau và cách giám sát dụng cụ. Một môi trường an toàn cho phép trẻ nói mình không thoải mái, nghỉ khi cần và học từng bước. Thành tích nâng tạ không quan trọng bằng việc hình thành thói quen vận động vui vẻ và phù hợp lứa tuổi.
+
 ## Câu hỏi thường gặp
 
 ### Trẻ tập tạ có làm hỏng sụn tăng trưởng không?
@@ -80,5 +82,5 @@ Không bắt buộc. Whey là lựa chọn tiện khi khó đáp ứng nhu cầu
 
 ## Nguồn tham khảo
 
-- [AAP 2020, tập sức mạnh ở trẻ và thanh thiếu niên](https://publications.aap.org/pediatrics/article/145/6/e20201011/76941/Resistance-Training-for-Children-and-Adolescents).
+- [AAP 2020, tập sức mạnh ở trẻ và thanh thiếu niên](https://pubmed.ncbi.nlm.nih.gov/32457216/).
 - [CDC, hoạt động thể chất cho người lớn](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html).

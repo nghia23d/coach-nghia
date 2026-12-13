@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"ngu-ngon","prompt":"Young Asian adult looking at a phone in a dark bedroom, realistic photography, no text"},
+ {"file":"gio-ngu.webp","type":"table","title":"Một ví dụ về giờ ngủ","head":["Tình huống","Thời gian"],"rows":[["Ngủ 2 giờ đến 7 giờ","5 giờ nếu ngủ liên tục"],["Người trưởng thành","Ít nhất 7 giờ mỗi ngày"]],"note":"Ví dụ giả định; khuyến nghị CDC 2024"},
+ {"file":"dung-luot.webp","type":"steps","title":"Tạo điểm dừng lướt đêm","items":["Đặt giờ nhắc dừng","Tắt thông báo không cần","Sạc máy xa giường","Giữ giờ thức ổn định"]}
+]

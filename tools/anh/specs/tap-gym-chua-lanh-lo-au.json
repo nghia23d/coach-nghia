@@ -1,0 +1,5 @@
+[
+  {"file":"cover.webp","type":"cover","pose":"chay-bo","prompt":"Young Asian adult walking calmly in a park, soft morning light, realistic photography, no text"},
+  {"file":"ho-tro.webp","type":"table","title":"Vận động và sức khỏe tinh thần","head":["Vận động có thể","Không thay thế"],"rows":[["Hỗ trợ giảm triệu chứng","Đánh giá chuyên môn"],["Tạo nhịp sinh hoạt","Điều trị khi cần"]],"note":"Nguồn: WHO 2020"},
+  {"file":"bat-dau.webp","type":"steps","title":"Bắt đầu theo sức của bạn","items":["Chọn hoạt động dễ bắt đầu","Đi nhẹ và nghỉ khi cần","Tăng dần nếu thấy phù hợp","Tìm hỗ trợ khi cần"]}
+]

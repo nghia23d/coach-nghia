@@ -61,6 +61,8 @@ Ghi lại vài ngày ăn uống bình thường cùng mức đói và giờ làm
 
 Đừng chấm điểm bản thân theo việc có theo đúng bảng hay không. Một kế hoạch tốt phải chịu được bữa họp kéo dài và bữa phở cùng đồng nghiệp. Khi cần người cùng xếp lịch tập phù hợp, bạn có thể xem [PT ở Phú Nhuận](/pt-phu-nhuan/).
 
+Một cách kiểm tra khác là yêu cầu AI chỉ ra món nào có thể thay bằng lựa chọn tương đương khi quán đóng cửa. Nếu nó chỉ đưa ra duy nhất một thực đơn cứng nhắc, hãy bổ sung các lựa chọn thực tế cho ngày họp, ngày đi công tác và ngày ăn cùng gia đình. Đừng để ứng dụng quyết định thay cảm giác đói hoặc lời dặn của bác sĩ. Khi bạn sửa khẩu phần, yêu cầu nó tính lại và tự kiểm tra từng dòng: sự tự tin trong câu trả lời không chứng minh được phép tính đúng.
+
 ## Câu hỏi thường gặp
 
 ### 1200 kcal có phù hợp với mọi phụ nữ không?

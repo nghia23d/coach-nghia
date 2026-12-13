@@ -1,0 +1,5 @@
+[
+  {"file":"cover.webp","type":"cover","pose":"flex","prompt":"Young Asian adult lifting dumbbells in a moody gym, natural body, no text"},
+  {"file":"that-va-ao.webp","type":"table","title":"Tập gym: thật và ảo","head":["Chủ đề","Điều thực tế"],"rows":[["Sức mạnh","Có thể cải thiện"],["Phát triển cơ","Tùy tập và phục hồi"],["Xương hàm","Không đổi nhờ tập tạ"],["Giảm mỡ riêng ở mặt","Không thể chọn vùng"]],"note":"Nguồn: WHO 2020; NIDCR"},
+  {"file":"bat-dau.webp","type":"steps","title":"Bắt đầu tập vừa sức","items":["Xếp 2 buổi toàn thân","Học ngồi xuống, đẩy, kéo","Chọn tải kiểm soát được","Ghi lại buổi tập","Ăn đủ và dành thời gian ngủ"],"note":"Gợi ý thực hành"}
+]

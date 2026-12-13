@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ban-lam-viec",
+    "prompt": "Asian office worker checks smartwatch after workout in gym, no text"
+  },
+  {
+    "file": "yeu-to.webp",
+    "type": "steps",
+    "title": "Calo đồng hồ phụ thuộc gì?",
+    "items": [
+      "Thông tin người đeo",
+      "Nhịp tim và chuyển động",
+      "Loại hoạt động",
+      "Thuật toán thiết bị"
+    ]
+  },
+  {
+    "file": "vi-du.webp",
+    "type": "table",
+    "title": "Ví dụ giả định: 800 kcal",
+    "head": [
+      "Chỉ số",
+      "Giá trị"
+    ],
+    "rows": [
+      [
+        "Tổng",
+        "800 kcal"
+      ],
+      [
+        "Phần nghỉ",
+        "100 kcal"
+      ],
+      [
+        "Phần chủ động",
+        "700 kcal"
+      ]
+    ],
+    "note": "Ví dụ tính, không phải phép đo"
+  }
+]

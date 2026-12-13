@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ca-phe",
+    "prompt": "Unbranded weight loss pills on dark desk beside water, Asian office setting, no text"
+  },
+  {
+    "file": "chat-phat-hien.webp",
+    "type": "table",
+    "title": "Chất từng bị phát hiện",
+    "head": [
+      "Chất",
+      "Điều cần biết"
+    ],
+    "rows": [
+      [
+        "Sibutramine",
+        "Nguy cơ tim mạch"
+      ],
+      [
+        "Phenolphthalein",
+        "Lo ngại gây ung thư"
+      ],
+      [
+        "Furosemide",
+        "Thuốc lợi tiểu"
+      ]
+    ],
+    "note": "Nguồn: FDA"
+  },
+  {
+    "file": "xu-ly.webp",
+    "type": "steps",
+    "title": "Khi nghi sản phẩm không an toàn",
+    "items": [
+      "Ngừng sản phẩm nghi ngờ",
+      "Giữ hộp và ghi lúc đã uống",
+      "Hỏi bác sĩ hoặc dược sĩ",
+      "Triệu chứng nặng: cấp cứu"
+    ]
+  }
+]

@@ -21,7 +21,7 @@
       },
       {
         "tuThang": 3,
-        "ten": "Cam kết 3 tháng",
+        "ten": "Giá từ 3 tháng",
         "giaThang": [
           4800000,
           6000000,
@@ -30,7 +30,7 @@
       },
       {
         "tuThang": 6,
-        "ten": "Cam kết 6 tháng",
+        "ten": "Giá từ 6 tháng",
         "giaThang": [
           4200000,
           5400000,
@@ -39,7 +39,7 @@
       },
       {
         "tuThang": 12,
-        "ten": "Cam kết 12 tháng",
+        "ten": "Giá từ 12 tháng",
         "giaThang": [
           3800000,
           4900000,
@@ -61,84 +61,118 @@
     ],
     "mucTieu": [
       {
-        "ten": "Giảm mỡ",
-        "icon": "flame",
+        "ten": "Tăng cơ – Giảm mỡ",
+        "icon": "dumbbell",
         "buoi": 3,
         "thang": 6,
         "anh": "/assets/anh/giam-mo.webp",
-        "moDau": "Nhịn ăn tối vài tuần, cân xuống rồi lại lên. Lần này mình giảm mỡ mà vẫn giữ cơ, và không phải bỏ cơm.",
+        "moDau": "Muốn bớt mỡ bụng mà vẫn lên cơ, nhìn gọn và khỏe hơn. Gói chuẩn cho người đi làm: 3 buổi mỗi tuần, ăn theo đúng món Việt bạn đang ăn, không phải bỏ cơm.",
         "chiTiet": [
-          "Ăn thâm hụt khoảng 300–500 kcal mỗi ngày so với mức tiêu hao (TDEE), tính từ chính các món bạn đang ăn. Không cắt hẳn tinh bột, không bỏ bữa.",
-          "Đạm 1,6–2g cho mỗi kg cân nặng để giữ cơ trong lúc giảm. Mình gửi danh sách món dễ mua quanh văn phòng.",
-          "Tập tạ toàn thân 3 buổi mỗi tuần, để cơ thể lấy năng lượng từ mỡ chứ không lấy từ cơ. Cardio chỉ là phần phụ.",
-          "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Phần đốt calo âm thầm này thường nhiều hơn một buổi chạy bộ.",
-          "Mỗi tuần đo vòng eo và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, thước dây thì nói thật hơn."
+          "Ăn hơi dưới mức tiêu hao (TDEE) khoảng 300–500 kcal mỗi ngày, tính từ chính các món bạn đang ăn. Không cắt hẳn tinh bột, không bỏ bữa.",
+          "Đạm 1,6–2g cho mỗi kg cân nặng để giữ và xây cơ trong lúc giảm mỡ. Mình gửi danh sách món dễ mua quanh văn phòng.",
+          "Tập tạ toàn thân 3 buổi mỗi tuần, ghi lại mức tạ và số rep, tăng dần mỗi tuần. Không tăng dần thì cơ không có lý do để lớn.",
+          "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Cardio chỉ là phần phụ.",
+          "Mỗi tuần đo vòng eo, mức tạ và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, thước dây thì nói thật hơn."
         ],
-        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: không tụt sức, không bị bật cân lại."
+        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: không tụt sức, không bị bật cân lại, cơ vẫn lên.",
+        "phase": [
+          {
+            "ten": "Phase 1",
+            "thoiGian": "Tháng 1",
+            "tieuDe": "Nền tảng",
+            "noiDung": "Đo vòng eo, cân nặng, ảnh, mức tạ ban đầu. Học form 6 bài chính (squat, đẩy ngực, kéo lưng, hip hinge, đẩy vai, core). Ăn dưới TDEE khoảng 300 kcal, đạm đủ 1,6 g/kg, tập thói quen đi bộ mỗi ngày."
+          },
+          {
+            "ten": "Phase 2",
+            "thoiGian": "Tháng 2–3",
+            "tieuDe": "Tăng tải",
+            "noiDung": "Mỗi tuần tăng rep hoặc tạ theo nhật ký tập, số bước lên 8.000–10.000. Chỉnh calo theo số đo 2 tuần một lần. Cuối tháng 3 đo chỉ số cam kết kết quả."
+          },
+          {
+            "ten": "Phase 3",
+            "thoiGian": "Tháng 4–6",
+            "tieuDe": "Tăng tốc và chốt kết quả",
+            "noiDung": "Thêm hiệp cho nhóm cơ còn yếu, đổi bài để cơ thể không quen, siết ăn uống nhẹ cho đoạn cuối. Đo lại toàn bộ, so ảnh trước và sau, rồi chọn tập tiếp hay tự tập với giáo án 4 tuần và 1 tháng bảo hành."
+          }
+        ]
       },
       {
-        "ten": "Tăng cơ",
-        "icon": "dumbbell",
+        "ten": "Siêu tăng cơ – Giảm mỡ",
+        "icon": "flame",
         "buoi": 4,
-        "thang": 12,
+        "thang": 9,
         "anh": "/assets/anh/tang-co.webp",
-        "moDau": "Tập cả năm mà nhìn gương vẫn vậy? Thường là vì không tăng tạ và ăn chưa đủ, chứ không phải do cơ địa.",
+        "moDau": "Cho người muốn thay đổi rõ nhất mà vẫn an toàn: 9 tháng tập dày, ăn được chỉnh sát, mình theo bạn gần như mỗi ngày. Đủ dài để vừa giảm mỡ vừa lên cơ thấy rõ.",
         "chiTiet": [
-          "Mỗi buổi ghi lại mức tạ và số rep. Tuần sau thêm 1–2 rep hoặc 1–2,5kg. Không tăng dần thì cơ không có lý do để lớn.",
-          "Ăn dư khoảng 300–500 kcal mỗi ngày, đủ để lên cơ mà không kéo theo quá nhiều mỡ bụng.",
-          "Đạm 1,6–2,2g cho mỗi kg cân nặng, chia 3–4 bữa. Mình gợi ý món cụ thể theo ngân sách của bạn.",
-          "Giáo án chia nhóm cơ, mỗi nhóm được tập 2 lần mỗi tuần, các hiệp cuối tập gần hết sức (còn 1–2 rep).",
-          "Ngủ 7–8 tiếng. Cơ lớn lên lúc bạn nghỉ, buổi tập chỉ là tín hiệu."
+          "Tập 4 buổi mỗi tuần (muốn nhanh hơn thì kéo lên 5), chia buổi theo nhóm cơ để mỗi nhóm được tập 2 lần một tuần với khối lượng cao hơn gói thường.",
+          "Thực đơn chi tiết theo tuần từ món Việt bạn ăn được, chỉnh lại calo và đạm mỗi tuần theo số đo.",
+          "Gửi ảnh bữa ăn qua Zalo mỗi ngày, mình xem và nhắc chỉnh ngay trong ngày.",
+          "Đo vòng eo, cân nặng, mức tạ và chụp ảnh mỗi tuần, cứ 2 tuần xem lại toàn bộ kế hoạch một lần.",
+          "Ngủ, đi bộ và nghỉ giữa các buổi cũng nằm trong kế hoạch, vì tập dày mà phục hồi kém thì không lên được."
         ],
-        "nhip": "Người mới tập đúng thường lên khoảng 0,5–1kg mỗi tháng. Lên nhanh hơn thì phần dư thường là mỡ."
+        "nhip": "Nhanh hơn gói thường vì tập dày và ăn được chỉnh sát, nhưng vẫn giữ nhịp giảm 0,5–1% cân nặng mỗi tuần để mỡ đi mà cơ ở lại.",
+        "phase": [
+          {
+            "ten": "Phase 1",
+            "thoiGian": "Tháng 1–2",
+            "tieuDe": "Nền tảng như vận động viên",
+            "noiDung": "Đánh giá toàn diện: số đo, ảnh, sức mạnh các bài chính, tư thế, giấc ngủ, lịch làm việc. Chuẩn hóa form, xây sức bền cơ và thói quen ăn: đủ đạm 1,8–2 g/kg, đủ rau, nước, giờ ăn quanh buổi tập."
+          },
+          {
+            "ten": "Phase 2",
+            "thoiGian": "Tháng 3–5",
+            "tieuDe": "Siết mỡ",
+            "noiDung": "Thâm hụt 400–500 kcal mỗi ngày, giữ tạ nặng để giữ cơ, thêm cardio vùng 2 2–3 buổi ngắn. Thực đơn chỉnh theo tuần, ảnh bữa ăn gửi mỗi ngày. Cứ 4–6 tuần có 1 tuần giảm tải (deload) để cơ thể hồi."
+          },
+          {
+            "ten": "Phase 3",
+            "thoiGian": "Tháng 6–8",
+            "tieuDe": "Xây cơ",
+            "noiDung": "Đưa calo về mức cân bằng hoặc dư nhẹ 200–300 kcal, tăng khối lượng tập theo chu kỳ (tăng tải 3–5 tuần, rồi giảm tải). Ưu tiên nhóm cơ còn kém để cân đối dáng. Theo dõi để cơ lên mà mỡ không quay lại."
+          },
+          {
+            "ten": "Phase 4",
+            "thoiGian": "Tháng 9",
+            "tieuDe": "Hoàn thiện và duy trì",
+            "noiDung": "Tinh chỉnh ăn uống và lịch tập cho đợt cuối, đo lại toàn bộ, chụp ảnh trước và sau. Bàn giao giáo án duy trì và cách tự chỉnh calo, kèm 1 tháng bảo hành."
+          }
+        ]
       },
       {
-        "ten": "Bớt đau lưng, cổ vai gáy",
-        "icon": "activity",
-        "buoi": 3,
-        "thang": 3,
-        "anh": "/assets/anh/dau-lung.webp",
-        "moDau": "Ngồi 8 tiếng, chiều nào cũng mỏi cổ, cúi xuống là ê lưng. Mỏi kiểu này thường liên quan tới ngồi lâu và cơ lưng, mông, core yếu. Buổi đầu mình hỏi kỹ và kiểm tra trước, rồi mới chọn bài.",
-        "chiTiet": [
-          "Buổi đầu kiểm tra cách bạn đứng, ngồi, cúi và nhấc đồ, tìm đúng chỗ yếu rồi mới cho bài.",
-          "Tập core, mông và lưng trên, những vùng dân văn phòng yếu nhất nhưng phải gánh cột sống nhiều nhất.",
-          "10 phút giãn hông, ngực, cổ sau mỗi buổi, kèm một bài 5 phút làm ngay tại bàn làm việc giữa giờ.",
-          "Bạn gửi ảnh góc làm việc, mình chỉnh độ cao ghế, màn hình, bàn phím cho đúng.",
-          "Mỗi tuần bạn tự chấm mức đau từ 0 đến 10, hai bên cùng thấy rõ đang đỡ hay chưa."
-        ],
-        "nhip": "Đau tê lan xuống chân hoặc đau sau chấn thương thì đi khám trước, mình tập theo chỉ định của bác sĩ."
-      },
-      {
-        "ten": "Săn chắc, đẹp dáng",
-        "icon": "sparkles",
-        "buoi": 4,
-        "thang": 6,
-        "anh": "/assets/anh/nu-tap-ta.webp",
-        "moDau": "Không cần to, chỉ muốn mông gọn, eo thon, bắp tay hết nhão. Muốn vậy thì phải tập tạ, chạy bộ không thôi chưa đủ.",
-        "chiTiet": [
-          "Ưu tiên mông, đùi sau, lưng và vai. Các vùng này săn lại thì dáng cân đối, eo trông nhỏ hơn.",
-          "Tăng tạ dần như tập tăng cơ, nhưng giữ calo ở mức duy trì hoặc thâm hụt nhẹ 200–300 kcal.",
-          "Đạm khoảng 1,6g cho mỗi kg cân nặng để cơ săn lại trong lúc mỡ giảm.",
-          "Hai tuần đo một lần vòng eo, vòng mông, bắp tay, chụp ảnh cùng góc, cùng ánh sáng để so cho công bằng.",
-          "Nữ tập tạ vừa phải chỉ thấy gọn và săn hơn, không bị to như vận động viên."
-        ],
-        "nhip": "Thay đổi trên ảnh và thước dây thường rõ hơn trên cân, vì mỡ giảm trong khi cơ tăng nhẹ."
-      },
-      {
-        "ten": "Người mới, khỏe lên",
-        "icon": "heart-pulse",
+        "ten": "Tối ưu kỹ thuật",
+        "icon": "scan-search",
         "buoi": 3,
         "thang": 3,
         "anh": "/assets/anh/kem-1-1.webp",
-        "moDau": "Chưa từng vào phòng gym, sợ tập sai, ngại bị nhìn. Ba tháng đầu mình đi cùng bạn từng bài.",
+        "moDau": "Bạn đã hoặc sắp tự tập, chỉ cần học cho đúng. Ba tháng thường là đủ để các bài chính vào tay và hết đau lưng vì tập sai, cần thì kéo dài thêm.",
         "chiTiet": [
-          "Học 6 kiểu động tác nền: ngồi xuống (squat), đẩy, kéo, gập hông, xách tạ đi bộ, giữ thân (plank). Đúng kỹ thuật rồi mới thêm tạ.",
-          "Bắt đầu nhẹ, tăng dần, để không đau nhức tới mức bỏ cuộc sau tuần đầu.",
-          "Xếp 3 buổi cố định theo giờ làm, biến tập thành lịch quen như đi làm.",
-          "Chỉ cách chỉnh máy, chỉnh ghế, tự khởi động, để sau này bạn tự tập được một mình.",
-          "Mỗi buổi tăng chút ít: thêm rep, thêm tạ, nghỉ ít hơn. Bạn thấy rõ mình khỏe lên từng tuần."
+          "Buổi đầu xem bạn đứng, ngồi, cúi và nhấc đồ, tìm chỗ yếu và chỗ đang bù sai rồi mới cho bài.",
+          "Học đúng kỹ thuật tất cả bài fitness phổ biến: tạ đòn, tạ đơn, máy, cáp và bài với trọng lượng cơ thể.",
+          "Ngồi nhiều, đau lưng hay mỏi cổ vai gáy: thêm bài cho core, mông và lưng trên, chỉnh lại góc làm việc.",
+          "Học tự thiết kế buổi tập và tự lên lịch tập: chia buổi, chọn bài, số hiệp, số rep, tăng tải, giảm tải.",
+          "Hết gói bạn có giáo án tự viết đã được mình sửa, kèm 1 tháng bảo hành gửi video sửa form."
         ],
-        "nhip": "Mục tiêu sau 3 tháng: tự vào phòng gym và tự tập đúng một buổi đầy đủ."
+        "nhip": "Thường 2–3 tháng là các bài chính đã vào tay. Đau tê lan xuống chân hoặc đau sau chấn thương thì đi khám trước.",
+        "phase": [
+          {
+            "ten": "Phase 1",
+            "thoiGian": "Tháng 1",
+            "tieuDe": "Sửa nền tảng vận động",
+            "noiDung": "Đánh giá tư thế và độ linh hoạt hông, vai, cổ chân. Học thở và gồng core đúng, khởi động theo bài chính, các mẫu chuyển động gốc: gập hông (hinge), squat, đẩy, kéo, mang vác. Ai đau lưng, mỏi cổ vai gáy có thêm bài riêng."
+          },
+          {
+            "ten": "Phase 2",
+            "thoiGian": "Tháng 2",
+            "tieuDe": "Kỹ thuật toàn bộ bài fitness",
+            "noiDung": "Squat, deadlift, Romanian deadlift, đẩy ngực tạ đòn và tạ đơn, đẩy vai, row, kéo xô, pull-up, lunge, hip thrust, các bài máy và cáp. Quay video từng bài, so trước và sau, học tự nhận ra khi form bắt đầu xấu."
+          },
+          {
+            "ten": "Phase 3",
+            "thoiGian": "Tháng 3",
+            "tieuDe": "Tự thiết kế bài và lên lịch tập",
+            "noiDung": "Học cách chia buổi (toàn thân, trên dưới, đẩy kéo chân), chọn bài theo mục tiêu, đặt số hiệp, số rep, mức gắng sức (RPE), cách tăng tải và khi nào giảm tải. Bạn tự viết giáo án 4 tuần, mình sửa và giải thích từng chỗ."
+          }
+        ]
       }
     ],
     "sanBuoi": 300000,
@@ -151,7 +185,7 @@
         "Mức đau lưng, cổ vai gáy (tự chấm 0–10)"
       ],
       "apDung": "Áp dụng cho gói từ 3 tháng.",
-      "cachDo": "Đo ở buổi đầu và cuối tháng thứ 3, cùng giờ, cùng cách đo. Chỉ số tính là chỉ số của mục tiêu bạn chọn khi đăng ký."
+      "cachDo": "Đo ở buổi đầu và cuối tháng thứ 3, cùng giờ, cùng cách đo. Chỉ số tính là chỉ số của gói bạn chọn khi đăng ký."
     },
     "baoHanh": {
       "tieuDe": "Bảo hành 1 tháng sau gói",

@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ca-phe",
+    "prompt": "Unbranded multivitamin bottle next to a varied meal on an office desk, no text"
+  },
+  {
+    "file": "bang-bang-chung.webp",
+    "type": "table",
+    "title": "Vitamin tổng hợp: bằng chứng",
+    "head": [
+      "Mục đích",
+      "Điều đã biết"
+    ],
+    "rows": [
+      [
+        "Phòng bệnh tim, ung thư",
+        "Bằng chứng chưa đủ"
+      ],
+      [
+        "Bù thiếu chất",
+        "Có thể hữu ích"
+      ],
+      [
+        "Thay bữa ăn",
+        "Không thay được"
+      ]
+    ],
+    "note": "Nguồn: NIH ODS"
+  },
+  {
+    "file": "doc-nhan.webp",
+    "type": "steps",
+    "title": "Đọc nhãn trước khi mua",
+    "items": [
+      "Xem lượng mỗi khẩu phần",
+      "Cộng với sản phẩm khác",
+      "Kiểm tra cảnh báo và thuốc",
+      "Hỏi chuyên gia khi cần"
+    ]
+  }
+]

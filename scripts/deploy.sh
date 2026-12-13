@@ -15,6 +15,7 @@ fi
 SITE_URL="https://$OWNER.github.io" BASE_PATH="/$REPO" npx astro build
 node tools/khoa-web.mjs dist # có file .mat-khau thì khóa web bằng mật khẩu
 OUT=$(mktemp -d)
+trap 'rm -rf "$OUT"' EXIT # xóa bản sao gh-pages tạm (~100MB mỗi lần deploy)
 if git clone -q --depth 1 --branch gh-pages "$URL" "$OUT" 2>/dev/null; then :; else
   git -C "$OUT" init -q -b gh-pages
 fi

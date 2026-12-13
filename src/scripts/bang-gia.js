@@ -1,4 +1,4 @@
-// Bảng giá: chọn mục tiêu, kéo số buổi/tuần và số tháng cam kết → giá đổi ngay.
+// Bảng giá: chọn gói, kéo số buổi/tuần và số tháng cam kết → giá đổi ngay.
 import { G, vnd, gon, tinh } from '../data/gia.js';
 export function initBangGia() {
   const box = document.getElementById('bgCalc');

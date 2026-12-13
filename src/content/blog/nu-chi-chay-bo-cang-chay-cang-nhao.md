@@ -1,6 +1,6 @@
 ---
 title: "Chỉ chạy bộ giảm cân: vì sao có người thấy nhão?"
-description: "Chỉ chạy bộ giảm cân có thể khiến bạn chưa hài lòng với vóc dáng. Tìm hiểu vai trò của cơ, ăn uống và tập sức mạnh."
+description: "Chỉ chạy bộ giảm cân có thể khiến bạn chưa hài lòng với vóc dáng. Tìm hiểu vai trò của cơ, ăn uống và tập sức mạnh phù hợp với bạn."
 category: gym-nu
 date: 2026-12-13
 cover: /assets/blog/nu-chi-chay-bo-cang-chay-cang-nhao/cover.webp
@@ -20,7 +20,7 @@ Chỉ chạy bộ giảm cân không tự động khiến cơ thể nhão. Tuy n
 
 Từ nhão là cách mô tả cảm giác, không phải chẩn đoán. Nó có thể chỉ là da, mỡ dưới da, lượng cơ hoặc kỳ vọng khác nhau. Ánh sáng, tư thế và chu kỳ kinh cũng có thể ảnh hưởng cảm nhận khi soi gương. Không ai có thể nhìn một bức ảnh rồi kết luận chính xác bạn đã mất bao nhiêu cơ.
 
-Khi cân giảm, phần giảm không nhất thiết chỉ là mỡ. Nước, glycogen và khối không mỡ cũng thay đổi. Khối không mỡ không đồng nghĩa hoàn toàn với cơ. Một tổng quan hệ thống năm 2025 trên PubMed cho thấy thêm tập sức mạnh vào chế độ ăn giảm cân giúp hạn chế mất khối không mỡ và cải thiện sức mạnh so với chỉ ăn kiêng. Kết quả trung bình không bảo đảm mỗi cá nhân sẽ có cùng thay đổi.
+Khi cân giảm, phần giảm không nhất thiết chỉ là mỡ. Nước, glycogen và khối không mỡ cũng thay đổi. Khối không mỡ không đồng nghĩa hoàn toàn với cơ. Một tổng quan hệ thống năm 2025 ở người thừa cân hoặc béo phì trên PubMed cho thấy thêm tập sức mạnh vào chế độ ăn giảm cân giúp hạn chế mất khối không mỡ và cải thiện sức mạnh so với chỉ ăn kiêng. Kết quả trung bình không bảo đảm mỗi cá nhân sẽ có cùng thay đổi.
 
 Điều đó không chứng minh chạy bộ gây mất cơ ở mọi người. Lượng ăn, mức tập, thể trạng ban đầu và những hoạt động khác đều ảnh hưởng. Nếu bạn thích chạy, đừng vội bỏ đôi giày vì một câu trên mạng. Hãy xem toàn bộ lịch sinh hoạt, bao gồm cả buổi họp khiến bạn bỏ bữa trưa rồi chạy lúc đã kiệt sức.
 
@@ -56,6 +56,10 @@ Ghi cân theo cùng điều kiện nếu việc đó không làm bạn căng th�
 
 Mình từng ngồi bàn cả ngày nên biết một lịch tập chỉ có tác dụng khi còn chỗ cho công việc và gia đình. Nếu cần người cùng điều chỉnh động tác và lịch, bạn có thể xem [PT ở Phú Nhuận](/pt-phu-nhuan/).
 
+Nếu chạy làm đầu gối khó chịu, đừng mặc định nguyên nhân là cơ yếu hay cố chạy xuyên qua đau. Giảm mức hoạt động gây đau và tìm người có chuyên môn đánh giá nếu triệu chứng kéo dài, sưng hoặc ảnh hưởng đi lại. Bạn có thể chọn đi bộ, đạp xe hoặc hình thức khác phù hợp khi được tư vấn. Mục tiêu là tìm hoạt động mình thích và có thể duy trì, không phải trừng phạt cơ thể sau bữa ăn.
+
+Một buổi tập sức mạnh cũng không cần dùng hết máy trong phòng. Chọn vài động tác bao phủ các kiểu vận động chính, dành thời gian làm quen và ghi nhận mức khó. Bạn có thể hỏi người hướng dẫn cách chỉnh máy cho vừa tầm với mình. Khi lịch ổn định hơn, mới tính chuyện thêm khối lượng.
+
 ## Câu hỏi thường gặp
 
 ### Chạy bộ có làm mất cơ không?
@@ -79,4 +83,4 @@ Không. Sức mạnh, thể lực và khả năng duy trì sinh hoạt cũng là
 ## Nguồn tham khảo
 
 - [CDC, hướng dẫn hoạt động thể chất cho người lớn](https://www.cdc.gov/physical-activity-basics/guidelines/adults.html).
-- [Tổng quan hệ thống về tập sức mạnh khi giảm cân, 2025](https://pubmed.ncbi.nlm.nih.gov/40264864/).
+- [Tổng quan hệ thống về tập sức mạnh khi giảm cân, 2025](https://pubmed.ncbi.nlm.nih.gov/40909191/).

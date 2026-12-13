@@ -52,6 +52,12 @@ Về lâu dài, vận động toàn thân và tập sức mạnh vừa sức có
 
 Nếu muốn tìm động tác toàn thân phù hợp lịch làm việc, bạn có thể xem [thư viện bài tập](/cong-cu/bai-tap/). Khi đau kéo dài, ưu tiên đánh giá y tế trước khi tìm một giáo án mới. Nếu cần người hỗ trợ tập sau đó, bạn có thể tìm hiểu [PT ở Phú Nhuận](/pt-phu-nhuan/).
 
+Khi đọc một hình minh họa về lực, bạn nên hỏi mô hình đang tính lực ở đâu và trong điều kiện nào. Lực cơ, lực nén tại khớp và trọng lượng đầu không phải cùng một đại lượng. Mô hình tĩnh cho một tư thế cũng không phản ánh đầy đủ cách bạn di chuyển, đổi tay và nghỉ khi dùng điện thoại. Không có phép đổi từ một con số lực sang số giờ an toàn hay mức đau chắc chắn.
+
+Hãy thử quan sát trong ngày làm việc: lúc nào cổ bắt đầu khó chịu, bạn đang nhìn màn hình nào và đã giữ vị trí đó bao lâu. Ghi lại điều giúp dễ chịu hơn để trao đổi với bác sĩ nếu triệu chứng kéo dài. Bạn không cần ghi chính xác từng phút hay kiểm soát từng cử động. Một thay đổi nhỏ như đưa điện thoại lên khi đọc tin dài hoặc đứng dậy sau cuộc họp có thể dễ duy trì hơn việc ép mình ngồi thẳng suốt ngày.
+
+Nếu có bệnh lý cổ đã được chẩn đoán, hãy theo kế hoạch điều trị riêng. Bài tập phổ biến trên mạng có thể cần thay đổi tùy triệu chứng; sự thoải mái khi vận động và lời khuyên của người khám trực tiếp có ý nghĩa hơn một hình vẽ duy nhất.
+
 ## Câu hỏi thường gặp
 
 ### Cúi đầu có làm đầu nặng lên 27 kg không?

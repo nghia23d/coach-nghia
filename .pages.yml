@@ -118,11 +118,11 @@ content:
               - { name: ten, label: "Tên mốc (ví dụ: Cam kết 6 tháng)", type: string, required: true }
               - { name: giaThang, label: Giá mỗi tháng (đồng), type: number, list: true }
           - name: mucTieu
-            label: Mục tiêu (chọn thì thanh kéo nhảy về số buổi và số tháng gợi ý)
+            label: Gói (chọn gói thì thanh kéo nhảy về số buổi và số tháng gợi ý)
             type: object
             list: true
             fields:
-              - { name: ten, label: Tên mục tiêu, type: string, required: true }
+              - { name: ten, label: Tên gói, type: string, required: true }
               - { name: icon, label: "Icon (tên trong lucide.dev/icons)", type: string }
               - { name: buoi, label: Số buổi/tuần gợi ý, type: number }
               - { name: thang, label: Số tháng gợi ý, type: number }
@@ -130,6 +130,15 @@ content:
               - { name: moDau, label: Câu mở đầu (nói trúng nỗi lo của khách), type: text }
               - { name: chiTiet, label: Kế hoạch chi tiết (mỗi dòng một ý cụ thể, có con số), type: text, list: true }
               - { name: nhip, label: "Nhịp hợp lý / lưu ý (khung vàng cuối kế hoạch)", type: text }
+              - name: phase
+                label: Lộ trình theo giai đoạn (Phase 1, 2, 3...)
+                type: object
+                list: true
+                fields:
+                  - { name: ten, label: "Tên (ví dụ Phase 1)", type: string }
+                  - { name: thoiGian, label: "Thời gian (ví dụ Tuần 1–4, Tháng 3–5)", type: string }
+                  - { name: tieuDe, label: Tiêu đề giai đoạn, type: string }
+                  - { name: noiDung, label: Làm gì trong giai đoạn này, type: text }
           - { name: gom, label: Gói gồm, type: string, list: true }
           - { name: luuY, label: Lưu ý nhỏ (khu vực, phí gym...), type: string, list: true }
           - { name: sanBuoi, label: Giá sàn mỗi buổi (đồng). Gói nào dưới mức này thì build báo lỗi, type: number }

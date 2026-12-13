@@ -1,0 +1,5 @@
+[
+  {"file":"cover.webp","type":"cover","pose":"ca-phe","prompt":"Young Asian adult reading an energy drink label at a desk, moody office light, no text, no logo"},
+  {"file":"doc-nhan.webp","type":"steps","title":"Kiểm tra trước khi uống","items":["Xem caffeine mỗi khẩu phần","Đếm khẩu phần trong lon","Cộng các nguồn caffeine","Chú ý hồi hộp, mất ngủ"]},
+  {"file":"doi-thoi-quen.webp","type":"steps","title":"Giảm lệ thuộc nước tăng lực","items":["Ghi giờ và lượng uống","Giảm dần nếu dùng thường xuyên","Đổi lần uống muộn sang nước","Dành đủ thời gian ngủ"]}
+]

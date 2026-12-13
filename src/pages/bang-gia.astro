@@ -1,5 +1,6 @@
 ---
 // Bảng giá. Giá và quyền lợi ở src/data/bang-gia.json (sửa trong Pages CMS), định dạng ở src/data/gia.js.
+import Khung from '../components/Khung.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
@@ -14,7 +15,7 @@ const duoiSan = K.moc.flatMap((m) => m.giaThang.map((g, c) => ({ m: m.ten, b: K.
 if (duoiSan.length) throw new Error(`Bảng giá: có buổi dưới ${K.sanBuoi}đ: ${duoiSan.map((x) => `${x.m}, ${x.b} buổi/tuần = ${Math.round(x.gia)}đ`).join('; ')}`);
 const chen = (t) => t.replace('{caoNhat}', vnd(Math.max(...BUOI))).replace('{thapNhat}', vnd(Math.min(...BUOI)));
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.hoiDap.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-// Mặc định theo mục tiêu đầu tiên; scripts/bang-gia.js cập nhật khi kéo
+// Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
@@ -37,7 +38,7 @@ const ld = {
   <section class="page-hd page-ph wrap">
     <p class="eyebrow">Bảng giá</p>
     <h1>Biết trước giá. <span class="hl">Biết rõ mình được gì</span>.</h1>
-    <p class="lead">Chọn mục tiêu, kéo số buổi và số tháng, giá hiện ra ngay. Không phí ẩn, không ép gói. Đi từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả. Hết gói còn được bảo hành 1 tháng.</p>
+    <p class="lead">Chọn gói, kéo số buổi và số tháng, giá hiện ra ngay. Không phí ẩn, không ép gói. Đi từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả. Hết gói còn được bảo hành 1 tháng.</p>
   </section>
 
   <section class="wrap bg-sec" id="kem-1-1">
@@ -48,7 +49,7 @@ const ld = {
     <div class="bg-calc" id="bgCalc">
       <div class="bg-in card">
         <fieldset class="bg-goals">
-          <legend>Bạn muốn thay đổi điều gì?</legend>
+          <legend>Chọn gói</legend>
           {K.mucTieu.map((g, i) => <label class="bg-goal"><input type="radio" name="muc" autocomplete="off" value={i} checked={i === 0} data-buoi={g.buoi} data-thang={g.thang}><Icon name={g.icon} size={18} /><span>{g.ten}</span></label>)}
         </fieldset>
         <div class="bg-range">
@@ -61,7 +62,7 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang} th</span>)}</div>
         </div>
-        <p class="bg-goi-y"><Icon name="lightbulb" size={18} /><span>Chọn mục tiêu là thanh kéo tự về mức mình hay khuyên. Kéo lại tùy lịch của bạn.</span></p>
+        <p class="bg-goi-y"><Icon name="lightbulb" size={18} /><span>Chọn gói là thanh kéo tự về mức mình khuyên. Kéo lại tùy lịch của bạn.</span></p>
       </div>
       <div class="bg-out card" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
@@ -83,13 +84,14 @@ const ld = {
     <div class="bg-plans" id="bgPlans">
       {K.mucTieu.map((g, i) => (
         <article class="bg-plan card" data-i={i} hidden={i !== 0}>
-          <figure class="bg-plan-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100"><figcaption>Ảnh minh họa</figcaption></figure>
+          <Khung class="bg-plan-img" caption="Ảnh minh họa"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100"></Khung>
           <div class="bg-plan-tx">
-            <p class="eyebrow">Kế hoạch cho mục tiêu</p>
+            <p class="eyebrow">Kế hoạch của gói</p>
             <h3>{g.ten}</h3>
             <p class="bg-plan-hook">{g.moDau}</p>
             <ol>{g.chiTiet.map((x) => <li>{x}</li>)}</ol>
             <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p>
+            {g.phase?.length > 0 && <><p class="eyebrow bg-phase-h">Lộ trình theo giai đoạn</p><ol class="bg-phases">{g.phase.map((x) => <li><span class="bg-phase-tag">{x.ten} · {x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol></>}
           </div>
         </article>
       ))}

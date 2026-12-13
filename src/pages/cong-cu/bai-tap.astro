@@ -96,11 +96,13 @@ for (const [sel, key] of [['.bt-nav button', 'nhom'], ['.bt-loc button', 'max']]
 const dlg = document.getElementById('btDlg'), media = dlg.querySelector('.bt-dlg-media'), body = dlg.querySelector('.bt-dlg-body');
 document.querySelector('.tool-main').addEventListener('click', (e) => {
   const card = e.target.closest('.bt-card'); if (!card) return;
-  const clip = card.querySelector('.clip').cloneNode(true); clip.querySelector('video')?.classList.remove('on');
+  const clip = card.querySelector('.clip').cloneNode(true), v = clip.querySelector('video');
   media.replaceChildren(clip);
+  // Tự chạy clip trong khung (không chờ IntersectionObserver); ai bật giảm chuyển động thì giữ ảnh tĩnh
+  if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) { v.classList.remove('on'); v.addEventListener('playing', () => v.classList.add('on'), { once: true }); v.src = v.dataset.src; v.play().catch(() => {}); }
   body.innerHTML = card.querySelector('.bt-body').innerHTML + (card.querySelector('.bt-info')?.innerHTML || '');
   const h = body.querySelector('h3'); h.textContent = h.textContent; h.id = 'btDlgT';
-  dlg.showModal(); initClips(dlg);
+  dlg.showModal();
 });
 dlg.querySelector('.bt-x').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });

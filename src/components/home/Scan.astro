@@ -1,51 +1,80 @@
 ---
-// "Quét tư thế": bộ xương dạng điểm mốc (kiểu AI nhận diện tư thế) gập dần theo giờ ngồi khi cuộn,
-// điểm đau đỏ lên, cuối cùng thẳng lại. Logic ở src/scripts/scan.js, dữ liệu tư thế ở đó luôn.
+// "10 năm tích tụ": câu chuyện thật của Nghĩa (10+ năm ngồi code → béo, gù, đau lưng → quyết định tập → làm PT).
+// Ảnh AI minh họa theo nhân vật Nghĩa (brand/tich-tu/f*.png → public/assets/anh/tich-tu-*.webp, npm run nap-anh).
+// Cuộn tới đâu ảnh đổi tới đó, "lỗi" mọc dần trên người. Logic ở src/scripts/scan.js.
 import Icon from '../Icon.astro';
 import '../../styles/home/Scan.css';
+// load: tải lên cột sống cổ theo góc cúi trong ảnh (Hansraj 2014)
 const STAGES = [
-  { t: '08:30', h: 'Vào ca. Lưng còn thẳng.', p: '8 tiếng bắt đầu.' },
-  { t: '11:00', h: 'Deadline. Đầu chúi dần.', p: 'Cổ đưa ra trước lúc nào không hay.' },
-  { t: '15:30', h: 'Cạn pin. Cả người gập lại.', p: 'Vai cuộn, lưng cong, chỗ nào cũng mỏi.' },
-  { t: 'Sau khi tập', h: 'Cổ thẳng. Lưng có lực đỡ.', p: 'Lưng, mông, core khỏe thì ngồi thẳng không cần gồng.' },
+  { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng mỗi ngày. Lưng còn thẳng, chưa thấy gì.', load: 5 },
+  { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Tối lướt TikTok tới khuya, sáng dậy vẫn mệt. Cổ chúi dần về màn hình.', load: 12 },
+  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Áo cũ chật dần. Ngồi đâu cũng muốn dựa, đi vài bước đã ngại.', load: 18 },
+  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Lưng mỏi, cổ cứng, bụng to. Ngồi lâu đứng dậy phải vịn lưng.', load: 22 },
+  { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần. Bắt đầu từ buổi tập đầu tiên.', load: 5 },
+  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Mỗi lần một thói quen. Tập đúng kỹ thuật trước, tạ nặng tính sau.', load: 5 },
+  { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Con đường bạn đang đi, mình đi rồi. Giờ mình đi cùng bạn để bạn không mất 10 năm như mình.', load: 5 },
 ];
+// Lỗi trên người: from = hiện từ ảnh nào; pos[i] = [x%, y%] trên ảnh thứ i
+const BUGS = [
+  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [39, 22], [44, 26], [49, 30], [33, 8], [41, 25], [38, 11]] },
+  { t: 'Cổ chúi', from: 1, pos: [[35, 29], [37, 30], [42, 33], [47, 36], [34, 15], [40, 32], [37, 18]] },
+  { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [45, 58], [48, 57], [49, 42], [41, 58], [37, 38]] },
+  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [36, 30], [40, 21], [29, 14], [32, 31], [31, 17]] },
+  { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [31, 39], [33, 38], [28, 22], [33, 43], [31, 22]] },
+  { t: 'Gù lưng', side: 'l', from: 3, pos: [[25, 40], [23, 41], [23, 43], [26, 29], [24, 31], [27, 38], [28, 26]] },
+  { t: 'Lưng dưới mỏi', side: 'l', from: 3, pos: [[27, 58], [25, 58], [23, 60], [20, 52], [25, 45], [20, 59], [30, 40]] },
+];
+// Nhật ký lỗi kiểu terminal: s = hiện từ ảnh nào
+const LOG = [
+  { s: 0, k: 'cmd', t: 'git init · năm đầu đi làm, ngồi 8 tiếng mỗi ngày' },
+  { s: 1, k: 'warn', t: 'cổ chúi ~15°: cổ gánh khoảng 12 kg thay vì 5 kg' },
+  { s: 1, k: 'warn', t: 'ngủ muộn, sáng dậy vẫn mệt' },
+  { s: 2, k: 'err', t: 'vòng bụng tăng, áo cũ không còn vừa' },
+  { s: 2, k: 'warn', t: 'vai cuộn, ngực bó, lưng trên yếu' },
+  { s: 3, k: 'err', t: 'lưng dưới mỏi sau mỗi buổi ngồi' },
+  { s: 3, k: 'risk', t: 'ngồi nhiều, ít vận động: tăng nguy cơ tim mạch, tiểu đường type 2 (WHO)' },
+  { s: 3, k: 'risk', t: 'mỡ bụng nhiều: tăng nguy cơ gan nhiễm mỡ' },
+  { s: 4, k: 'cmd', t: 'git commit -m "fix: đứng dậy khỏi ghế"' },
+  { s: 5, k: 'fix', t: 'tập sức mạnh đúng kỹ thuật, tăng tạ từ từ' },
+  { s: 5, k: 'fix', t: 'ăn đủ đạm, bớt đồ ngọt, ngủ sớm hơn' },
+  { s: 6, k: 'ok', t: 'build passed · 0 lỗi đang mở' },
+];
+const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 'OK' };
 ---
-<section class="scan" id="quet-tu-the">
+<section class="scan" id="quet-tu-the" data-load={JSON.stringify(STAGES.map((s) => s.load))} data-bugs={JSON.stringify(BUGS)}>
   <div class="scan-pin">
     <div class="wrap scan-grid">
       <div class="scan-txt">
-        <p class="eyebrow">Quét tư thế · mô phỏng</p>
-        <p class="scan-clock"><span id="scClock">08:30</span></p>
+        <p class="eyebrow">Chuyện của mình · 10 năm tích tụ</p>
+        <p class="scan-clock" id="scClock">{STAGES[0].t}</p>
         <ol class="scan-stages" id="scStages">
-          {STAGES.map((s, i) => <li class:list={{ on: i === 0 }}><b>{s.h}</b><span>{s.p}</span></li>)}
+          {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
         </ol>
-        <a class="btn btn-main scan-cta" href="/cong-cu/giao-an/?van-de=lung,co,vai"><Icon name="scan-line" />Sửa tư thế của bạn</a>
+        <div class="hud">
+          <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
+          <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
+          <div><span>Lỗi đang mở</span><b id="scBugs">0</b></div>
+        </div>
+        <ol class="scan-log" id="scLog" aria-hidden="true">
+          {LOG.map((l) => <li data-s={l.s} class={l.k}><i>{TAG[l.k]}</i>{l.t}</li>)}
+        </ol>
+        <a class="btn btn-main scan-cta" href="/cong-cu/giao-an/?van-de=lung,co,vai"><Icon name="wrench" />Sửa lỗi của bạn</a>
       </div>
       <div class="scan-vis">
-        <svg id="scSvg" viewBox="0 0 400 400" role="img" aria-label="Mô phỏng tư thế ngồi gập dần theo giờ làm và thẳng lại sau khi tập">
-          <defs>
-            <pattern id="scGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(122,167,255,.08)"/></pattern>
-            <linearGradient id="scBeam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FFFBE" stop-opacity="0"/><stop offset="1" stop-color="#8FFFBE" stop-opacity=".35"/></linearGradient>
-          </defs>
-          <rect width="400" height="400" fill="url(#scGrid)"/>
-          <g class="sc-env">
-            <path d="M150 282H252M160 282V176M252 282l-6 62M156 282l6 62"/>
-            <path d="M268 206H392M290 206V346M384 206V346"/>
-            <path class="sc-mon" d="M330 120h44v34h-44zM352 154v52"/>
-          </g>
-          <g class="sc-box"><path id="scBox" d=""/></g>
-          <path id="scSpine" class="sc-spine" d=""/>
-          <g id="scBones" class="sc-bones"></g>
-          <g id="scPts" class="sc-pts"></g>
-          <g id="scPain" class="sc-pain"></g>
-          <rect id="scBeam" class="sc-beam" x="0" y="0" width="400" height="60" fill="url(#scBeam)"/>
-        </svg>
-        <div class="hud">
-          <div><span>Góc cúi cổ</span><b id="scAngle">8°</b></div>
-          <div><span>Tải lên cột sống cổ*</span><b id="scLoad">5 kg</b></div>
-          <div><span>Điểm mỏi</span><b id="scPainN">0</b></div>
+        <div class="scan-frame">
+          <div class="scan-zoom" id="scZoom">
+          {STAGES.map((st, i) => (
+            <img src={`/assets/anh/tich-tu-${i}.webp`} alt={`Ảnh minh họa AI, ${st.t.toLowerCase()}: ${st.h}`} width="900" height="900" decoding="async" loading={i ? 'lazy' : 'eager'} style={`z-index:${i};opacity:${i ? 0 : 1}`}>
+          ))}
+          <div class="scan-bugs" id="scBugTags" aria-hidden="true">
+            {BUGS.map((b) => <span class:list={['bug', b.side]}><i></i><b>{b.t}</b></span>)}
+          </div>
+          </div>
+          <i class="scan-beam" aria-hidden="true"></i>
+          <span class="scan-mh">Ảnh minh họa AI</span>
+          <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
-        <p class="hud-note">*Ước tính theo mô hình Hansraj 2014: đầu cúi càng sâu, cổ càng gánh nặng.</p>
+        <p class="hud-note">*Ước tính: 8 tiếng × 250 ngày làm mỗi năm. Tải lên cổ theo góc cúi, mô hình Hansraj 2014.</p>
       </div>
     </div>
   </div>

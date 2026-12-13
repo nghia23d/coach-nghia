@@ -39,9 +39,12 @@ export function initGiaoAn() {
     if (e.target.name !== 'issue') return;
     form.querySelectorAll('[name=issue]').forEach((c) => { if (e.target.checked && (e.target.value === 'khong') !== (c.value === 'khong')) c.checked = false; });
   });
-  form.addEventListener('change', (e) => { if (e.target.type === 'radio' && 'auto' in steps[i].dataset && i < steps.length - 1) setTimeout(() => show(i + 1), 220); });
+  // Chỉ tự sang bước nếu người dùng vẫn đang ở bước đó (bấm "Tiếp" trong 220ms thì không nhảy thêm 1 bước nữa)
+  form.addEventListener('change', (e) => { const at = i; if (e.target.type === 'radio' && 'auto' in steps[at].dataset && at < steps.length - 1) setTimeout(() => i === at && show(at + 1), 220); });
   form.addEventListener('submit', (e) => {
-    e.preventDefault(); if (!valid()) return;
+    // Kiểm tra mọi bước (không chỉ bước cuối): bước nào thiếu thì quay về bước đó
+    e.preventDefault(); const miss = steps.findIndex((s) => [...s.querySelectorAll('input')].some((x) => !x.checkValidity()));
+    if (miss >= 0) { show(miss); valid(); return; }
     const f = new FormData(form), d = Object.fromEntries(f);
     d.issues = f.getAll('issue').filter((x) => x !== 'khong');
     ['age', 'cm', 'kg', 'sessions', 'minutes', 'months'].forEach((k) => (d[k] = +d[k]));

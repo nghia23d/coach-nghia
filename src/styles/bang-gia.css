@@ -24,8 +24,8 @@
 .bg-cta{display:flex;justify-content:center;padding:8px 0 96px}
 /* Bộ tính giá kèm 1-1 */
 .bg-calc{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:stretch}
-.bg-in{padding:26px 26px 22px;display:grid;gap:26px}
-.bg-goals{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.bg-in{padding:26px 26px 22px;display:grid;gap:26px;align-content:start}
+.bg-goals{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
 .bg-goals legend{font-weight:700;margin-bottom:12px;padding:0}
 .bg-goal{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
 .bg-goal input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}

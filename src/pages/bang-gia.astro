@@ -37,7 +37,7 @@ const ld = {
   <section class="page-hd page-ph wrap">
     <p class="eyebrow">Bảng giá</p>
     <h1>Biết trước giá. <span class="hl">Biết rõ mình được gì</span>.</h1>
-    <p class="lead">Chọn mục tiêu, kéo số buổi và số tháng, giá hiện ra ngay. Không phí ẩn, không ép gói. Đi từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả.</p>
+    <p class="lead">Chọn mục tiêu, kéo số buổi và số tháng, giá hiện ra ngay. Không phí ẩn, không ép gói. Đi từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả. Hết gói còn được bảo hành 1 tháng.</p>
   </section>
 
   <section class="wrap bg-sec" id="kem-1-1">
@@ -72,6 +72,7 @@ const ld = {
           <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đóng từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
+        <p class="bg-ck bg-bh"><Icon name="life-buoy" size={18} /><span>Bảo hành 1 tháng sau khi hết gói</span></p>
         <p class="bg-gom-t">Gói nào cũng có</p>
         <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
@@ -102,15 +103,31 @@ const ld = {
   <section class="wrap bg-sec" id="cam-ket">
     <h2 class="h2">Vì sao nên đi <span class="hl">từ 3 tháng</span></h2>
     <div class="bg-why">{K.viSao.map((v) => <article class="card"><Icon name={v.icon} /><h3>{v.tieuDe}</h3><p>{chen(v.noiDung)}</p></article>)}</div>
-    <div class="bg-promise">
-      <span class="bg-ic"><Icon name="badge-check" /></span>
-      <div>
-        <h3>{K.camKet.tieuDe}</h3>
-        <p>{K.camKet.noiDung}</p>
-        <p class="bg-promise-k">Chỉ số theo dõi:</p>
-        <ul>{K.camKet.chiSo.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
-        <p class="bg-promise-ap">{K.camKet.apDung}</p>
+    <h3 class="bg-h3">Cam kết và bảo hành</h3>
+    <div class="bg-promises">
+      <div class="bg-promise">
+        <span class="bg-ic"><Icon name="badge-check" /></span>
+        <div>
+          <h3>{K.camKet.tieuDe}</h3>
+          <p>{K.camKet.noiDung}</p>
+          <p class="bg-promise-k">Chỉ số theo dõi:</p>
+          <ul>{K.camKet.chiSo.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
+          {K.camKet.cachDo && <p class="bg-promise-ap">{K.camKet.cachDo}</p>}
+          <p class="bg-promise-ap">{K.camKet.apDung}</p>
+        </div>
       </div>
+      {K.baoHanh && (
+        <div class="bg-promise" id="bao-hanh">
+          <span class="bg-ic"><Icon name="life-buoy" /></span>
+          <div>
+            <h3>{K.baoHanh.tieuDe}</h3>
+            <p>{K.baoHanh.noiDung}</p>
+            <p class="bg-promise-k">Trong tháng bảo hành:</p>
+            <ul>{K.baoHanh.gom.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
+            <p class="bg-promise-ap">{K.baoHanh.apDung}</p>
+          </div>
+        </div>
+      )}
     </div>
   </section>
 

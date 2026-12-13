@@ -150,7 +150,20 @@
         "Mức tạ các bài chính",
         "Mức đau lưng, cổ vai gáy (tự chấm 0–10)"
       ],
-      "apDung": "Áp dụng cho gói từ 3 tháng."
+      "apDung": "Áp dụng cho gói từ 3 tháng.",
+      "cachDo": "Đo ở buổi đầu và cuối tháng thứ 3, cùng giờ, cùng cách đo. Chỉ số tính là chỉ số của mục tiêu bạn chọn khi đăng ký."
+    },
+    "baoHanh": {
+      "tieuDe": "Bảo hành 1 tháng sau gói",
+      "noiDung": "Tháng đầu tự tập là lúc dễ bỏ nhất. Hết gói, mình vẫn theo bạn thêm 1 tháng, miễn phí, để kết quả không trôi mất.",
+      "gom": [
+        "Giáo án tự tập 4 tuần, xếp theo lịch của bạn",
+        "Gửi video, mình xem và sửa form",
+        "Nhắn Zalo hỏi bài, hỏi món, trả lời trong ngày",
+        "Cân lên hay đau lại thì chỉnh bài, chỉnh thực đơn ngay",
+        "Cuối tháng gửi số đo, mình nhận xét và chỉ bước tiếp theo"
+      ],
+      "apDung": "Áp dụng cho mọi gói kèm 1-1 theo tháng, tính từ ngày sau buổi tập cuối."
     },
     "viSao": [
       {
@@ -173,6 +186,10 @@
       {
         "q": "Chưa chắc có hợp không?",
         "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm việc và nói thẳng bạn nên tập mấy buổi một tuần, gói nào là đủ. Thấy hợp thì mới đăng ký."
+      },
+      {
+        "q": "Hết gói rồi thì sao?",
+        "a": "Có 1 tháng bảo hành miễn phí: giáo án tự tập 4 tuần, gửi video để mình sửa form, hỏi Zalo trả lời trong ngày. Muốn tập tiếp thì gia hạn, còn không thì bạn đã đủ vững để tự đi."
       },
       {
         "q": "Bận đột xuất, đi công tác thì sao?",

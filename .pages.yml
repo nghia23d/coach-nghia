@@ -146,6 +146,15 @@ content:
               - { name: tieuDe, label: Tiêu đề, type: string }
               - { name: noiDung, label: Nội dung, type: text }
               - { name: chiSo, label: Chỉ số theo dõi, type: string, list: true }
+              - { name: cachDo, label: Cách đo, type: text }
+              - { name: apDung, label: Áp dụng cho, type: string }
+          - name: baoHanh
+            label: Bảo hành sau khi hết gói
+            type: object
+            fields:
+              - { name: tieuDe, label: Tiêu đề, type: string }
+              - { name: noiDung, label: Nội dung, type: text }
+              - { name: gom, label: Trong tháng bảo hành có, type: string, list: true }
               - { name: apDung, label: Áp dụng cho, type: string }
           - name: viSao
             label: "Vì sao nên đi từ 3 tháng ({caoNhat}, {thapNhat} tự thay bằng giá buổi cao nhất, thấp nhất)"

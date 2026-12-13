@@ -115,3 +115,8 @@
 .bg-chat-m b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
 .bg-chat-m.me{justify-self:end;border-radius:16px 16px 4px 16px;background:rgba(91,194,68,.14)}
 .bg-on-why{grid-column:1/-1;display:flex;gap:8px;margin:4px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}.bg-on-why .icon{flex:none;margin-top:3px}
+
+/* Cam kết + bảo hành: 2 thẻ cạnh nhau, điện thoại xếp dọc */
+.bg-promises{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bg-promises .bg-promise{margin:0;height:100%}
+.bg-bh{margin-top:-10px}

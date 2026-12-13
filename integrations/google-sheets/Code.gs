@@ -102,7 +102,7 @@ function planMail_(ss, p, clean) {
   const ten = clean(p.ten, 40).trim();
   logPlan_(ss, p, clean, [email, ten, p.tips ? 'Có' : '', code]);
   const site = PropertiesService.getScriptProperties().getProperty('SITE_URL') || SITE_URL_DEFAULT;
-  const link = site + '/cong-cu/giao-an/?g=' + encodeURIComponent(code);
+  const link = site + '/cong-cu/giao-an/#g=' + encodeURIComponent(code);
   const subject = 'Giáo án ' + txt_(d.goal, 40) + ' ' + (Number(d.months) || 3) + ' tháng' + (ten ? ' của ' + ten : '') + ' · Nghĩa PT';
   MailApp.sendEmail({ to: email, name: 'Nghĩa PT', subject: subject, htmlBody: planHtml_(d, link, ten), body: planText_(d, link, ten) });
   if (NOTIFY_EMAIL) MailApp.sendEmail(NOTIFY_EMAIL, 'Có người nhận giáo án: ' + email, subject + '\n' + link);

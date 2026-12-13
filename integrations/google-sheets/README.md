@@ -18,5 +18,5 @@ Khi `sheetEndpoint` có giá trị, công cụ giáo án thêm bước cuối "N
 - Lần đầu triển khai, Google hỏi quyền "Gửi email thay bạn": bấm Cho phép. Sửa `Code.gs` xong phải **Triển khai → Quản lý triển khai → Sửa → Phiên bản mới**, không thì web vẫn gọi bản cũ.
 - Link trong mail: `SITE_URL_DEFAULT` trong `Code.gs`. Đổi tên miền thì đặt thuộc tính tập lệnh `SITE_URL` (vd `https://nghiapt.vn`), không cần sửa code.
 - Chống lạm dụng: mỗi email tối đa 3 lần trong 6 giờ; còn dưới 5 lượt gửi trong ngày thì ngừng; chữ từ trình duyệt bị bỏ link, tên miền, thẻ HTML; link trong mail do script tự ghép từ mã giáo án.
-- Mã giáo án (`?g=...`) là các câu trả lời nối bằng `_`. Mở link là web dựng lại đúng giáo án, không lưu gì trên server.
+- Mã giáo án (`#g=...`) là các câu trả lời nối bằng `_`. Mở link là web dựng lại đúng giáo án, không lưu gì trên server. Mã để sau dấu `#` nên trình duyệt không gửi lên máy chủ (link cũ `?g=` vẫn mở được).
 - Xem thử mẫu mail mà không cần Google: chạy `Code.gs` trong Node với các hàm giả (MailApp, SpreadsheetApp...) rồi mở `htmlBody`.

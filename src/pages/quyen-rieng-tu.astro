@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config.mjs';
+import '../styles/blog.css';
+---
+<Base page="quyen-rieng-tu" title="Quyền riêng tư: thông tin của bạn được dùng thế nào" description={`${SITE.name} thu thông tin gì, dùng vào việc gì, lưu ở đâu, và cách bạn xem, sửa hoặc xóa. Không quảng cáo, không bán dữ liệu, không cookie theo dõi.`} crumbs={[{ name: 'Quyền riêng tư', url: '/quyen-rieng-tu/' }]}>
+  <section class="page-hd wrap"><p class="eyebrow">Quyền riêng tư</p><h1>Thông tin của bạn <span class="hl">ở lại với bạn</span></h1></section>
+  <article class="wrap prose" style="max-width:760px;padding-bottom:100px">
+    <p>Tập luyện cần biết khá nhiều về cơ thể bạn: chiều cao, cân nặng, chỗ đau, bệnh nền. Mình coi đó là thông tin nhạy cảm và chỉ dùng để lên bài tập, tư vấn cho chính bạn.</p>
+
+    <h2>Tóm tắt</h2>
+    <ul>
+      <li>Không bán, không cho thuê, không chia sẻ thông tin của bạn cho bên nào khác.</li>
+      <li>Web không chạy quảng cáo, không gắn Google Analytics, Facebook Pixel hay cookie theo dõi.</li>
+      <li>Công cụ BMI, TDEE và giáo án tính ngay trên máy bạn. Thông tin cá nhân chỉ gửi đi khi bạn tự để lại số điện thoại hoặc email.</li>
+      <li>Muốn xem, sửa hoặc xóa thông tin: nhắn Zalo {SITE.phone}, mình xử lý trong 7 ngày.</li>
+    </ul>
+
+    <h2>Mình nhận thông tin gì</h2>
+    <h3>Form liên hệ</h3>
+    <p>Họ tên, số điện thoại/Zalo, mục tiêu, hình thức tập và ghi chú bạn tự viết (giờ rảnh, chỗ đau…). Dùng để gọi lại, tư vấn và xếp lịch buổi đầu. Thông tin lưu trong Google Sheet riêng của mình, chỉ mình xem được.</p>
+    <h3>Công cụ và giáo án miễn phí</h3>
+    <p>Giới tính, tuổi, chiều cao, cân nặng và các câu trả lời được tính ngay trong trình duyệt. Để lần sau khỏi nhập lại, chỉ số cơ thể được lưu trên chính máy bạn (bộ nhớ trình duyệt), không gửi về cho mình. Xóa dữ liệu trang web trong cài đặt trình duyệt là mất.</p>
+    <p>Khi tạo giáo án, web chỉ ghi lại một dòng thống kê không kèm tên, email hay số điện thoại (mục tiêu, giới, tuổi, số buổi mỗi tuần) để mình biết mọi người hay cần giáo án kiểu gì.</p>
+    <p>Nếu bạn để lại email để nhận giáo án: email, tên gọi và câu trả lời được gửi qua Google để soạn mail cho bạn và lưu vào Google Sheet của mình. Có tick "Nhận thêm mẹo tập" thì mình gửi thêm mẹo qua email, muốn ngừng cứ trả lời mail hoặc nhắn Zalo.</p>
+    <h3>Link giáo án</h3>
+    <p>Link giáo án chứa câu trả lời của bạn ở phần sau dấu <code>#</code>. Phần này trình duyệt không gửi lên máy chủ, nhưng ai có link cũng mở được giáo án. Đừng đăng link công khai nếu không muốn người khác thấy chỉ số của bạn.</p>
+    <h3>Khi bạn là học viên</h3>
+    <p>Số đo, ảnh tiến độ, nhật ký tập và ăn uống bạn gửi qua Zalo chỉ dùng để chỉnh giáo án. Ảnh của bạn không bao giờ được đăng lên web hay mạng xã hội nếu bạn chưa đồng ý bằng tin nhắn.</p>
+
+    <h2>Lưu bao lâu</h2>
+    <p>Trong thời gian mình tư vấn hoặc kèm bạn. Nếu bạn không đăng ký tập, thông tin liên hệ được xóa sau 12 tháng. Bạn có thể yêu cầu xóa sớm hơn bất cứ lúc nào.</p>
+
+    <h2>Dịch vụ bên ngoài web dùng</h2>
+    <ul>
+      <li><b>Google (Sheets, Apps Script, Gmail):</b> nhận form và gửi mail giáo án.</li>
+      <li><b>Zalo:</b> khi bạn bấm nút Zalo, cuộc trò chuyện diễn ra trên Zalo theo chính sách của Zalo.</li>
+      <li><b>Máy chủ web:</b> như mọi trang web, máy chủ có thể ghi nhật ký truy cập (địa chỉ IP, trình duyệt) để chống tấn công. Mình không dùng nhật ký này để nhận diện bạn.</li>
+    </ul>
+
+    <h2>Quyền của bạn</h2>
+    <p>Bạn có quyền biết mình đang giữ thông tin gì về bạn, yêu cầu sửa, xóa, hoặc rút lại đồng ý. Nhắn Zalo {SITE.phone} kèm tên và số điện thoại đã để lại, mình trả lời trong 7 ngày.</p>
+  </article>
+</Base>

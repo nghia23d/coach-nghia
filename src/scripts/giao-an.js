@@ -51,10 +51,11 @@ export function initGiaoAn() {
     const code = encode(d);
     // Có bước email (đã nối Apps Script): gửi giáo án qua mail, trang chỉ báo đã gửi. Link trong mail mở lại đúng giáo án này.
     if (form.email) return sendPlan(d, code, f, form);
-    render(d); logPlan(d); history.replaceState(null, '', `?g=${code}`);
+    render(d); logPlan(d); history.replaceState(null, '', `#g=${code}`);
   });
-  // Mở từ link trong email: ?g=<mã> → hiện giáo án luôn, ẩn form
-  const g = decode(new URLSearchParams(location.search).get('g'), form);
+  // Mở từ link trong email: #g=<mã> → hiện giáo án luôn, ẩn form.
+  // Mã nằm sau dấu # nên trình duyệt không gửi lên máy chủ (không vào log, không lộ qua Referer). Vẫn đọc ?g= cho link mail cũ.
+  const g = decode(new URLSearchParams(location.hash.slice(1)).get('g') || new URLSearchParams(location.search).get('g'), form);
   if (g) { form.hidden = true; render(g); $('#gaOut').scrollIntoView({ block: 'start' }); }
   // Nút trong kết quả (không dùng onclick nội tuyến để giữ CSP chặt)
   const out = $('#gaOut');

@@ -1,19 +1,41 @@
 ---
 /**
- * Icon. Dùng: <Icon name="phone" /> (bộ Lucide, https://lucide.dev/icons)
+ * Icon. Dùng: <Icon name="phone" />. Tên icon theo bộ Lucide (https://lucide.dev/icons) để dữ liệu và CMS giữ nguyên,
+ * nhưng hiển thị bằng bộ Phosphor Duotone (MIT, https://phosphoricons.com) theo bảng PH bên dưới.
+ * strokeWidth > 2 (dấu ✓, ✗ đậm trong danh sách) thì dùng bản Phosphor Bold.
+ * Tên chưa có trong PH thì dùng lại Lucide. Muốn thêm icon: tìm tên Phosphor tương ứng rồi thêm vào PH.
  * Logo thương hiệu: <Icon name="brand:facebook" /> (bộ Simple Icons, CC0, https://simpleicons.org)
  * Chỉ chạy lúc build, không tốn JS.
  */
 const LUCIDE = import.meta.glob('../../node_modules/lucide-static/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const DUO = import.meta.glob('../../node_modules/@phosphor-icons/core/assets/duotone/*.svg', { query: '?raw', import: 'default', eager: true });
+const BOLD = import.meta.glob('../../node_modules/@phosphor-icons/core/assets/bold/*.svg', { query: '?raw', import: 'default', eager: true });
 const BRANDS = import.meta.glob('../../node_modules/simple-icons/icons/{facebook,instagram,zalo,tiktok,youtube}.svg', { query: '?raw', import: 'default', eager: true });
+// Tên Lucide → tên Phosphor
+const PH = {
+  'message-circle': 'chat-circle', sparkles: 'sparkle', 'arrow-right': 'arrow-right', 'arrow-left': 'arrow-left', 'arrow-up-right': 'arrow-up-right',
+  check: 'check', 'check-circle-2': 'check-circle', 'circle-check': 'check-circle', 'circle-x': 'x-circle', x: 'x', phone: 'phone', dumbbell: 'barbell',
+  'shield-check': 'shield-check', info: 'info', send: 'paper-plane-tilt', search: 'magnifying-glass', 'scan-search': 'scan', scale: 'scales', ruler: 'ruler',
+  'map-pin': 'map-pin', 'life-buoy': 'lifebuoy', 'chart-line': 'chart-line-up', 'chart-spline': 'chart-line', award: 'medal', 'badge-check': 'seal-check',
+  utensils: 'fork-knife', 'utensils-crossed': 'fork-knife', 'user-round': 'user', target: 'target', smartphone: 'device-mobile', 'refresh-cw': 'arrows-clockwise',
+  quote: 'quotes', 'message-square-quote': 'chat-centered-text', play: 'play', moon: 'moon', menu: 'list', 'log-out': 'sign-out', 'lock-open': 'lock-open',
+  lightbulb: 'lightbulb', gift: 'gift', flame: 'flame', eye: 'eye', cpu: 'cpu', copy: 'copy', 'chevron-right': 'caret-right', 'chevron-left': 'caret-left',
+  camera: 'camera', activity: 'heartbeat', 'battery-low': 'battery-low', bot: 'robot', 'calendar-check': 'calendar-check', 'calendar-clock': 'clock-countdown',
+  'circle-dot': 'record', 'clipboard-list': 'clipboard-text', 'heart-pulse': 'heartbeat', 'move-diagonal': 'arrows-out-simple', 'sliders-horizontal': 'sliders-horizontal',
+  'trending-down': 'trend-down', video: 'video-camera',
+};
 const { name, size = 24, strokeWidth = 2, class: cls = '' } = Astro.props;
 const brand = name.startsWith('brand:');
-const raw = brand ? BRANDS[`../../node_modules/simple-icons/icons/${name.slice(6)}.svg`] : LUCIDE[`../../node_modules/lucide-static/icons/${name}.svg`];
+const ph = !brand && PH[name] && (strokeWidth > 2 ? BOLD[`../../node_modules/@phosphor-icons/core/assets/bold/${PH[name]}-bold.svg`] : DUO[`../../node_modules/@phosphor-icons/core/assets/duotone/${PH[name]}-duotone.svg`]);
+const raw = brand ? BRANDS[`../../node_modules/simple-icons/icons/${name.slice(6)}.svg`] : ph || LUCIDE[`../../node_modules/lucide-static/icons/${name}.svg`];
 if (!raw) throw new Error(`Không có icon "${name}"`);
-const attrs = `class="icon ${cls}" aria-hidden="true" focusable="false" width="${size}" height="${size}"`;
+// class i-<tên> để CSS bắt từng icon (vd. .btn:hover .i-arrow-right)
+const attrs = `class="icon i-${brand ? name.slice(6) : name} ${cls}" aria-hidden="true" focusable="false" width="${size}" height="${size}"`;
 const svg = brand
   ? String(raw).replace('<svg ', `<svg ${attrs} fill="currentColor" `).replace(/<title>.*?<\/title>/, '')
-  // bỏ width/height gốc TRƯỚC rồi mới gắn attrs (có width/height mới), tránh xóa nhầm khi size = 24
-  : String(raw).replace(/<!--.*?-->\s*/s, '').replace(/ width="24"| height="24"/g, '').replace(/class="[^"]*"/, attrs).replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`);
+  : ph
+    ? String(raw).replace('<svg ', `<svg ${attrs} `)
+    // Lucide: bỏ width/height gốc TRƯỚC rồi mới gắn attrs (có width/height mới), tránh xóa nhầm khi size = 24
+    : String(raw).replace(/<!--.*?-->\s*/s, '').replace(/ width="24"| height="24"/g, '').replace(/class="[^"]*"/, attrs).replace(/stroke-width="2"/, `stroke-width="${strokeWidth}"`);
 ---
 <Fragment set:html={svg} />

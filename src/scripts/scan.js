@@ -12,7 +12,7 @@ export function initScan() {
   const LOAD = JSON.parse(sec.dataset.load), BUGS = JSON.parse(sec.dataset.bugs), N = LOAD.length - 1;
   const imgs = [...sec.querySelectorAll('.scan-frame img')], tags = [...$('scBugTags').children];
   const stages = [...$('scStages').children], logs = [...$('scLog').children], clock = $('scClock'), zoom = $('scZoom');
-  const frame = sec.querySelector('.scan-frame'), hours = $('scHours'), load = $('scLoad'), bugs = $('scBugs'), bar = $('scBar');
+  const frame = sec.querySelector('.scan-frame'), hours = $('scHours'), snack = $('scSnack'), load = $('scLoad'), bugs = $('scBugs'), bar = $('scBar');
   let last = -1;
   // Giải mã ảnh trước, tránh khựng ở lần đầu ảnh hiện lên
   imgs.forEach((im) => im.decode?.().catch(() => {}));
@@ -48,7 +48,9 @@ export function initScan() {
       el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
       if (on && !fixed) open++;
     });
-    put(hours, fmt(Math.round((1 + 9 * clamp(f / 3)) * 20) * 100));
+    const yrs = 1 + 9 * clamp(f / 3);
+    put(hours, fmt(Math.round(yrs * 20) * 100));
+    put(snack, `${fmt(Math.round(yrs * 25) * 10)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
     const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
     put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4 ? 'good' : '');
     put(bugs, String(open), open ? 'bad' : f > 4 ? 'good' : '');
@@ -63,8 +65,9 @@ export function initScan() {
   const loop = (now) => {
     raf = 0;
     if (!(cur >= 0)) cur = target;
-    const d = target - cur, a = still ? 1 : 1 - Math.pow(0.84, Math.min(4, (now - prev) / 16.7));
-    prev = now; cur = Math.abs(d) < 0.0004 ? target : cur + d * a;
+    const d = target - cur, a = still ? 1 : 1 - Math.pow(0.84, clamp((now - prev) / 16.7, 0.5, 4));
+    // now của rAF có thể sớm hơn prev (lấy lúc cuộn): chặn để không trượt ngược ra ngoài [0, 1]
+    prev = now; cur = Math.abs(d) < 0.0004 ? target : clamp(cur + d * a);
     if (Math.abs(cur - last) >= 0.0002) { last = cur; draw(cur); }
     if (cur !== target) raf = requestAnimationFrame(loop);
   };

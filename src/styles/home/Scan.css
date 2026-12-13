@@ -14,10 +14,10 @@
 .scan-stages b{display:block;font:italic 800 26px/1.2 var(--display);text-transform:uppercase}
 .scan-stages span{display:block;color:var(--muted);font-size:16px;min-height:3em;max-width:44ch}
 @keyframes scIn{from{opacity:0;transform:translateY(10px)}}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.hud div{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.hud span{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.hud b{font:italic 800 28px var(--display);font-variant-numeric:tabular-nums;transition:color .3s}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.hud div{padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.hud span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud b{font:italic 800 24px var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;transition:color .3s}
 .hud b.bad{color:#FF5C7A}.hud b.good{color:var(--accent)}
 /* Log kiểu terminal: chỉ hiện 5 dòng mới nhất */
 .scan-log{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#0B0F0D;border:1px solid var(--line);font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;height:calc(5 * 1.6em + 24px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}

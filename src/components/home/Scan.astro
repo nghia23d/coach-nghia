@@ -6,12 +6,12 @@ import Icon from '../Icon.astro';
 import '../../styles/home/Scan.css';
 // load: tải lên cột sống cổ theo góc cúi trong ảnh (Hansraj 2014)
 const STAGES = [
-  { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng mỗi ngày. Lưng còn thẳng, chưa thấy gì.', load: 5 },
-  { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Tối lướt TikTok tới khuya, sáng dậy vẫn mệt. Cổ chúi dần về màn hình.', load: 12 },
-  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Bụng nhô ra, áo cũ bắt đầu chật. Ngồi đâu cũng muốn dựa, đi vài bước đã ngại.', load: 18 },
-  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Lưng mỏi, cổ cứng, bụng to. Ngồi lâu đứng dậy phải vịn lưng.', load: 22 },
+  { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng. Ba giờ chiều buồn miệng, gọi ly trà sữa cho tỉnh. Lưng còn thẳng, chưa thấy gì.', load: 5 },
+  { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Chiều trà sữa, tối snack với mì gói, nằm lướt TikTok tới khuya. Sáng dậy vẫn mệt.', load: 12 },
+  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Ăn vặt thành phản xạ, đói hay không cũng ăn. Bụng nhô ra, áo cũ chật dần, đi vài bước đã ngại.', load: 18 },
+  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Bàn làm việc toàn ly trà sữa với vỏ snack. Lưng mỏi, cổ cứng, bụng to, ngồi lâu đứng dậy phải vịn lưng.', load: 22 },
   { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần. Bắt đầu từ buổi tập đầu tiên.', load: 5 },
-  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Mỗi lần một thói quen. Tập đúng kỹ thuật trước, tạ nặng tính sau.', load: 5 },
+  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Trà sữa từ mỗi ngày xuống cuối tuần, ăn vặt đổi sang trái cây. Tập đúng kỹ thuật trước, tạ nặng tính sau.', load: 5 },
   { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Con đường bạn đang đi, mình đi rồi. Giờ mình đi cùng bạn để bạn không mất 10 năm như mình.', load: 5 },
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; pos[i] = [x%, y%] trên ảnh thứ i
@@ -27,8 +27,11 @@ const BUGS = [
 // Nhật ký lỗi kiểu terminal: s = hiện từ ảnh nào
 const LOG = [
   { s: 0, k: 'cmd', t: 'git init · năm đầu đi làm, ngồi 8 tiếng mỗi ngày' },
+  { s: 0, k: 'warn', t: '15:00 order trà sữa size L, full đường, thêm trân châu' },
   { s: 1, k: 'warn', t: 'cổ chúi ~15°: cổ gánh khoảng 12 kg thay vì 5 kg' },
+  { s: 1, k: 'warn', t: '23:00 mì gói + snack, nằm lướt TikTok' },
   { s: 1, k: 'warn', t: 'ngủ muộn, sáng dậy vẫn mệt' },
+  { s: 2, k: 'err', t: 'ăn vặt cả ngày, không nhớ nổi đã ăn gì' },
   { s: 2, k: 'err', t: 'vòng bụng tăng, áo cũ không còn vừa' },
   { s: 2, k: 'warn', t: 'vai cuộn, ngực bó, lưng trên yếu' },
   { s: 3, k: 'err', t: 'lưng dưới mỏi sau mỗi buổi ngồi' },
@@ -36,7 +39,9 @@ const LOG = [
   { s: 3, k: 'risk', t: 'mỡ bụng nhiều: tăng nguy cơ gan nhiễm mỡ' },
   { s: 4, k: 'cmd', t: 'git commit -m "fix: đứng dậy khỏi ghế"' },
   { s: 5, k: 'fix', t: 'tập sức mạnh đúng kỹ thuật, tăng tạ từ từ' },
-  { s: 5, k: 'fix', t: 'ăn đủ đạm, bớt đồ ngọt, ngủ sớm hơn' },
+  { s: 5, k: 'fix', t: 'trà sữa: mỗi ngày → cuối tuần, ít đường' },
+  { s: 5, k: 'fix', t: 'ăn vặt → trái cây, sữa chua; ăn đủ đạm' },
+  { s: 5, k: 'fix', t: 'ngủ trước 12 giờ' },
   { s: 6, k: 'ok', t: 'build passed · 0 lỗi đang mở' },
 ];
 const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 'OK' };
@@ -52,7 +57,8 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
         </ol>
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
-          <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
+          <div><span>Trà sữa, ăn vặt*</span><b id="scSnack">250 lần</b></div>
+          <div class="hud-neck"><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
           <div><span>Lỗi đang mở</span><b id="scBugs">0</b></div>
         </div>
         <ol class="scan-log" id="scLog" aria-hidden="true">
@@ -74,7 +80,7 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
           <span class="scan-mh">Ảnh minh họa AI</span>
           <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
-        <p class="hud-note">*Ước tính: 8 tiếng × 250 ngày làm mỗi năm. Tải lên cổ theo góc cúi, mô hình Hansraj 2014.</p>
+        <p class="hud-note">*Ước tính: 8 tiếng và 1 lần trà sữa hoặc ăn vặt mỗi ngày làm, 250 ngày mỗi năm. Tải lên cổ theo góc cúi, mô hình Hansraj 2014.</p>
       </div>
     </div>
   </div>

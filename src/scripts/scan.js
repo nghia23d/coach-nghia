@@ -58,10 +58,12 @@ export function initScan() {
   // Bánh xe chuột nhảy từng nấc: cho hiệu ứng trượt mượt tới vị trí cuộn thay vì giật theo nấc
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let target = 0, cur = -1, raf = 0, prev = 0;
-  const progress = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+  // Lúc CSS chưa áp (trang vừa mở) section có thể cao bằng màn hình: chia cho 0 ra NaN, nên chặn lại
+  const progress = () => { const r = sec.getBoundingClientRect(), h = r.height - innerHeight; return h > 0 ? clamp(-r.top / h) : 0; };
   const loop = (now) => {
     raf = 0;
-    const d = target - cur, a = still || cur < 0 ? 1 : 1 - Math.pow(0.84, Math.min(4, (now - prev) / 16.7));
+    if (!(cur >= 0)) cur = target;
+    const d = target - cur, a = still ? 1 : 1 - Math.pow(0.84, Math.min(4, (now - prev) / 16.7));
     prev = now; cur = Math.abs(d) < 0.0004 ? target : cur + d * a;
     if (Math.abs(cur - last) >= 0.0002) { last = cur; draw(cur); }
     if (cur !== target) raf = requestAnimationFrame(loop);

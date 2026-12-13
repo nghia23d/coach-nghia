@@ -89,5 +89,5 @@ Bài viết không thay thế tư vấn y tế. Nếu muốn sắp xếp vận �
 ## Nguồn tham khảo
 
 - NIH ODS. Vitamin và khoáng chất tổng hợp, bản chuyên môn. [Multivitamin/mineral supplements](https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/)
-- NIH ODS, 2024. Nghiên cứu đa vitamin và nguy cơ tử vong. [ODS Update](https://ods.od.nih.gov/pubs/ODS_Update_July_2024.pdf)
+- Loftfield và cộng sự, 2024. Dùng đa vitamin và nguy cơ tử vong ở 3 nhóm theo dõi lớn tại Mỹ. [JAMA Network Open](https://doi.org/10.1001/jamanetworkopen.2024.18729)
 - NIH ODS. Thông tin cho người tiêu dùng về vitamin tổng hợp. [Consumer fact sheet](https://ods.od.nih.gov/factsheets/MVMS-Consumer/)

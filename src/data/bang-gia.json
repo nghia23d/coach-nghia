@@ -70,11 +70,11 @@
         "chiTiet": [
           "Ăn thâm hụt khoảng 300–500 kcal mỗi ngày so với mức tiêu hao (TDEE), tính từ chính các món bạn đang ăn. Không cắt hẳn tinh bột, không bỏ bữa.",
           "Đạm 1,6–2g cho mỗi kg cân nặng để giữ cơ trong lúc giảm. Mình gửi danh sách món dễ mua quanh văn phòng.",
-          "Tập tạ toàn thân 3 buổi mỗi tuần, để cơ thể lấy năng lượng từ mỡ chứ không lấy từ cơ. Cardio chỉ là phần phụ.",
-          "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Phần đốt calo âm thầm này thường nhiều hơn một buổi chạy bộ.",
-          "Mỗi tuần đo vòng eo và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, thước dây thì nói thật hơn."
+          "Tập tạ toàn thân 3 buổi mỗi tuần để giữ cơ khi giảm mỡ. Cardio là phần thêm, tùy sức và lịch của bạn.",
+          "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Bắt đầu từ mức hiện tại và tăng dần nếu cần.",
+          "Mỗi tuần đo vòng eo và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, còn vòng eo cho thấy xu hướng rõ hơn."
         ],
-        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: không tụt sức, không bị bật cân lại."
+        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp dễ giữ lâu dài và ít bị tụt sức."
       },
       {
         "ten": "Tăng cơ",
@@ -82,15 +82,15 @@
         "buoi": 4,
         "thang": 12,
         "anh": "/assets/anh/tang-co.webp",
-        "moDau": "Tập cả năm mà nhìn gương vẫn vậy? Thường là vì không tăng tạ và ăn chưa đủ, chứ không phải do cơ địa.",
+        "moDau": "Tập cả năm mà nhìn gương vẫn vậy? Thường là vì tạ không tăng và ăn chưa đủ, ít khi do cơ địa.",
         "chiTiet": [
-          "Mỗi buổi ghi lại mức tạ và số rep. Tuần sau thêm 1–2 rep hoặc 1–2,5kg. Không tăng dần thì cơ không có lý do để lớn.",
+          "Mỗi buổi ghi lại mức tạ và số rep. Làm đủ rep mà form vẫn chắc thì tuần sau thêm 1–2 rep hoặc 1–2,5kg. Không tăng dần thì cơ không có lý do để lớn.",
           "Ăn dư khoảng 300–500 kcal mỗi ngày, đủ để lên cơ mà không kéo theo quá nhiều mỡ bụng.",
           "Đạm 1,6–2,2g cho mỗi kg cân nặng, chia 3–4 bữa. Mình gợi ý món cụ thể theo ngân sách của bạn.",
           "Giáo án chia nhóm cơ, mỗi nhóm được tập 2 lần mỗi tuần, các hiệp cuối tập gần hết sức (còn 1–2 rep).",
           "Ngủ 7–8 tiếng. Cơ lớn lên lúc bạn nghỉ, buổi tập chỉ là tín hiệu."
         ],
-        "nhip": "Người mới tập đúng thường lên khoảng 0,5–1kg mỗi tháng. Lên nhanh hơn thì phần dư thường là mỡ."
+        "nhip": "Người mới tập đúng thường lên khoảng 0,5–1kg mỗi tháng, tùy người. Lên nhanh hơn nhiều thì phần dư thường là mỡ."
       },
       {
         "ten": "Bớt đau lưng, cổ vai gáy",
@@ -100,10 +100,10 @@
         "anh": "/assets/anh/dau-lung.webp",
         "moDau": "Ngồi 8 tiếng, chiều nào cũng mỏi cổ, cúi xuống là ê lưng. Mỏi kiểu này thường liên quan tới ngồi lâu và cơ lưng, mông, core yếu. Buổi đầu mình hỏi kỹ và kiểm tra trước, rồi mới chọn bài.",
         "chiTiet": [
-          "Buổi đầu kiểm tra cách bạn đứng, ngồi, cúi và nhấc đồ, tìm đúng chỗ yếu rồi mới cho bài.",
-          "Tập core, mông và lưng trên, những vùng dân văn phòng yếu nhất nhưng phải gánh cột sống nhiều nhất.",
+          "Buổi đầu xem cách bạn đứng, ngồi, cúi và nhấc đồ, tìm chỗ yếu rồi mới cho bài.",
+          "Tập core, mông và lưng trên, những vùng thường yếu đi khi ngồi nhiều.",
           "10 phút giãn hông, ngực, cổ sau mỗi buổi, kèm một bài 5 phút làm ngay tại bàn làm việc giữa giờ.",
-          "Bạn gửi ảnh góc làm việc, mình chỉnh độ cao ghế, màn hình, bàn phím cho đúng.",
+          "Bạn gửi ảnh góc làm việc, mình gợi ý chỉnh độ cao ghế, màn hình và bàn phím cho thoải mái hơn.",
           "Mỗi tuần bạn tự chấm mức đau từ 0 đến 10, hai bên cùng thấy rõ đang đỡ hay chưa."
         ],
         "nhip": "Đau tê lan xuống chân hoặc đau sau chấn thương thì đi khám trước, mình tập theo chỉ định của bác sĩ."
@@ -114,13 +114,13 @@
         "buoi": 4,
         "thang": 6,
         "anh": "/assets/anh/nu-tap-ta.webp",
-        "moDau": "Không cần to, chỉ muốn mông gọn, eo thon, bắp tay hết nhão. Muốn vậy thì phải tập tạ, chạy bộ không thôi chưa đủ.",
+        "moDau": "Không cần to, chỉ muốn mông gọn, eo thon, bắp tay hết nhão. Muốn vậy nên tập tạ, chỉ chạy bộ thì thường chưa đủ.",
         "chiTiet": [
           "Ưu tiên mông, đùi sau, lưng và vai. Các vùng này săn lại thì dáng cân đối, eo trông nhỏ hơn.",
           "Tăng tạ dần như tập tăng cơ, nhưng giữ calo ở mức duy trì hoặc thâm hụt nhẹ 200–300 kcal.",
           "Đạm khoảng 1,6g cho mỗi kg cân nặng để cơ săn lại trong lúc mỡ giảm.",
           "Hai tuần đo một lần vòng eo, vòng mông, bắp tay, chụp ảnh cùng góc, cùng ánh sáng để so cho công bằng.",
-          "Nữ tập tạ vừa phải chỉ thấy gọn và săn hơn, không bị to như vận động viên."
+          "Nữ tập tạ vừa phải thường thấy gọn và săn hơn, rất khó to như vận động viên."
         ],
         "nhip": "Thay đổi trên ảnh và thước dây thường rõ hơn trên cân, vì mỡ giảm trong khi cơ tăng nhẹ."
       },
@@ -136,7 +136,7 @@
           "Bắt đầu nhẹ, tăng dần, để không đau nhức tới mức bỏ cuộc sau tuần đầu.",
           "Xếp 3 buổi cố định theo giờ làm, biến tập thành lịch quen như đi làm.",
           "Chỉ cách chỉnh máy, chỉnh ghế, tự khởi động, để sau này bạn tự tập được một mình.",
-          "Mỗi buổi tăng chút ít: thêm rep, thêm tạ, nghỉ ít hơn. Bạn thấy rõ mình khỏe lên từng tuần."
+          "Tăng dần từng chút: thêm rep, thêm tạ, nghỉ ít hơn. Ghi lại để thấy mình khỏe lên qua từng tuần."
         ],
         "nhip": "Mục tiêu sau 3 tháng: tự vào phòng gym và tự tập đúng một buổi đầy đủ."
       }
@@ -189,7 +189,7 @@
       },
       {
         "q": "Hết gói rồi thì sao?",
-        "a": "Có 1 tháng bảo hành miễn phí: giáo án tự tập 4 tuần, gửi video để mình sửa form, hỏi Zalo trả lời trong ngày. Muốn tập tiếp thì gia hạn, còn không thì bạn đã đủ vững để tự đi."
+        "a": "Có 1 tháng bảo hành miễn phí: giáo án tự tập 4 tuần, gửi video để mình sửa form, hỏi Zalo trả lời trong ngày. Muốn tập tiếp thì gia hạn, còn không thì bạn có sẵn giáo án để tự tập tiếp."
       },
       {
         "q": "Bận đột xuất, đi công tác thì sao?",
@@ -293,7 +293,7 @@
       "Cần người nhắc mới chịu đi tập",
       "Đang có chấn thương đau nhiều"
     ],
-    "viSao6Thang": "Vì sao tối thiểu 6 tháng: sửa form qua video chậm hơn đứng cạnh, tháng đầu chủ yếu là học. Sáu tháng đủ để bạn qua được ít nhất một lần chững cân, chững tạ và học cách vượt qua nó.",
+    "viSao6Thang": "Vì sao tối thiểu 6 tháng: sửa form qua video chậm hơn đứng cạnh, tháng đầu chủ yếu là học. Sáu tháng cho bạn thêm thời gian luyện tập và điều chỉnh khi tiến độ chững lại.",
     "tinMau": [
       {
         "ai": "Nghĩa",

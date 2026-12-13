@@ -35,7 +35,7 @@ Chinoy và cộng sự (Sleep, 2021) thử 7 thiết bị tiêu dùng (4 đeo ta
 
 Hệ quả thực tế: giờ đi ngủ và giờ dậy đáng tin hơn con số "ngủ sâu 1 giờ 20 phút". Điểm ngủ thấp chỉ vì ngủ sâu ít thì chưa cần lo. Hỏi chính bạn: dậy có tỉnh không? Cảm giác của bạn cũng là dữ liệu.
 
-## Số bước: 10.000 có phải con số thần kỳ
+## Số bước: 10.000 có phải con số thần kỳ?
 
 Paluch và cộng sự (Lancet Public Health, 2022) tổng hợp 15 nghiên cứu cohort quốc tế. Họ theo dõi 47.471 người trưởng thành, trung vị 7,1 năm. Số bước nhiều hơn đi kèm nguy cơ tử vong thấp hơn, và lợi ích chững lại ở một ngưỡng tùy tuổi: khoảng 6.000 đến 8.000 bước mỗi ngày ở người từ 60 tuổi, khoảng 8.000 đến 10.000 bước ở người dưới 60. Chính tác giả nói con số 10.000 bước được quảng bá rộng rãi nhưng có ít bằng chứng đứng sau. Nghiên cứu này là quan sát nên không chứng minh quan hệ nhân quả, và người đi nhiều thường cũng khỏe hơn ở nhiều mặt khác.
 

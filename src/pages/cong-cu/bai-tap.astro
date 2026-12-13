@@ -3,6 +3,7 @@
 import ToolPage from '../../components/ToolPage.astro';
 import Icon from '../../components/Icon.astro';
 import { EX, FIX, MUSCLE, KHO, KHO_CHU } from '../../data/giao-an.js';
+import Info from '../../components/BaiTapInfo.astro';
 const NHOM = [
   ['squat', 'Squat', 'Đùi trước, mông'], ['hinge', 'Gập hông', 'Đùi sau, mông, lưng dưới'], ['lunge', 'Một chân', 'Đùi, mông, giữ thăng bằng'],
   ['pushH', 'Đẩy ngực', 'Ngực, tay sau'], ['pushV', 'Đẩy vai', 'Vai, tay sau'], ['pullV', 'Kéo dọc', 'Lưng xô, tay trước'], ['pullH', 'Kéo ngang', 'Lưng giữa, tay trước'],
@@ -18,14 +19,16 @@ const tong = seen.size;
 const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <ToolPage id="bai-tap" title={`Thư viện ${tong} bài tập gym có clip động tác`} h1={`Thư viện <span class="hl">${tong} bài tập</span>`} lead="Mỗi bài có clip động tác, tên tiếng Anh để tra cứu và một lưu ý kỹ thuật quan trọng nhất. Đây cũng là các bài trong giáo án miễn phí." description={`${tong} bài tập gym và tại nhà có clip động tác: squat, deadlift, đẩy ngực, kéo xô, vai, tay, bụng, bài sửa tư thế. Tên tiếng Anh, lưu ý kỹ thuật, nhóm cơ chính.`} src="Ảnh và clip động tác: free-exercise-db (Unlicense, public domain) và gymatlas-media (CC0 1.0). Clip chỉ minh họa biên độ, không thay cho người hướng dẫn kỹ thuật tại chỗ.">
+  <div class="bt-nav" role="group" aria-label="Lọc theo nhóm bài">
+    <button type="button" data-nhom="all" aria-pressed="true">Tất cả</button>
+    {nhom.map(([k, t]) => <button type="button" data-nhom={k} aria-pressed="false">{t}</button>)}
+    <button type="button" data-nhom="sua-tu-the" aria-pressed="false">Sửa tư thế</button>
+  </div>
   <div class="bt-loc" role="group" aria-label="Lọc theo độ khó">
     <span>Độ khó tối đa:</span>
     {[1, 2, 3, 4, 5].map((n) => <button type="button" data-max={n} aria-pressed={n === 5 ? 'true' : 'false'}><span class="sao" aria-hidden="true"><i>{'★'.repeat(n)}</i>{'★'.repeat(5 - n)}</span><small>{n === 5 ? 'Tất cả' : KHO_CHU[n]}</small></button>)}
   </div>
-  <nav class="bt-nav" aria-label="Nhóm bài tập">
-    {nhom.map(([k, t]) => <a href={`#${k}`}>{t}</a>)}
-    <a href="#sua-tu-the">Sửa tư thế</a>
-  </nav>
+  <p class="bt-count" id="btCount" aria-live="polite">Bấm vào bài bất kỳ để xem to và cách tập.</p>
   {nhom.map(([k, t, s, list]) => (
     <section class="bt-sec" id={k}>
       <h2>{t} <small>{s}</small></h2>
@@ -34,11 +37,12 @@ const B = import.meta.env.BASE_URL.replace(/\/$/, '');
           <article class="bt-card" data-kho={KHO[e.img]}>
             <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
             <div class="bt-body">
-              <h3>{e.n}</h3><p class="bt-vi">{e.vi}</p>
+              <h3><button type="button" class="bt-open">{e.n}</button></h3><p class="bt-vi">{e.vi}</p>
               <span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span>
               {e.c && <p class="bt-cue"><Icon name="info" size={16} />{e.c}</p>}
               <p class="bt-tags">{(MUSCLE[k] || []).map((m) => <span>{m}</span>)}{e.easy && <span class="hot">Người mới</span>}{e.place?.includes('h') && <span>Tại nhà được</span>}</p>
             </div>
+            <Info id={e.img} />
           </article>
         ))}
       </div>
@@ -51,11 +55,17 @@ const B = import.meta.env.BASE_URL.replace(/\/$/, '');
       {sua.map((e) => (
         <article class="bt-card" data-kho={KHO[e.img]}>
           <span class="clip"><img src={`${B}/assets/bai-tap/${e.img}.webp`} alt={`${e.n}: ${e.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${e.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
-          <div class="bt-body"><h3>{e.n}</h3><p class="bt-vi">{e.vi}</p><span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span><p class="bt-tags"><span>{e.d}</span></p></div>
+          <div class="bt-body"><h3><button type="button" class="bt-open">{e.n}</button></h3><p class="bt-vi">{e.vi}</p><span class="sao" role="img" aria-label={`Độ khó ${KHO[e.img]} trên 5, ${KHO_CHU[KHO[e.img]]}`}><i>{'★'.repeat(KHO[e.img])}</i>{'★'.repeat(5 - KHO[e.img])}<small>{KHO_CHU[KHO[e.img]]}</small></span><p class="bt-tags"><span>{e.d}</span></p></div>
+          <Info id={e.img} />
         </article>
       ))}
     </div>
   </section>
+  <dialog class="bt-dlg" id="btDlg" aria-labelledby="btDlgT">
+    <button type="button" class="bt-x" aria-label="Đóng"><Icon name="x" size={22} /></button>
+    <div class="bt-dlg-media"></div>
+    <div class="bt-dlg-body"></div>
+  </dialog>
   <div class="bt-cta card">
     <div><b>Không biết ghép bài nào với bài nào?</b><p>Trả lời 8 câu, giáo án tự chọn bài hợp với bạn, có số hiệp, rep, thời gian nghỉ.</p></div>
     <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Tạo giáo án miễn phí</a>
@@ -64,14 +74,35 @@ const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
 import { initClips } from '../../scripts/clip.js';
 initClips();
-// Lọc theo độ khó: ẩn bài khó hơn mức chọn, ẩn nhóm không còn bài nào
+// Lọc tại chỗ theo nhóm và độ khó (không nhảy trang). Lần lọc đầu mở hết các nhóm đang thu gọn trên mobile.
 document.querySelectorAll('.bt-more').forEach((b) => b.addEventListener('click', () => { b.closest('.bt-sec').classList.add('open'); b.remove(); }));
-const btns = document.querySelectorAll('.bt-loc button');
-btns.forEach((b) => b.addEventListener('click', () => {
-  const max = +b.dataset.max;
-  document.querySelectorAll('.bt-sec').forEach((s) => s.classList.add('open')); document.querySelectorAll('.bt-more').forEach((m) => m.remove());
-  btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  document.querySelectorAll('.bt-card').forEach((c) => { c.hidden = +c.dataset.kho > max; });
-  document.querySelectorAll('.bt-sec').forEach((s) => { s.hidden = !s.querySelector('.bt-card:not([hidden])'); });
-}));
+const secs = [...document.querySelectorAll('.bt-sec')], count = document.getElementById('btCount');
+const f = { nhom: 'all', max: 5 };
+const apply = () => {
+  secs.forEach((s) => s.classList.add('open')); document.querySelectorAll('.bt-more').forEach((m) => m.remove());
+  let n = 0;
+  secs.forEach((s) => { let k = 0; s.querySelectorAll('.bt-card').forEach((c) => { const on = (f.nhom === 'all' || s.id === f.nhom) && +c.dataset.kho <= f.max; c.hidden = !on; k += on; }); s.hidden = !k; n += k; });
+  count.textContent = n ? `${n} bài. Bấm vào bài để xem to và cách tập.` : 'Không có bài nào hợp, thử tăng độ khó.';
+};
+for (const [sel, key] of [['.bt-nav button', 'nhom'], ['.bt-loc button', 'max']]) {
+  const btns = document.querySelectorAll(sel);
+  btns.forEach((b) => b.addEventListener('click', () => {
+    f[key] = key === 'max' ? +b.dataset.max : b.dataset.nhom;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); apply();
+  }));
+}
+// Phóng to: chép clip, thông tin và phần giải thích của thẻ vào hộp thoại
+const dlg = document.getElementById('btDlg'), media = dlg.querySelector('.bt-dlg-media'), body = dlg.querySelector('.bt-dlg-body');
+document.querySelector('.tool-main').addEventListener('click', (e) => {
+  const card = e.target.closest('.bt-card'); if (!card) return;
+  const clip = card.querySelector('.clip').cloneNode(true); clip.querySelector('video')?.classList.remove('on');
+  media.replaceChildren(clip);
+  body.innerHTML = card.querySelector('.bt-body').innerHTML + (card.querySelector('.bt-info')?.innerHTML || '');
+  const h = body.querySelector('h3'); h.textContent = h.textContent; h.id = 'btDlgT';
+  dlg.showModal(); initClips(dlg);
+});
+dlg.querySelector('.bt-x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => media.replaceChildren());
 </script>

@@ -74,7 +74,7 @@
 @media (max-width:560px){html .bt-grid{grid-template-columns:1fr 1fr;gap:10px}html .bt-body{padding:10px 10px 12px}html .bt-body h3{font-size:14.5px}html .bt-vi{font-size:12.5px}html .bt-cue{display:none}html .bt-tags span{font-size:11.5px;padding:2px 8px}html .sao{font-size:12px}html .sao small{display:none}}
 /* Trang liên hệ: form lên sớm hơn */
 html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){html body:has(.contact) .page-hd{padding-top:120px}}
-@media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav a,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
+@media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav button,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
 
 /* Bảng giá */
 @media (max-width:1024px){html .bg-calc,html .bg-on,html .bg-why,html .bg-on-hd{grid-template-columns:1fr}html .bg-flow{grid-template-columns:1fr 1fr}html .bg-plan{grid-template-columns:220px 1fr;gap:24px}}
@@ -82,3 +82,4 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-card{padding:22px 20px}html .bg-hd{flex-wrap:wrap;gap:12px 14px}html .bg-hd>div{display:contents}html .bg-hd h2{flex:1;margin:0}html .bg-hd p{flex-basis:100%}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{flex-direction:column;padding:24px 20px;gap:12px}html .bg-flow{grid-template-columns:1fr}html .bg-h3{margin-top:36px}}
 @media (max-width:900px){html .bg-promises{grid-template-columns:1fr}}
 @media (max-width:560px){html .why-peep{margin-inline:auto}}
+@media (max-width:760px){html .bt-dlg{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0}html .bt-dlg[open]{grid-template-columns:1fr}html .bt-dlg-media{display:block}html .bt-dlg-body{padding:18px 18px 28px}html .bt-dlg-body h3{font-size:21px}html .bt-dlg .bt-cue{display:flex}html .bt-dlg .bt-vi{font-size:14.5px}html .bt-dlg .sao{font-size:14px}html .bt-dlg .sao small{display:inline}html .bt-dlg .bt-tags span{font-size:12.5px;padding:3px 10px}html .bt-count{text-align:left;margin-bottom:18px}}

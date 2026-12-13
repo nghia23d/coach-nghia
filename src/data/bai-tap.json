@@ -1,0 +1,664 @@
+{
+  "Barbell_Squat": {
+    "buoc": [
+      "Đặt thanh đòn lên phần cơ thang sau vai, hai tay nắm rộng hơn vai, bước lùi ra khỏi giá hai ba bước.",
+      "Đứng chân rộng bằng vai hoặc hơn một chút, mũi chân hơi mở ra ngoài, hít sâu và siết core.",
+      "Đẩy hông ra sau và gập gối cùng lúc, hạ đến khi đùi gần song song sàn, gối đi theo hướng mũi chân.",
+      "Đạp cả bàn chân xuống sàn để đứng lên, giữ ngực mở và lưng thẳng suốt rep."
+    ],
+    "loi": [
+      "Gối đổ vào trong khi đứng lên: chủ động đẩy gối ra theo hướng mũi chân.",
+      "Gót nhấc khỏi sàn, trọng tâm dồn ra mũi chân: giữ lực ở giữa bàn chân và ngồi lùi hông ra sau."
+    ],
+    "tho": "Hít sâu và giữ hơi trước khi hạ xuống, thở ra khi đã qua đoạn khó nhất lúc đứng lên."
+  },
+  "Goblet_Squat": {
+    "buoc": [
+      "Cầm một quả tạ đơn dựng đứng sát ngực, hai tay ôm phần đầu tạ, khuỷu tay hướng xuống.",
+      "Đứng chân rộng hơn vai một chút, mũi chân hơi mở ra ngoài.",
+      "Ngồi thẳng xuống giữa hai gót, giữ ngực mở, khuỷu tay đi vào phía trong hai gối.",
+      "Đạp sàn đứng lên đến khi hông và gối duỗi hẳn, tạ vẫn áp sát ngực."
+    ],
+    "loi": [
+      "Tạ rời xa ngực làm người đổ về trước: giữ tạ áp sát ngực suốt rep.",
+      "Lưng cong khi xuống sâu: chỉ hạ đến mức bạn còn giữ được lưng thẳng."
+    ],
+    "tho": "Hít vào khi ngồi xuống, thở ra khi đứng lên."
+  },
+  "Leg_Press": {
+    "buoc": [
+      "Ngồi vào máy, lưng và hông áp sát đệm, đặt hai chân lên bàn đạp rộng bằng vai.",
+      "Đẩy bàn đạp lên rồi mở chốt an toàn, gối vẫn hơi cong.",
+      "Gập gối hạ bàn đạp xuống chậm, dừng trước khi hông bắt đầu nhấc khỏi ghế.",
+      "Đạp bằng cả bàn chân để đẩy bàn đạp ra, dừng lại trước khi gối duỗi khóa hẳn."
+    ],
+    "loi": [
+      "Hạ quá sâu làm hông và lưng dưới cuộn khỏi ghế: giảm biên độ để lưng luôn áp đệm.",
+      "Khóa thẳng gối ở cuối mỗi rep: giữ gối hơi cong để cơ đùi tiếp tục chịu lực."
+    ],
+    "tho": "Hít vào khi hạ bàn đạp, thở ra khi đẩy lên."
+  },
+  "Bodyweight_Squat": {
+    "buoc": [
+      "Đứng chân rộng bằng vai, mũi chân hơi mở, hai tay duỗi ra trước để giữ thăng bằng.",
+      "Đẩy hông ra sau và gập gối như đang ngồi xuống ghế, gót luôn bám sàn.",
+      "Hạ đến khi đùi gần song song sàn hoặc thấp nhất mà lưng bạn vẫn thẳng.",
+      "Đạp sàn đứng lên và siết mông ở trên cùng."
+    ],
+    "loi": [
+      "Chỉ gập gối mà không đẩy hông ra sau: hình dung bạn ngồi lùi về một chiếc ghế phía sau.",
+      "Nhón gót khi xuống: dồn lực về giữa bàn chân và gót."
+    ],
+    "tho": "Hít vào khi ngồi xuống, thở ra khi đứng lên."
+  },
+  "Dumbbell_Squat": {
+    "buoc": [
+      "Hai tay cầm hai tạ đơn buông thẳng hai bên người, lòng bàn tay hướng vào đùi.",
+      "Đứng chân rộng bằng vai, siết core, vai kéo nhẹ xuống và ra sau.",
+      "Đẩy hông ra sau và gập gối, hạ đến khi đùi gần song song sàn, tạ vẫn buông thẳng.",
+      "Đạp mạnh cả bàn chân xuống sàn để đứng lên, giữ ngực mở."
+    ],
+    "loi": [
+      "Cúi người về trước cho tạ chạm sàn: giữ ngực mở, chỉ hạ đến độ sâu lưng còn thẳng.",
+      "Gối đổ vào trong: đẩy gối ra theo hướng mũi chân."
+    ],
+    "tho": "Hít vào khi ngồi xuống, thở ra khi đứng lên."
+  },
+  "Romanian_Deadlift": {
+    "buoc": [
+      "Đứng thẳng cầm thanh đòn ngang đùi, tay rộng hơn hông một chút, chân rộng bằng hông.",
+      "Gối hơi cong và giữ nguyên, đẩy hông ra sau để thân đổ về trước, thanh trượt sát đùi.",
+      "Hạ đến khi đùi sau căng rõ, thường khoảng giữa ống chân, lưng vẫn thẳng.",
+      "Đẩy hông về trước và siết mông để đứng thẳng lại, thanh vẫn đi sát chân."
+    ],
+    "loi": [
+      "Cong lưng để hạ thanh thấp hơn: dừng ở điểm đùi sau căng nhất mà lưng còn thẳng.",
+      "Thanh rời xa chân: siết xô để thanh trượt sát đùi và ống chân."
+    ],
+    "tho": "Hít vào và siết core khi hạ xuống, thở ra khi đứng lên."
+  },
+  "Stiff-Legged_Dumbbell_Deadlift": {
+    "buoc": [
+      "Cầm hai tạ đơn trước đùi, lòng bàn tay hướng vào người, chân rộng bằng hông.",
+      "Gối hơi cong, đẩy hông ra sau để tạ trượt dọc theo đùi xuống ống chân.",
+      "Giữ lưng thẳng, cổ thẳng hàng với lưng, hạ đến khi thấy đùi sau căng.",
+      "Siết mông, đẩy hông về trước để đứng thẳng lại."
+    ],
+    "loi": [
+      "Gập gối quá nhiều làm bài thành squat: giữ góc gối gần như cố định, chuyển động chủ yếu ở hông.",
+      "Ngửa cổ nhìn gương: nhìn xuống sàn phía trước khoảng một mét để cổ thẳng hàng với lưng."
+    ],
+    "tho": "Hít vào khi hạ tạ xuống, thở ra khi đứng lên."
+  },
+  "Pull_Through": {
+    "buoc": [
+      "Đặt ròng rọc ở nấc thấp nhất, gắn dây thừng, quay lưng về máy và cầm dây giữa hai chân.",
+      "Bước ra xa vài bước, chân rộng hơn vai, gối hơi cong.",
+      "Đẩy hông ra sau để dây kéo tay đi qua giữa hai chân, lưng thẳng, đến khi đùi sau căng.",
+      "Siết mông, đẩy hông về trước để đứng thẳng, tay chỉ giữ dây chứ không kéo."
+    ],
+    "loi": [
+      "Dùng tay kéo dây lên: tay chỉ như cái móc treo, lực đến từ hông và mông.",
+      "Ngả người ra sau ở trên cùng: đứng thẳng và siết mông là đủ."
+    ],
+    "tho": "Hít vào khi đẩy hông ra sau, thở ra khi siết mông đứng lên."
+  },
+  "Barbell_Hip_Thrust": {
+    "buoc": [
+      "Ngồi trên sàn, lưng trên tựa vào cạnh ghế, lăn thanh đòn có đệm lên nếp gập hông.",
+      "Co gối, đặt bàn chân rộng bằng hông sao cho ở vị trí cao nhất ống chân gần thẳng đứng.",
+      "Ép gót xuống sàn, đẩy hông lên đến khi thân và đùi thành đường thẳng, cằm hơi cúi.",
+      "Siết mông một nhịp ở đỉnh rồi hạ hông xuống có kiểm soát."
+    ],
+    "loi": [
+      "Ưỡn lưng dưới để nâng hông cao hơn: dừng khi hông thẳng với thân, siết bụng giữ sườn khép.",
+      "Đặt chân quá xa hoặc quá gần: chỉnh sao cho ở đỉnh ống chân thẳng đứng."
+    ],
+    "tho": "Hít vào khi hạ hông, thở ra khi đẩy hông lên."
+  },
+  "Butt_Lift_Bridge": {
+    "buoc": [
+      "Nằm ngửa, co gối, bàn chân đặt sàn rộng bằng hông, hai tay xuôi theo thân.",
+      "Siết bụng, ép gót xuống sàn và nâng hông lên.",
+      "Dừng khi hông thẳng hàng với vai và gối, siết mông một nhịp.",
+      "Hạ hông xuống chậm, chạm sàn nhẹ rồi làm rep tiếp."
+    ],
+    "loi": [
+      "Ưỡn lưng thay vì dùng mông: siết bụng trước, nâng đến khi thẳng là dừng.",
+      "Dồn lực vào mũi chân: ép gót xuống sàn, có thể nhấc nhẹ ngón chân để cảm nhận."
+    ],
+    "tho": "Thở ra khi nâng hông, hít vào khi hạ xuống."
+  },
+  "Barbell_Bench_Press_-_Medium_Grip": {
+    "buoc": [
+      "Nằm trên ghế, mắt ngay dưới thanh đòn, nắm thanh rộng hơn vai một chút, hai chân bám chắc sàn.",
+      "Ép hai bả vai về sau và xuống ghế, nhấc thanh khỏi giá và giữ thanh ngay trên vai.",
+      "Hạ thanh chậm xuống chạm ngực dưới, khuỷu tay chếch khoảng 45 độ so với thân.",
+      "Đẩy thanh lên và hơi về phía vai đến khi tay duỗi thẳng."
+    ],
+    "loi": [
+      "Nảy thanh khỏi ngực: hạ có kiểm soát, chạm nhẹ rồi mới đẩy.",
+      "Khuỷu tay bung ngang 90 độ: khép khuỷu lại khoảng 45 độ để vai đỡ chịu áp lực."
+    ],
+    "tho": "Hít vào khi hạ thanh, thở ra khi đẩy lên."
+  },
+  "Leverage_Chest_Press": {
+    "buoc": [
+      "Chỉnh ghế để tay cầm ngang giữa ngực, ngồi lưng áp sát đệm.",
+      "Nắm tay cầm, bả vai ép nhẹ về sau, bàn chân đặt chắc sàn.",
+      "Đẩy thẳng ra trước đến khi tay gần duỗi hết, không khóa khuỷu.",
+      "Đưa tay về chậm đến khi ngực căng nhẹ rồi đẩy tiếp."
+    ],
+    "loi": [
+      "Nhô vai về trước khi đẩy: giữ lưng và vai áp ghế suốt rep.",
+      "Ghế quá thấp hoặc quá cao: chỉnh để tay cầm ngang giữa ngực trước khi tập."
+    ],
+    "tho": "Thở ra khi đẩy, hít vào khi đưa tay về."
+  },
+  "Dumbbell_Bench_Press": {
+    "buoc": [
+      "Ngồi ở mép ghế, đặt tạ lên đùi, nằm ngửa ra rồi dùng đùi hất tạ lên ngang ngực.",
+      "Ép bả vai xuống ghế, đẩy tạ lên trên ngực, lòng bàn tay hướng về phía chân.",
+      "Hạ tạ chậm xuống hai bên ngực, khuỷu tay chếch khoảng 45 độ so với thân.",
+      "Đẩy tạ lên và hơi khép vào nhau ở trên, không cần cho hai tạ chạm nhau."
+    ],
+    "loi": [
+      "Hạ tạ quá sâu làm vai bị kéo căng: dừng khi tạ ngang ngực hoặc thấp hơn một chút.",
+      "Buông tạ ra hai bên khi hết set: đưa tạ về đặt trên đùi rồi mới ngồi dậy."
+    ],
+    "tho": "Hít vào khi hạ tạ, thở ra khi đẩy lên."
+  },
+  "Incline_Dumbbell_Press": {
+    "buoc": [
+      "Chỉnh ghế dốc khoảng 30 độ, ngồi tựa lưng, đưa tạ lên ngang ngực trên.",
+      "Ép bả vai vào ghế, bàn chân đặt chắc sàn.",
+      "Đẩy tạ thẳng lên phía trên ngực trên đến khi tay gần duỗi hết.",
+      "Hạ tạ chậm về ngang ngực trên, khuỷu tay chếch khoảng 45 độ."
+    ],
+    "loi": [
+      "Để ghế quá dốc làm bài thành đẩy vai: giữ góc khoảng 30 độ.",
+      "Ưỡn lưng, nhấc mông khỏi ghế: giữ mông và lưng áp ghế, giảm tạ nếu cần."
+    ],
+    "tho": "Hít vào khi hạ tạ, thở ra khi đẩy lên."
+  },
+  "Incline_Push-Up": {
+    "buoc": [
+      "Chống hai tay lên mép ghế hoặc bục chắc chắn, rộng hơn vai một chút.",
+      "Lùi chân ra sau để người thẳng một đường từ đầu đến gót, siết bụng và mông.",
+      "Gập khuỷu hạ ngực về mép ghế, khuỷu tay chếch khoảng 45 độ.",
+      "Đẩy ghế ra để về vị trí đầu, thân vẫn thẳng."
+    ],
+    "loi": [
+      "Võng hông xuống: siết bụng và mông để giữ thân như tấm ván.",
+      "Ghế trượt hoặc lung lay: dùng ghế cố định hoặc kê sát tường."
+    ],
+    "tho": "Hít vào khi hạ người, thở ra khi đẩy lên."
+  },
+  "Pushups": {
+    "buoc": [
+      "Chống tay xuống sàn rộng hơn vai một chút, chân duỗi ra sau, mũi chân chạm sàn.",
+      "Siết bụng và mông để thân thẳng như tấm ván từ đầu đến gót.",
+      "Gập khuỷu hạ người đến khi ngực gần chạm sàn, khuỷu tay chếch khoảng 45 độ.",
+      "Đẩy sàn ra để duỗi tay về vị trí đầu."
+    ],
+    "loi": [
+      "Hông võng hoặc chổng mông: siết bụng và mông, mắt nhìn sàn phía trước tay.",
+      "Chỉ hạ nửa chừng: nếu chưa hạ sâu được, bạn chuyển sang hít đất dựa ghế."
+    ],
+    "tho": "Hít vào khi hạ người, thở ra khi đẩy lên."
+  },
+  "Standing_Military_Press": {
+    "buoc": [
+      "Để thanh trên giá ngang ngực trên, nắm rộng hơn vai một chút, đưa thanh ra tựa lên ngực trên.",
+      "Chân rộng bằng hông, siết mông và bụng, khuỷu tay hơi đưa ra trước thanh.",
+      "Đẩy thanh thẳng lên, hơi ngả đầu ra sau cho thanh đi qua, rồi đưa đầu về dưới thanh khi tay duỗi.",
+      "Hạ thanh chậm về ngực trên theo đường cũ."
+    ],
+    "loi": [
+      "Ngả người ra sau, ưỡn lưng để đẩy: siết chặt mông và bụng, giảm tạ nếu cần.",
+      "Đẩy thanh vòng ra trước mặt: giữ thanh đi theo đường thẳng sát mặt."
+    ],
+    "tho": "Hít vào và giữ hơi trước khi đẩy, thở ra khi thanh đã qua đỉnh đầu."
+  },
+  "Seated_Dumbbell_Press": {
+    "buoc": [
+      "Chỉnh ghế gần thẳng đứng, ngồi lưng tựa ghế, đưa tạ lên ngang vai.",
+      "Lòng bàn tay hướng ra trước, khuỷu tay nằm dưới cổ tay và hơi hướng ra trước.",
+      "Đẩy tạ lên qua đầu đến khi tay gần duỗi hết.",
+      "Hạ tạ chậm về ngang tai hoặc ngang vai."
+    ],
+    "loi": [
+      "Ưỡn lưng rời khỏi ghế khi đẩy: siết bụng để lưng luôn tựa ghế.",
+      "Cổ tay gập ra sau: giữ cổ tay thẳng để tạ nằm ngay trên cẳng tay."
+    ],
+    "tho": "Thở ra khi đẩy lên, hít vào khi hạ xuống."
+  },
+  "Arnold_Dumbbell_Press": {
+    "buoc": [
+      "Ngồi ghế tựa thẳng, cầm tạ trước mặt ngang cằm, lòng bàn tay hướng về phía mặt.",
+      "Bắt đầu đẩy lên, đồng thời xoay cổ tay để lòng bàn tay dần hướng ra trước.",
+      "Kết thúc khi tạ ở trên đầu, tay gần duỗi, lòng bàn tay hướng ra trước.",
+      "Hạ xuống theo chiều ngược lại, xoay cổ tay về vị trí ban đầu."
+    ],
+    "loi": [
+      "Xoay xong mới đẩy, thành hai động tác rời: xoay và đẩy cùng lúc thành một đường liền.",
+      "Dùng tạ nặng rồi ưỡn lưng: chọn tạ nhẹ hơn so với bài đẩy vai thường."
+    ],
+    "tho": "Thở ra khi đẩy lên, hít vào khi hạ xuống."
+  },
+  "Pullups": {
+    "buoc": [
+      "Nắm xà rộng hơn vai một chút, lòng bàn tay hướng ra trước, treo người với tay duỗi.",
+      "Kéo bả vai xuống và về sau trước, siết bụng để người không đung đưa.",
+      "Kéo khuỷu tay xuống về phía sườn, đưa ngực lên gần xà đến khi cằm qua xà.",
+      "Hạ người chậm đến khi tay gần duỗi hết rồi làm rep tiếp."
+    ],
+    "loi": [
+      "Đu người lấy đà: siết bụng, giữ chân yên và kéo chậm lại.",
+      "Chỉ kéo được nửa chừng: dùng dây kháng lực hoặc máy hỗ trợ cho đến khi đủ sức."
+    ],
+    "tho": "Thở ra khi kéo lên, hít vào khi hạ xuống."
+  },
+  "Wide-Grip_Lat_Pulldown": {
+    "buoc": [
+      "Chỉnh đệm đùi để giữ chân chắc, nắm thanh rộng hơn vai, lòng bàn tay hướng ra trước.",
+      "Ngồi xuống, ngực mở, thân hơi ngả ra sau một chút.",
+      "Kéo thanh về ngực trên bằng cách đưa khuỷu tay xuống và ép bả vai lại.",
+      "Thả thanh lên chậm đến khi tay duỗi và thấy xô giãn ra."
+    ],
+    "loi": [
+      "Kéo thanh ra sau gáy: luôn kéo xuống phía trước, về ngực trên.",
+      "Ngả người ra sau nhiều để kéo: giữ thân gần thẳng đứng, giảm tạ nếu cần."
+    ],
+    "tho": "Thở ra khi kéo xuống, hít vào khi thả lên."
+  },
+  "Close-Grip_Front_Lat_Pulldown": {
+    "buoc": [
+      "Gắn tay cầm chữ V hoặc nắm thanh hẹp, chỉnh đệm đùi để giữ chân chắc.",
+      "Ngồi thẳng, ngực mở, tay duỗi lên giữ tay cầm.",
+      "Kéo tay cầm về ngực trên, khuỷu tay đi xuống sát sườn.",
+      "Thả lên chậm đến khi tay duỗi hết."
+    ],
+    "loi": [
+      "Kéo bằng cẳng tay: hình dung bạn đang đưa khuỷu tay xuống hông.",
+      "Gù lưng, rụt vai khi kéo: giữ ngực mở và vai hạ xuống."
+    ],
+    "tho": "Thở ra khi kéo xuống, hít vào khi thả lên."
+  },
+  "Bent-Arm_Dumbbell_Pullover": {
+    "buoc": [
+      "Nằm ngửa trên ghế, hai tay ôm một tạ đơn phía trên ngực, khuỷu tay hơi cong.",
+      "Giữ nguyên góc khuỷu, hạ tạ chậm theo hình vòng cung ra sau đầu.",
+      "Dừng khi thấy xô và ngực căng nhẹ, thường lúc cánh tay gần ngang thân.",
+      "Kéo tạ theo đường cũ về phía trên ngực."
+    ],
+    "loi": [
+      "Gập duỗi khuỷu trong lúc làm: giữ góc khuỷu cố định suốt rep.",
+      "Hạ quá sâu làm lưng ưỡn và vai bị kéo quá mức: chỉ hạ trong tầm vai thoải mái, siết bụng."
+    ],
+    "tho": "Hít vào khi hạ tạ ra sau đầu, thở ra khi kéo về."
+  },
+  "Dumbbell_Incline_Row": {
+    "buoc": [
+      "Chỉnh ghế dốc khoảng 30 đến 45 độ, nằm sấp, ngực tựa đệm, mỗi tay cầm một tạ đơn buông thẳng.",
+      "Mũi chân chạm sàn để giữ người, cổ thẳng hàng với lưng.",
+      "Kéo tạ về phía hông, khuỷu tay đi sát thân, ép bả vai lại ở trên.",
+      "Hạ tạ chậm đến khi tay duỗi hết."
+    ],
+    "loi": [
+      "Nhấc ngực khỏi ghế để lấy đà: giữ ngực áp đệm suốt rep.",
+      "Kéo tạ thẳng lên vai và nhún vai: kéo về phía hông, vai hạ xuống."
+    ],
+    "tho": "Thở ra khi kéo tạ lên, hít vào khi hạ xuống."
+  },
+  "Bent_Over_Barbell_Row": {
+    "buoc": [
+      "Cầm thanh rộng hơn vai một chút, đứng chân rộng bằng hông, gối hơi cong.",
+      "Đẩy hông ra sau, gập người khoảng 45 độ, lưng thẳng, thanh buông ngay dưới vai.",
+      "Kéo thanh về phía bụng, khuỷu tay đi ra sau, ép bả vai lại.",
+      "Hạ thanh chậm đến khi tay duỗi, giữ nguyên góc người."
+    ],
+    "loi": [
+      "Đứng thẳng dần lên và giật thanh: giữ góc gập người cố định, giảm tạ.",
+      "Cong lưng: siết core, mở ngực, giữ lưng thẳng từ hông đến cổ."
+    ],
+    "tho": "Thở ra khi kéo thanh lên, hít vào khi hạ xuống."
+  },
+  "Seated_Cable_Rows": {
+    "buoc": [
+      "Ngồi vào máy, đặt chân lên bàn đạp, gối hơi cong, nắm tay cầm.",
+      "Ngồi thẳng lưng, ngực mở, tay duỗi ra trước.",
+      "Kéo tay cầm về phía rốn, khuỷu tay đi sát thân, ép bả vai lại.",
+      "Duỗi tay về trước chậm, để vai hơi đưa ra nhưng lưng vẫn thẳng."
+    ],
+    "loi": [
+      "Ngả người ra sau để kéo: giữ thân gần thẳng đứng, chuyển động ở tay và bả vai.",
+      "Gù lưng khi duỗi tay về: giữ ngực mở suốt rep."
+    ],
+    "tho": "Thở ra khi kéo về, hít vào khi duỗi tay ra."
+  },
+  "One-Arm_Dumbbell_Row": {
+    "buoc": [
+      "Chống tay và gối cùng bên lên ghế phẳng, chân kia đặt sàn, lưng thẳng gần song song sàn.",
+      "Tay còn lại cầm tạ đơn buông thẳng dưới vai.",
+      "Kéo khuỷu tay về phía hông, tạ đi sát thân đến khi ngang sườn.",
+      "Hạ tạ chậm đến khi tay duỗi hết, làm đủ rep rồi đổi bên."
+    ],
+    "loi": [
+      "Xoay thân mở ngực để kéo cao hơn: giữ hai vai ngang nhau.",
+      "Kéo tạ về phía nách: đưa khuỷu tay về hông."
+    ],
+    "tho": "Thở ra khi kéo tạ lên, hít vào khi hạ xuống."
+  },
+  "Split_Squat_with_Dumbbells": {
+    "buoc": [
+      "Cầm hai tạ đơn hai bên, đứng một chân trước một chân sau, cách nhau khoảng một bước dài.",
+      "Nhấc gót chân sau, thân thẳng, trọng tâm ở giữa hai chân.",
+      "Hạ thẳng người xuống đến khi gối sau gần chạm sàn, gối trước đi theo hướng mũi chân.",
+      "Đạp bằng chân trước để đứng lên, làm đủ rep rồi đổi chân."
+    ],
+    "loi": [
+      "Hai chân đứng trên một đường thẳng nên lảo đảo: để hai bàn chân cách nhau bằng hông theo chiều ngang.",
+      "Đẩy người về trước thay vì hạ xuống: hình dung gối sau đi thẳng xuống sàn."
+    ],
+    "tho": "Hít vào khi hạ xuống, thở ra khi đứng lên."
+  },
+  "Dumbbell_Step_Ups": {
+    "buoc": [
+      "Cầm hai tạ đơn hai bên, đứng trước bục hoặc ghế chắc chắn, cao không quá đầu gối.",
+      "Đặt cả bàn chân lên bục, thân hơi nghiêng về trước.",
+      "Đẩy bằng chân trên bục để đứng thẳng lên, chân sau chỉ đi theo.",
+      "Bước xuống có kiểm soát, làm đủ rep rồi đổi chân."
+    ],
+    "loi": [
+      "Nhún chân dưới sàn để bật lên: để chân dưới thả lỏng, lực đến từ chân trên bục.",
+      "Bục quá cao nên phải gồng người lên: chọn bục thấp hơn cho đến khi bạn bước lên được êm."
+    ],
+    "tho": "Thở ra khi bước lên, hít vào khi bước xuống."
+  },
+  "Dumbbell_Lunges": {
+    "buoc": [
+      "Cầm hai tạ đơn hai bên, đứng thẳng, chân rộng bằng hông.",
+      "Bước một chân dài về trước, hạ người đến khi gối sau gần chạm sàn.",
+      "Giữ thân thẳng, gối trước đi theo hướng mũi chân, gót trước bám sàn.",
+      "Đạp chân trước để lùi về vị trí đứng, rồi đổi chân."
+    ],
+    "loi": [
+      "Bước quá ngắn làm gót trước nhấc lên: bước dài hơn để cả bàn chân trước bám sàn.",
+      "Đổ người về trước: giữ ngực mở, vai nằm trên hông."
+    ],
+    "tho": "Hít vào khi bước xuống, thở ra khi đạp lên."
+  },
+  "Seated_Leg_Curl": {
+    "buoc": [
+      "Chỉnh máy để khớp gối thẳng hàng với trục xoay, đệm chân nằm ngay trên gót.",
+      "Hạ đệm đùi xuống giữ chặt đùi, tay nắm tay cầm.",
+      "Cuốn gót về phía dưới ghế đến khi gối gập hết mức thoải mái.",
+      "Thả về chậm đến khi chân gần duỗi."
+    ],
+    "loi": [
+      "Đùi bị nâng khỏi ghế: chỉnh đệm đùi chặt hơn và giảm tạ.",
+      "Thả tạ rơi nhanh: đếm khoảng hai đến ba giây khi duỗi chân về."
+    ],
+    "tho": "Thở ra khi cuốn, hít vào khi duỗi chân về."
+  },
+  "Lying_Leg_Curls": {
+    "buoc": [
+      "Nằm sấp trên máy, gối ngay mép đệm, đệm chân nằm trên gót, ngay trên mắt cá.",
+      "Nắm tay cầm, ép hông xuống đệm.",
+      "Cuốn gót về phía mông, giữ hông không nhấc lên.",
+      "Hạ chân về chậm đến khi gần duỗi."
+    ],
+    "loi": [
+      "Nhấc hông để kéo: giảm tạ, ép hông xuống đệm suốt rep.",
+      "Thả chân rơi nhanh: hạ chậm hơn lúc cuốn lên."
+    ],
+    "tho": "Thở ra khi cuốn, hít vào khi hạ chân."
+  },
+  "Single_Leg_Glute_Bridge": {
+    "buoc": [
+      "Nằm ngửa, co một gối, bàn chân đặt sàn, chân kia duỗi thẳng lên trên.",
+      "Siết bụng, ép gót chân dưới sàn để nâng hông lên.",
+      "Nâng đến khi hông thẳng hàng với vai và gối, hai bên hông ngang bằng.",
+      "Siết mông một nhịp rồi hạ xuống chậm, làm đủ rep rồi đổi chân."
+    ],
+    "loi": [
+      "Một bên hông xệ xuống: siết bụng, đặt hai tay lên hông để tự kiểm tra.",
+      "Ưỡn lưng dưới: dừng khi hông thẳng, không đẩy cao hơn."
+    ],
+    "tho": "Thở ra khi nâng hông, hít vào khi hạ xuống."
+  },
+  "Standing_Calf_Raises": {
+    "buoc": [
+      "Đứng với nửa trước bàn chân trên mép bậc hoặc bục máy, gót buông tự do.",
+      "Đứng thẳng, gối thẳng nhưng không khóa cứng, tay vịn để giữ thăng bằng.",
+      "Nhón gót lên cao nhất có thể, dừng một nhịp ở trên.",
+      "Hạ gót chậm xuống thấp hơn mép bậc đến khi bắp chân căng."
+    ],
+    "loi": [
+      "Nhún nảy nhanh: dừng ở trên rồi hạ chậm khoảng hai giây.",
+      "Gập gối để lấy đà: giữ chân gần thẳng, lực chỉ đến từ cổ chân."
+    ],
+    "tho": "Thở ra khi nhón lên, hít vào khi hạ xuống."
+  },
+  "Side_Lateral_Raise": {
+    "buoc": [
+      "Đứng thẳng, cầm hai tạ đơn hai bên, khuỷu tay hơi cong, người hơi nghiêng về trước.",
+      "Nâng tạ sang ngang, dẫn bằng khuỷu tay, đến khi tay ngang vai.",
+      "Giữ cổ tay không cao hơn khuỷu, vai không nhún lên tai.",
+      "Hạ tạ chậm về hai bên đùi."
+    ],
+    "loi": [
+      "Đung đưa người để vung tạ: chọn tạ nhẹ hơn, giữ thân yên.",
+      "Nhún vai khi nâng: kéo vai xuống, chỉ nâng đến ngang vai."
+    ],
+    "tho": "Thở ra khi nâng tạ, hít vào khi hạ xuống."
+  },
+  "Face_Pull": {
+    "buoc": [
+      "Đặt ròng rọc ngang mặt hoặc cao hơn, gắn dây thừng, nắm hai đầu dây.",
+      "Lùi lại một bước cho dây căng, đứng vững, tay duỗi ra trước.",
+      "Kéo dây về phía trán, tách hai tay ra hai bên mặt, khuỷu mở ngang và cao.",
+      "Dừng một nhịp khi bả vai ép lại, rồi duỗi tay về chậm."
+    ],
+    "loi": [
+      "Kéo về cổ hoặc ngực với khuỷu thấp: giữ khuỷu cao ngang vai và kéo về trán.",
+      "Ngả người ra sau để kéo: giảm tạ, đứng thẳng."
+    ],
+    "tho": "Thở ra khi kéo về, hít vào khi duỗi tay ra."
+  },
+  "Reverse_Flyes": {
+    "buoc": [
+      "Cầm hai tạ đơn nhẹ, gối hơi cong, đẩy hông ra sau và gập người gần song song sàn.",
+      "Lưng thẳng, tạ buông dưới ngực, khuỷu hơi cong, lòng bàn tay hướng vào nhau.",
+      "Mở hai tay sang ngang đến khi ngang vai, ép nhẹ bả vai.",
+      "Hạ tạ chậm về vị trí đầu."
+    ],
+    "loi": [
+      "Dùng tạ nặng rồi giật người lên: vai sau là cơ nhỏ, tạ nhẹ là đủ.",
+      "Gập duỗi khuỷu khi nâng: giữ góc khuỷu cố định."
+    ],
+    "tho": "Thở ra khi mở tay, hít vào khi hạ tạ."
+  },
+  "Dumbbell_Bicep_Curl": {
+    "buoc": [
+      "Đứng thẳng, cầm hai tạ đơn buông hai bên, lòng bàn tay hướng ra trước.",
+      "Ép khuỷu tay sát người và giữ yên.",
+      "Cuốn tạ lên về phía vai đến khi bắp tay co hết.",
+      "Hạ tạ chậm đến khi tay gần duỗi hẳn."
+    ],
+    "loi": [
+      "Đung đưa người để vung tạ: giảm tạ, đứng thẳng, siết bụng.",
+      "Khuỷu tay trôi ra trước: giữ khuỷu cố định cạnh thân."
+    ],
+    "tho": "Thở ra khi cuốn lên, hít vào khi hạ xuống."
+  },
+  "Hammer_Curls": {
+    "buoc": [
+      "Đứng thẳng, cầm hai tạ đơn hai bên, lòng bàn tay hướng vào nhau như cầm búa.",
+      "Khuỷu tay sát người, vai thả lỏng.",
+      "Cuốn tạ lên về phía vai, giữ nguyên hướng lòng bàn tay.",
+      "Hạ chậm về vị trí đầu, có thể làm lần lượt từng tay."
+    ],
+    "loi": [
+      "Xoay cổ tay giữa chừng: giữ lòng bàn tay hướng vào nhau suốt rep.",
+      "Ngả lưng ra sau để kéo tạ: chọn tạ vừa sức, thân đứng yên."
+    ],
+    "tho": "Thở ra khi cuốn lên, hít vào khi hạ xuống."
+  },
+  "Triceps_Pushdown": {
+    "buoc": [
+      "Gắn thanh thẳng hoặc dây thừng vào ròng rọc cao, nắm tay cầm, đứng sát máy.",
+      "Ép khuỷu tay sát sườn, cẳng tay khoảng ngang ngực.",
+      "Đẩy tay cầm xuống đến khi tay duỗi hết, siết cơ tay sau.",
+      "Cho tay cầm lên chậm đến khi cẳng tay gần ngang, khuỷu vẫn yên."
+    ],
+    "loi": [
+      "Khuỷu tay bung ra hoặc nhấc lên hạ xuống: giữ khuỷu cố định sát sườn.",
+      "Cúi người đè lên để đẩy: đứng thẳng, giảm tạ."
+    ],
+    "tho": "Thở ra khi đẩy xuống, hít vào khi cho tay lên."
+  },
+  "Bench_Dips": {
+    "buoc": [
+      "Ngồi trên mép ghế, hai tay chống mép ghế sát hông, ngón tay hướng ra trước.",
+      "Trượt mông ra khỏi ghế, co gối, bàn chân đặt sàn, lưng sát mép ghế.",
+      "Gập khuỷu hạ người đến khi cánh tay gần song song sàn, khuỷu hướng ra sau.",
+      "Đẩy bằng tay để duỗi thẳng lên, vai hạ xuống xa tai."
+    ],
+    "loi": [
+      "Hạ quá sâu làm vai nhô lên tai: dừng khi cánh tay gần ngang sàn.",
+      "Lưng rời xa ghế: giữ lưng sát mép ghế suốt rep."
+    ],
+    "tho": "Hít vào khi hạ người, thở ra khi đẩy lên."
+  },
+  "Plank": {
+    "buoc": [
+      "Chống hai khuỷu tay xuống sàn ngay dưới vai, cẳng tay song song nhau.",
+      "Duỗi chân ra sau, mũi chân chạm sàn, nâng người lên.",
+      "Siết bụng và mông để người thẳng từ đầu đến gót, mắt nhìn sàn.",
+      "Giữ trong thời gian đã định, dừng khi không còn giữ được lưng thẳng."
+    ],
+    "loi": [
+      "Võng hông xuống: siết mông và kéo rốn vào.",
+      "Chổng mông cao: hạ hông xuống ngang vai."
+    ],
+    "tho": "Thở đều qua mũi trong lúc giữ, không nín thở."
+  },
+  "Dead_Bug": {
+    "buoc": [
+      "Nằm ngửa, hai tay giơ thẳng lên trần, hông và gối gập 90 độ.",
+      "Siết bụng để lưng dưới áp sát sàn.",
+      "Từ từ duỗi tay phải ra sau đầu và chân trái ra trước, gần chạm sàn.",
+      "Đưa về vị trí đầu rồi đổi sang tay trái và chân phải."
+    ],
+    "loi": [
+      "Lưng dưới nhấc khỏi sàn khi duỗi: chỉ duỗi tới mức lưng còn dính sàn.",
+      "Làm quá nhanh: làm chậm, mỗi bên khoảng hai đến ba giây."
+    ],
+    "tho": "Thở ra khi duỗi tay chân, hít vào khi đưa về."
+  },
+  "Side_Bridge": {
+    "buoc": [
+      "Nằm nghiêng, khuỷu tay dưới đặt ngay dưới vai, hai chân duỗi chồng lên nhau.",
+      "Siết bụng, nâng hông lên khỏi sàn.",
+      "Giữ người thẳng từ đầu đến gót, hông không võng và không xoay.",
+      "Giữ đủ thời gian rồi đổi bên, người mới tập có thể co gối dưới chạm sàn cho dễ hơn."
+    ],
+    "loi": [
+      "Hông võng xuống: đẩy hông lên, siết bụng.",
+      "Khuỷu tay không nằm dưới vai: đặt khuỷu ngay dưới vai để vai đỡ lực vững hơn."
+    ],
+    "tho": "Thở đều trong lúc giữ, không nín thở."
+  },
+  "Pallof_Press": {
+    "buoc": [
+      "Đặt ròng rọc ngang ngực, đứng nghiêng người với máy, hai tay giữ tay cầm sát giữa ngực.",
+      "Bước ra xa cho dây căng, chân rộng bằng vai, gối hơi cong, siết bụng và mông.",
+      "Đẩy tay cầm thẳng ra trước ngực đến khi tay duỗi, không để dây kéo thân xoay.",
+      "Giữ một hai giây rồi đưa tay về ngực, làm đủ rep rồi đổi bên."
+    ],
+    "loi": [
+      "Thân xoay theo dây: giảm tạ hoặc đứng gần máy hơn.",
+      "Đẩy tay lệch về phía máy: đẩy thẳng ra từ giữa ngực."
+    ],
+    "tho": "Thở ra khi đẩy tay ra, hít vào khi đưa về."
+  },
+  "Cat_Stretch": {
+    "buoc": [
+      "Quỳ bốn điểm, tay dưới vai, gối dưới hông, lưng phẳng.",
+      "Hít vào, hạ bụng xuống, ngẩng nhẹ đầu để lưng võng nhẹ.",
+      "Thở ra, cong lưng lên phía trần, cúi đầu, kéo rốn vào.",
+      "Chuyển qua lại giữa hai tư thế chậm theo nhịp thở, khoảng 10 nhịp."
+    ],
+    "loi": [
+      "Làm nhanh và mạnh: chuyển chậm, chỉ trong tầm thoải mái.",
+      "Chỉ cử động cổ: để chuyển động đi đều dọc lưng, từ hông lên cổ."
+    ],
+    "tho": "Hít vào khi võng lưng, thở ra khi cong lưng, thở chậm và đều."
+  },
+  "Isometric_Neck_Exercise_-_Front_And_Back": {
+    "buoc": [
+      "Ngồi hoặc đứng thẳng, cằm hơi thu vào, vai thả lỏng.",
+      "Đặt lòng bàn tay lên trán, đẩy đầu nhẹ vào tay trong khi tay giữ đầu đứng yên, giữ 10 giây.",
+      "Đan hai tay sau đầu, đẩy đầu nhẹ ra sau vào tay, giữ 10 giây.",
+      "Nghỉ ngắn rồi lặp lại, mỗi hướng 2 lần."
+    ],
+    "loi": [
+      "Đẩy quá mạnh: chỉ dùng lực nhẹ đến vừa, đầu không nhúc nhích.",
+      "Nín thở và nhún vai: thở đều, thả vai xuống."
+    ],
+    "tho": "Thở đều trong lúc giữ, không nín thở."
+  },
+  "Side_Neck_Stretch": {
+    "buoc": [
+      "Ngồi thẳng, vai thả lỏng, tay phải nắm cạnh ghế hoặc đặt ra sau lưng.",
+      "Nghiêng đầu từ từ sang trái, đưa tai về phía vai trái.",
+      "Đặt tay trái lên đầu, kéo thật nhẹ đến khi cổ bên phải căng vừa, giữ 20 giây.",
+      "Đưa đầu về giữa chậm rồi đổi bên."
+    ],
+    "loi": [
+      "Kéo mạnh bằng tay: tay chỉ đè nhẹ, căng vừa là đủ.",
+      "Vai bên đang giãn nhún lên: giữ vai đó hạ xuống."
+    ],
+    "tho": "Thở chậm và đều, mỗi lần thở ra thả lỏng cổ thêm một chút."
+  },
+  "Band_Pull_Apart": {
+    "buoc": [
+      "Đứng thẳng, cầm dây kháng lực bằng hai tay rộng bằng vai, tay duỗi thẳng trước ngực.",
+      "Siết bụng, vai hạ xuống xa tai.",
+      "Kéo dây sang hai bên đến khi dây gần chạm ngực, ép bả vai lại.",
+      "Thả tay về trước chậm, giữ dây hơi căng."
+    ],
+    "loi": [
+      "Ưỡn lưng, đẩy ngực ra để kéo: giữ sườn khép, chọn dây nhẹ hơn.",
+      "Gập khuỷu tay nhiều: giữ tay gần thẳng để lực đến từ bả vai."
+    ],
+    "tho": "Thở ra khi kéo dây ra, hít vào khi thả về."
+  },
+  "Recumbent_Bike": {
+    "buoc": [
+      "Chỉnh yên để khi bàn đạp ở điểm thấp nhất, gối bạn vẫn còn hơi cong.",
+      "Ngồi thẳng, tay nắm tay cầm, bắt đầu đạp với lực cản nhẹ.",
+      "Giữ nhịp đều trong 3 phút, người ấm lên và thở nhanh hơn nhưng vẫn nói chuyện được."
+    ],
+    "loi": [
+      "Đạp quá sức ngay từ đầu: đây là khởi động, chỉ cần đạp nhẹ đến vừa.",
+      "Yên quá thấp làm gối gập sâu mỗi vòng đạp: nâng yên lên."
+    ],
+    "tho": "Thở đều theo nhịp đạp, không cần thở gấp."
+  },
+  "Kneeling_Hip_Flexor": {
+    "buoc": [
+      "Quỳ một gối xuống sàn, lót khăn nếu cần, chân kia đặt trước với gối gập vuông góc.",
+      "Siết mông bên chân quỳ, hơi thu xương chậu để lưng dưới không võng.",
+      "Đẩy hông nhẹ về trước đến khi thấy căng ở mặt trước hông chân quỳ, giữ 30 giây.",
+      "Trở về rồi đổi chân."
+    ],
+    "loi": [
+      "Ưỡn lưng dưới để đẩy hông xa hơn: siết mông và bụng, chỉ cần đẩy một chút.",
+      "Thân đổ về trước: giữ thân thẳng đứng, vai nằm trên hông."
+    ],
+    "tho": "Thở chậm và đều, mỗi lần thở ra thả lỏng thêm một chút."
+  }
+}

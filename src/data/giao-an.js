@@ -82,7 +82,7 @@ export const FIX = {
   co: [{ n: 'Isometric Neck Hold', vi: 'siết cổ tĩnh trước sau', img: 'Isometric_Neck_Exercise_-_Front_And_Back', d: '2 × 10 giây mỗi hướng' }, { n: 'Side Neck Stretch', vi: 'giãn cổ nghiêng', img: 'Side_Neck_Stretch', d: '2 × 20 giây mỗi bên' }],
   vai: [{ n: 'Band Pull-Apart', vi: 'kéo dây kháng lực mở vai', img: 'Band_Pull_Apart', d: '2 × 15' }, { n: 'Reverse Fly', vi: 'bay vai sau tạ đơn', img: 'Reverse_Flyes', d: '2 × 12' }],
   bung: [{ n: 'Plank', vi: 'giữ thẳng người trên khuỷu tay', img: 'Plank', d: '2 × 30 giây' }],
-  pin: [{ n: 'Bike Warm-Up', vi: 'đạp xe nhẹ khởi động', img: 'Air_Bike', d: '3 phút' }],
+  pin: [{ n: 'Bike Warm-Up', vi: 'đạp xe nhẹ khởi động', img: 'Recumbent_Bike', d: '3 phút' }],
   ngu: [{ n: 'Kneeling Hip Flexor Stretch', vi: 'giãn cơ gập hông', img: 'Kneeling_Hip_Flexor', d: '2 × 30 giây mỗi bên' }],
   goi: [{ n: 'Glute Bridge', vi: 'nâng hông nằm sàn', img: 'Butt_Lift_Bridge', d: '2 × 12' }, { n: 'Box Squat', vi: 'squat ngồi chạm ghế, nửa biên độ', img: 'Bodyweight_Squat', d: '2 × 10, không đau thì xuống sâu dần' }],
 };
@@ -100,7 +100,7 @@ export const KHO = {
   Seated_Leg_Curl: 1, Lying_Leg_Curls: 1, Single_Leg_Glute_Bridge: 2, Standing_Calf_Raises: 1,
   Side_Lateral_Raise: 2, Face_Pull: 2, Reverse_Flyes: 2, Dumbbell_Bicep_Curl: 1, Hammer_Curls: 1, Triceps_Pushdown: 1, Bench_Dips: 3,
   Plank: 2, Dead_Bug: 2, Side_Bridge: 3, Pallof_Press: 2,
-  Cat_Stretch: 1, 'Isometric_Neck_Exercise_-_Front_And_Back': 1, Side_Neck_Stretch: 1, Band_Pull_Apart: 1, Air_Bike: 1, Kneeling_Hip_Flexor: 1,
+  Cat_Stretch: 1, 'Isometric_Neck_Exercise_-_Front_And_Back': 1, Side_Neck_Stretch: 1, Band_Pull_Apart: 1, Recumbent_Bike: 1, Kneeling_Hip_Flexor: 1,
 };
 export const KHO_CHU = ['', 'Rất dễ', 'Dễ', 'Vừa', 'Khó', 'Rất khó'];
 

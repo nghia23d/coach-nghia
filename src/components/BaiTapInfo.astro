@@ -1,0 +1,10 @@
+---
+// Giải thích một bài (cách tập, lỗi hay gặp, thở) từ src/data/bai-tap.json. Ẩn trong thẻ, hiện trong khung phóng to của thư viện bài tập.
+import GT from '../data/bai-tap.json';
+const g = GT[Astro.props.id];
+---
+{g && <div class="bt-info" hidden>
+  <h4>Cách tập</h4><ol>{g.buoc.map((x) => <li>{x}</li>)}</ol>
+  <h4>Lỗi hay gặp</h4><ul>{g.loi.map((x) => <li>{x}</li>)}</ul>
+  <h4>Thở</h4><p>{g.tho}</p>
+</div>}

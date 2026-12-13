@@ -1,0 +1,42 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "so-tay",
+    "prompt": "Asian adult exercising in a modern gym, natural lighting, no text, no logo"
+  },
+  {
+    "file": "phan-biet.webp",
+    "type": "table",
+    "title": "Thuốc giảm cân GLP-1: vì sao vẫn cần tập tạ?",
+    "head": [
+      "Chỉ số",
+      "Ý nghĩa"
+    ],
+    "rows": [
+      [
+        "Cân nặng",
+        "Tổng cơ thể"
+      ],
+      [
+        "Khối nạc",
+        "Gồm cơ và nước"
+      ],
+      [
+        "Sức mạnh",
+        "Theo dõi khả năng tập"
+      ]
+    ]
+  },
+  {
+    "file": "cac-buoc.webp",
+    "type": "steps",
+    "title": "Bắt đầu từng bước",
+    "items": [
+      "Hỏi bác sĩ về vận động",
+      "Chọn bài toàn thân nhẹ",
+      "Ghi sức tập và cảm giác",
+      "Báo bác sĩ nếu yếu rõ"
+    ]
+  }
+]

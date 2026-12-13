@@ -3,12 +3,14 @@ title: "Tập sau giờ làm: giữ năng lượng, ngủ đủ và lịch tuầ
 description: "Lịch tập sau giờ làm cho người đi làm văn phòng: ăn gì trước và sau tập, giữ năng lượng, tập tối có khó ngủ không, tuần mẫu 3 buổi và checklist giấc ngủ."
 category: dan-van-phong
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/cover.webp
 coverAlt: "Túi đồ tập và chai nước đặt cạnh cửa phòng tập vào buổi tối"
 featured: false
 ---
+Vậy tập sau giờ làm có thực tế không? Có, nếu bạn làm ba việc: **chọn lịch cố định và vừa sức, giữ năng lượng bằng bữa ăn nhẹ hợp lý trước tập, và canh chuyện ngủ** vì ngủ đủ là điều khiến tập luyện có ích. Tập tối với nhiều người không làm mất ngủ, nhưng tập quá nặng sát giờ ngủ thì có thể ảnh hưởng ở một số người.
 
-Tan làm lúc 6 giờ, kẹt xe, về tới nơi đã gần 7 giờ, người rã như vừa chạy deadline. Lúc này mà bảo "đi tập đi" thì nhiều khi chỉ muốn nằm. Mình hiểu, vì hồi còn đi làm cố định mình cũng thế. Vậy tập sau giờ làm có thực tế không? Có, nếu bạn làm ba việc: **chọn lịch cố định và vừa sức, giữ năng lượng bằng bữa ăn nhẹ hợp lý trước tập, và canh chuyện ngủ** vì ngủ đủ là điều khiến tập luyện có ích. Tập tối với nhiều người không làm mất ngủ, nhưng tập quá nặng sát giờ ngủ thì có thể ảnh hưởng ở một số người.
+Tan làm lúc 6 giờ, kẹt xe, về tới nơi đã gần 7 giờ, người rã như vừa chạy deadline. Lúc này mà bảo "đi tập đi" thì nhiều khi chỉ muốn nằm. Mình hiểu, vì hồi còn đi làm cố định mình cũng thế.
 
 > **Tóm nhanh:**
 > - Lịch hợp lý cho người đi làm: 3 buổi mỗi tuần, 45 đến 60 phút, xen ngày nghỉ. Đủ để tiến bộ nếu đều đặn.
@@ -105,6 +107,8 @@ Ngủ là phần phục hồi quan trọng, và thiếu ngủ thì cảm giác t
 ## Dấu hiệu tập quá sức hoặc cần nghỉ
 
 Hãy giảm tải hoặc nghỉ nếu bạn thấy mệt dai dẳng, nhịp tim nghỉ tăng rõ, ngủ kém đi, dễ cáu, đau cơ kéo dài vài ngày hoặc hiệu suất giảm nhiều tuần liền. Đau ngực, khó thở bất thường, chóng mặt, ngất khi tập thì dừng ngay và đi khám. Người có bệnh tim, huyết áp, tiểu đường, đang mang thai hoặc có chấn thương nên hỏi bác sĩ trước. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

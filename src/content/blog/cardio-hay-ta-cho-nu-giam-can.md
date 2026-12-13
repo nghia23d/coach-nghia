@@ -4,12 +4,14 @@ description: "Nữ muốn giảm cân nên cardio hay tập tạ? Nghiên cứu 
 category: gym-nu
 pose: nu-ta-don
 date: 2026-12-08
+updated: 2026-12-13
 cover: /assets/blog/cardio-hay-ta-cho-nu-giam-can/cover.webp
 coverAlt: "Phụ nữ đi bộ trên máy chạy và tập tạ trong phòng gym"
 featured: false
 ---
+Cardio và tạ làm hai việc khác nhau, và với đa số nữ muốn giảm cân, kết hợp cả hai theo tỷ lệ bạn duy trì được là lựa chọn tốt nhất. Nếu chỉ chọn một mà mục tiêu là số cân, cardio thường giảm cân nhiều hơn. Nếu mục tiêu là đường nét và sức khỏe, tạ không thể thiếu.
 
-Bạn đăng ký phòng gym, rồi đứng giữa hai khu: dãy máy chạy bộ và khu tạ. Bạn bè nói "giảm cân thì phải cardio", huấn luyện viên nói "tập tạ mới ra dáng". Ai đúng? Câu trả lời ngắn: cardio và tạ làm hai việc khác nhau, và với đa số nữ muốn giảm cân, kết hợp cả hai theo tỷ lệ bạn duy trì được là lựa chọn tốt nhất. Nếu chỉ chọn một mà mục tiêu là số cân, cardio thường giảm cân nhiều hơn. Nếu mục tiêu là đường nét và sức khỏe, tạ không thể thiếu.
+Bạn đăng ký phòng gym, rồi đứng giữa hai khu: dãy máy chạy bộ và khu tạ. Bạn bè nói "giảm cân thì phải cardio", huấn luyện viên nói "tập tạ mới ra dáng". Ai đúng?
 
 Mình không bắt bạn chọn phe. Bạn chọn theo mục tiêu, thời gian và sở thích.
 

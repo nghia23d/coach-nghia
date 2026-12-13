@@ -3,14 +3,16 @@ title: "Lịch tập gym 3 buổi/tuần cho người đi làm bận rộn"
 description: "Lịch full body 3 buổi mỗi tuần, 45–60 phút cho người đi làm: bảng bài, số hiệp, nghỉ giữa hiệp, khởi động, cách tăng tạ và bản rút gọn 30 phút."
 category: lich-tap
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/cover.webp
 coverAlt: "Người đi làm tập gym buổi tối sau giờ làm"
 featured: false
 ---
+3 buổi full body mỗi tuần, mỗi buổi 45–60 phút, là đủ để bắt đầu tiến bộ nếu bạn tập đủ nặng và tăng dần theo thời gian. Phần dưới là lịch cụ thể, bạn có thể in ra hoặc chụp màn hình dùng luôn.
+
+Bài này dành cho người đi làm cần lịch 3 buổi; người mới cần lộ trình từng tuần xem [4 tuần đầu tập gym](/blog/lich-tap-gym-nguoi-moi-4-tuan-dau/), còn nữ muốn ưu tiên mông chân xem [lịch cho nữ mới bắt đầu](/blog/lich-tap-gym-cho-nu-moi-bat-dau/).
 
 Tan làm 6 giờ, kẹt xe, về tới phòng tập đã 7 giờ. Mở app ra thấy lịch tập 6 ngày một tuần của một anh influencer nào đó, bạn đóng app lại và hẹn tuần sau. Chuyện này mình biết rõ, vì hồi còn ngồi code cả ngày, mình cũng từng hẹn tuần sau như vậy khá nhiều lần.
-
-Câu trả lời ngắn: 3 buổi full body mỗi tuần, mỗi buổi 45–60 phút, là đủ để bắt đầu tiến bộ nếu bạn tập đủ nặng và tăng dần theo thời gian. Phần dưới là lịch cụ thể, bạn có thể in ra hoặc chụp màn hình dùng luôn.
 
 > **Tóm nhanh:**
 > - 3 buổi full body cách ngày (ví dụ thứ 2 – 4 – 6), mỗi buổi 45–60 phút.
@@ -94,6 +96,8 @@ Nếu muốn tự xếp một lịch khác theo số buổi và dụng cụ bạ
 - **Bỏ chân.** Ngày chân khó chịu nhưng chiếm phần lớn khối cơ cơ thể. Bỏ chân thì lịch mất ý nghĩa.
 - **Tập hai buổi liền nhau rồi nghỉ 5 ngày.** Cách ngày đều đặn tốt hơn dồn buổi.
 - **Không tăng tạ.** Tập đúng 10 kg suốt 3 tháng thì cơ không có lý do để thay đổi.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

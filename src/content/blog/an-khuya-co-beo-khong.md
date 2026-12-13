@@ -3,14 +3,14 @@ title: "Ăn khuya có béo không? Giờ ăn hay tổng calo mới quan trọng"
 description: "Ăn khuya không tự làm béo, nhưng dễ ăn dư calo và ngủ kém. Xem nghiên cứu về giờ ăn, cách ăn tối muộn khi đi làm về trễ và món nên chọn."
 category: hoi-dap
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/an-khuya-co-beo-khong/cover.webp
 coverAlt: "Bát mì và hộp cơm ăn tối muộn trên bàn bếp lúc đêm, đèn vàng"
 featured: false
 ---
+Ăn khuya không tự làm bạn béo. Dư calo mới làm béo, và ăn khuya hay kéo theo dư calo: mì gói, bánh kẹo, ăn lúc mệt, ăn trước màn hình. Tan làm trễ thì cứ ăn. Ăn một bữa vừa phải, nhiều đạm và rau, xong trước giờ ngủ ít nhất 1 đến 2 tiếng. Bỏ kiểu nhịn cả buổi rồi 11 giờ đêm mở tủ lạnh.
 
 Tan làm 8 giờ tối, về đến nhà gần 9 giờ, bạn đói rã nhưng ai cũng bảo ăn sau 8 giờ là béo. Bạn nhịn. Đến 11 giờ đêm bạn mở tủ lạnh, ăn gói mì và nửa hộp bánh. Hồi còn ngồi code đến khuya, mình cũng từng làm đúng như vậy.
-
-Đáp án: ăn khuya không tự làm bạn béo. Dư calo mới làm béo, và ăn khuya hay kéo theo dư calo: mì gói, bánh kẹo, ăn lúc mệt, ăn trước màn hình. Tan làm trễ thì cứ ăn. Ăn một bữa vừa phải, nhiều đạm và rau, xong trước giờ ngủ ít nhất 1 đến 2 tiếng. Bỏ kiểu nhịn cả buổi rồi 11 giờ đêm mở tủ lạnh.
 
 > **Tóm nhanh:**
 > - Cân nặng đi theo tổng năng lượng cả ngày. Giờ ăn chỉ tác động gián tiếp.

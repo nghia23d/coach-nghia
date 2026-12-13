@@ -3,12 +3,14 @@ title: "Đau khớp gối khi squat, leo cầu thang: tập thế nào cho đỡ
 description: "Đau gối khi squat hay leo cầu thang vẫn có thể tập nhẹ. Cách chọn bài, mức đau chấp nhận được, lịch 4 tuần, dấu hiệu cần khám và câu hỏi cho bác sĩ."
 category: suc-khoe
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/dau-khop-goi-squat-leo-cau-thang/cover.webp
 coverAlt: "Người ngồi trên bậc cầu thang xoa đầu gối sau khi leo lên"
 featured: false
 ---
+Với đa số người đau gối do thoái hóa hoặc đau trước gối, tập có kiểm soát là một phần của điều trị. Nằm yên lâu làm cơ yếu thêm và gối kém vững hơn.
 
-Leo hết tầng ba lên văn phòng, gối âm ỉ. Ngồi xổm buộc dây giày thì lục cục và nhói ở trước gối. Đừng nghĩ gối "hỏng rồi" rồi tránh mọi chuyển động. Với đa số người đau gối do thoái hóa hoặc đau trước gối, tập có kiểm soát là một phần của điều trị. Nằm yên lâu làm cơ yếu thêm và gối kém vững hơn.
+Leo hết tầng ba lên văn phòng, gối âm ỉ. Ngồi xổm buộc dây giày thì lục cục và nhói ở trước gối. Đừng nghĩ gối "hỏng rồi" rồi tránh mọi chuyển động.
 
 > **Tóm nhanh:**
 > - Hướng dẫn của ACR và Arthritis Foundation (2019) khuyến cáo mạnh việc tập luyện cho thoái hóa khớp gối.

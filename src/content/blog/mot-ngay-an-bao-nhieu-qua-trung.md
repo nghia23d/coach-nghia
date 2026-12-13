@@ -3,14 +3,14 @@ title: "Một ngày ăn bao nhiêu quả trứng là đủ, có sao không?"
 description: "Người khỏe mạnh ăn 1 quả trứng mỗi ngày là yên tâm. 2 đến 3 quả có thể hợp lý nếu bạn tập luyện. Xem số liệu, ai phải dè chừng và cách chia trứng."
 category: hoi-dap
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/mot-ngay-an-bao-nhieu-qua-trung/cover.webp
 coverAlt: "Đĩa trứng luộc cắt đôi và trứng ốp la trên bàn bếp, ánh sáng ấm"
 featured: true
 ---
+1 quả mỗi ngày là mức an toàn cho người khỏe mạnh. Hai đến ba quả vẫn hợp lý nếu bạn tập luyện, mỡ máu bình thường và phần còn lại của bữa ăn ít mỡ bão hòa. Mỡ máu cao, tiểu đường hoặc bệnh tim thì hỏi bác sĩ trước khi tăng số trứng. Đừng bỏ lòng đỏ chỉ vì sợ cholesterol.
 
 Bạn ăn sáng hai quả ốp la, trưa gặp món trứng chiên, tối nhà nấu canh trứng. Đếm lại thì đã ba quả, và có người trong nhà bắt đầu nhắc chuyện mỡ máu. Mình gặp câu hỏi này gần như mỗi tuần.
-
-Đáp án: 1 quả mỗi ngày là mức an toàn cho người khỏe mạnh. Hai đến ba quả vẫn hợp lý nếu bạn tập luyện, mỡ máu bình thường và phần còn lại của bữa ăn ít mỡ bão hòa. Mỡ máu cao, tiểu đường hoặc bệnh tim thì hỏi bác sĩ trước khi tăng số trứng. Đừng bỏ lòng đỏ chỉ vì sợ cholesterol.
 
 > **Tóm nhanh:**
 > - Mức có nhiều dữ liệu nhất: tối đa 1 quả nguyên mỗi ngày ở người khỏe mạnh (AHA 2019).

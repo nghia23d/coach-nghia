@@ -3,14 +3,14 @@ title: "Chạy bộ hay tập tạ giảm mỡ tốt hơn? Nên chọn gì"
 description: "Chạy bộ đốt nhiều calo hơn mỗi buổi, tập tạ giữ cơ khi giảm cân. Xem phân tích gộp 36 nghiên cứu, ví dụ calo thực tế và cách kết hợp cho người đi làm."
 category: hoi-dap
 date: 2026-12-03
+updated: 2026-12-13
 cover: /assets/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/cover.webp
 coverAlt: "Một nửa ảnh là giày chạy bộ trên đường, nửa kia là tạ đơn trong phòng tập"
 featured: false
 ---
+Làm cả hai. Mỗi buổi, chạy bộ đốt nhiều calo hơn tập tạ. Nhưng tạ giữ cơ khi bạn ăn ít đi, và cơ giữ được mới cho dáng săn. Chọn 2 buổi tạ toàn thân, thêm 1 đến 2 buổi chạy hoặc đi bộ nhanh. Ghét chạy thì đi bộ, đạp xe. Môn bạn duy trì được lâu thắng môn "tối ưu" mà bạn bỏ sau 3 tuần. Giảm mỡ vẫn do ăn uống quyết định nhiều nhất.
 
 Bạn có khoảng 4 buổi mỗi tuần để vận động. Một bên bảo phải chạy bộ để đốt mỡ, bên kia bảo tập tạ mới giữ được thân hình. Bạn không muốn chọn sai rồi mất cả tháng.
-
-Đáp án: làm cả hai. Mỗi buổi, chạy bộ đốt nhiều calo hơn tập tạ. Nhưng tạ giữ cơ khi bạn ăn ít đi, và cơ giữ được mới cho dáng săn. Chọn 2 buổi tạ toàn thân, thêm 1 đến 2 buổi chạy hoặc đi bộ nhanh. Ghét chạy thì đi bộ, đạp xe. Môn bạn duy trì được lâu thắng môn "tối ưu" mà bạn bỏ sau 3 tuần. Giảm mỡ vẫn do ăn uống quyết định nhiều nhất.
 
 > **Tóm nhanh:**
 > - Chạy 30 phút khoảng 250 đến 300 kcal với người 65 kg. Tạ cùng thời gian khoảng 100 đến 200 kcal (ước tính theo MET).

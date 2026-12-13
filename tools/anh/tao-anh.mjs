@@ -31,7 +31,7 @@ const CSS = `
 ${[700, 800].map((w) => `@font-face{font-family:D;font-style:italic;font-weight:${w};src:${font(BC, `kanit-vietnamese-${w}-italic.woff2`)};unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:D;font-style:italic;font-weight:${w};src:${font(BC, `kanit-latin-${w}-italic.woff2`)};unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}`).join('')}
 ${[400, 700].map((w) => `@font-face{font-family:B;font-weight:${w};src:${font(BV, `be-vietnam-pro-vietnamese-${w}-normal.woff2`)};unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:B;font-weight:${w};src:${font(BV, `be-vietnam-pro-latin-${w}-normal.woff2`)};unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}`).join('')}
 *{box-sizing:border-box;margin:0}body{background:#0A0B0C;color:#F2EFE8;font-family:B,sans-serif}
-#c{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 90% 20%,#1c2607 0,#0A0B0C 58%)}
+#c{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 90% 20%,#071426 0,#0A0B0C 58%)}
 .brand{font:italic 800 24px D;letter-spacing:.02em}.brand b{color:#3F87E5}
 .pill{display:inline-block;padding:9px 18px;border-radius:99px;background:rgba(63,135,229,.14);color:#8DBBF8;font:700 20px B}
 h1{font:italic 800 60px/1.18 D}h2{font:italic 800 44px/1.2 D;text-transform:uppercase;margin-bottom:28px}

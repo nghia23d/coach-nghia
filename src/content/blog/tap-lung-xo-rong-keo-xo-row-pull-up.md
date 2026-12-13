@@ -3,14 +3,14 @@ title: "Tập lưng xô cho rộng: kéo xô, row và pull-up đúng cách"
 description: "Muốn lưng xô rộng và dày? Hướng dẫn kéo xô, pull-up, row từng bước, lỗi hay gặp, số hiệp số reps, cách lùi và nâng cấp, kèm nghiên cứu về độ rộng tay cầm."
 category: the-hinh
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/tap-lung-xo-rong-keo-xo-row-pull-up/cover.webp
 coverAlt: "Người tập kéo xô cáp trong phòng tập tối, lưng xô mở rộng"
 featured: false
 ---
+Muốn lưng xô (latissimus dorsi) rộng, bạn cần ít nhất một bài kéo dọc (kéo xô, pull-up) và một bài kéo ngang (row) mỗi tuần, tổng khoảng 10–20 hiệp, kéo bằng khuỷu thay vì bằng bàn tay, và tăng dần mức tạ. Độ rộng tay cầm ít quan trọng hơn bạn nghĩ.
 
 Tập lưng là nỗi khổ chung của dân ngồi bàn: bạn kéo xô và thấy tay mỏi hơn lưng, hoặc làm row mà cả người đung đưa. Mình hồi còn ngồi code cả ngày cũng thế, lưng bị khóa cứng, tay thì làm hết việc. Cảm giác "lưng không chịu làm" rất phổ biến.
-
-Câu trả lời ngắn: muốn lưng xô (latissimus dorsi) rộng, bạn cần ít nhất một bài kéo dọc (kéo xô, pull-up) và một bài kéo ngang (row) mỗi tuần, tổng khoảng 10–20 hiệp, kéo bằng khuỷu thay vì bằng bàn tay, và tăng dần mức tạ. Độ rộng tay cầm ít quan trọng hơn bạn nghĩ.
 
 > **Tóm nhanh:**
 > - Lưng xô làm hai việc chính: kéo cánh tay xuống (kéo dọc) và kéo ra sau (kéo ngang). Cần cả hai.
@@ -91,6 +91,8 @@ Meta-regression của Schoenfeld, Ogborn và Krieger (2017, J Sports Sci) cho th
 Tổng cộng 10–16 hiệp mỗi tuần, chia thành 2 buổi là điểm xuất phát tốt. Về mức tạ, Schoenfeld và cộng sự (2017, J Strength Cond Res) cho thấy tạ nhẹ (từ 60% 1RM trở xuống) và nặng tăng cơ tương đương nếu hiệp làm sát mức mỏi, nên 6–20 reps đều được. Bạn có thể xếp lịch tuần bằng [công cụ lịch tập](/cong-cu/giao-an/) nếu chưa biết chia buổi thế nào.
 
 Nếu bạn từng đau lưng, tê tay hay đau vai khi kéo, hãy ngưng và đi khám. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

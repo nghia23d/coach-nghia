@@ -3,14 +3,14 @@ title: "Tập gym có cao thêm không? Chiều cao do đâu mà ra"
 description: "Tập gym không làm bạn cao thêm đáng kể và cũng không làm thấp đi. Xem vai trò của gen, dinh dưỡng, giấc ngủ, sụn tăng trưởng và tư thế để hiểu đúng."
 category: hoi-dap
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/tap-gym-co-cao-them-khong/cover.webp
 coverAlt: "Người trẻ đo chiều cao sát tường trong phòng tập, ánh sáng dịu"
 featured: false
 ---
+Tập gym không làm bạn cao thêm khi sụn tăng trưởng đã đóng. Nó cũng không làm bạn lùn đi nếu tập đúng kỹ thuật, có người kèm. Chiều cao do gen quyết định phần lớn. Phần còn lại là dinh dưỡng và giấc ngủ lúc còn lớn. Tập tạ giúp bạn đứng thẳng hơn nên trông cao hơn một chút. Đó là tư thế, xương không dài ra.
 
 Bạn 17 tuổi, đang lo mình thấp, và có người mách treo xà, tập gym hoặc bơi sẽ cao thêm vài phân. Hoặc ngược lại, có người dọa tập tạ sớm sẽ lùn đi. Cả hai lời đồn chỉ đúng một phần rất nhỏ.
-
-Đáp án: không. Tập gym không làm bạn cao thêm khi sụn tăng trưởng đã đóng. Nó cũng không làm bạn lùn đi nếu tập đúng kỹ thuật, có người kèm. Chiều cao do gen quyết định phần lớn. Phần còn lại là dinh dưỡng và giấc ngủ lúc còn lớn. Tập tạ giúp bạn đứng thẳng hơn nên trông cao hơn một chút. Đó là tư thế, xương không dài ra.
 
 > **Tóm nhanh:**
 > - Nghiên cứu sinh đôi ước lượng hệ số di truyền chiều cao khoảng 0,69 đến 0,84 ở nam, 0,53 đến 0,78 ở nữ (Jelenkovic, 2016).

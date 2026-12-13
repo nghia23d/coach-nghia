@@ -3,12 +3,14 @@ title: "Gout có tập gym được không? Tập thế nào để ít lên cơn
 description: "Gout vẫn tập gym được khi không trong cơn cấp. Cách chọn bài tập khớp nhẹ, uống đủ nước, giảm cân từ từ, tránh tập khi khớp sưng và câu hỏi cho bác sĩ."
 category: suc-khoe
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/gout-co-tap-gym-duoc-khong/cover.webp
 coverAlt: "Người đàn ông ngồi xoa ngón chân cái trên ghế tập, chai nước đặt bên cạnh"
 featured: false
 ---
+Người bị gout nên tập gym khi khớp đang yên: vận động vừa sức giúp kiểm soát cân nặng và chuyển hóa, hai thứ gắn chặt với gout. Trong cơn cấp, không: nghỉ khớp và đi khám.
 
-Ngón chân cái sưng đỏ, nóng, đau đến mức chăn chạm vào cũng không chịu nổi. Bác sĩ nói đó là gout. Giờ có nên tập không? Khi khớp đang yên, nên: vận động vừa sức giúp kiểm soát cân nặng và chuyển hóa, hai thứ gắn chặt với gout. Trong cơn cấp, không: nghỉ khớp và đi khám.
+Ngón chân cái sưng đỏ, nóng, đau đến mức chăn chạm vào cũng không chịu nổi. Bác sĩ nói đó là gout. Giờ có nên tập không?
 
 > **Tóm nhanh:**
 > - Khi không có cơn cấp, bạn có thể tập đều ở mức vừa: đi bộ, đạp xe, bơi, tạ nhẹ.

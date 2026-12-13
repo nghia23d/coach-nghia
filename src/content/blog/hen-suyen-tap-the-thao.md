@@ -3,12 +3,14 @@ title: "Hen suyễn có tập thể thao được không? Cách tập an toàn"
 description: "Hen suyễn vẫn tập thể thao được khi kiểm soát tốt. Cách khởi động, mang thuốc cắt cơn, chọn môn, tránh yếu tố kích phát và dấu hiệu cần cấp cứu."
 category: suc-khoe
 date: 2026-12-07
+updated: 2026-12-13
 cover: /assets/blog/hen-suyen-tap-the-thao/cover.webp
 coverAlt: "Người khởi động nhẹ ngoài trời, ống xịt thuốc đặt trong túi đồ tập bên cạnh"
 featured: false
 ---
+Hen kiểm soát tốt không phải lý do để bỏ thể thao, nhiều vận động viên có hen vẫn thi đấu. Điều kiện cứng: bác sĩ đã chẩn đoán và bạn có kế hoạch dùng thuốc rõ ràng trước khi tập.
 
-Chạy vài phút thì tức ngực, khò khè, ho khan. Đừng tự nhủ "mình kém thể lực". Ở người có hen, đó có thể là co thắt phế quản do gắng sức. Hen kiểm soát tốt không phải lý do để bỏ thể thao, nhiều vận động viên có hen vẫn thi đấu. Điều kiện cứng: bác sĩ đã chẩn đoán và bạn có kế hoạch dùng thuốc rõ ràng trước khi tập.
+Chạy vài phút thì tức ngực, khò khè, ho khan. Đừng tự nhủ "mình kém thể lực". Ở người có hen, đó có thể là co thắt phế quản do gắng sức.
 
 > **Tóm nhanh:**
 > - Hướng dẫn GINA khuyến khích người hen vận động đều đặn. Hen kiểm soát tốt thì đa số hoạt động đều làm được.

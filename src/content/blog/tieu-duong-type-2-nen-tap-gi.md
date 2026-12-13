@@ -3,12 +3,14 @@ title: "Tiểu đường type 2 nên tập gì? Lịch tập và lưu ý đườ
 description: "Tiểu đường type 2 nên tập gì và tập bao nhiêu? Gợi ý đi bộ, tạ nhẹ theo ADA, cách phòng hạ đường huyết, chăm sóc bàn chân và khi nào cần hỏi bác sĩ."
 category: suc-khoe
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/tieu-duong-type-2-nen-tap-gi/cover.webp
 coverAlt: "Người đi bộ buổi sáng, tay cầm máy đo đường huyết nhỏ trong túi áo"
 featured: false
 ---
+Tập. Vận động là một trong những công cụ có bằng chứng tốt nhất để hỗ trợ kiểm soát đường huyết. Điều kiện: biết mình đang dùng thuốc gì, tập vừa sức, và mang sẵn đường nhanh nếu thuốc của bạn dễ gây hạ đường huyết.
 
-Bạn nhận kết quả HbA1c 7,2%. Bác sĩ dặn "ăn bớt tinh bột, vận động nhiều lên". Câu trả lời ngắn: tập. Vận động là một trong những công cụ có bằng chứng tốt nhất để hỗ trợ kiểm soát đường huyết. Điều kiện: biết mình đang dùng thuốc gì, tập vừa sức, và mang sẵn đường nhanh nếu thuốc của bạn dễ gây hạ đường huyết.
+Bạn nhận kết quả HbA1c 7,2%. Bác sĩ dặn "ăn bớt tinh bột, vận động nhiều lên".
 
 > **Tóm nhanh:**
 > - Hội Đái tháo đường Hoa Kỳ (ADA) khuyên ít nhất 150 phút mỗi tuần ở mức vừa đến mạnh, chia ra ít nhất 3 ngày, đừng để cách quá 2 ngày liên tiếp.

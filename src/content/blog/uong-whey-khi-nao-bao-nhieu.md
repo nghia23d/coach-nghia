@@ -3,14 +3,14 @@ title: "Uống whey khi nào, bao nhiêu và có thật sự cần không?"
 description: "Whey chỉ là cách tiện để đủ đạm, không phải bắt buộc. Xem lượng đạm theo cân nặng, giờ uống hợp lý, ví dụ người 65 kg và ai cần thận trọng."
 category: thuc-pham-bo-sung
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/uong-whey-khi-nao-bao-nhieu/cover.webp
 coverAlt: "Ly lắc whey bên cạnh hộp cơm có trứng và ức gà trên bàn làm việc"
 featured: false
 ---
+Whey không bắt buộc. Nó là đạm đã tách sẵn, tiện để uống khi bạn không kịp ăn. Nếu bạn ăn đủ đạm từ trứng, cá, thịt, đậu hũ, sữa thì bạn có thể không cần. Giờ uống cũng không phải chuyện sống còn như người ta hay đồn.
 
 Trưa nào cũng cơm hộp ăn vội, tối về mới nhớ hôm nay chưa ăn mấy miếng thịt. Bạn vừa bắt đầu tập gym, bạn bè khuyên mua hũ whey, nhưng hũ whey không rẻ và bạn chưa chắc mình cần.
-
-Câu trả lời: whey không bắt buộc. Nó là đạm đã tách sẵn, tiện để uống khi bạn không kịp ăn. Nếu bạn ăn đủ đạm từ trứng, cá, thịt, đậu hũ, sữa thì bạn có thể không cần. Giờ uống cũng không phải chuyện sống còn như người ta hay đồn.
 
 > **Tóm nhanh:**
 > - Mục tiêu là tổng lượng đạm mỗi ngày. Người tập thường cần khoảng 1.4–2.0 g đạm cho mỗi kg cân nặng (ISSN 2017).

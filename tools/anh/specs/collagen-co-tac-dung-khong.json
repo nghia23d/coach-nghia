@@ -1,0 +1,37 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "vien-uong",
+    "prompt": "Asian personal trainer in modern office or gym, natural moody lighting, no text"
+  },
+  {
+    "file": "bang-chung.webp",
+    "type": "steps",
+    "title": "Collagen: bằng chứng nói gì",
+    "items": [
+      "Da: kết quả chưa nhất quán",
+      "Khớp: có tín hiệu giảm đau",
+      "Chưa chứng minh tái tạo sụn"
+    ]
+  },
+  {
+    "file": "truoc-khi-mua.webp",
+    "type": "table",
+    "title": "Trước khi mua collagen",
+    "head": [
+      "Trước khi mua",
+      "Việc cần làm"
+    ],
+    "rows": [
+      [
+        "Thành phần",
+        "Kiểm tra dị ứng"
+      ],
+      [
+        "Đau kéo dài",
+        "Đi khám"
+      ]
+    ]
+  }
+]

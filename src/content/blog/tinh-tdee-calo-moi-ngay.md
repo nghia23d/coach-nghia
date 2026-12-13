@@ -3,12 +3,14 @@ title: "Cách tính TDEE và calo mỗi ngày: ví dụ từng bước"
 description: "Tính TDEE bằng công thức Mifflin-St Jeor, có ví dụ số cụ thể cho dân văn phòng, rồi chia calo và macro để giảm mỡ hoặc tăng cơ mà không đoán mò."
 category: dinh-duong
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/tinh-tdee-calo-moi-ngay/cover.webp
 coverAlt: "Cân thực phẩm, điện thoại và hộp cơm trên bàn bếp"
 featured: false
 ---
+TDEE là tổng năng lượng tiêu hao mỗi ngày, ước lượng bằng BMR nhân với hệ số vận động. Bạn có thể tính BMR bằng công thức Mifflin-St Jeor rồi chỉnh kết quả theo cân nặng thực tế.
 
-Bạn mở app đếm calo lên, nó bảo ăn 1.200 kcal. Bạn bè lại bảo ăn 2.000. Một video khác nói phải 2.500 mới đủ sức tập. Ai đúng? Cả ba đều có thể sai, vì nhu cầu calo của mỗi người khác nhau. Con số của bạn gọi là TDEE (tổng năng lượng tiêu hao mỗi ngày), và bạn có thể ước lượng nó bằng một công thức cộng trừ nhân đơn giản, trong khoảng 5 phút.
+Bạn mở app đếm calo lên, nó bảo ăn 1.200 kcal. Bạn bè lại bảo ăn 2.000. Một video khác nói phải 2.500 mới đủ sức tập. Ai đúng? Cả ba đều có thể sai, vì nhu cầu calo của mỗi người khác nhau.
 
 > **Tóm nhanh:**
 > - TDEE = năng lượng cơ thể nghỉ ngơi (BMR) nhân với hệ số vận động.

@@ -3,14 +3,14 @@ title: "Tập vai to: nâng tạ ngang đúng cách để vai giữa nở ra"
 description: "Vai giữa (delt giữa) quyết định độ rộng vai. Hướng dẫn nâng tạ ngang, đẩy vai, lỗi hay gặp, số hiệp số reps, cách lùi và nâng cấp, kèm nghiên cứu khối lượng tập."
 category: the-hinh
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/tap-vai-to-delt-giua-nang-ta-ngang/cover.webp
 coverAlt: "Người tập nâng tạ đơn sang hai bên trong phòng tập tối"
 featured: false
 ---
+Muốn vai rộng, đánh vào vai giữa (delt giữa). Dùng tạ nhẹ, kiểm soát, nhiều reps. Bỏ cái tôi ở cửa phòng tập. Thêm một bài đẩy vai, tổng khoảng 8–16 hiệp mỗi tuần cho vai giữa là đủ với phần lớn người.
 
 Nhiều người nâng tạ ngang bằng cả cơ thể: nhún lưng, vung tay, tạ bay lên rồi rơi xuống. Cuối buổi cổ và thang trên mỏi, vai không cháy. Hồi mới tập sau những năm ngồi bàn, vai tròn cổ cứng, mình cũng nâng kiểu đó.
-
-Muốn vai rộng, đánh vào vai giữa (delt giữa). Dùng tạ nhẹ, kiểm soát, nhiều reps. Bỏ cái tôi ở cửa phòng tập. Thêm một bài đẩy vai, tổng khoảng 8–16 hiệp mỗi tuần cho vai giữa là đủ với phần lớn người.
 
 > **Tóm nhanh:**
 > - Vai có 3 phần: trước, giữa, sau. Độ rộng vai chủ yếu do vai giữa.
@@ -101,6 +101,8 @@ Về tiến triển, thay vì nhảy từ tạ 6 kg lên 8 kg (tăng 33%, quá l
 - Chuyển sang nâng cáp một tay để cân bằng hai bên.
 
 Nếu bạn từng bị trật vai, rách chóp xoay hoặc đau vai kéo dài, hãy đi khám trước khi tập đẩy trên đầu. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

@@ -3,12 +3,14 @@ title: "Dân văn phòng cần bao nhiêu calo mỗi ngày? Cách tính nhanh"
 description: "Cách ước tính calo mỗi ngày cho người ngồi bàn bằng công thức Mifflin-St Jeor, ví dụ theo cân nặng, ngày ăn mẫu và lưu ý khi ăn ngoài, ăn trưa văn phòng."
 category: dan-van-phong
 date: 2026-11-22
+updated: 2026-12-13
 cover: /assets/blog/dan-van-phong-can-bao-nhieu-calo/cover.webp
 coverAlt: "Hộp cơm trưa văn phòng với cơm, thịt, rau và canh đặt cạnh máy tính"
 featured: false
 ---
+Với người trưởng thành nặng 50 đến 75 kg, ngồi bàn là chính, nhu cầu thường rơi vào khoảng **1.400 đến 2.300 kcal mỗi ngày**, tùy giới tính, tuổi, chiều cao và mức vận động. Đó chỉ là ước lượng: bạn lấy làm điểm xuất phát, rồi chỉnh theo cân nặng thực tế sau 2 đến 3 tuần.
 
-Bạn ngồi cả ngày, đi lại ít, và ai cũng bảo "ăn ít thôi kẻo béo". Hồi còn ngồi code tám tiếng, ăn cơm tiệm mỗi bữa, mình cũng không biết ăn bao nhiêu là đủ. Với người trưởng thành nặng 50 đến 75 kg, ngồi bàn là chính, nhu cầu thường rơi vào khoảng **1.400 đến 2.300 kcal mỗi ngày**, tùy giới tính, tuổi, chiều cao và mức vận động. Đó chỉ là ước lượng: bạn lấy làm điểm xuất phát, rồi chỉnh theo cân nặng thực tế sau 2 đến 3 tuần.
+Bạn ngồi cả ngày, đi lại ít, và ai cũng bảo "ăn ít thôi kẻo béo". Hồi còn ngồi code tám tiếng, ăn cơm tiệm mỗi bữa, mình cũng không biết ăn bao nhiêu là đủ.
 
 > **Tóm nhanh:**
 > - Nhu cầu calo = năng lượng nghỉ (BMR) nhân hệ số vận động. Người ngồi bàn thường dùng hệ số 1,2 đến 1,4.

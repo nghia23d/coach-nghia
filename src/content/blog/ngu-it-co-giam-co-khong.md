@@ -3,14 +3,14 @@ title: "Ngủ ít có giảm cơ không? Thiếu ngủ ảnh hưởng tập gym 
 description: "Ngủ ít làm cơ hồi phục kém và khi ăn kiêng dễ mất cơ hơn mỡ. Xem số liệu từ các nghiên cứu về ngủ và cơ, và cách ngủ đủ khi đi làm bận."
 category: hoi-dap
 date: 2026-12-06
+updated: 2026-12-13
 cover: /assets/blog/ngu-it-co-giam-co-khong/cover.webp
 coverAlt: "Người ngủ trong phòng tối cạnh chiếc đồng hồ báo thức và bộ tạ đơn"
 featured: false
 ---
+Ngủ ít kéo dài có thể làm mất cơ. Một đêm ngủ kém không làm bạn mất cơ. Ngủ thiếu kéo dài thì có. Cơ hồi phục kém, tạ đi xuống, và khi đang ăn kiêng, phần cân mất có nhiều cơ hơn mỡ. Mục tiêu tối thiểu: 7 tiếng mỗi đêm. Hôm nào chỉ ngủ được 5 tiếng, giảm tạ 10 đến 20%, bỏ bài nặng nguy hiểm, tối đó đi ngủ sớm. Đừng dậy 5 giờ sáng đi tập khi mới ngủ 5 tiếng.
 
 Deadline dồn, bạn ngủ 5 tiếng suốt cả tuần mà vẫn cố dậy sớm đi tập. Bạn tự hỏi: mình đang rèn cơ hay đang tự phá? Hồi còn ngồi code những đêm sát ngày release, mình biết rõ cảm giác tập mà cơ nặng như chì, tạ không nâng nổi mức hôm trước.
-
-Đáp án: có. Một đêm ngủ kém không làm bạn mất cơ. Ngủ thiếu kéo dài thì có. Cơ hồi phục kém, tạ đi xuống, và khi đang ăn kiêng, phần cân mất có nhiều cơ hơn mỡ. Mục tiêu tối thiểu: 7 tiếng mỗi đêm. Hôm nào chỉ ngủ được 5 tiếng, giảm tạ 10 đến 20%, bỏ bài nặng nguy hiểm, tối đó đi ngủ sớm. Đừng dậy 5 giờ sáng đi tập khi mới ngủ 5 tiếng.
 
 > **Tóm nhanh:**
 > - Thử nghiệm ăn kiêng 14 ngày: ngủ 5,5 giờ mất 2,4 kg khối nạc, ngủ 8,5 giờ mất 1,5 kg. Mỡ mất 0,6 kg so với 1,4 kg (Nedeltcheva, 2010, chỉ 10 người).

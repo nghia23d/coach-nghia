@@ -4,12 +4,14 @@ description: "Mới sinh khi nào tập gym lại được? Mốc 6–8 tuần, 
 category: gym-nu
 pose: nu-tu-tin
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/tap-gym-sau-sinh-khi-nao-bat-dau/cover.webp
 coverAlt: "Phụ nữ tập nhẹ với dây kháng lực sau sinh"
 featured: false
 ---
+Không có một ngày chung cho mọi người. Mốc hay dùng là khám hậu sản khoảng 6–8 tuần, nhưng bạn có thể bắt đầu những việc rất nhẹ sớm hơn, và việc tập nặng cần chờ bác sĩ hoặc chuyên gia vật lý trị liệu cho phép.
 
-Con đã ngủ được vài tiếng, bạn nhìn gương thấy bụng mềm, quần cũ chưa mặc vừa, và trong đầu có một câu hỏi: khi nào mình tập gym sau sinh được? Câu trả lời thật: không có một ngày chung cho mọi người. Mốc hay dùng là khám hậu sản khoảng 6–8 tuần, nhưng bạn có thể bắt đầu những việc rất nhẹ sớm hơn, và việc tập nặng cần chờ bác sĩ hoặc chuyên gia vật lý trị liệu cho phép.
+Con đã ngủ được vài tiếng, bạn nhìn gương thấy bụng mềm, quần cũ chưa mặc vừa, và trong đầu có một câu hỏi: khi nào mình tập gym sau sinh được?
 
 Bài này mang tính tham khảo. Sinh thường, sinh mổ, biến chứng khi sinh, nuôi con bằng sữa mẹ đều khiến lộ trình mỗi người khác nhau. Bạn không cần so với ai, và không cần "lấy lại dáng" trong vài tuần.
 

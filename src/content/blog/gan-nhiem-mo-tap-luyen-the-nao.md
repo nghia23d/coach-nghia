@@ -3,12 +3,14 @@ title: "Gan nhiễm mỡ nên tập thể dục thế nào cho an toàn"
 description: "Gan nhiễm mỡ nên tập gì, bao nhiêu mỗi tuần? Gợi ý aerobic kết hợp tạ nhẹ theo hướng dẫn quốc tế, mức giảm cân hợp lý, dấu hiệu cần đi khám gan."
 category: suc-khoe
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/gan-nhiem-mo-tap-luyen-the-nao/cover.webp
 coverAlt: "Người đi bộ nhanh ngoài trời lúc chiều muộn, vòng bụng và giày tập rõ nét"
 featured: false
 ---
+Vận động đều là một trụ cột trong quản lý gan nhiễm mỡ do chuyển hóa theo các hướng dẫn quốc tế, và cách tập không cần cầu kỳ. Việc cần làm: tập vừa sức, giảm cân từ từ, bỏ rượu bia, và theo dõi gan với bác sĩ.
 
-Siêu âm ghi "gan nhiễm mỡ độ 1", men gan hơi cao, bác sĩ dặn "ăn bớt đi, tập thêm". Đừng bối rối. Vận động đều là một trụ cột trong quản lý gan nhiễm mỡ do chuyển hóa theo các hướng dẫn quốc tế, và cách tập không cần cầu kỳ. Việc cần làm: tập vừa sức, giảm cân từ từ, bỏ rượu bia, và theo dõi gan với bác sĩ.
+Siêu âm ghi "gan nhiễm mỡ độ 1", men gan hơi cao, bác sĩ dặn "ăn bớt đi, tập thêm". Đừng bối rối.
 
 > **Tóm nhanh:**
 > - Mục tiêu thường được khuyên: ít nhất 150 phút mỗi tuần vận động vừa, thêm tạ 2 đến 3 buổi nếu bạn khỏe đủ.

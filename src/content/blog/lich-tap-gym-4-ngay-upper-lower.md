@@ -3,14 +3,14 @@ title: "Lịch tập gym 4 ngày Upper/Lower: bảng tuần và cách tăng tạ
 description: "Lịch Upper/Lower 4 ngày mỗi tuần, khoảng 60 phút mỗi buổi: bảng bài tập, số hiệp, thời gian nghỉ, khởi động và cách tăng tạ theo từng tuần."
 category: lich-tap
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/lich-tap-gym-4-ngay-upper-lower/cover.webp
 coverAlt: "Giá tạ và băng ghế trong phòng tập gym buổi tối"
 featured: false
 ---
+Với 4 buổi, chia Upper/Lower là cách dễ nhất. Hai buổi thân trên, hai buổi thân dưới, mỗi nhóm cơ được tập 2 lần mỗi tuần, mỗi buổi khoảng 60 phút. Dưới đây là bản lịch đầy đủ có số hiệp, thời gian nghỉ và cách tăng tạ.
 
 Bạn đã tập đều 3 buổi full body được vài tháng, giờ lịch công việc cho phép thêm một buổi. Câu hỏi là nên thêm kiểu gì cho khỏi mệt: tập thêm một buổi full body nữa, hay chia lại lịch cho gọn?
-
-Câu trả lời ngắn: với 4 buổi, chia Upper/Lower là cách dễ nhất. Hai buổi thân trên, hai buổi thân dưới, mỗi nhóm cơ được tập 2 lần mỗi tuần, mỗi buổi khoảng 60 phút. Dưới đây là bản lịch đầy đủ có số hiệp, thời gian nghỉ và cách tăng tạ.
 
 > **Tóm nhanh:**
 > - Lịch: thứ 2 Upper A, thứ 3 Lower A, thứ 5 Upper B, thứ 6 Lower B.

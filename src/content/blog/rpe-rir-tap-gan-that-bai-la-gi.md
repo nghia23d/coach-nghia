@@ -3,14 +3,14 @@ title: "RPE và RIR là gì? Tập gần thất bại bao nhiêu là đủ"
 description: "RPE và RIR là cách đo độ nặng của hiệp tập mà không cần tính 1RM. Cách dùng thang RIR, tập gần thất bại bao nhiêu để tăng cơ, và cách ước lượng không tự lừa mình."
 category: the-hinh
 date: 2026-12-07
+updated: 2026-12-13
 cover: /assets/blog/rpe-rir-tap-gan-that-bai-la-gi/cover.webp
 coverAlt: "Người tập nghỉ giữa hiệp, nhìn vào quả tạ đơn trong phòng tập tối"
 featured: false
 ---
+Không cần chạm thất bại ở mọi hiệp. RIR (reps in reserve, số reps còn dư) cho bạn biết mình cách thất bại bao xa. Mục tiêu thực dụng: dừng khi còn dư khoảng 0–3 reps. RPE chỉ là cách nói khác của cùng thang này. Mình từng ngồi bàn cả ngày rồi mới tập, nên với mình sức hồi phục luôn là thứ phải tính trước.
 
 Bạn nghe trên mạng "tập đến thất bại mới to", rồi hôm sau lại thấy người khác bảo "đừng thất bại, hại thần kinh". Bạn đứng giữa hiệp tập, tay run, và tự hỏi nên dừng hay làm thêm một rep. Nhiều người ngồi bàn còn thêm một nỗi lo: mệt buổi này thì mai đi làm sao.
-
-Đáp án: không cần chạm thất bại ở mọi hiệp. RIR (reps in reserve, số reps còn dư) cho bạn biết mình cách thất bại bao xa. Mục tiêu thực dụng: dừng khi còn dư khoảng 0–3 reps. RPE chỉ là cách nói khác của cùng thang này. Mình từng ngồi bàn cả ngày rồi mới tập, nên với mình sức hồi phục luôn là thứ phải tính trước.
 
 > **Tóm nhanh:**
 > - RIR = số reps bạn còn làm được thêm. RPE 10 = 0 RIR, RPE 9 = 1 RIR, RPE 8 = 2 RIR.

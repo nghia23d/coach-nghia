@@ -3,12 +3,16 @@ title: "Giảm mỡ bụng: vì sao không giảm riêng một chỗ được"
 description: "Gập bụng không đốt mỡ bụng. Xem bằng chứng, vòng eo bao nhiêu là đáng lo, và kế hoạch tuần gồm thâm hụt calo, tập tạ, đi bộ cho dân văn phòng."
 category: dinh-duong
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/giam-mo-bung-khong-giam-rieng-mot-cho/cover.webp
 coverAlt: "Người đo vòng eo bằng thước dây trong phòng tập"
 featured: false
 ---
+Cơ thể không cho bạn chọn chỗ đốt mỡ. Mỡ bụng giảm khi mỡ cả cơ thể giảm, và muốn thế cần ba thứ: ăn thấp hơn mức TDEE một chút, tập tạ, và đi bộ hoặc vận động đều đặn. Gập bụng giúp cơ bụng khỏe, nhưng không bóc riêng lớp mỡ phía trên.
 
-Ngồi bàn tám tiếng, hết quý này đến quý khác, cái bụng cứ dày dần. Mình từng ngồi bàn cả ngày và ăn ngoài mỗi ngày nên hiểu cảm giác đó. Bạn lên mạng, thấy đủ kiểu "gập bụng 100 cái mỗi ngày", "lắc eo", "đai nịt bụng". Thực tế: cơ thể không cho bạn chọn chỗ đốt mỡ. Mỡ bụng giảm khi mỡ cả cơ thể giảm, và muốn thế cần ba thứ: ăn thấp hơn mức TDEE một chút, tập tạ, và đi bộ hoặc vận động đều đặn. Gập bụng giúp cơ bụng khỏe, nhưng không bóc riêng lớp mỡ phía trên.
+Bài này giải thích nguyên lý giảm mỡ toàn thân; nếu bạn là nữ và quan tâm bụng dưới, đọc [cách giảm mỡ bụng dưới cho nữ](/blog/giam-mo-bung-duoi-cho-nu/).
+
+Ngồi bàn tám tiếng, hết quý này đến quý khác, cái bụng cứ dày dần. Mình từng ngồi bàn cả ngày và ăn ngoài mỗi ngày nên hiểu cảm giác đó. Bạn lên mạng, thấy đủ kiểu "gập bụng 100 cái mỗi ngày", "lắc eo", "đai nịt bụng".
 
 > **Tóm nhanh:**
 > - Tập một vùng không làm mỡ vùng đó giảm nhiều hơn các vùng khác. Mỡ bụng đi theo mỡ toàn thân.

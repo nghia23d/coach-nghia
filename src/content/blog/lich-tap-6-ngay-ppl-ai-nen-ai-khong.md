@@ -3,14 +3,14 @@ title: "Lịch tập PPL 6 ngày: ai nên theo, ai nên tránh"
 description: "Lịch Push Pull Legs 6 ngày mỗi tuần: ai nên theo, ai nên tránh, bảng bài và số hiệp, nghỉ giữa hiệp, dấu hiệu quá sức và cách giảm tải khi cần."
 category: lich-tap
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/lich-tap-6-ngay-ppl-ai-nen-ai-khong/cover.webp
 coverAlt: "Người tập đẩy chân trên máy leg press trong ngày tập chân"
 featured: false
 ---
+Lịch PPL 6 ngày hợp với người đã tập đều ít nhất vài tháng, ngủ khoảng 7 tiếng trở lên, ăn đủ và có lịch làm việc ổn định. Nó không hợp với người mới tập, người đang ngủ ít, hay ăn kiêng quá chặt. Với đa số dân văn phòng, 3 hoặc 4 buổi mỗi tuần là đủ và dễ giữ hơn.
 
 Tuần đầu của lịch 6 ngày thường vui: bạn có kế hoạch rõ ràng, quần áo tập sẵn, cảm giác mình nghiêm túc. Tuần thứ ba thì khác: ngủ dậy chỉ muốn nằm, thanh đòn nặng hơn hẳn, và buổi chân thứ Bảy bắt đầu giống một hình phạt. Đó là lý do mình luôn hỏi lại trước khi gợi ý ai đó tập 6 ngày.
-
-Câu trả lời ngắn: lịch PPL 6 ngày hợp với người đã tập đều ít nhất vài tháng, ngủ khoảng 7 tiếng trở lên, ăn đủ và có lịch làm việc ổn định. Nó không hợp với người mới tập, người đang ngủ ít, hay ăn kiêng quá chặt. Với đa số dân văn phòng, 3 hoặc 4 buổi mỗi tuần là đủ và dễ giữ hơn.
 
 > **Tóm nhanh:**
 > - PPL 6 ngày: đẩy, kéo, chân, rồi lặp lại; mỗi cơ tập 2 lần/tuần, nghỉ 1 ngày.

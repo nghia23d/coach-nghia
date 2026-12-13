@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ca-phe",
+    "prompt": "Asian office worker in a modern office or gym, natural light, realistic editorial photograph, no text"
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "Trà sữa và cơm: phép tính",
+    "head": [
+      "Khẩu phần",
+      "Năng lượng"
+    ],
+    "rows": [
+      [
+        "Trà sữa 473 ml",
+        "299 kcal"
+      ],
+      [
+        "Cơm trắng 1 cup",
+        "205,4 kcal"
+      ],
+      [
+        "Tỷ lệ",
+        "khoảng 1,46 cup"
+      ]
+    ],
+    "note": "Min 2017; URMC. Khẩu phần giả định"
+  },
+  {
+    "file": "cach-chon.webp",
+    "type": "steps",
+    "title": "Chọn ly phù hợp",
+    "items": [
+      "Xem kích cỡ",
+      "Hỏi mức đường",
+      "Chọn topping yêu thích",
+      "Kiểm tra thông tin quán"
+    ]
+  }
+]

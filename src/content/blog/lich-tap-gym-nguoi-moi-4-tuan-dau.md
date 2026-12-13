@@ -3,14 +3,16 @@ title: "Lịch tập gym cho người mới bắt đầu: 4 tuần đầu"
 description: "Lộ trình 4 tuần cho người mới vào phòng gym: học kỹ thuật 3 bài nền, tăng tạ từ từ, có bảng từng tuần, thời gian nghỉ và cách khởi động."
 category: lich-tap
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/lich-tap-gym-nguoi-moi-4-tuan-dau/cover.webp
 coverAlt: "Người mới tập gym học tư thế với tạ nhẹ"
 featured: false
 ---
+Trong 4 tuần đầu, đừng cố tập nặng, đừng cố tập nhiều. Mục tiêu là học vài động tác nền cho đúng, đến phòng tập đều 3 buổi mỗi tuần và tăng tạ chậm. Phần dưới là lịch từng tuần.
+
+Bài này giúp bạn làm quen trong 4 tuần đầu; nếu cần lịch lâu dài theo giờ làm hoặc ưu tiên của nữ, xem [lịch 3 buổi cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/) và [lịch cho nữ mới bắt đầu](/blog/lich-tap-gym-cho-nu-moi-bat-dau/).
 
 Lần đầu bước vào phòng gym, ai cũng có chung một cảm giác: máy móc nhiều quá, không biết đứng ở đâu cho đỡ vướng, và mọi người xung quanh trông như đã tập từ nhỏ. Mình hiểu cảm giác đó, kể cả khi bạn đã quen ngồi họp trước 20 người. Dân ngồi bàn 8 tiếng như mình hồi trước cũng từng lúng túng y vậy.
-
-Câu trả lời ngắn cho 4 tuần đầu: đừng cố tập nặng, đừng cố tập nhiều. Mục tiêu là học vài động tác nền cho đúng, đến phòng tập đều 3 buổi mỗi tuần và tăng tạ chậm. Phần dưới là lịch từng tuần.
 
 > **Tóm nhanh:**
 > - 3 buổi mỗi tuần, mỗi buổi 45–50 phút, làm đi làm lại cùng một buổi full body để quen động tác.
@@ -84,6 +86,8 @@ Chưa cần chỉnh quá nhiều. Hãy ăn đủ bữa, có đạm ở mỗi b�
 ## Sau 4 tuần, làm gì tiếp
 
 Nếu bạn đã đến đủ 10–12 buổi trong 4 tuần, chúc mừng, phần khó nhất đã xong. Bạn có thể giữ hai buổi A/B xen kẽ thêm 4–8 tuần, tăng tạ dần, hoặc chuyển sang chia full body có thêm bài phụ. Chưa cần vội chia theo ngày ngực, ngày lưng.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

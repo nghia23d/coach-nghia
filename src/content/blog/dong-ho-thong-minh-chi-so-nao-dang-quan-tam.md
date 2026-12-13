@@ -3,14 +3,14 @@ title: "Smartwatch: chỉ số nào đáng tin, chỉ số nào nên bỏ qua"
 description: "Nhịp tim tương đối đáng tin, calo tiêu hao thì sai khá nhiều, điểm ngủ chỉ để tham khảo. Xem nghiên cứu và 4 chỉ số thật sự nên theo dõi trên smartwatch."
 category: ai-tap-luyen
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/dong-ho-thong-minh-chi-so-nao-dang-quan-tam/cover.webp
 coverAlt: "Đồng hồ thông minh hiển thị biểu đồ nhịp tim trên cổ tay người đang tập"
 featured: false
 ---
+Tin nhịp tim khi vận động ổn định. Dùng số bước để theo dõi thói quen. Bỏ qua calo tiêu hao, vì sai rất nhiều. Điểm ngủ và "điểm sẵn sàng" là phép tính riêng của từng hãng, chỉ xem như gợi ý.
 
 Sáng nào bạn cũng mở app xem "điểm ngủ 72", "năng lượng cơ thể 38", "calo đốt 640". Có hôm điểm thấp làm bạn bỏ cả buổi tập dù thấy người khá ổn. Có hôm đồng hồ khen bạn "sẵn sàng", trong khi bạn mệt rã. Dân từng làm dữ liệu như mình hay nghĩ: số hiển thị ra màn hình không đồng nghĩa với số đo.
-
-Kết luận trước: tin nhịp tim khi vận động ổn định. Dùng số bước để theo dõi thói quen. Bỏ qua calo tiêu hao, vì sai rất nhiều. Điểm ngủ và "điểm sẵn sàng" là phép tính riêng của từng hãng, chỉ xem như gợi ý.
 
 > **Tóm nhanh:**
 > - Nhịp tim: 6 trong 7 đồng hồ có sai số trung vị dưới 5% khi đạp xe (Shcherbina 2017). Calo tiêu hao: không đồng hồ nào dưới 20%.

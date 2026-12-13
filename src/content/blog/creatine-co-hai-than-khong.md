@@ -3,14 +3,16 @@ title: "Creatine có hại thận không? Nghiên cứu nói gì"
 description: "Creatine ở liều 3–5 g/ngày không thấy hại thận ở người khỏe mạnh theo ISSN 2017. Xem mối lo nào có cơ sở, ai nên tránh và cách tự kiểm tra."
 category: thuc-pham-bo-sung
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/creatine-co-hai-than-khong/cover.webp
 coverAlt: "Hộp bột creatine và muỗng gạt trên bàn gỗ tối cạnh quả tạ"
 featured: true
 ---
+Ở người trưởng thành khỏe mạnh, dùng creatine monohydrate với liều thông thường (3–5 g/ngày), các nghiên cứu đến nay không thấy tổn thương thận. Ngoại lệ là người đã có bệnh thận hoặc nguy cơ cao về thận, nhóm này phải hỏi bác sĩ trước.
+
+Bài này tập trung vào an toàn cho thận; nếu mới dùng, xem [liều creatine monohydrate cho người mới](/blog/creatine-monohydrate-cho-nguoi-moi/).
 
 Bạn ngồi văn phòng cả ngày, mới đi tập được vài tuần, và có người trong phòng gym bảo "creatine uống nhiều hỏng thận đó". Bạn tra Google thì nửa bài nói an toàn, nửa bài bảo cẩn thận. Hồi còn ngồi code, mình cũng hay đọc kỹ mọi thứ trước khi bỏ vào người.
-
-Câu trả lời ngắn: ở người trưởng thành khỏe mạnh, dùng creatine monohydrate với liều thông thường (3–5 g/ngày), các nghiên cứu đến nay không thấy tổn thương thận. Ngoại lệ là người đã có bệnh thận hoặc nguy cơ cao về thận, nhóm này phải hỏi bác sĩ trước.
 
 > **Tóm nhanh:**
 > - Người khỏe mạnh, liều 3–5 g/ngày: bằng chứng hiện có không cho thấy hại thận, theo ISSN 2017.

@@ -1,0 +1,47 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "chi-tay",
+    "prompt": "Asian office worker in a modern office or gym, natural light, realistic editorial photograph, no text"
+  },
+  {
+    "file": "su-that.webp",
+    "type": "table",
+    "title": "Lời đồn gym thường gặp",
+    "head": [
+      "Lời đồn",
+      "Thực tế"
+    ],
+    "rows": [
+      [
+        "Mồ hôi đốt mỡ",
+        "Chủ yếu giúp làm mát"
+      ],
+      [
+        "Gập bụng giảm mỡ bụng",
+        "Không giảm riêng vùng"
+      ],
+      [
+        "Phải uống whey",
+        "Đạm từ nhiều nguồn"
+      ],
+      [
+        "Đau cơ mới hiệu quả",
+        "Không phải thước đo"
+      ]
+    ],
+    "note": "CDC; Vispute 2011; ISSN 2017"
+  },
+  {
+    "file": "kiem-chung.webp",
+    "type": "steps",
+    "title": "Kiểm tra lời khuyên",
+    "items": [
+      "Xác định mục tiêu",
+      "Hỏi nguồn bằng chứng",
+      "Kiểm tra đối tượng",
+      "Theo dõi kết quả thực"
+    ]
+  }
+]

@@ -4,14 +4,14 @@ description: "Đùi to do mỡ hay do cơ? Cách tự kiểm tra, vì sao không
 category: gym-nu
 pose: nu-tu-tin
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/giam-mo-dui-cho-nu/cover.webp
 coverAlt: "Phụ nữ tập đạp đùi trên máy leg press trong phòng gym"
 featured: false
 ---
+Trước hết xác định đùi bạn to vì mỡ, vì cơ hay cả hai. Sau đó chọn hướng: giảm mỡ toàn thân bằng ăn thiếu nhẹ và tập tạ nếu mục tiêu là gọn hơn; giữ cân và tập chân nếu bạn thích chân khỏe và đường nét rõ. Cả hai đều ổn. Bạn quyết định, không ai khác.
 
 Bạn thử quần mới, thấy đùi căng hơn mong muốn, rồi lên mạng gõ "giảm mỡ đùi". Kết quả là hàng chục video "đùi thon sau 7 ngày". Mình nói trước: không có bài nào làm đùi bạn thon sau 7 ngày, và không có bài nào chỉ đốt mỡ đùi.
-
-Câu trả lời ngắn: trước hết xác định đùi bạn to vì mỡ, vì cơ hay cả hai. Sau đó chọn hướng: giảm mỡ toàn thân bằng ăn thiếu nhẹ và tập tạ nếu mục tiêu là gọn hơn; giữ cân và tập chân nếu bạn thích chân khỏe và đường nét rõ. Cả hai đều ổn. Bạn quyết định, không ai khác.
 
 > **Tóm nhanh:**
 > - Mỡ không giảm theo vùng. Phân tích gộp 37 so sánh chi tập với chi không tập (Ramirez-Campillo 2022) cho thấy tập một vùng không làm mỡ vùng đó giảm.

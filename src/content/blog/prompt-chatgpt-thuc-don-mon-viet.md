@@ -3,14 +3,14 @@ title: "Prompt ChatGPT lên thực đơn món Việt: mẫu và cách kiểm"
 description: "Mẫu prompt tiếng Việt để ChatGPT lên thực đơn cơm nhà, cơm tấm, phở có kèm calo ước lượng, và cách tự kiểm tra con số AI đưa ra trước khi ăn theo."
 category: ai-tap-luyen
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/prompt-chatgpt-thuc-don-mon-viet/cover.webp
 coverAlt: "Mâm cơm Việt có cá kho, rau luộc và canh cạnh điện thoại mở khung chat"
 featured: false
 ---
+ChatGPT lên thực đơn món Việt được, nếu bạn nói rõ nguồn mua, ngân sách, món hay ăn và buộc nó ghi calo theo khoảng. Con số calo và đạm của nó chỉ là ước lượng. Kiểm lại bằng nhãn hoặc bảng thành phần trước khi tin.
 
 Bạn muốn ăn đủ đạm mà vẫn giữ được cơm nhà, nhưng ChatGPT cứ đề xuất yến mạch, ức gà áp chảo và salad kiểu Tây. Hoặc tệ hơn, nó đưa một thực đơn 1.500 kcal đẹp như tranh mà bạn nhìn vào thì không biết mua gì ở chợ gần nhà. Mình từng thấy rất nhiều người bỏ cuộc ở đúng chỗ này.
-
-Kết luận trước: ChatGPT lên thực đơn món Việt được, nếu bạn nói rõ nguồn mua, ngân sách, món hay ăn và buộc nó ghi calo theo khoảng. Con số calo và đạm của nó chỉ là ước lượng. Kiểm lại bằng nhãn hoặc bảng thành phần trước khi tin.
 
 > **Tóm nhanh:**
 > - Nói rõ: món hay ăn, ăn ở đâu (cơm nhà, quán, canteen), ngân sách, mục tiêu đạm mỗi ngày.

@@ -3,14 +3,14 @@ title: "Prompt ChatGPT lập lịch tập gym: mẫu copy dùng ngay"
 description: "3 mẫu prompt tiếng Việt để ChatGPT soạn, chỉnh và phản biện lịch tập gym cho người đi làm, kèm 6 điểm cần tự kiểm tra trước khi tập theo bản AI viết."
 category: ai-tap-luyen
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/prompt-chatgpt-lap-lich-tap-gym/cover.webp
 coverAlt: "Laptop mở khung chat đặt cạnh sổ tay ghi lịch tập và quả tạ tay"
 featured: false
 ---
+Prompt tốt có 5 phần (hồ sơ, mục tiêu, thời gian thật, thiết bị, giới hạn), và bạn phải tự kiểm tra bản AI trả về. Dưới đây là 3 mẫu prompt tiếng Việt, dán vào là dùng.
 
 Bạn gõ "lên lịch tập gym cho tôi" và nhận về một bảng trông rất chuyên nghiệp: 5 buổi một tuần, mỗi buổi 8 bài. Tập thử hai tuần thì lưng mỏi, buổi thứ tư không còn sức, buổi thứ năm bạn ngủ quên. ChatGPT không hẳn làm sai. Nó chỉ chưa biết bạn là ai, nên đưa ra mẫu phổ biến nhất.
-
-Kết luận trước: prompt tốt có 5 phần (hồ sơ, mục tiêu, thời gian thật, thiết bị, giới hạn), và bạn phải tự kiểm tra bản AI trả về. Dưới đây là 3 mẫu prompt tiếng Việt, dán vào là dùng.
 
 > **Tóm nhanh:**
 > - Prompt càng nêu rõ thời gian, thiết bị, đau cũ thì lịch càng sát. Prompt chung chung cho lịch chung chung.
@@ -124,6 +124,8 @@ Bạn cũng có thể đối chiếu với [công cụ lịch tập](/cong-cu/gi
 - Nó có thể tự tin nói rằng một bài "an toàn cho lưng" trong khi điều đó phụ thuộc vào kỹ thuật của bạn.
 - Nó không nhớ buổi trước nếu bạn mở cuộc trò chuyện mới. Lưu nhật ký ở bảng tính của bạn, đừng dựa vào lịch sử chat.
 - Tổng quan hệ thống trên JMIR (2026) gom 11 nghiên cứu về chương trình tập trị liệu do mô hình ngôn ngữ soạn, đánh giá độ chắc chắn của bằng chứng ở mức rất thấp. Đó là nhóm người có bệnh, nhưng thông điệp áp dụng được: chưa đủ cơ sở để tin mù quáng.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

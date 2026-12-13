@@ -3,14 +3,14 @@ title: "App AI đếm calo qua ảnh chụp có chính xác không?"
 description: "Nghiên cứu trên 114 ảnh bữa ăn cho thấy AI nhận món tốt nhưng ước lượng thấp khẩu phần. Cách dùng app đếm calo bằng ảnh mà không bị lệch quá xa."
 category: ai-tap-luyen
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/app-ai-dem-calo-chup-anh-co-chinh-xac/cover.webp
 coverAlt: "Điện thoại chụp đĩa cơm gà đặt trên bàn, màn hình hiển thị khung nhận diện món"
 featured: false
 ---
+AI nhận ra món khá tốt, nhưng ước lượng lượng thì yếu và hay thấp hơn thực tế. Ảnh chụp từ trên xuống không cho thấy độ sâu của tô, lượng dầu, đường, nước sốt. Coi con số đó là ước lượng thô để theo dõi xu hướng. Đừng coi là số đo.
 
 Bạn chụp tô phở, app hiện ngay "520 kcal, 28 g đạm" trong hai giây. Tiện thật. Hôm sau bạn chụp tô phở ở quán khác, thêm một đĩa quẩy, và con số gần như không đổi. Nó đang nhìn cái gì vậy?
-
-Kết luận trước: AI nhận ra món khá tốt, nhưng ước lượng lượng thì yếu và hay thấp hơn thực tế. Ảnh chụp từ trên xuống không cho thấy độ sâu của tô, lượng dầu, đường, nước sốt. Coi con số đó là ước lượng thô để theo dõi xu hướng. Đừng coi là số đo.
 
 > **Tóm nhanh:**
 > - O'Hara và cộng sự (Nutrients, 2025): ChatGPT-4 nhận đúng món 93%, nhưng ước lượng thấp 11 trong 16 chất dinh dưỡng và sai nhiều ở khẩu phần vừa và lớn.

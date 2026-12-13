@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ban-lam-viec",
+    "prompt": "Asian office worker in a modern office or gym, natural light, realistic editorial photograph, no text"
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "Ngồi lâu và hút thuốc",
+    "head": [
+      "Vấn đề",
+      "Cách hiểu"
+    ],
+    "rows": [
+      [
+        "Ngồi lâu",
+        "Liên quan sức khỏe"
+      ],
+      [
+        "Hút thuốc",
+        "Gây nhiều bệnh"
+      ],
+      [
+        "So sánh tương đương",
+        "Không có cơ sở"
+      ]
+    ],
+    "note": "WHO; CDC; Ma 2022"
+  },
+  {
+    "file": "thoi-quen.webp",
+    "type": "steps",
+    "title": "Bớt ngồi trong ngày",
+    "items": [
+      "Đứng sau cuộc gọi",
+      "Đi lấy nước",
+      "Đi bộ đến quán ăn",
+      "Giữ lịch tập phù hợp"
+    ]
+  }
+]

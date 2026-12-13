@@ -3,12 +3,14 @@ title: "Nhịn ăn gián đoạn 16/8 có hợp người đi làm không?"
 description: "Nhịn ăn 16/8 giảm cân nhờ ăn ít calo hơn, không phải phép màu. Xem bằng chứng, khung giờ cho người đi làm và những ai nên tránh."
 category: dinh-duong
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/nhin-an-gian-doan-16-8-nguoi-di-lam/cover.webp
 coverAlt: "Đồng hồ và đĩa cơm trưa trên bàn làm việc"
 featured: false
 ---
+16/8 có thể hợp với một số người đi làm vì nó giúp ăn ít hơn mà không phải đếm gì, nhưng các thử nghiệm kiểm soát cho thấy nó không giảm cân vượt trội so với ăn thâm hụt calo bình thường. Cái quyết định vẫn là tổng calo.
 
-Sáng nào bạn cũng chạy deadline, bỏ bữa sáng cho nhanh, trưa ăn muộn, tối ăn bù. Rồi một ngày bạn đọc đâu đó rằng đó gọi là "nhịn ăn gián đoạn 16/8" và nghe sang hẳn. Câu trả lời ngắn: 16/8 có thể hợp với một số người đi làm vì nó giúp ăn ít hơn mà không phải đếm gì, nhưng các thử nghiệm kiểm soát cho thấy nó không giảm cân vượt trội so với ăn thâm hụt calo bình thường. Cái quyết định vẫn là tổng calo.
+Sáng nào bạn cũng chạy deadline, bỏ bữa sáng cho nhanh, trưa ăn muộn, tối ăn bù. Rồi một ngày bạn đọc đâu đó rằng đó gọi là "nhịn ăn gián đoạn 16/8" và nghe sang hẳn.
 
 > **Tóm nhanh:**
 > - 16/8 nghĩa là nhịn 16 tiếng, ăn trong khung 8 tiếng. Nước, trà, cà phê không đường vẫn uống được.

@@ -4,14 +4,14 @@ description: "Muốn mông chắc và tròn hơn thì tập bài nào? Hip thrus
 category: gym-nu
 pose: nu-hip-thrust
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/tap-mong-to-tron-hip-thrust-bai-nao-hieu-qua/cover.webp
 coverAlt: "Phụ nữ tập hip thrust với thanh đòn trong phòng gym"
 featured: true
 ---
+Hip thrust là bài đáng có nhất cho mông, nhưng không phải bài duy nhất. Squat, RDL và bước chân (lunge, split squat) bổ sung cho nhau. Bạn tập 2 buổi mỗi tuần, mỗi buổi 3 bài cho mông, là đủ để bắt đầu.
 
 Bạn ngồi ghế cả ngày, đứng lên thấy mông "mất tích", rồi lướt mạng thấy hàng chục bài tập mông kèm lời hứa đổi dáng sau hai tuần. Đừng chạy theo những lời hứa đó. Mông là nhóm cơ lớn, tăng khá tốt khi tập tạ, và bạn chỉ cần vài bài đúng, tập đều, tăng tạ từ từ.
-
-Câu trả lời ngắn: hip thrust là bài đáng có nhất cho mông, nhưng không phải bài duy nhất. Squat, RDL và bước chân (lunge, split squat) bổ sung cho nhau. Bạn tập 2 buổi mỗi tuần, mỗi buổi 3 bài cho mông, là đủ để bắt đầu.
 
 > **Tóm nhanh:**
 > - Hip thrust kích hoạt phần mông trên mạnh hơn squat trong nghiên cứu EMG (Contreras 2015), nhưng khi tập 9 tuần, độ lớn cơ mông của hip thrust và squat gần như tương đương (Plotkin 2023).

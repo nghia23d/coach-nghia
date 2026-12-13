@@ -4,14 +4,16 @@ seoTitle: "Lịch tập gym cho nữ mới bắt đầu: 3 buổi/tuần"
 description: "Lịch tập gym 3 buổi mỗi tuần cho nữ mới bắt đầu, chú trọng mông, chân và lưng nhưng vẫn tập toàn thân: bảng bài, số hiệp, nghỉ, khởi động, tăng tạ."
 category: lich-tap
 date: 2026-12-03
+updated: 2026-12-13
 cover: /assets/blog/lich-tap-gym-cho-nu-moi-bat-dau/cover.webp
 coverAlt: "Phụ nữ tập hip thrust với thanh đòn trong phòng gym"
 featured: false
 ---
+Bạn có thể ưu tiên mông, chân và lưng bằng cách dành nhiều hiệp hơn cho chúng, nhưng vẫn nên tập đủ cả thân. Tập tạ vừa phải 3 buổi mỗi tuần không làm bạn "to bản" chỉ trong vài tuần; cơ tăng chậm, và bạn điều chỉnh được bằng ăn uống. Dưới đây là lịch 3 buổi cho người mới.
+
+Bài này dành cho nữ mới tập muốn ưu tiên mông chân; xem thêm [lộ trình 4 tuần đầu](/blog/lich-tap-gym-nguoi-moi-4-tuan-dau/) hoặc [lịch 3 buổi cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/).
 
 Nhiều bạn nữ hỏi mình cùng một câu: "Em chỉ muốn tập mông với chân thôi, tay với ngực thì khỏi được không?" Hoặc ngược lại: "Em sợ tập tạ nặng sẽ to bản người." Cả hai đều rất dễ hiểu, và đều cần gỡ ra một chút trước khi vào lịch.
-
-Câu trả lời ngắn: bạn có thể ưu tiên mông, chân và lưng bằng cách dành nhiều hiệp hơn cho chúng, nhưng vẫn nên tập đủ cả thân. Tập tạ vừa phải 3 buổi mỗi tuần không làm bạn "to bản" chỉ trong vài tuần; cơ tăng chậm, và bạn điều chỉnh được bằng ăn uống. Dưới đây là lịch 3 buổi cho người mới.
 
 > **Tóm nhanh:**
 > - 3 buổi mỗi tuần, 50–60 phút, mỗi buổi đều có chân hoặc mông, thêm lưng và đẩy.
@@ -91,6 +93,8 @@ Ghi lại tạ và số lần mỗi buổi. Không nhớ nổi hôm trước nâ
 ## Khi cần dùng lịch khác
 
 Nếu bạn chỉ có 2 buổi, giữ buổi A và B. Nếu muốn tập tại nhà, xem [lịch 20 phút không dụng cụ](/blog/tap-tai-nha-20-phut-khong-dung-cu/). Nếu đã tập vài tháng, [lịch full body 3 buổi](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/) hoặc [Upper/Lower 4 ngày](/blog/lich-tap-gym-4-ngay-upper-lower/) là bước tiếp theo. Bạn cũng có thể thử [công cụ lên lịch tập](/cong-cu/giao-an/).
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

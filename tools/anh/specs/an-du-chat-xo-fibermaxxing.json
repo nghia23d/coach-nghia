@@ -1,0 +1,46 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Asian adult in a realistic gym or everyday setting, natural light, no text, no logo"
+  },
+  {
+    "file": "tang-dan.webp",
+    "type": "steps",
+    "title": "Tăng chất xơ từ từ",
+    "items": [
+      "Thêm một món thực vật",
+      "Uống đủ nước",
+      "Theo dõi tiêu hóa",
+      "Tăng tiếp khi thấy ổn"
+    ]
+  },
+  {
+    "file": "mon-viet.webp",
+    "type": "table",
+    "title": "Thêm chất xơ vào bữa Việt",
+    "head": [
+      "Bữa",
+      "Gợi ý"
+    ],
+    "rows": [
+      [
+        "Phở hoặc bún",
+        "Thêm rau ăn kèm"
+      ],
+      [
+        "Cơm tấm",
+        "Gọi thêm rau"
+      ],
+      [
+        "Bữa phụ",
+        "Trái cây nguyên quả"
+      ],
+      [
+        "Cơm nhà",
+        "Thêm đậu, canh rau"
+      ]
+    ]
+  }
+]

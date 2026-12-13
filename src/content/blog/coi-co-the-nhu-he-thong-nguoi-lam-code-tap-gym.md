@@ -3,14 +3,14 @@ title: "Dân code tập gym: ghi log, đổi một biến, debug cơ thể"
 description: "Cách dân code tập gym có hệ thống: ghi log, đổi một biến mỗi lần, đo bằng dữ liệu thật, biết lúc nào đừng tối ưu quá đà. Có mẫu nhật ký và bảng debug."
 category: ai-tap-luyen
 date: 2026-12-07
+updated: 2026-12-13
 cover: /assets/blog/coi-co-the-nhu-he-thong-nguoi-lam-code-tap-gym/cover.webp
 coverAlt: "Bàn làm việc có laptop mở dòng code cạnh một quả tạ tay và chai nước"
 featured: false
 ---
+Tư duy kỹ thuật giúp bạn tập có kỷ luật. Ghi log, đổi từng biến, đo kết quả. Nhưng cơ thể không phải máy chủ. Nó có nhiễu, có độ trễ, và có phần không đo được. Dùng tư duy hệ thống để giữ nhịp. Đừng ép cơ thể trả lời như một chương trình.
 
 Có một kiểu người rất quen trong giới lập trình: cái gì cũng muốn tối ưu. Tối ưu ánh sáng bàn làm việc, tối ưu phím tắt, rồi một ngày quay sang tối ưu cả giấc ngủ, bữa ăn và buổi tập. Hồi còn ngồi code cả ngày, mình cũng bị cuốn vào kiểu đó, Nó có ích. Nó cũng có bẫy.
-
-Kết luận trước: tư duy kỹ thuật giúp bạn tập có kỷ luật. Ghi log, đổi từng biến, đo kết quả. Nhưng cơ thể không phải máy chủ. Nó có nhiễu, có độ trễ, và có phần không đo được. Dùng tư duy hệ thống để giữ nhịp. Đừng ép cơ thể trả lời như một chương trình.
 
 > **Tóm nhanh:**
 > - Ghi log tối thiểu, đủ để quay lại xem: buổi tập, cân nặng trung bình tuần, giờ ngủ, cảm giác.

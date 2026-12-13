@@ -3,14 +3,14 @@ title: "Squat đúng kỹ thuật: hướng dẫn từng bước từ goblet đ�
 description: "Squat đúng kỹ thuật từng bước: đứng chân, độ sâu, gối có được qua mũi chân không, lỗi hay gặp, số hiệp số reps, cách lùi về goblet và nâng lên đòn."
 category: the-hinh
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/squat-dung-ky-thuat-tung-buoc/cover.webp
 coverAlt: "Người tập squat với thanh đòn trong phòng tập tối"
 featured: false
 ---
+Squat đúng là xuống đến độ sâu mà lưng vẫn trung tính, gót bám sàn, gối đi cùng hướng mũi chân, rồi đứng lên bằng chân. Gối qua mũi chân một chút: bình thường. Người mới: bắt đầu bằng goblet squat, rồi mới lên đòn. Hồi còn ngồi bàn cả ngày, hông và cổ chân mình cứng đơ, nên mình hiểu cảm giác đứng trước giá squat mà lo.
 
 Squat là bài khiến nhiều người vừa muốn tập vừa sợ. Bạn nghe "gối không được qua mũi chân", "phải xuống sâu", "lưng thẳng tuyệt đối", rồi lên mạng thì mỗi nơi nói một kiểu. Kết quả là đứng trước giá squat mà lòng đầy nghi ngờ.
-
-Squat đúng là xuống đến độ sâu mà lưng vẫn trung tính, gót bám sàn, gối đi cùng hướng mũi chân, rồi đứng lên bằng chân. Gối qua mũi chân một chút: bình thường. Người mới: bắt đầu bằng goblet squat, rồi mới lên đòn. Hồi còn ngồi bàn cả ngày, hông và cổ chân mình cứng đơ, nên mình hiểu cảm giác đứng trước giá squat mà lo.
 
 > **Tóm nhanh:**
 > - Chân rộng bằng hoặc hơn vai một chút, mũi chân hơi mở 15–30 độ. Gối đi theo hướng mũi chân.
@@ -96,6 +96,8 @@ Nếu chưa biết xếp squat vào buổi chân ra sao, [công cụ lịch tậ
 - Front squat hoặc squat một chân (khi đã vững).
 
 Nếu bạn bị đau gối, thoát vị đĩa đệm hoặc có bệnh tim mạch, hãy hỏi bác sĩ trước khi tập squat nặng. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

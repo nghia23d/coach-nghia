@@ -3,12 +3,14 @@ title: "Tập gym khi bị thoát vị đĩa đệm: khi nào được, tập g�
 description: "Người thoát vị đĩa đệm có tập gym được không? Khi nào cần chờ, câu hỏi nên hỏi bác sĩ, động tác nhẹ thường được cân nhắc và dấu hiệu phải dừng ngay."
 category: dan-van-phong
 date: 2026-12-08
+updated: 2026-12-13
 cover: /assets/blog/thoat-vi-dia-dem-tap-gym-khi-nao-duoc/cover.webp
 coverAlt: "Người tập nhẹ nhàng trên thảm trong phòng tập, tư thế bridge với đầu gối co"
 featured: false
 ---
+Câu trả lời trung thực là **phụ thuộc vào mức độ, triệu chứng thần kinh và chỉ định của bác sĩ điều trị bạn**, và mình không thể đưa ra phác đồ thay bác sĩ. Điều mình làm được là giúp bạn biết nên hỏi gì, nhóm vận động nhẹ nào thường được cân nhắc, và dấu hiệu nào phải dừng.
 
-Bạn ngồi bàn nhiều năm, đi chụp MRI vì đau lưng lan xuống chân, và bác sĩ nói "thoát vị đĩa đệm L4-L5". Hồi còn ngồi code, mình cũng từng đau lưng nên hiểu nỗi lo này. Câu hỏi đầu tiên của hầu hết mọi người: "Vậy mình còn tập gym được không?". Câu trả lời trung thực là **phụ thuộc vào mức độ, triệu chứng thần kinh và chỉ định của bác sĩ điều trị bạn**, và mình không thể đưa ra phác đồ thay bác sĩ. Điều mình làm được là giúp bạn biết nên hỏi gì, nhóm vận động nhẹ nào thường được cân nhắc, và dấu hiệu nào phải dừng.
+Bạn ngồi bàn nhiều năm, đi chụp MRI vì đau lưng lan xuống chân, và bác sĩ nói "thoát vị đĩa đệm L4-L5". Hồi còn ngồi code, mình cũng từng đau lưng nên hiểu nỗi lo này. Câu hỏi đầu tiên của hầu hết mọi người: "Vậy mình còn tập gym được không?".
 
 > **Tóm nhanh:**
 > - Hình ảnh thoát vị trên MRI không tự nó quyết định bạn tập được hay không. Triệu chứng và khám lâm sàng mới quan trọng hơn.

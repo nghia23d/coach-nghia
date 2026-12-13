@@ -1,0 +1,42 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-day-khang-luc",
+    "prompt": "Asian adult in a realistic gym or everyday setting, natural light, no text, no logo"
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "Pilates và tập tạ",
+    "head": [
+      "Mục tiêu",
+      "Lựa chọn"
+    ],
+    "rows": [
+      [
+        "Kiểm soát chuyển động",
+        "Pilates hoặc tạ"
+      ],
+      [
+        "Tăng tải rõ ràng",
+        "Tạ dễ theo dõi"
+      ],
+      [
+        "Đau lưng",
+        "Cần điều chỉnh bài"
+      ]
+    ]
+  },
+  {
+    "file": "lich-tap.webp",
+    "type": "steps",
+    "title": "Chọn lịch vừa sức",
+    "items": [
+      "Chọn buổi bạn thích",
+      "Thêm bài tăng sức mạnh",
+      "Đi bộ khi có thể",
+      "Theo dõi và điều chỉnh"
+    ]
+  }
+]

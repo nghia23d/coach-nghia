@@ -1,0 +1,39 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-ta-don",
+    "prompt": "Asian adult in a realistic gym or everyday setting, natural light, no text, no logo"
+  },
+  {
+    "file": "chuan-bi.webp",
+    "type": "steps",
+    "title": "Trước buổi tập tạ",
+    "items": [
+      "Xem giấc ngủ và triệu chứng",
+      "Chọn tải vừa sức",
+      "Chuẩn bị nước",
+      "Hỏi bác sĩ nếu có bệnh"
+    ]
+  },
+  {
+    "file": "squat.webp",
+    "type": "exercise",
+    "id": "Bodyweight_Squat",
+    "label": "Squat không tạ",
+    "cues": [
+      "Hạ người có kiểm soát",
+      "Đứng lên vững vàng"
+    ]
+  },
+  {
+    "file": "keo-cap.webp",
+    "type": "exercise",
+    "id": "Seated_Cable_Rows",
+    "label": "Kéo cáp ngồi",
+    "cues": [
+      "Ngồi vững",
+      "Kéo về phía thân"
+    ]
+  }
+]

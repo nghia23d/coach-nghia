@@ -3,12 +3,14 @@ title: "Ngồi nhiều đau lưng: 5 việc làm ngay giữa giờ làm"
 description: "Ngồi bàn cả ngày thấy lưng ê? 5 việc làm được ngay tại chỗ, lịch nghỉ ngắn dễ theo và những dấu hiệu đau lưng cần đi khám thay vì tự xử lý."
 category: dan-van-phong
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/ngoi-nhieu-dau-lung-5-viec-lam-giua-gio/cover.webp
 coverAlt: "Người làm văn phòng ngồi bàn, một tay đặt sau thắt lưng vì mỏi lưng"
 featured: true
 ---
+Đau lưng khi ngồi nhiều có thể không phải do tư thế "sai" mà do **ngồi yên quá lâu**, và cách đơn giản nhất là đứng dậy, đổi tư thế và vận động nhẹ vài phút mỗi 30 đến 60 phút.
 
-Đến khoảng 3 giờ chiều, lưng dưới bắt đầu ê, vai thì cứng như gỗ, và bạn tự hỏi có phải mình "già" đi nhanh quá không. Hồi còn ngồi code tám tiếng một ngày, mình cũng y như vậy. Nhiều khả năng đau lưng kiểu này không phải do tư thế "sai" mà do **ngồi yên quá lâu**, và cách đơn giản nhất là đứng dậy, đổi tư thế và vận động nhẹ vài phút mỗi 30 đến 60 phút.
+Đến khoảng 3 giờ chiều, lưng dưới bắt đầu ê, vai thì cứng như gỗ, và bạn tự hỏi có phải mình "già" đi nhanh quá không. Hồi còn ngồi code tám tiếng một ngày, mình cũng y như vậy.
 
 > **Tóm nhanh:**
 > - Không có tư thế ngồi hoàn hảo. Tư thế tốt nhất là tư thế tiếp theo, tức là bạn đổi liên tục.

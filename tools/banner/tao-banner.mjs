@@ -18,7 +18,7 @@ const CSS = `
 @font-face{font-family:K;font-style:italic;font-weight:800;src:${f('@fontsource/kanit/files/kanit-latin-800-italic.woff2')};${LA}}
 ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-${w}-normal.woff2`)};${VN}}@font-face{font-family:V;font-weight:${w};src:${f(`@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-${w}-normal.woff2`)};${LA}}`).join('')}
 *{box-sizing:border-box;margin:0}
-#c{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 85% 30%,#1c2607,#0A0B0C 65%);color:#EEF1F5;font-family:V}
+#c{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 85% 30%,#071426,#0A0B0C 65%);color:#EEF1F5;font-family:V}
 #c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(238,241,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,241,245,.05) 1px,transparent 1px);background-size:60px 60px}
 .h{font:italic 800 1em/1.12 K;text-transform:uppercase}.h b{color:#3F87E5;font-weight:800}
 .brand{display:flex;align-items:center;gap:.5em;font:italic 800 1em K}.brand svg{width:1.6em;height:1.6em}.brand i{color:#3F87E5;font-style:normal}

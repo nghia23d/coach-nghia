@@ -3,12 +3,14 @@ title: "Mỏi mắt do màn hình: quy tắc 20-20-20 và cách giảm cay mắt
 description: "Mỏi mắt, cay mắt, khô mắt khi nhìn màn hình cả ngày: quy tắc 20-20-20, chỉnh góc nhìn và ánh sáng, chớp mắt, và dấu hiệu cần đi khám bác sĩ nhãn khoa."
 category: dan-van-phong
 date: 2026-12-05
+updated: 2026-12-13
 cover: /assets/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/cover.webp
 coverAlt: "Người làm văn phòng nhắm mắt, đưa tay day nhẹ sống mũi sau nhiều giờ nhìn màn hình"
 featured: false
 ---
+Mỏi mắt do màn hình còn gọi là mỏi mắt kỹ thuật số (digital eye strain), và thường giảm đi khi bạn nghỉ mắt đều, chớp mắt nhiều hơn và chỉnh lại màn hình. Mình là PT, không phải bác sĩ mắt, nên dưới đây chỉ là các mẹo cơ bản theo hướng dẫn của các tổ chức nhãn khoa. Triệu chứng kéo dài hoặc nặng thì hãy đi khám.
 
-Gần cuối ngày, chữ trên màn hình bắt đầu nhòe, mắt cay, có người còn đau đầu nhẹ vùng trán. Hồi còn ngồi code mười mấy tiếng trước màn hình, mình quen cảm giác này đến mức tưởng là chuyện bình thường. Nó có tên là mỏi mắt kỹ thuật số (digital eye strain), và thường giảm đi khi bạn nghỉ mắt đều, chớp mắt nhiều hơn và chỉnh lại màn hình. Mình là PT, không phải bác sĩ mắt, nên dưới đây chỉ là các mẹo cơ bản theo hướng dẫn của các tổ chức nhãn khoa. Triệu chứng kéo dài hoặc nặng thì hãy đi khám.
+Gần cuối ngày, chữ trên màn hình bắt đầu nhòe, mắt cay, có người còn đau đầu nhẹ vùng trán. Hồi còn ngồi code mười mấy tiếng trước màn hình, mình quen cảm giác này đến mức tưởng là chuyện bình thường.
 
 > **Tóm nhanh:**
 > - Quy tắc 20-20-20: mỗi 20 phút, nhìn một vật cách khoảng 6 mét (20 feet) trong ít nhất 20 giây. Đây là mẹo phổ biến do các tổ chức nhãn khoa khuyến nghị, nhưng bằng chứng cho riêng quy tắc này còn hạn chế.

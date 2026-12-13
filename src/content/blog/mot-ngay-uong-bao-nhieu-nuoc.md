@@ -3,14 +3,14 @@ title: "Một ngày uống bao nhiêu nước là đủ? Con số theo EFSA"
 description: "Người lớn cần khoảng 2,0 đến 2,5 lít nước tổng mỗi ngày, gồm cả nước trong thức ăn. Xem cách tính, dấu hiệu thiếu nước và lượng cần thêm khi tập luyện."
 category: hoi-dap
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/mot-ngay-uong-bao-nhieu-nuoc/cover.webp
 coverAlt: "Chai nước và ly nước đặt cạnh laptop trên bàn làm việc"
 featured: false
 ---
+Uống đủ để nước tiểu vàng nhạt. Theo EFSA, mức đủ cho nước tổng khoảng 2,5 lít mỗi ngày với nam và 2,0 lít với nữ, tính cả nước trong thức ăn (khoảng 20%). Phần uống trực tiếp vậy là khoảng 2,0 lít và 1,6 lít. Trời nóng hoặc tập nặng thì uống thêm. Đừng chờ khô miệng mới uống, cũng đừng ép mình tới 3 lít.
 
 Bạn ngồi họp từ sáng, đến 3 giờ chiều mới nhận ra chưa uống ngụm nước nào. Miệng khô, đầu hơi nặng. Người bảo 8 ly mỗi ngày, người bảo 3 lít, người bảo cứ khát thì uống. Ai đúng?
-
-Đáp án: uống đủ để nước tiểu vàng nhạt. Theo EFSA, mức đủ cho nước tổng khoảng 2,5 lít mỗi ngày với nam và 2,0 lít với nữ, tính cả nước trong thức ăn (khoảng 20%). Phần uống trực tiếp vậy là khoảng 2,0 lít và 1,6 lít. Trời nóng hoặc tập nặng thì uống thêm. Đừng chờ khô miệng mới uống, cũng đừng ép mình tới 3 lít.
 
 > **Tóm nhanh:**
 > - EFSA (2010): nước tổng khoảng 2,5 L (nam), 2,0 L (nữ), gồm cả nước trong thức ăn.

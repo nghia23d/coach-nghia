@@ -4,12 +4,14 @@ seoTitle: "Tập lại sau ốm, COVID hoặc nghỉ dài cho an toàn"
 description: "Tập lại sau khi ốm, hậu COVID hoặc nghỉ nhiều tháng: khi nào đủ khỏe, lịch quay lại 4 tuần, mức nhịp độ, dấu hiệu cần khám tim phổi và câu hỏi cho bác sĩ."
 category: suc-khoe
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/tap-lai-sau-om-covid-nghi-dai/cover.webp
 coverAlt: "Người cầm khăn lau mồ hôi, buộc dây giày chuẩn bị đi bộ nhẹ sau thời gian nghỉ"
 featured: false
 ---
+Quay lại sau ốm, sau COVID hay sau nhiều tháng nghỉ không phải là tiếp tục chỗ đã dừng. Bắt đầu thấp, tăng từ từ. Nếu từng bị COVID hoặc bệnh nặng, xác nhận mình đủ khỏe trước.
 
-Bạn ốm một đợt, nghỉ tập hai tuần, hết bệnh. Thứ Hai đầu tiên bạn lao vào phòng tập tạ như trước. Mười lăm phút sau tim đập thình thịch, chân nặng, hôm sau đau cả người. Quay lại sau ốm, sau COVID hay sau nhiều tháng nghỉ không phải là tiếp tục chỗ đã dừng. Bắt đầu thấp, tăng từ từ. Nếu từng bị COVID hoặc bệnh nặng, xác nhận mình đủ khỏe trước.
+Bạn ốm một đợt, nghỉ tập hai tuần, hết bệnh. Thứ Hai đầu tiên bạn lao vào phòng tập tạ như trước. Mười lăm phút sau tim đập thình thịch, chân nặng, hôm sau đau cả người.
 
 > **Tóm nhanh:**
 > - Chỉ quay lại khi hết sốt (không cần thuốc hạ sốt) và triệu chứng đang giảm rõ. Có triệu chứng ở ngực, tim, phổi thì hỏi bác sĩ trước.

@@ -3,12 +3,14 @@ title: "Ăn gì trước và sau khi tập gym, kể cả tập buổi sáng"
 description: "Không cần ép mình nuốt đạm trong 30 phút. Xem bằng chứng về giờ ăn quanh buổi tập, ví dụ bữa trước và sau tập bằng món Việt, và cách xử lý khi tập sáng sớm."
 category: dinh-duong
 date: 2026-12-03
+updated: 2026-12-13
 cover: /assets/blog/an-gi-truoc-sau-khi-tap/cover.webp
 coverAlt: "Chuối, trứng luộc và chai nước trên băng ghế phòng tập"
 featured: false
 ---
+Với đa số người tập để khỏe và đẹp, tổng lượng đạm và calo cả ngày quan trọng hơn thời điểm. Có bữa nhẹ trước tập thường giúp bạn tập tốt hơn, và có bữa đủ đạm trong vài giờ sau tập là đủ. Mình từng ăn ngoài mỗi ngày hồi làm văn phòng, nên ví dụ dưới đây toàn món mua được ở quán.
 
-Năm giờ rưỡi sáng, chuông báo reo, bạn nằm tính: ăn gì rồi mới đi tập, hay đi tập luôn kẻo trễ giờ làm? Rồi tập xong lại hoảng, vì ai đó bảo phải uống whey trong 30 phút nếu không "mất cơ". Câu trả lời ngắn: bạn không cần chạy đua với đồng hồ. Với đa số người tập để khỏe và đẹp, tổng lượng đạm và calo cả ngày quan trọng hơn thời điểm. Có bữa nhẹ trước tập thường giúp bạn tập tốt hơn, và có bữa đủ đạm trong vài giờ sau tập là đủ. Mình từng ăn ngoài mỗi ngày hồi làm văn phòng, nên ví dụ dưới đây toàn món mua được ở quán.
+Năm giờ rưỡi sáng, chuông báo reo, bạn nằm tính: ăn gì rồi mới đi tập, hay đi tập luôn kẻo trễ giờ làm? Rồi tập xong lại hoảng, vì ai đó bảo phải uống whey trong 30 phút nếu không "mất cơ". Câu trả lời ngắn: bạn không cần chạy đua với đồng hồ.
 
 > **Tóm nhanh:**
 > - "Cửa sổ 30 phút" không có nền tảng vững. Khoảng thời gian hợp lý rộng hơn nhiều, vài giờ quanh buổi tập (Aragon và Schoenfeld 2013).

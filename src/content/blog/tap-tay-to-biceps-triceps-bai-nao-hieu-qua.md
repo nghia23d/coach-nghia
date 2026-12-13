@@ -3,14 +3,14 @@ title: "Tập tay to: bài nào hiệu quả cho biceps và triceps"
 description: "Triceps lớn hơn biceps nên đừng chỉ cuốn tạ. Bài hiệu quả cho tay trước và tay sau, số hiệp số reps, lỗi hay gặp, kèm nghiên cứu duỗi tay qua đầu."
 category: the-hinh
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/tap-tay-to-biceps-triceps-bai-nao-hieu-qua/cover.webp
 coverAlt: "Người tập cuốn tạ đơn tay trước trong phòng tập tối"
 featured: false
 ---
+Triceps lớn hơn biceps. Dành cho nó ít nhất bằng thời gian của tay trước. Ưu tiên bài kéo giãn cơ ở vị trí dài: duỗi tay qua đầu cho triceps, cuốn ghế nghiêng cho biceps. Giữ bài đẩy và kéo nặng làm nền, ghi lại số hiệp, reps, mức tạ.
 
 Bạn cuốn tạ cả buổi, bắp tay trước căng cứng, soi gương mà cánh tay vẫn không to. Bạn tập đúng cơ, nhưng bỏ quên cơ lớn hơn. Hồi mới tập sau những năm ngồi bàn, mình cũng cuốn tạ như điên và bỏ triceps.
-
-Triceps lớn hơn biceps. Dành cho nó ít nhất bằng thời gian của tay trước. Ưu tiên bài kéo giãn cơ ở vị trí dài: duỗi tay qua đầu cho triceps, cuốn ghế nghiêng cho biceps. Giữ bài đẩy và kéo nặng làm nền, ghi lại số hiệp, reps, mức tạ.
 
 > **Tóm nhanh:**
 > - Triceps lớn hơn biceps. Đừng chỉ cuốn tạ.

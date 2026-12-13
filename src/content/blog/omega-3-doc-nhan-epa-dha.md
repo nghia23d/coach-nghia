@@ -3,14 +3,14 @@ title: "Omega-3: đọc nhãn EPA/DHA, khi nào mới cần uống viên"
 description: "Viên dầu cá 1000 mg không có nghĩa 1000 mg omega-3. Cách đọc nhãn EPA và DHA, so với cá béo, bằng chứng thật, giới hạn an toàn và ai cần hỏi bác sĩ."
 category: thuc-pham-bo-sung
 date: 2026-12-04
+updated: 2026-12-13
 cover: /assets/blog/omega-3-doc-nhan-epa-dha/cover.webp
 coverAlt: "Phi lê cá hồi nướng và lọ viên dầu cá trên bàn ăn tối màu"
 featured: false
 ---
+Nếu bạn ăn cá béo (cá hồi, cá thu, cá mòi) vài lần mỗi tuần thì thường chưa cần viên. Nếu bạn gần như không ăn cá, viên dầu cá hoặc dầu tảo là một lựa chọn, nhưng bạn phải đọc nhãn đúng: con số quan trọng là tổng EPA + DHA, không phải số "1000 mg dầu cá" in to ngoài bao bì.
 
 Cơm văn phòng ăn gần như mỗi ngày, cá thì thỉnh thoảng mới có. Quảng cáo bảo "omega-3 tốt cho tim, não, khớp", và trên kệ là hàng chục lọ dầu cá đề "1000 mg". Mua lọ nào, và có thật sự cần không?
-
-Câu trả lời: nếu bạn ăn cá béo (cá hồi, cá thu, cá mòi) vài lần mỗi tuần thì thường chưa cần viên. Nếu bạn gần như không ăn cá, viên dầu cá hoặc dầu tảo là một lựa chọn, nhưng bạn phải đọc nhãn đúng: con số quan trọng là tổng EPA + DHA, không phải số "1000 mg dầu cá" in to ngoài bao bì.
 
 > **Tóm nhanh:**
 > - NIH ODS chưa đặt mức khuyến nghị cho EPA và DHA. Chỉ ALA (từ thực vật) có mức đủ: khoảng 1.6 g/ngày với nam, 1.1 g/ngày với nữ.

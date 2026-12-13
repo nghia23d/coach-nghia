@@ -3,14 +3,14 @@ title: "Body fat là gì? Mức body fat chuẩn và cách đo tại nhà"
 description: "Body fat là gì, bao nhiêu phần trăm là ổn cho nam và nữ, và 4 cách đo (Navy, thước kẹp, BIA, DEXA) có sai số ra sao. Kèm cách theo dõi để khỏi tự hù mình."
 category: the-hinh
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/body-fat-la-gi-muc-body-fat-va-cach-do/cover.webp
 coverAlt: "Người tập gym đứng trước gương đo vòng eo trong phòng tập tối"
 featured: true
 ---
+Body fat (BF) là tỷ lệ phần trăm mỡ trong tổng trọng lượng cơ thể. Với phép đo tại nhà, bạn nên tin xu hướng thay vì một con số riêng lẻ. Theo bảng ACE, người tập gym thường nằm quanh 14–24% ở nam và 21–31% ở nữ (từ vùng "fitness" đến "trung bình"). Không cách đo nào ở nhà chính xác tuyệt đối, nên đo cùng một cách, cùng điều kiện, rồi nhìn đường đi lên hay đi xuống. Mình từng ngồi bàn 8 tiếng mỗi ngày, cũng từng nhìn con số trên cân mà không hiểu gì. Bài này gỡ chuyện đó.
 
 Bạn mới mua cái cân thông minh, bước lên thì nó báo body fat 28%. Lên mạng thì chỗ này bảo bình thường, chỗ kia bảo béo. Hôm sau cân lại, con số nhảy sang 25%. Tin số nào?
-
-Không tin số nào cả. Tin xu hướng. Body fat (BF) là tỷ lệ phần trăm mỡ trong tổng trọng lượng cơ thể. Theo bảng ACE, người tập gym thường nằm quanh 14–24% ở nam và 21–31% ở nữ (từ vùng "fitness" đến "trung bình"). Không cách đo nào ở nhà chính xác tuyệt đối, nên đo cùng một cách, cùng điều kiện, rồi nhìn đường đi lên hay đi xuống. Mình từng ngồi bàn 8 tiếng mỗi ngày, cũng từng nhìn con số trên cân mà không hiểu gì. Bài này gỡ chuyện đó.
 
 > **Tóm nhanh:**
 > - Body fat = khối lượng mỡ chia cho tổng cân nặng. Mỡ không xấu, cơ thể cần một lượng tối thiểu để sống.

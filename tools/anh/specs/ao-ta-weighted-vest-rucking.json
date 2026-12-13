@@ -1,0 +1,41 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ta-vai",
+    "prompt": "Asian adult exercising in a modern gym, natural lighting, no text, no logo"
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "Áo tạ và rucking: đi bộ đeo tạ có tốt không?",
+    "head": [
+      "Đặc điểm",
+      "Áo tạ",
+      "Rucking"
+    ],
+    "rows": [
+      [
+        "Dụng cụ",
+        "Áo ôm thân",
+        "Ba lô có tải"
+      ],
+      [
+        "Cần chú ý",
+        "Vừa thân",
+        "Tải ổn định"
+      ]
+    ]
+  },
+  {
+    "file": "bat-dau.webp",
+    "type": "steps",
+    "title": "Bắt đầu từng bước",
+    "items": [
+      "Đi bộ không tải trước",
+      "Chọn tải nhẹ dễ giữ",
+      "Đi trên mặt phẳng",
+      "Tăng từng yếu tố"
+    ]
+  }
+]

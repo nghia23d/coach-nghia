@@ -1,0 +1,47 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "so-tay",
+    "prompt": "Asian personal trainer in a modern gym or office, natural moody light, no text"
+  },
+  {
+    "file": "kiem-tra.webp",
+    "type": "steps",
+    "title": "Chọn PT: những điều cần hỏi",
+    "items": [
+      "Chuyên môn và giới hạn",
+      "Kế hoạch theo lịch của bạn",
+      "Cách xử lý đau",
+      "Giá và phí phát sinh",
+      "Điều khoản đổi buổi"
+    ]
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "So sánh trước khi đóng tiền",
+    "head": [
+      "Nội dung",
+      "Cần làm rõ"
+    ],
+    "rows": [
+      [
+        "Lịch tập",
+        "Số buổi và cách đổi"
+      ],
+      [
+        "Theo dõi",
+        "Cách ghi và điều chỉnh"
+      ],
+      [
+        "Chi phí",
+        "Tổng tiền, phí ngoài"
+      ],
+      [
+        "Điều khoản",
+        "Bảo lưu, hoàn tiền"
+      ]
+    ]
+  }
+]

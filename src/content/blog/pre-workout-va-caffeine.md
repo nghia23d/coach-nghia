@@ -3,14 +3,14 @@ title: "Pre-workout và caffeine: bao nhiêu là đủ, bao nhiêu là quá"
 description: "Caffeine là thành phần chính của pre-workout. Xem liều 3–6 mg/kg theo ISSN 2021, cách tính theo cân nặng, caffeine trong cà phê và trà, giới hạn 400 mg/ngày."
 category: thuc-pham-bo-sung
 date: 2026-11-30
+updated: 2026-12-13
 cover: /assets/blog/pre-workout-va-caffeine/cover.webp
 coverAlt: "Ly cà phê đen đặt cạnh túi đồ tập trên ghế trong phòng gym tối"
 featured: false
 ---
+Phần lớn tác dụng của pre-workout đến từ caffeine. Theo ISSN 2021, liều có lợi là khoảng 3–6 mg cho mỗi kg cân nặng, uống khoảng 60 phút trước tập. Một ly cà phê cũng cho caffeine tương tự mà không cần mua bột đắt tiền, miễn là bạn biết mình đã uống bao nhiêu.
 
 Sáu giờ chiều, họp xong, mắt díp lại mà buổi tập đang chờ. Bạn với tay lấy ly cà phê hoặc hộp pre-workout ai đó cho thử. Rồi nửa đêm nằm tim đập thình thịch, mắt mở thao láo. Dân văn phòng chắc không lạ gì cảnh này.
-
-Câu trả lời: phần lớn tác dụng của pre-workout đến từ caffeine. Theo ISSN 2021, liều có lợi là khoảng 3–6 mg cho mỗi kg cân nặng, uống khoảng 60 phút trước tập. Một ly cà phê cũng cho caffeine tương tự mà không cần mua bột đắt tiền, miễn là bạn biết mình đã uống bao nhiêu.
 
 > **Tóm nhanh:**
 > - Liều hiệu quả: 3–6 mg/kg, uống khoảng 60 phút trước tập. Có thể có tác dụng từ khoảng 2 mg/kg (ISSN 2021).

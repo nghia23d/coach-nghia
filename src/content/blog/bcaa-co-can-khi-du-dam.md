@@ -3,14 +3,14 @@ title: "BCAA có cần khi bạn đã ăn đủ đạm không?"
 description: "BCAA là ba amino acid leucine, isoleucine, valine. Nếu đã ăn đủ đạm hằng ngày thì thường không cần mua thêm. Xem bằng chứng, lượng BCAA trong thức ăn và ai nên tránh."
 category: thuc-pham-bo-sung
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/bcaa-co-can-khi-du-dam/cover.webp
 coverAlt: "Ly nước màu đỏ cạnh đĩa ức gà, trứng luộc và đậu hũ trên bàn bếp"
 featured: false
 ---
+Nếu bạn đã ăn đủ đạm mỗi ngày, mua thêm BCAA gần như không đem lại gì cho việc tăng cơ, vì thức ăn đã cho bạn đủ BCAA rồi. Đây là quan điểm chung của các tổng quan về dinh dưỡng thể thao, kèm vài tình huống đặc biệt mình sẽ nói bên dưới.
 
 Trong phòng gym, người nào cũng cầm bình nước đủ màu và bảo đó là BCAA "chống tiêu cơ". Bạn thì bữa nào cũng có trứng, thịt hoặc sữa, và đang tự hỏi mình có bỏ lỡ gì không, hay chỉ là thêm một khoản tiền nữa.
-
-Câu trả lời: nếu bạn đã ăn đủ đạm mỗi ngày, mua thêm BCAA gần như không đem lại gì cho việc tăng cơ, vì thức ăn đã cho bạn đủ BCAA rồi. Đây là quan điểm chung của các tổng quan về dinh dưỡng thể thao, kèm vài tình huống đặc biệt mình sẽ nói bên dưới.
 
 > **Tóm nhanh:**
 > - BCAA gồm leucine, isoleucine, valine. Đạm hoàn chỉnh từ thịt, trứng, sữa, đậu hũ, whey đều đã chứa cả ba.

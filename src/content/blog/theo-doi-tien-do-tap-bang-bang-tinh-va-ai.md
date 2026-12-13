@@ -3,14 +3,14 @@ title: "Theo dõi tiến độ tập bằng bảng tính và AI: mẫu dùng nga
 description: "Bảng tính 7 cột, công thức trung bình 7 ngày và prompt đưa nhật ký cho AI đọc xu hướng. Cách theo dõi cân nặng, tạ, ăn ngủ mà không bị ám ảnh con số."
 category: ai-tap-luyen
 date: 2026-12-01
+updated: 2026-12-13
 cover: /assets/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/cover.webp
 coverAlt: "Màn hình laptop hiển thị bảng tính theo dõi cân nặng và mức tạ cạnh quyển sổ tập"
 featured: false
 ---
+Một bảng tính 7 cột, mỗi ngày 1 phút, cộng một prompt gửi AI mỗi 2 tuần là đủ để biết bạn đang tiến, đứng yên hay lùi. Bí quyết không nằm ở công cụ. Nó nằm ở việc nhìn trung bình tuần, bỏ qua từng ngày.
 
 Bạn tập được 6 tuần. Bạn cảm thấy khỏe hơn, nhưng cân nặng sáng nay lại tăng 1 kg so với hôm qua và bạn bắt đầu nghi ngờ mọi thứ. Hồi còn làm lập trình, mình thấy một hệ thống không có log thì không ai debug được. Cơ thể cũng vậy: không có nhật ký thì mọi cảm giác chỉ là ý kiến.
-
-Kết luận trước: một bảng tính 7 cột, mỗi ngày 1 phút, cộng một prompt gửi AI mỗi 2 tuần là đủ để biết bạn đang tiến, đứng yên hay lùi. Bí quyết không nằm ở công cụ. Nó nằm ở việc nhìn trung bình tuần, bỏ qua từng ngày.
 
 > **Tóm nhanh:**
 > - Ghi 7 thứ: ngày, cân nặng sáng, giờ ngủ, số bước, buổi tập và mức tạ chính, bữa ăn có đạt mục tiêu đạm không, cảm giác (1 đến 5).

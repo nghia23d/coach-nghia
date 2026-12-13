@@ -3,12 +3,14 @@ title: "Ăn gì để tăng cơ mà không tăng mỡ: đạm, calo, món Việt
 description: "Muốn tăng cơ cần bao nhiêu đạm và dư bao nhiêu calo? Ví dụ cho người 65 kg, nguồn đạm giá mềm của Việt Nam và cách theo dõi để không lên mỡ."
 category: dinh-duong
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/an-gi-de-tang-co-khong-tang-mo/cover.webp
 coverAlt: "Mâm cơm Việt có trứng, đậu hũ, cá và rau luộc"
 featured: false
 ---
+Muốn tăng cơ mà ít lên mỡ, bạn cần hai thứ: đủ đạm (khoảng 1,6 g/kg cân nặng mỗi ngày, có thể lên tới 2,2) và dư calo rất nhẹ, khoảng 150–300 kcal so với mức giữ cân. Dư nhiều hơn thì phần lớn là mỡ cộng thêm, không phải cơ nhanh hơn.
 
-Bạn tập tạ đều ba bốn tháng, ăn "nhiều hơn" cho có cơ, rồi soi gương thấy bụng tròn ra trước khi tay to lên. Chuyện này khá phổ biến, nhất là với người ăn ngoài nhiều: bữa nào cũng no cơm mà đạm lèo tèo. Muốn tăng cơ mà ít lên mỡ, bạn cần hai thứ: đủ đạm (khoảng 1,6 g/kg cân nặng mỗi ngày, có thể lên tới 2,2) và dư calo rất nhẹ, khoảng 150–300 kcal so với mức giữ cân. Dư nhiều hơn thì phần lớn là mỡ cộng thêm, không phải cơ nhanh hơn.
+Bạn tập tạ đều ba bốn tháng, ăn "nhiều hơn" cho có cơ, rồi soi gương thấy bụng tròn ra trước khi tay to lên. Chuyện này khá phổ biến, nhất là với người ăn ngoài nhiều: bữa nào cũng no cơm mà đạm lèo tèo.
 
 > **Tóm nhanh:**
 > - Đạm: khoảng 1,6 g/kg/ngày là mức mà lợi ích cho cơ bắt đầu chững lại (Morton 2018), dải an toàn cho người tập thường được nêu là 1,4–2,0 g/kg (ISSN 2017).

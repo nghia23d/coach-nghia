@@ -3,12 +3,14 @@ title: "Eat clean có đắt không? Ăn lành mạnh với ngân sách thườn
 description: "Eat clean không bắt buộc phải mua ức gà, yến mạch nhập khẩu. Cách đi chợ truyền thống, so giá trên mỗi 20 g đạm và giỏ đồ mẫu để ăn lành mạnh mà không đắt."
 category: dinh-duong
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/eat-clean-co-dat-khong/cover.webp
 coverAlt: "Giỏ đồ đi chợ truyền thống có rau, trứng, cá và đậu hũ"
 featured: false
 ---
+Ăn lành mạnh không bắt buộc đắt. Thức ăn Việt Nam bình thường như trứng, đậu hũ, cá, rau muống, bí, ổi, chuối đã đủ nền tảng. Cái làm hóa đơn phình ra thường là sản phẩm đóng gói gắn mác "clean", không phải bản thân việc ăn lành mạnh. Mình từng ăn ngoài mỗi ngày hồi làm văn phòng, nên bài này tính cho người ăn quán và nấu ở nhà xen kẽ.
 
-Thấy ai đó đăng "eat clean" là thấy hộp salad ức gà bơ, yến mạch nhập khẩu, hạt chia, giá thì ngang một bữa nhà hàng. Bạn tính nhẩm: ăn như vậy cả tuần thì tốn bao nhiêu? Câu trả lời thẳng: ăn lành mạnh không bắt buộc đắt. Thức ăn Việt Nam bình thường như trứng, đậu hũ, cá, rau muống, bí, ổi, chuối đã đủ nền tảng. Cái làm hóa đơn phình ra thường là sản phẩm đóng gói gắn mác "clean", không phải bản thân việc ăn lành mạnh. Mình từng ăn ngoài mỗi ngày hồi làm văn phòng, nên bài này tính cho người ăn quán và nấu ở nhà xen kẽ.
+Thấy ai đó đăng "eat clean" là thấy hộp salad ức gà bơ, yến mạch nhập khẩu, hạt chia, giá thì ngang một bữa nhà hàng. Bạn tính nhẩm: ăn như vậy cả tuần thì tốn bao nhiêu?
 
 > **Tóm nhanh:**
 > - "Eat clean" không phải thuật ngữ khoa học chuẩn. Hãy dùng tiêu chí của WHO: ít nhất 400 g rau quả mỗi ngày, ít muối, ít đường tự do, đủ đạm.

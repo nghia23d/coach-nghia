@@ -3,14 +3,14 @@ title: "Upper/Lower hay PPL: chọn kiểu chia buổi tập nào?"
 description: "So sánh Upper/Lower và Push Pull Legs theo số buổi mỗi tuần, tần suất mỗi cơ, thời gian mỗi buổi, kèm lịch mẫu để bạn chọn đúng kiểu chia."
 category: lich-tap
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/upper-lower-hay-ppl-chon-kieu-chia/cover.webp
 coverAlt: "Hai hướng chia lịch tập: thân trên thân dưới và push pull legs"
 featured: false
 ---
+Nếu bạn có 4 buổi mỗi tuần thì Upper/Lower thường gọn và dễ giữ nhất, vì mỗi cơ được tập 2 lần. Nếu bạn có 3 buổi, full body hoặc PPL 3 buổi cũng được. Nếu bạn có 5–6 buổi và ngủ ăn ổn, PPL chạy hai vòng là hợp. Số buổi bạn thực sự giữ được quan trọng hơn tên của kiểu chia.
 
 Bạn đã tập full body được vài tháng, bắt đầu thấy mỗi buổi hơi chật vì bài nào cũng muốn thêm hiệp. Đến lúc chia buổi, và mạng chia làm hai phe: Upper/Lower và PPL. Mỗi phe đưa ra lý do nghe đều có lý.
-
-Câu trả lời ngắn: nếu bạn có 4 buổi mỗi tuần thì Upper/Lower thường gọn và dễ giữ nhất, vì mỗi cơ được tập 2 lần. Nếu bạn có 3 buổi, full body hoặc PPL 3 buổi cũng được. Nếu bạn có 5–6 buổi và ngủ ăn ổn, PPL chạy hai vòng là hợp. Số buổi bạn thực sự giữ được quan trọng hơn tên của kiểu chia.
 
 > **Tóm nhanh:**
 > - Upper/Lower: 2 buổi thân trên, 2 buổi thân dưới, mỗi cơ tập 2 lần/tuần với 4 buổi.

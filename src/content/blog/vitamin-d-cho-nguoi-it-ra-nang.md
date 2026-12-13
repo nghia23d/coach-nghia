@@ -3,14 +3,14 @@ title: "Vitamin D cho người ít ra nắng: bao nhiêu là đủ?"
 description: "Dân văn phòng ở nước nhiều nắng vẫn có thể thiếu vitamin D. Xem mức nhu cầu và giới hạn theo NIH ODS, khi nào nên xét nghiệm 25(OH)D và ai cần thận trọng."
 category: thuc-pham-bo-sung
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/vitamin-d-cho-nguoi-it-ra-nang/cover.webp
 coverAlt: "Ánh nắng sáng chiếu qua cửa sổ văn phòng lên bàn làm việc"
 featured: false
 ---
+Ít ra nắng thì vẫn có thể thiếu vitamin D dù ở xứ nhiều nắng. Theo NIH ODS, nhu cầu khuyến nghị của người lớn khỏe mạnh là 600 IU (15 mcg) mỗi ngày tính từ mọi nguồn, và giới hạn trên là 4.000 IU (100 mcg). Muốn dùng liều cao hơn thì nên xét nghiệm và hỏi bác sĩ.
 
 Đi làm khi trời còn mờ hoặc đã nắng gắt, ngồi máy lạnh đến chiều, tan làm thì trời tối. Sống ở TP.HCM quanh năm nắng, bạn nghĩ mình khó mà thiếu vitamin D. Thực tế không đơn giản vậy.
-
-Câu trả lời: ít ra nắng thì vẫn có thể thiếu vitamin D dù ở xứ nhiều nắng. Theo NIH ODS, nhu cầu khuyến nghị của người lớn khỏe mạnh là 600 IU (15 mcg) mỗi ngày tính từ mọi nguồn, và giới hạn trên là 4.000 IU (100 mcg). Muốn dùng liều cao hơn thì nên xét nghiệm và hỏi bác sĩ.
 
 > **Tóm nhanh:**
 > - RDA vitamin D cho người 19–70 tuổi: 600 IU (15 mcg). Trên 70 tuổi: 800 IU. Giới hạn trên: 4.000 IU/ngày (NIH ODS).

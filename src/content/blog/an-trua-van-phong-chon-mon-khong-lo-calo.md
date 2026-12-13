@@ -3,12 +3,14 @@ title: "Ăn trưa văn phòng, ăn ngoài: chọn món không lố calo"
 description: "Ước lượng calo cơm tấm, phở, bún, bánh mì, cơm văn phòng và cách xếp đĩa để ăn ngoài vẫn đủ đạm, không buồn ngủ buổi chiều, không lố calo."
 category: dinh-duong
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/an-trua-van-phong-chon-mon-khong-lo-calo/cover.webp
 coverAlt: "Dĩa cơm văn phòng có thịt kho, rau xào và canh"
 featured: false
 ---
+Ăn trưa ngoài không cần bỏ món yêu thích để tránh lố calo. Chọn đĩa cơm cân đối với rau, đạm và tinh bột, đồng thời để ý dầu mỡ, nước sốt và nước ngọt.
 
-Mười hai giờ kém, cả phòng rủ nhau xuống quán. Cơm tấm sườn bì chả, bún thịt nướng, hay lại cơm gà xối mỡ như tuần trước? Ăn trưa ngoài gần như là bữa chính của dân văn phòng (hồi đi làm mình cũng ăn ngoài mỗi ngày), và cũng là bữa dễ "lố" nhất vì mình không biết trong đó có gì. Tin tốt: bạn không cần bỏ món yêu thích. Chỉ cần biết món nào calo cao ở đâu, và chọn cách ăn để đĩa cơm cân hơn, cộng thêm vài thói quen nhỏ.
+Mười hai giờ kém, cả phòng rủ nhau xuống quán. Cơm tấm sườn bì chả, bún thịt nướng, hay lại cơm gà xối mỡ như tuần trước? Ăn trưa ngoài gần như là bữa chính của dân văn phòng (hồi đi làm mình cũng ăn ngoài mỗi ngày), và cũng là bữa dễ "lố" nhất vì mình không biết trong đó có gì.
 
 > **Tóm nhanh:**
 > - Calo món Việt dao động rất rộng theo phần và cách nấu. Dưới đây là khoảng ước lượng, đủ để so sánh các món với nhau.

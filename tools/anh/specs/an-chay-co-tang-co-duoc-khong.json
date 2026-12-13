@@ -1,0 +1,38 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Asian personal trainer in modern office or gym, natural moody lighting, no text"
+  },
+  {
+    "file": "xay-bua.webp",
+    "type": "steps",
+    "title": "Xây bữa chay hỗ trợ tăng cơ",
+    "items": [
+      "Chọn nguồn đạm rõ ràng",
+      "Thêm cơm hoặc bún",
+      "Thêm rau và chất béo",
+      "Xem tổng đạm trong ngày"
+    ]
+  },
+  {
+    "file": "chon-dam.webp",
+    "type": "table",
+    "title": "Chọn nguồn đạm phù hợp",
+    "head": [
+      "Kiểu ăn",
+      "Nguồn đạm"
+    ],
+    "rows": [
+      [
+        "Thuần chay",
+        "Đậu và đậu nành"
+      ],
+      [
+        "Có trứng sữa",
+        "Đậu, trứng, sữa"
+      ]
+    ]
+  }
+]

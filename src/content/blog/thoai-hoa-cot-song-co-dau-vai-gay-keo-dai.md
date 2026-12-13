@@ -3,12 +3,14 @@ title: "Thoái hóa cột sống cổ, đau vai gáy kéo dài: tập gì, trán
 description: "Đau vai gáy kéo dài hoặc thoái hóa đốt sống cổ vẫn tập được. Bài tập tăng sức mạnh nhẹ cho cổ và lưng trên, điều cần tránh, dấu hiệu chèn ép thần kinh cần khám gấp."
 category: suc-khoe
 date: 2026-11-27
+updated: 2026-12-13
 cover: /assets/blog/thoai-hoa-cot-song-co-dau-vai-gay-keo-dai/cover.webp
 coverAlt: "Người ngồi bàn làm việc đưa tay đỡ gáy, ánh đèn màn hình hắt vào mặt"
 featured: false
 ---
+Với đau cổ mạn tính không có dấu hiệu chèn ép thần kinh, tập sức mạnh nhẹ đều đặn là hướng nên làm. Tay tê yếu, đi loạng choạng: đi khám ngay.
 
-Đau vai gáy kéo dài vài tháng, phim chụp ghi "thoái hóa đốt sống cổ, gai xương nhẹ". Đừng hoảng. Hình ảnh thoái hóa ở cổ rất phổ biến ở người trung niên, và nhiều người có phim như vậy vẫn không đau. Với đau cổ mạn tính không có dấu hiệu chèn ép thần kinh, tập sức mạnh nhẹ đều đặn là hướng nên làm. Tay tê yếu, đi loạng choạng: đi khám ngay.
+Đau vai gáy kéo dài vài tháng, phim chụp ghi "thoái hóa đốt sống cổ, gai xương nhẹ". Đừng hoảng. Hình ảnh thoái hóa ở cổ rất phổ biến ở người trung niên, và nhiều người có phim như vậy vẫn không đau.
 
 > **Tóm nhanh:**
 > - Tổng quan Cochrane (Gross và cộng sự, 2015): tập sức mạnh cho cổ, vai và bả vai có thể giảm đau cổ mạn tính (bằng chứng chất lượng trung bình). Chỉ giãn cơ thì ít lợi.

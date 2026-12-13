@@ -3,12 +3,14 @@ title: "Cao huyết áp có tập gym được không? Cách bắt đầu an to�
 description: "Cao huyết áp vẫn tập gym được nếu có kế hoạch: nên đo huyết áp trước, tập vừa sức, tránh nín thở gồng. Kèm lịch mẫu, dấu hiệu dừng và câu hỏi cho bác sĩ."
 category: suc-khoe
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/cao-huyet-ap-tap-gym-duoc-khong/cover.webp
 coverAlt: "Người trung niên đo huyết áp tại nhà trước khi đi tập"
 featured: true
 ---
+Người cao huyết áp có thể tập gym nếu đã được bác sĩ đánh giá và huyết áp được kiểm soát tương đối. Vận động đều còn là một phần của điều trị. Việc của bạn là tập đúng cách và dừng đúng lúc.
 
-Bác sĩ ghi "huyết áp 145/95, theo dõi thêm". Bạn hỏi: còn đi gym được không? Với đa số người đã được bác sĩ đánh giá và huyết áp được kiểm soát tương đối, được. Vận động đều còn là một phần của điều trị. Việc của bạn là tập đúng cách và dừng đúng lúc.
+Bác sĩ ghi "huyết áp 145/95, theo dõi thêm". Bạn hỏi: còn đi gym được không?
 
 > **Tóm nhanh:**
 > - Tập aerobic vừa sức đều đặn có thể làm huyết áp tâm thu giảm trung bình khoảng 5 đến 8 mmHg ở người cao huyết áp (hướng dẫn ACC/AHA 2017). Từng người khác nhau.

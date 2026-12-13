@@ -1,0 +1,37 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "uong-nuoc",
+    "prompt": "Asian personal trainer in modern office or gym, natural moody lighting, no text"
+  },
+  {
+    "file": "chon-nuoc.webp",
+    "type": "steps",
+    "title": "Chọn nước theo hoàn cảnh",
+    "items": [
+      "Tập vừa: chọn nước lọc",
+      "Ra mồ hôi lâu: cân nhắc",
+      "Nghỉ và làm mát khi nóng"
+    ]
+  },
+  {
+    "file": "doc-nhan.webp",
+    "type": "table",
+    "title": "Đọc nhãn trước khi mua",
+    "head": [
+      "Kiểm tra",
+      "Trên nhãn"
+    ],
+    "rows": [
+      [
+        "Khẩu phần",
+        "Lượng uống thực tế"
+      ],
+      [
+        "Thành phần",
+        "Natri và đường"
+      ]
+    ]
+  }
+]

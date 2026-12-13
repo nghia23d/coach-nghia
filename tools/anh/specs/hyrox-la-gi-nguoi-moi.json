@@ -1,0 +1,42 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "squat",
+    "prompt": "Asian adult exercising in a modern gym, natural lighting, no text, no logo"
+  },
+  {
+    "file": "the-thuc.webp",
+    "type": "table",
+    "title": "HYROX là gì? Người đi làm mới tập có nên thử?",
+    "head": [
+      "Thành phần",
+      "Số lượng"
+    ],
+    "rows": [
+      [
+        "Chạy",
+        "8 chặng 1 km"
+      ],
+      [
+        "Trạm",
+        "8 trạm"
+      ],
+      [
+        "Tổng chạy",
+        "8 km"
+      ]
+    ]
+  },
+  {
+    "file": "xay-nen.webp",
+    "type": "steps",
+    "title": "Bắt đầu từng bước",
+    "items": [
+      "Xây nền đi bộ và chạy",
+      "Học động tác cơ bản",
+      "Tập chuyển giữa các phần",
+      "Đọc luật hạng thi"
+    ]
+  }
+]

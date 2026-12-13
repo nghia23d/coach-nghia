@@ -3,14 +3,14 @@ title: "Magie glycinate hay citrate cho người ngủ kém: chọn sao"
 description: "Magie glycinate và citrate khác nhau thế nào, bằng chứng cải thiện giấc ngủ còn yếu ra sao, liều theo NIH ODS, ai không nên dùng và nguồn magie từ thức ăn."
 category: thuc-pham-bo-sung
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/magie-glycinate-hay-citrate/cover.webp
 coverAlt: "Hạt hạnh nhân, hạt bí và rau chân vịt xếp trên khay gỗ"
 featured: false
 ---
+Bằng chứng magie giúp ngủ ngon hơn còn yếu. Nếu muốn thử, glycinate thường được chọn vì ít gây đi ngoài lỏng, citrate thì nhuận tràng nhiều hơn. Nhưng trước khi mua, hãy xem lại bữa ăn và giờ ngủ, vì hai thứ đó có bằng chứng chắc hơn.
 
 Làm việc đến khuya, nằm xuống mà đầu vẫn chạy, cổ vai căng cứng. Có người bảo "uống magie đi, ngủ ngon lắm", rồi bạn thấy trên mạng đủ loại: glycinate, citrate, oxide, threonate. Không biết mua loại nào, cũng không biết nó có tác dụng thật không.
-
-Câu trả lời: bằng chứng magie giúp ngủ ngon hơn còn yếu. Nếu muốn thử, glycinate thường được chọn vì ít gây đi ngoài lỏng, citrate thì nhuận tràng nhiều hơn. Nhưng trước khi mua, hãy xem lại bữa ăn và giờ ngủ, vì hai thứ đó có bằng chứng chắc hơn.
 
 > **Tóm nhanh:**
 > - Nhu cầu magie mỗi ngày (RDA, NIH ODS): nam khoảng 400–420 mg, nữ khoảng 310–320 mg, tính từ mọi nguồn.

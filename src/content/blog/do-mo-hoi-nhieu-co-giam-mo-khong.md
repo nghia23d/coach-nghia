@@ -3,14 +3,14 @@ title: "Đổ mồ hôi nhiều có giảm mỡ không? Sự thật về áo xô
 description: "Mồ hôi là nước, không phải mỡ tan ra. Xem vì sao cân giảm nhanh sau khi toát mồ hôi, cách bù nước đúng và vì sao áo bó, xông hơi không giúp giảm mỡ."
 category: hoi-dap
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/do-mo-hoi-nhieu-co-giam-mo-khong/cover.webp
 coverAlt: "Người tập lau mồ hôi bằng khăn sau buổi tập, ánh sáng phòng tập tối"
 featured: false
 ---
+Đổ mồ hôi nhiều không đồng nghĩa với giảm mỡ. Mồ hôi là nước, không phải mỡ tan ra. Cân nhẹ đi sau buổi tập là nước, uống vào là cân trở lại. Mỡ chỉ giảm khi bạn ăn ít hơn mức cơ thể tiêu hao, đều đặn trong nhiều tuần. Áo nilon và xông hơi để ép mồ hôi? Bỏ ngay. Chúng chỉ làm bạn mất nước và có thể gây say nóng.
 
 Chạy bộ xong, áo ướt đẫm, bạn bước lên cân thấy nhẹ đi cả kg và nghĩ mình vừa đốt mỡ rất mạnh. Có người còn mặc thêm áo khoác, áo nilon hay vào phòng xông hơi để mồ hôi ra nhiều hơn. Cảm giác thì đã, nhưng cái cân đang đo thứ khác.
-
-Đáp án: không. Mồ hôi là nước, không phải mỡ tan ra. Cân nhẹ đi sau buổi tập là nước, uống vào là cân trở lại. Mỡ chỉ giảm khi bạn ăn ít hơn mức cơ thể tiêu hao, đều đặn trong nhiều tuần. Áo nilon và xông hơi để ép mồ hôi? Bỏ ngay. Chúng chỉ làm bạn mất nước và có thể gây say nóng.
 
 > **Tóm nhanh:**
 > - Mồ hôi là cách cơ thể làm mát. Nhiều hay ít phụ thuộc nhiệt độ, độ ẩm, cơ địa, không phải lượng mỡ đốt.

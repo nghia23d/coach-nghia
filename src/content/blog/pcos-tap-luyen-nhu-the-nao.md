@@ -4,12 +4,14 @@ description: "PCOS (buồng trứng đa nang) nên tập gì? Hướng dẫn qu�
 category: gym-nu
 pose: nu-uong-nuoc
 date: 2026-11-30
+updated: 2026-12-13
 cover: /assets/blog/pcos-tap-luyen-nhu-the-nao/cover.webp
 coverAlt: "Phụ nữ tập kéo cáp trong phòng gym, tập luyện cho người PCOS"
 featured: false
 ---
+PCOS tập luyện được, tập tạ rất hợp, và không có "bài tập chữa PCOS". Vận động đều đặn là một phần của quản lý, cùng với việc khám và theo dõi bác sĩ.
 
-Bạn được chẩn đoán PCOS (hội chứng buồng trứng đa nang), hoặc nghi mình bị: kinh thưa, mụn, lông nhiều, cân nặng khó kiểm soát. Rồi bạn lên mạng và thấy hàng chục lời khuyên trái ngược: nhịn tinh bột, tránh tạ, chỉ chạy bộ. Mình nói thẳng để bạn nhẹ đầu: PCOS tập luyện được, tập tạ rất hợp, và không có "bài tập chữa PCOS". Vận động đều đặn là một phần của quản lý, cùng với việc khám và theo dõi bác sĩ.
+Bạn được chẩn đoán PCOS (hội chứng buồng trứng đa nang), hoặc nghi mình bị: kinh thưa, mụn, lông nhiều, cân nặng khó kiểm soát. Rồi bạn lên mạng và thấy hàng chục lời khuyên trái ngược: nhịn tinh bột, tránh tạ, chỉ chạy bộ.
 
 Bài này không chẩn đoán và không thay bác sĩ. Nó giúp bạn biết hướng dẫn quốc tế nói gì về PCOS tập luyện, và dựng một lịch đơn giản để bắt đầu.
 

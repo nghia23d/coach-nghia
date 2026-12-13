@@ -1,0 +1,32 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ta-don",
+    "prompt": "Asian office worker in a modern office or gym, natural light, realistic editorial photograph, no text"
+  },
+  {
+    "file": "nguyen-nhan.webp",
+    "type": "steps",
+    "title": "Sáu điểm cần xem lại",
+    "items": [
+      "Số buổi thực tế",
+      "Mức tập và kỹ thuật",
+      "Khả năng phục hồi",
+      "Ăn theo mục tiêu",
+      "Cách đo tiến bộ",
+      "Lịch có phù hợp không"
+    ]
+  },
+  {
+    "file": "ra-soat.webp",
+    "type": "steps",
+    "title": "Rà soát tiến độ",
+    "items": [
+      "Chọn mục tiêu rõ",
+      "Ghi buổi tập thực tế",
+      "Chọn một điểm cần sửa",
+      "Theo dõi theo thời gian"
+    ]
+  }
+]

@@ -3,14 +3,14 @@ title: "Uống bia rượu có ảnh hưởng tập gym không? Tăng cơ, giả
 description: "Rượu bia làm giảm tổng hợp protein cơ sau tập, thêm calo rỗng và ngủ kém. Xem số liệu nghiên cứu, mức uống đáng lo và cách hạn chế khi đi nhậu."
 category: hoi-dap
 date: 2026-12-09
+updated: 2026-12-13
 cover: /assets/blog/uong-bia-ruou-co-anh-huong-tap-gym/cover.webp
 coverAlt: "Ly bia và tạ đơn đặt cạnh nhau trên bàn gỗ, ánh sáng tối"
 featured: false
 ---
+Bia rượu ảnh hưởng đến việc tập gym tùy theo lượng uống. Một ly thỉnh thoảng gần như không hại chương trình của bạn. Nhậu say, nhất là ngay sau buổi tập, thì hại thật: tổng hợp protein cơ giảm, ngủ tệ, thêm cả buổi calo rỗng và đồ nhắm nhiều dầu mỡ. Uống nhiều lần mỗi tuần thì tiến độ cơ và mỡ chậm lại rõ. Làm: ăn trước khi uống, đặt số lon từ đầu, xen nước lọc. Bỏ: tập nặng sáng hôm sau.
 
 Tối thứ Sáu công ty đi nhậu. Sáng thứ Bảy bạn dậy muộn với cái đầu nặng và vẫn định đi tập chân như kế hoạch. Hoặc bạn tập đều cả tuần rồi cuối tuần làm vài chai và nghĩ chẳng ảnh hưởng gì. Hai chuyện này khác nhau, và câu trả lời cũng khác theo lượng uống.
-
-Đáp án: có. Một ly thỉnh thoảng gần như không hại chương trình của bạn. Nhậu say, nhất là ngay sau buổi tập, thì hại thật: tổng hợp protein cơ giảm, ngủ tệ, thêm cả buổi calo rỗng và đồ nhắm nhiều dầu mỡ. Uống nhiều lần mỗi tuần thì tiến độ cơ và mỡ chậm lại rõ. Làm: ăn trước khi uống, đặt số lon từ đầu, xen nước lọc. Bỏ: tập nặng sáng hôm sau.
 
 > **Tóm nhanh:**
 > - Rượu cung cấp khoảng 7 kcal mỗi gram, không có giá trị dinh dưỡng.

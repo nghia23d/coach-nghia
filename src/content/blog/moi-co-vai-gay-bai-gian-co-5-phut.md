@@ -3,12 +3,14 @@ title: "Mỏi cổ vai gáy: bài giãn cơ 5 phút cho dân văn phòng"
 description: "Cổ vai gáy cứng sau cả ngày nhìn màn hình? 3 động tác giãn nhẹ trong 5 phút, giải thích vùng cơ liên quan và dấu hiệu đau lan xuống tay cần đi khám."
 category: dan-van-phong
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/moi-co-vai-gay-bai-gian-co-5-phut/cover.webp
 coverAlt: "Người làm văn phòng đưa tay xoa cổ và vai sau cả ngày ngồi trước máy tính"
 featured: false
 ---
+Mỏi cổ vai gáy phần lớn là mỏi cơ do giữ một tư thế quá lâu, và vài động tác giãn nhẹ trong 5 phút nhiều người thấy dễ chịu hơn ngay. Còn nếu cơn đau lan xuống cánh tay, kèm tê hoặc yếu tay thì không còn là chuyện giãn cơ nữa, bạn nên đi khám.
 
-Cuối buổi chiều, bạn xoay cổ nghe "rắc rắc", hai vai nhích lên gần tai lúc nào không hay, và cái gáy cứng như bị ai bóp. Hồi còn ngồi code cả ngày, chiều nào mình cũng thế. Phần lớn trường hợp này là mỏi cơ do giữ một tư thế quá lâu, và vài động tác giãn nhẹ trong 5 phút nhiều người thấy dễ chịu hơn ngay. Còn nếu cơn đau lan xuống cánh tay, kèm tê hoặc yếu tay thì không còn là chuyện giãn cơ nữa, bạn nên đi khám.
+Cuối buổi chiều, bạn xoay cổ nghe "rắc rắc", hai vai nhích lên gần tai lúc nào không hay, và cái gáy cứng như bị ai bóp. Hồi còn ngồi code cả ngày, chiều nào mình cũng thế.
 
 > **Tóm nhanh:**
 > - Mỏi cổ vai gáy thường liên quan tới cơ thang trên, cơ nâng vai và các cơ nhỏ dưới chẩm, bị gồng khi đầu nhô về trước.

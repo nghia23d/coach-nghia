@@ -3,12 +3,14 @@ title: "Mất ngủ và stress: tập luyện thế nào để ngủ dễ hơn"
 description: "Mất ngủ, căng thẳng kéo dài có nên tập thể dục? Giờ tập hợp lý, cường độ vừa, lịch mẫu 4 tuần, khi nào cần gặp bác sĩ và dấu hiệu không nên tự xử lý."
 category: suc-khoe
 date: 2026-11-30
+updated: 2026-12-13
 cover: /assets/blog/mat-ngu-stress-tap-luyen/cover.webp
 coverAlt: "Người thức khuya nhìn điện thoại trong phòng tối, ánh sáng xanh trên mặt"
 featured: false
 ---
+Các nghiên cứu cho thấy tập đều có thể cải thiện giấc ngủ và giảm căng thẳng ở nhiều người. Nhưng mất ngủ kéo dài thì vận động chỉ là một phần. Phải gặp bác sĩ.
 
-Hai giờ sáng, đầu bạn vẫn chạy deadline, điện thoại vẫn sáng. Hôm sau mệt, uống cà phê gấp đôi, tối lại khó ngủ. Hãy thêm vận động vào danh sách. Các nghiên cứu cho thấy tập đều có thể cải thiện giấc ngủ và giảm căng thẳng ở nhiều người. Nhưng mất ngủ kéo dài thì vận động chỉ là một phần. Phải gặp bác sĩ.
+Hai giờ sáng, đầu bạn vẫn chạy deadline, điện thoại vẫn sáng. Hôm sau mệt, uống cà phê gấp đôi, tối lại khó ngủ. Hãy thêm vận động vào danh sách.
 
 > **Tóm nhanh:**
 > - Tập vừa sức đều đặn (khoảng 150 phút mỗi tuần theo WHO) liên quan tới giấc ngủ tốt hơn và bớt lo âu ở nhiều người.

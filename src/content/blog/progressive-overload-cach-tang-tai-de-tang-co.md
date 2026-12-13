@@ -3,14 +3,14 @@ title: "Progressive overload là gì? Cách tăng tải để cơ tiếp tục l
 description: "Progressive overload không chỉ là thêm tạ. 5 cách tăng tải (tạ, reps, hiệp, biên độ, nhịp), quy tắc tăng đôi double progression và cách ghi sổ tập cho dân đi làm."
 category: the-hinh
 date: 2026-12-03
+updated: 2026-12-13
 cover: /assets/blog/progressive-overload-cach-tang-tai-de-tang-co/cover.webp
 coverAlt: "Người tập ghi sổ tập bên cạnh giá tạ đơn trong phòng tập tối"
 featured: false
 ---
+Progressive overload là tăng dần độ khó của buổi tập để cơ có lý do thích nghi. Thêm tạ chỉ là một cách. Còn thêm reps, thêm hiệp, tập sạch hơn, nghỉ ngắn hơn. Luật duy nhất: ghi lại buổi trước và vượt nó một bước nhỏ.
 
 Bạn tập đều ba tháng, buổi nào cũng cầm đúng chiếc tạ 10 kg, 3 hiệp 10 reps, và không to lên nữa. Bạn không lười. Bạn chỉ lặp lại đúng thứ cơ thể đã quen. Dân ngồi văn phòng hay kẹt ở đây sau giai đoạn tân binh, mình cũng từng vậy khi mới đi tập sau những năm ngồi code.
-
-Progressive overload là tăng dần độ khó của buổi tập để cơ có lý do thích nghi. Thêm tạ chỉ là một cách. Còn thêm reps, thêm hiệp, tập sạch hơn, nghỉ ngắn hơn. Luật duy nhất: ghi lại buổi trước và vượt nó một bước nhỏ.
 
 > **Tóm nhanh:**
 > - Overload nghĩa là cơ gặp một đòi hỏi lớn hơn so với lần trước, dù chỉ một chút.

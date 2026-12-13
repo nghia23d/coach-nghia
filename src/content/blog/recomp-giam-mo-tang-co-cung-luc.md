@@ -3,14 +3,14 @@ title: "Recomp: giảm mỡ và tăng cơ cùng lúc có được không"
 description: "Body recomposition (recomp) nghĩa là giảm mỡ, tăng cơ cùng lúc. Ai làm được, cần ăn bao nhiêu đạm và calo, tập thế nào, và khi nào nên chọn một mục tiêu trước."
 category: the-hinh
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/recomp-giam-mo-tang-co-cung-luc/cover.webp
 coverAlt: "Người tập đo cân và chuẩn bị bữa ăn nhiều đạm cạnh túi tập gym"
 featured: false
 ---
+Bạn có thể giảm mỡ và tăng cơ cùng lúc, nhưng tốc độ khác nhau ở mỗi người. Recomp (body recomposition) chạy tốt nhất với người mới tập, người tập lại sau thời gian nghỉ và người nhiều mỡ so với cơ. Người đã tập nhiều năm và đã gọn thì chậm hơn nhiều: chọn một mục tiêu trước. Hồi mới rời cái bàn code để đi tập, mình cũng thuộc nhóm "gầy mà bụng mềm" này.
 
 Bạn ngồi bàn cả ngày, cân nặng bình thường nhưng bụng mềm và tay thì nhỏ. Bạn muốn vừa gọn bụng vừa to tay, mà mọi người xung quanh chia làm hai phe: một bên bảo "phải bulk trước", bên kia bảo "phải cut trước". Câu hỏi thật sự là: làm cả hai cùng lúc được không?
-
-Được, nhưng không công bằng cho mọi người. Recomp (body recomposition) chạy tốt nhất với người mới tập, người tập lại sau thời gian nghỉ và người nhiều mỡ so với cơ. Người đã tập nhiều năm và đã gọn thì chậm hơn nhiều: chọn một mục tiêu trước. Hồi mới rời cái bàn code để đi tập, mình cũng thuộc nhóm "gầy mà bụng mềm" này.
 
 > **Tóm nhanh:**
 > - Recomp: tập tạ nặng dần, ăn quanh mức duy trì hoặc thiếu nhẹ, đạm cao, ngủ đủ.

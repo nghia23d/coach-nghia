@@ -3,12 +3,14 @@ title: "Giảm cân cho dân văn phòng: kế hoạch thực tế khi ăn ngoà
 description: "Kế hoạch giảm cân cho người ngồi bàn, ăn cơm ngoài: tính mức giảm calo vừa phải, đi bộ sau bữa trưa, tập tạ nhẹ và cách theo dõi mà không ám ảnh."
 category: dan-van-phong
 date: 2026-11-29
+updated: 2026-12-13
 cover: /assets/blog/giam-can-cho-dan-van-phong/cover.webp
 coverAlt: "Người làm văn phòng đi bộ ngoài trời sau bữa trưa trong giờ nghỉ"
 featured: false
 ---
+Với người ngồi bàn, một kế hoạch thực tế gồm ba phần: **thâm hụt calo vừa phải (khoảng 300 đến 500 kcal mỗi ngày so với mức duy trì), đủ đạm kèm tập sức mạnh, và tăng đi bộ trong ngày**. Tốc độ giảm thường được gợi ý trong thực hành là khoảng 0,5 đến 1% cân nặng mỗi tuần, tức người 70 kg giảm 0,35 đến 0,7 kg mỗi tuần, và nhiều tuần sẽ không giảm đều.
 
-Công việc bận, trưa ăn cơm tiệm, tối về muộn, cuối tuần thì cà phê trà sữa bạn bè. Mình từng sống đúng nhịp đó suốt những năm ngồi code. Giảm cân kiểu này có làm được không? Được, và bạn không cần ăn kiêng khắc nghiệt. Với người ngồi bàn, một kế hoạch thực tế gồm ba phần: **thâm hụt calo vừa phải (khoảng 300 đến 500 kcal mỗi ngày so với mức duy trì), đủ đạm kèm tập sức mạnh, và tăng đi bộ trong ngày**. Tốc độ giảm thường được gợi ý trong thực hành là khoảng 0,5 đến 1% cân nặng mỗi tuần, tức người 70 kg giảm 0,35 đến 0,7 kg mỗi tuần, và nhiều tuần sẽ không giảm đều.
+Công việc bận, trưa ăn cơm tiệm, tối về muộn, cuối tuần thì cà phê trà sữa bạn bè. Mình từng sống đúng nhịp đó suốt những năm ngồi code. Giảm cân kiểu này có làm được không? Được, và bạn không cần ăn kiêng khắc nghiệt.
 
 > **Tóm nhanh:**
 > - Xác định mức duy trì bằng [máy tính TDEE](/cong-cu/tdee/), rồi giảm khoảng 300 đến 500 kcal. Đừng cắt quá mạnh.

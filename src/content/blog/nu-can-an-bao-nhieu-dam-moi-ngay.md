@@ -4,12 +4,14 @@ description: "Nữ tập gym cần bao nhiêu đạm mỗi ngày? Mốc 1,4–2,
 category: gym-nu
 pose: nu-uong-nuoc
 date: 2026-12-03
+updated: 2026-12-13
 cover: /assets/blog/nu-can-an-bao-nhieu-dam-moi-ngay/cover.webp
 coverAlt: "Bữa ăn nhiều đạm với trứng, cá, đậu hũ và rau"
 featured: false
 ---
+Nữ cần ăn bao nhiêu đạm mỗi ngày? Với người tập tạ, mốc thực tế là khoảng 1,4–2,0 g mỗi kg cân nặng mỗi ngày, trong đó 1,6 g/kg là điểm khởi đầu hợp lý.
 
-Bạn đi làm, sáng ăn vội ổ bánh mì, trưa cơm văn phòng, tối ăn nhẹ vì "đang giảm cân". Rồi tập gym vài tuần, thấy mệt, tạ không tăng. Một nguyên nhân hay gặp là đạm quá ít. Nữ cần ăn bao nhiêu đạm mỗi ngày? Với người tập tạ, mốc thực tế là khoảng 1,4–2,0 g mỗi kg cân nặng mỗi ngày, trong đó 1,6 g/kg là điểm khởi đầu hợp lý.
+Bạn đi làm, sáng ăn vội ổ bánh mì, trưa cơm văn phòng, tối ăn nhẹ vì "đang giảm cân". Rồi tập gym vài tuần, thấy mệt, tạ không tăng. Một nguyên nhân hay gặp là đạm quá ít.
 
 Ví dụ người 55 kg: 55 × 1,6 = khoảng 88 g đạm mỗi ngày. Không cần cầu kỳ, không cần uống bột nếu ăn đủ từ thức ăn.
 

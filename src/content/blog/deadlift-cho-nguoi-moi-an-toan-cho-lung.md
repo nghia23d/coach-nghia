@@ -3,14 +3,14 @@ title: "Deadlift cho người mới: kỹ thuật an toàn cho lưng"
 description: "Deadlift cho người mới: học hip hinge, siết lõi, từng bước kéo đòn, lỗi hay gặp làm đau lưng, số hiệp số reps, cách lùi về kéo từ bục và nâng lên sumo."
 category: the-hinh
 date: 2026-11-30
+updated: 2026-12-13
 cover: /assets/blog/deadlift-cho-nguoi-moi-an-toan-cho-lung/cover.webp
 coverAlt: "Người tập kéo deadlift với thanh đòn trong phòng tập tối"
 featured: false
 ---
+Deadlift không tự gây đau lưng. Đau đến từ tạ quá sức, lưng mất kiểm soát và tăng tạ quá nhanh. Học hip hinge (gập hông) trước, siết bụng, giữ đòn sát người, bắt đầu bằng tạ nhẹ trên bục cao. Làm đúng thứ tự đó, deadlift an toàn và hiệu quả.
 
 Ngồi bàn cả ngày, nghe đến deadlift là chùn: "bài đó hại lưng lắm". Hồi còn ngồi code 8 tiếng mỗi ngày, mình cũng nghĩ vậy. Nhưng bạn cần lưng và mông khỏe, và deadlift làm đúng việc đó.
-
-Deadlift không tự gây đau lưng. Đau đến từ tạ quá sức, lưng mất kiểm soát và tăng tạ quá nhanh. Học hip hinge (gập hông) trước, siết bụng, giữ đòn sát người, bắt đầu bằng tạ nhẹ trên bục cao. Làm đúng thứ tự đó, deadlift an toàn và hiệu quả.
 
 > **Tóm nhanh:**
 > - Hip hinge: hông đẩy ra sau, lưng giữ trung tính, đòn sát đùi. Không phải cúi lưng nhặt đồ.
@@ -103,6 +103,8 @@ Về khối lượng, meta-regression của Schoenfeld, Ogborn và Krieger (2017
 - Deadlift một chân kiểu RDL (chân sau nâng lên) để cải thiện thăng bằng.
 
 Nếu bạn từng bị thoát vị đĩa đệm, đau thần kinh tọa hoặc đau lưng kéo dài, hãy hỏi bác sĩ trước khi tập deadlift. Nếu đau lan xuống chân, tê chân hoặc đau nhói khi kéo, dừng ngay và đi khám. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

@@ -3,14 +3,14 @@ title: "ChatGPT có thay được PT không? Khác nhau ở đâu"
 description: "ChatGPT lên được khung lịch tập tốt, nhưng không nhìn thấy tư thế, không biết bạn mệt hay đau. Xem AI làm được gì, PT làm được gì và cách kết hợp."
 category: ai-tap-luyen
 date: 2026-11-12
+updated: 2026-12-13
 cover: /assets/blog/chatgpt-vs-pt-khac-nhau-o-dau/cover.webp
 coverAlt: "Điện thoại hiển thị khung chat bên cạnh quả tạ tay trên sàn phòng tập tối"
 featured: true
 ---
+ChatGPT soạn khung lịch được. Nó không nhìn bạn tập và không chỉnh bạn được. Khung lịch là phần dễ. Phần khó là biết hôm nay bạn ngủ 5 tiếng, vai phải đang nhói, và squat của bạn đang đổ gối vào trong.
 
 Bạn đang ngồi văn phòng, 10 giờ đêm, mở ChatGPT gõ "lên cho tôi lịch tập gym 3 buổi một tuần". Trong 20 giây có ngay một bảng đẹp, có set, có rep. Rồi bạn tự hỏi: vậy còn trả tiền cho PT làm gì? Mình làm lập trình viên AI hơn 10 năm, giờ làm PT, nên câu này mình nghe cả từ hai phía.
-
-Kết luận trước: ChatGPT soạn khung lịch được. Nó không nhìn bạn tập và không chỉnh bạn được. Khung lịch là phần dễ. Phần khó là biết hôm nay bạn ngủ 5 tiếng, vai phải đang nhói, và squat của bạn đang đổ gối vào trong.
 
 > **Tóm nhanh:**
 > - AI giỏi: soạn khung lịch, giải thích thuật ngữ, đổi bài thay thế, nhắc nguyên tắc chung.
@@ -80,6 +80,8 @@ Ngược lại, nếu bạn đã tập quen, khỏe mạnh, chỉ cần một kh
 Giả sử bạn nhập: "Nam 32 tuổi, 70 kg, mới tập, 3 buổi một tuần, có tạ đơn và máy." ChatGPT sẽ trả về lịch full body với squat, bench, row, plank. Hợp lý. Nhưng nó không biết bạn gập hông sâu khi ngồi xuống vì cổ chân cứng, nên lưng dưới tròn ở đáy squat. Người xem trực tiếp nhận ra sau hai lần lặp. AI thì chỉ nhận ra nếu bạn mô tả đúng, mà người mới thường chưa biết cần mô tả gì.
 
 Điều này không phải lỗi riêng của ChatGPT. Dân lập trình có câu quen thuộc: đầu ra chỉ tốt bằng đầu vào. Với tập luyện, thứ bị thiếu thường là thứ bạn không biết là mình cần nói.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

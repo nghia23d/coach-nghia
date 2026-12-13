@@ -3,14 +3,14 @@ title: "Kẽm: ai thật sự cần bổ sung và quá liều thì sao"
 description: "Kẽm cần bao nhiêu mỗi ngày theo NIH ODS (RDA 8–11 mg, giới hạn 40 mg), thực phẩm giàu kẽm, khi nào mới cần viên, nguy cơ thiếu đồng và tương tác thuốc."
 category: thuc-pham-bo-sung
 date: 2026-12-07
+updated: 2026-12-13
 cover: /assets/blog/kem-ai-can-bo-sung/cover.webp
 coverAlt: "Hàu, thịt bò, hạt điều và đậu gà xếp trên tấm thớt gỗ tối"
 featured: false
 ---
+Kẽm là khoáng chất thiết yếu, nhưng người ăn thịt, cá, trứng, hải sản đều đặn thường không cần viên. Chỉ nên bổ sung khi bạn thật sự thiếu hoặc có chỉ định. Uống liều cao kéo dài thì có hại: gây buồn nôn và làm cơ thể thiếu đồng.
 
 Bạn hay cảm vặt, người này bảo "uống kẽm tăng đề kháng", người kia bảo "kẽm tăng testosterone". Viên kẽm nằm ngay quầy thuốc, giá lại rẻ, nên rất dễ bỏ vào giỏ.
-
-Câu trả lời: kẽm là khoáng chất thiết yếu, nhưng người ăn thịt, cá, trứng, hải sản đều đặn thường không cần viên. Chỉ nên bổ sung khi bạn thật sự thiếu hoặc có chỉ định. Uống liều cao kéo dài thì có hại: gây buồn nôn và làm cơ thể thiếu đồng.
 
 > **Tóm nhanh:**
 > - RDA kẽm người lớn theo NIH ODS: 11 mg/ngày với nam, 8 mg/ngày với nữ. Giới hạn trên: 40 mg/ngày từ mọi nguồn.

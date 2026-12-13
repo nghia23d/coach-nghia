@@ -3,14 +3,14 @@ title: "AI tư vấn thực phẩm bổ sung: 5 kiểu sai và cách kiểm"
 description: "Một nghiên cứu thấy AI tìm kiếm trả lời đúng chưa tới 40% câu về thực phẩm bổ sung. Xem 5 kiểu sai hay gặp, prompt giảm trả lời bừa và cách kiểm chứng 3 bước."
 category: ai-tap-luyen
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/ai-tu-van-dinh-duong-bo-sung-sai-cho-nao/cover.webp
 coverAlt: "Vài lọ thực phẩm bổ sung đặt cạnh laptop hiển thị khung chat trên bàn tối"
 featured: false
 ---
+Đừng mua bổ sung chỉ vì AI bảo. AI trả lời khá tốt các câu dinh dưỡng chung, nhưng càng đi vào chi tiết bổ sung, độ tin cậy càng tụt. Một nghiên cứu thấy công cụ AI tìm kiếm chỉ đúng khoảng một phần ba. Nó hay bỏ sót cảnh báo, và khi không biết vẫn trả lời trôi chảy.
 
 Bạn hỏi ChatGPT "tôi nên uống gì để tăng cơ nhanh". Nó liệt kê creatine, BCAA, whey, ZMA, glutamine, kèm liều nghe rất gọn. Bạn suýt bấm đặt hàng. Dừng tay và hỏi một câu: trong năm thứ đó, mấy thứ thật sự có bằng chứng?
-
-Kết luận trước: đừng mua bổ sung chỉ vì AI bảo. AI trả lời khá tốt các câu dinh dưỡng chung, nhưng càng đi vào chi tiết bổ sung, độ tin cậy càng tụt. Một nghiên cứu thấy công cụ AI tìm kiếm chỉ đúng khoảng một phần ba. Nó hay bỏ sót cảnh báo, và khi không biết vẫn trả lời trôi chảy.
 
 > **Tóm nhanh:**
 > - JMIR AI 2025 (Copilot, 180 câu về 30 loại bổ sung, tiếng Nhật): đúng 32 đến 36%, chỉ 48,5% câu trả lời khuyên hỏi chuyên gia y tế.

@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "squat",
+    "prompt": "Asian adult in a realistic gym or everyday setting, natural light, no text, no logo"
+  },
+  {
+    "file": "phan-biet.webp",
+    "type": "table",
+    "title": "Thay đổi cơ và sarcopenia",
+    "head": [
+      "Điều quan sát",
+      "Ý nghĩa"
+    ],
+    "rows": [
+      [
+        "Thay đổi theo tuổi",
+        "Khác nhau từng người"
+      ],
+      [
+        "Sức mạnh thấp",
+        "Dấu hiệu gợi ý"
+      ],
+      [
+        "Sarcopenia",
+        "Cần đánh giá thêm"
+      ]
+    ],
+    "note": "Nguồn: EWGSOP2, 2019"
+  },
+  {
+    "file": "giu-co.webp",
+    "type": "steps",
+    "title": "Giữ cơ khi lịch bận",
+    "items": [
+      "Đặt lịch tập sức mạnh",
+      "Ăn đủ và có đạm",
+      "Theo dõi sức trong sinh hoạt",
+      "Đi khám nếu yếu tăng"
+    ]
+  }
+]

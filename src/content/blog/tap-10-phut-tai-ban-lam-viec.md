@@ -3,12 +3,14 @@ title: "Tập 10 phút tại bàn làm việc: 4 bài không cần thay đồ"
 description: "Vòng tập 10 phút gồm 4 bài tại chỗ cho dân văn phòng, không cần thay đồ, không đổ mồ hôi nhiều: squat ghế, chống đẩy bàn, plank, giãn hông, kèm cách tăng giảm độ khó."
 category: dan-van-phong
 date: 2026-12-02
+updated: 2026-12-13
 cover: /assets/blog/tap-10-phut-tai-ban-lam-viec/cover.webp
 coverAlt: "Người làm văn phòng đứng cạnh bàn làm việc chuẩn bị tập vài động tác ngắn"
 featured: false
 ---
+Một vòng 4 động tác, dùng chính cái ghế và cạnh bàn, làm 2 vòng, đủ để tim đập nhanh hơn một chút, cơ mông cơ đùi thức dậy, và đầu óc tỉnh táo hơn. Không có phép màu, nhưng cộng dồn nhiều ngày thì có ích thật.
 
-"Mình không có thời gian đến phòng tập" là lý do mình nghe nhiều nhất, và cũng chính là lý do mình từng tự nói với mình hồi còn ngồi code. Vậy thử đặt câu hỏi khác: nếu chỉ có 10 phút giữa hai cuộc họp, bạn tập được gì mà không cần thay đồ? Câu trả lời: một vòng 4 động tác, dùng chính cái ghế và cạnh bàn, làm 2 vòng, đủ để tim đập nhanh hơn một chút, cơ mông cơ đùi thức dậy, và đầu óc tỉnh táo hơn. Không có phép màu, nhưng cộng dồn nhiều ngày thì có ích thật.
+"Mình không có thời gian đến phòng tập" là lý do mình nghe nhiều nhất, và cũng chính là lý do mình từng tự nói với mình hồi còn ngồi code. Vậy thử đặt câu hỏi khác: nếu chỉ có 10 phút giữa hai cuộc họp, bạn tập được gì mà không cần thay đồ?
 
 > **Tóm nhanh:**
 > - 4 bài: squat với ghế, chống đẩy chống bàn, plank, kéo giãn cơ gập hông. Mỗi bài 40 giây, nghỉ 20 giây, làm 2 vòng, khoảng 10 phút.

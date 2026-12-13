@@ -3,12 +3,14 @@ title: "Ăn low carb là gì, khác keto thế nào? Ai nên thử"
 description: "Low carb thường dưới 130 g tinh bột/ngày, keto chỉ 20–50 g. Xem định nghĩa, bằng chứng giảm cân, rủi ro và ví dụ một ngày ăn low carb với món Việt."
 category: dinh-duong
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/low-carb-khac-keto-the-nao/cover.webp
 coverAlt: "Bữa ăn ít tinh bột với trứng, rau xanh và thịt nướng"
 featured: true
 ---
+Low carb là cắt giảm tinh bột ở mức vừa, thường dưới 130 g mỗi ngày. Keto là mức cực thấp, khoảng 20–50 g, đủ để cơ thể chuyển sang dùng thể ketone làm nhiên liệu. Hai kiểu đều giảm cân được, nhưng không kiểu nào thần kỳ hơn kiểu ăn thâm hụt calo bình thường.
 
-Đồng nghiệp bảo bạn: "Mình ăn low carb, không cơm không bún, sút được mấy ký." Người khác thì nói mình ăn keto, toàn mỡ và bơ. Hai kiểu ăn này nghe giống nhau, nhưng không giống. Low carb là cắt giảm tinh bột ở mức vừa, thường dưới 130 g mỗi ngày. Keto là mức cực thấp, khoảng 20–50 g, đủ để cơ thể chuyển sang dùng thể ketone làm nhiên liệu. Hai kiểu đều giảm cân được, nhưng không kiểu nào thần kỳ hơn kiểu ăn thâm hụt calo bình thường.
+Đồng nghiệp bảo bạn: "Mình ăn low carb, không cơm không bún, sút được mấy ký." Người khác thì nói mình ăn keto, toàn mỡ và bơ. Hai kiểu ăn này nghe giống nhau, nhưng không giống.
 
 > **Tóm nhanh:**
 > - Theo cách phân loại của Feinman và cộng sự (2015): low carb là dưới khoảng 130 g carb/ngày (dưới 26% năng lượng), keto là khoảng 20–50 g/ngày (khoảng 10% năng lượng). Cách phân loại trong các tài liệu khác có thể lệch một chút.

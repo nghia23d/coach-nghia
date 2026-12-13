@@ -3,14 +3,14 @@ title: "App AI chấm tư thế tập: dùng được tới đâu"
 description: "App dùng camera điện thoại để chấm tư thế squat, deadlift có tiện nhưng sai số theo góc quay. Xem nghiên cứu, 5 giới hạn và cách quay video để tự kiểm tra."
 category: ai-tap-luyen
 date: 2026-12-04
+updated: 2026-12-13
 cover: /assets/blog/app-ai-kiem-tra-tu-the-tap-gioi-han/cover.webp
 coverAlt: "Điện thoại đặt trên giá ba chân quay một người đang squat với thanh đòn trong phòng tập"
 featured: false
 ---
+App chấm tư thế chỉ là cái gương thông minh. Dùng nó để xem lại video và bắt lỗi lớn (lưng tròn nhiều, gối đổ vào trong rõ). Đừng dùng nó thay người xem trực tiếp, nhất là khi tạ nặng hoặc khi bạn đang đau.
 
 Bạn đặt điện thoại ở góc phòng, quay một set squat, và app hiện lên các đường nối khớp màu xanh kèm điểm "tư thế 82/100". Nhìn rất thuyết phục. Nhưng điểm đó dựa trên cái gì, và nếu bạn đặt điện thoại lệch 30 độ thì điểm có thay đổi không? Câu hỏi này nghề cũ của mình dạy mình phải hỏi: mô hình nhìn vào dữ liệu gì, và dữ liệu đó thiếu gì.
-
-Kết luận trước: app chấm tư thế chỉ là cái gương thông minh. Dùng nó để xem lại video và bắt lỗi lớn (lưng tròn nhiều, gối đổ vào trong rõ). Đừng dùng nó thay người xem trực tiếp, nhất là khi tạ nặng hoặc khi bạn đang đau.
 
 > **Tóm nhanh:**
 > - Góc quay đổi kết quả. Baldinger 2025 (16 người, OpenPose): camera phía trước bên trái lệch 23,8 độ, các góc khác 14 đến 15 độ. Góc tốt nhất vẫn lệch.
@@ -84,6 +84,8 @@ Kiểu prompt này dùng AI để hướng dẫn quy trình, một việc nó l�
 - Bạn đã đứng yên ở một mức tạ lâu và nghi ngờ có lỗi kỹ thuật.
 
 Ngoài ra, lịch tập tổng thể bạn có thể xem ở [công cụ lịch tập](/cong-cu/giao-an/). Bài so sánh giữa AI và PT nằm ở [ChatGPT có thay được PT không](/blog/chatgpt-vs-pt-khac-nhau-o-dau/).
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

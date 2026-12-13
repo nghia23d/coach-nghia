@@ -3,14 +3,14 @@ title: "Push Pull Legs là gì? Lịch PPL 3 buổi và 6 buổi"
 description: "Giải thích Push Pull Legs (PPL) là gì, ai hợp, kèm hai lịch cụ thể 3 buổi và 6 buổi mỗi tuần có số hiệp, thời gian nghỉ và cách tăng tạ."
 category: lich-tap
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/push-pull-legs-la-gi-ppl-3-va-6-buoi/cover.webp
 coverAlt: "Người tập gym kéo xô cáp trong phòng tập tối"
 featured: true
 ---
+PPL là cách chia buổi tập theo kiểu vận động, ngày đẩy (Push), ngày kéo (Pull) và ngày chân (Legs). Nó chạy được với 3 buổi hoặc 6 buổi mỗi tuần. Người mới thường nên bắt đầu bằng full body vài tháng trước, còn nếu bạn đã quen tập và muốn nhiều khối lượng hơn thì PPL là lựa chọn hợp lý.
 
 Lướt mạng thấy ai cũng khoe "PPL", bạn gõ thử vào Google rồi thấy hàng chục lịch khác nhau, cái thì 3 ngày, cái thì 6 ngày, cái thì mỗi ngày tới 8 bài. Hỏi bạn bè thì mỗi người một ý. Mình hay thấy dân văn phòng bỏ cuộc ở chỗ này: chưa kịp tập đã mệt vì chọn lịch.
-
-Câu trả lời ngắn: PPL là cách chia buổi tập theo kiểu vận động, ngày đẩy (Push), ngày kéo (Pull) và ngày chân (Legs). Nó chạy được với 3 buổi hoặc 6 buổi mỗi tuần. Người mới thường nên bắt đầu bằng full body vài tháng trước, còn nếu bạn đã quen tập và muốn nhiều khối lượng hơn thì PPL là lựa chọn hợp lý.
 
 > **Tóm nhanh:**
 > - Push: ngực, vai, tay sau. Pull: lưng, tay trước, vai sau. Legs: đùi, mông, bắp chân.

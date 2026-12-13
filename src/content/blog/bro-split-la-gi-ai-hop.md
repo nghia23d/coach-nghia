@@ -3,14 +3,14 @@ title: "Bro split là gì? Lịch 5 ngày, ưu nhược điểm và ai hợp"
 description: "Bro split là kiểu chia mỗi ngày một nhóm cơ. Giải thích ưu nhược điểm, lịch 5 ngày có số hiệp và thời gian nghỉ, và vì sao ít hợp người bận."
 category: lich-tap
 date: 2026-12-07
+updated: 2026-12-13
 cover: /assets/blog/bro-split-la-gi-ai-hop/cover.webp
 coverAlt: "Người tập đẩy ngực tạ đơn trong ngày tập ngực"
 featured: false
 ---
+Bro split là mỗi ngày tập một nhóm cơ chính (ngực, lưng, vai, chân, tay), thường 5 ngày mỗi tuần. Nó cho phép tập rất nhiều bài cho từng cơ trong một buổi, nhưng mỗi cơ chỉ được tập khoảng 1 lần mỗi tuần, nên với người bận hoặc hay lỡ buổi, nó thường kém hợp hơn full body, Upper/Lower hoặc PPL.
 
 Vào phòng gym tối thứ Hai, bạn nhận ra chỗ máy ép ngực lúc nào cũng có người xếp hàng. Thứ Sáu thì máy tập tay chật kín. Có người hỏi vui: "Hôm nay thứ Hai, quốc tế ngực mà". Đó là bro split, kiểu chia buổi tập quen thuộc nhất trong phòng gym.
-
-Câu trả lời ngắn: bro split là mỗi ngày tập một nhóm cơ chính (ngực, lưng, vai, chân, tay), thường 5 ngày mỗi tuần. Nó cho phép tập rất nhiều bài cho từng cơ trong một buổi, nhưng mỗi cơ chỉ được tập khoảng 1 lần mỗi tuần, nên với người bận hoặc hay lỡ buổi, nó thường kém hợp hơn full body, Upper/Lower hoặc PPL.
 
 > **Tóm nhanh:**
 > - Bro split: 1 nhóm cơ mỗi ngày, 5 ngày mỗi tuần, mỗi cơ tập khoảng 1 lần/tuần.

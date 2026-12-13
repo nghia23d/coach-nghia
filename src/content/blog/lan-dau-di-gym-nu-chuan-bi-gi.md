@@ -98,6 +98,8 @@ Nếu cảm giác lo lắng rất nặng, khiến bạn không thể ra khỏi n
 
 Bạn không cần thực đơn đặc biệt. Ăn một bữa nhẹ 1–2 giờ trước tập (cơm với trứng hoặc sữa chua với chuối), uống đủ nước, ngủ đủ. Sau tập ăn bữa bình thường có đạm. Với người tập tạ, 1,6 g đạm mỗi kg cân nặng mỗi ngày là mốc tham khảo (Morton 2018; ISSN 2017 cho khoảng 1,4–2,0 g/kg). Nếu bạn muốn biết mình ăn bao nhiêu thì xem [công cụ TDEE](/cong-cu/tdee/). WHO (2020) khuyến nghị người lớn 150–300 phút hoạt động vừa mỗi tuần và tập cơ ít nhất 2 ngày, bạn có thể nhìn đó như cái đích cho vài tuần tới, không phải áp lực buổi đầu.
 
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
+
 ## Câu hỏi thường gặp
 
 ### Mới đi tập mấy buổi một tuần là đủ?

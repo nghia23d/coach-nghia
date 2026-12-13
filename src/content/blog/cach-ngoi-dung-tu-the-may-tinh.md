@@ -3,12 +3,14 @@ title: "Cách ngồi đúng tư thế khi dùng máy tính: chỉnh bàn ghế"
 description: "Chỉnh ghế, màn hình, bàn phím theo từng góc cụ thể, kiểm tra tư thế trong 60 giây và vì sao đổi tư thế thường xuyên quan trọng hơn ngồi thẳng cứng."
 category: dan-van-phong
 date: 2026-11-19
+updated: 2026-12-13
 cover: /assets/blog/cach-ngoi-dung-tu-the-may-tinh/cover.webp
 coverAlt: "Góc bàn làm việc gọn gàng với màn hình ngang tầm mắt và ghế có tựa lưng"
 featured: false
 ---
+Bạn không cần ngồi như tượng. Một thiết lập bàn ghế hợp lý chỉ giúp bạn **ngồi thoải mái ở nhiều tư thế khác nhau** và giảm phải cúi, rướn, nhô cổ. Phần dưới là các góc chỉnh cụ thể và bài kiểm tra 60 giây để bạn tự soát.
 
-Bạn Google "cách ngồi đúng tư thế" và nhận về một bức hình người ngồi thẳng đơ như cái thước, lưng 90 độ, vai căng. Thử ngồi vậy 20 phút là muốn đứng dậy. Hồi còn ngồi code tám tiếng một ngày, mình cũng từng cố ngồi như thế, và lưng vẫn đau. Bạn không cần ngồi như tượng. Một thiết lập bàn ghế hợp lý chỉ giúp bạn **ngồi thoải mái ở nhiều tư thế khác nhau** và giảm phải cúi, rướn, nhô cổ. Phần dưới là các góc chỉnh cụ thể và bài kiểm tra 60 giây để bạn tự soát.
+Bạn Google "cách ngồi đúng tư thế" và nhận về một bức hình người ngồi thẳng đơ như cái thước, lưng 90 độ, vai căng. Thử ngồi vậy 20 phút là muốn đứng dậy. Hồi còn ngồi code tám tiếng một ngày, mình cũng từng cố ngồi như thế, và lưng vẫn đau.
 
 > **Tóm nhanh:**
 > - Không có một tư thế ngồi đúng duy nhất. Tư thế tốt là tư thế được đỡ tốt và bạn đổi thường xuyên.

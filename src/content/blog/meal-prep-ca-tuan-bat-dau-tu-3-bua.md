@@ -3,12 +3,14 @@ title: "Meal prep cho cả tuần: bắt đầu từ 3 bữa, bảo quản an to
 description: "Meal prep không cần nấu 21 hộp cơm. Bắt đầu từ 3 bữa, có lịch chuẩn bị 90 phút, danh sách đi chợ và quy tắc bảo quản thức ăn trong thời tiết nóng ẩm."
 category: dinh-duong
 date: 2026-11-30
+updated: 2026-12-13
 cover: /assets/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/cover.webp
 coverAlt: "Những hộp cơm đã chuẩn bị sẵn xếp trên bàn bếp"
 featured: false
 ---
+Cách dễ duy trì hơn: chọn đúng 3 bữa trong tuần, chuẩn bị theo kiểu "nấu từng thành phần", và nhớ rằng thức ăn trong khí hậu nóng ẩm hỏng nhanh hơn bạn nghĩ.
 
-Chủ nhật bạn hứng lên, nấu hai chục hộp cơm cho cả tuần, chụp ảnh đăng story. Thứ tư thì hộp cuối còn lại bắt đầu có mùi, và thứ năm bạn lại gọi đồ ăn ngoài. Meal prep hay thất bại không vì bạn lười, mà vì bắt đầu quá to. Mình từng ăn ngoài mỗi ngày nên biết: không ai nấu nổi 21 hộp. Cách dễ duy trì hơn: chọn đúng 3 bữa trong tuần, chuẩn bị theo kiểu "nấu từng thành phần", và nhớ rằng thức ăn trong khí hậu nóng ẩm hỏng nhanh hơn bạn nghĩ.
+Chủ nhật bạn hứng lên, nấu hai chục hộp cơm cho cả tuần, chụp ảnh đăng story. Thứ tư thì hộp cuối còn lại bắt đầu có mùi, và thứ năm bạn lại gọi đồ ăn ngoài. Meal prep hay thất bại không vì bạn lười, mà vì bắt đầu quá to. Mình từng ăn ngoài mỗi ngày nên biết: không ai nấu nổi 21 hộp.
 
 > **Tóm nhanh:**
 > - Bắt đầu với 3 bữa trưa mang đi (thứ 2, 3, 4) thay vì 21 bữa cả tuần.

@@ -3,14 +3,14 @@ title: "Tập ngực trên: góc ghế incline bao nhiêu độ là hợp lý"
 description: "Ngực trên thiếu đầy? Xem góc ghế incline nên để 30 hay 45 độ, cách đẩy tạ đúng, lỗi hay gặp, số hiệp số reps và nghiên cứu EMG nói được gì."
 category: the-hinh
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/tap-nguc-tren-incline-goc-ghe-bao-nhieu-do/cover.webp
 coverAlt: "Người tập đẩy tạ đơn trên ghế nghiêng trong phòng tập tối"
 featured: false
 ---
+Chọn góc ghế incline 30 độ để tập ngực trên. Tối đa quanh 45 độ. Cao hơn nữa, vai trước ôm hết việc. Ngực là một khối cơ, ghế nghiêng chỉ đổi mức nhấn chứ không tạo ra "ngực trên" riêng. Đừng ám ảnh vài độ.
 
 Ngực nhìn từ trước khá ổn, nhưng nhìn nghiêng thì phần dưới xương đòn hơi lép. Bạn thêm vài bài incline, vai trước mỏi hơn ngực, và bạn không biết mình sai ở đâu. Hồi mới tập sau những năm ngồi bàn, mình cũng chỉnh ghế loạn lên như vậy.
-
-Chọn 30 độ. Tối đa quanh 45 độ. Cao hơn nữa, vai trước ôm hết việc. Ngực là một khối cơ, ghế nghiêng chỉ đổi mức nhấn chứ không tạo ra "ngực trên" riêng. Đừng ám ảnh vài độ.
 
 > **Tóm nhanh:**
 > - Ngực lớn (pectoralis major) có hai phần: đầu đòn (ngực trên) và đầu ức. Ghế 30–45 độ nhấn đầu đòn hơn ghế phẳng.
@@ -93,6 +93,8 @@ Nếu bạn chưa có khung tuần, [công cụ lịch tập](/cong-cu/giao-an/)
 - Thêm giai đoạn hạ tạ chậm 3–4 giây và dừng 1 giây ở dưới.
 
 Nếu tay bạn bị tê hoặc đau nhói ở trước vai khi đẩy, hãy dừng và đi khám trước khi thử tiếp. Bài viết này không thay thế tư vấn y tế.
+
+Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
 
 ## Câu hỏi thường gặp
 

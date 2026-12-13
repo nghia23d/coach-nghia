@@ -3,14 +3,16 @@ title: "Creatine monohydrate cho người mới: liều dùng và hiểu lầm"
 description: "Creatine monohydrate là gì, dùng 3–5 g/ngày ra sao, có cần nạp không, uống lúc nào, đọc nhãn thế nào và những hiểu lầm hay gặp ở người mới tập."
 category: thuc-pham-bo-sung
 date: 2026-11-18
+updated: 2026-12-13
 cover: /assets/blog/creatine-monohydrate-cho-nguoi-moi/cover.webp
 coverAlt: "Muỗng gạt bột creatine trắng đặt cạnh ly nước và găng tay tập"
 featured: false
 ---
+Creatine monohydrate, 3–5 g mỗi ngày, một lần, giờ nào tiện cũng được. Không bắt buộc phải nạp. Hiệu quả là tăng nhẹ sức mạnh ở các hiệp tập ngắn, cường độ cao, không phải phép màu. Nếu bạn lo về thận, đọc thêm [bài creatine có hại thận không](/blog/creatine-co-hai-than-khong/).
+
+Bài này hướng dẫn người mới cách dùng creatine; nếu lo về thận, đọc [creatine có hại thận không](/blog/creatine-co-hai-than-khong/).
 
 Mới tập được vài tuần, bạn vào nhóm chat gym và gặp ba lời khuyên trái nhau: phải "nạp" 5 ngày đầu, phải uống lúc đói, uống vào sẽ phình nước. Bạn chỉ muốn biết một chuyện: mua về thì dùng sao cho đúng.
-
-Câu trả lời: creatine monohydrate, 3–5 g mỗi ngày, một lần, giờ nào tiện cũng được. Không bắt buộc phải nạp. Hiệu quả là tăng nhẹ sức mạnh ở các hiệp tập ngắn, cường độ cao, không phải phép màu. Nếu bạn lo về thận, đọc thêm [bài creatine có hại thận không](/blog/creatine-co-hai-than-khong/).
 
 > **Tóm nhanh:**
 > - Liều duy trì 3–5 g/ngày. Người nặng cân hơn có thể dùng đến khoảng 5–10 g theo ISSN 2017.

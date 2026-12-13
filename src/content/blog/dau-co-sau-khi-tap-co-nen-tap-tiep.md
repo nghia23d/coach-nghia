@@ -3,14 +3,16 @@ title: "Đau cơ sau khi tập (DOMS) có nên tập tiếp không?"
 description: "Đau cơ muộn 1 đến 3 ngày sau tập là bình thường, thường vẫn tập nhẹ được. Xem cách phân biệt với chấn thương, cách giảm đau và dấu hiệu cần đi khám."
 category: hoi-dap
 date: 2026-11-24
+updated: 2026-12-13
 cover: /assets/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/cover.webp
 coverAlt: "Người xoa bắp đùi sau buổi tập chân trong phòng gym tối"
 featured: false
 ---
+Ê nhẹ đến vừa thì tập tiếp. Giảm tạ 10 đến 20% hoặc chuyển sang nhóm cơ khác. Đau cơ muộn (DOMS) là phản ứng bình thường, thường đỉnh khoảng 24 đến 72 giờ rồi tự hết sau vài ngày. Đau đến mức đi khập khiễng thì nghỉ nhóm cơ đó. Đau nhói, sưng, tê, hoặc nước tiểu sậm màu thì dừng tập và đi khám ngay.
+
+Bài này giúp bạn quyết định tập hay nghỉ khi đau cơ; xem [DOMS là gì và cách xử lý](/blog/doms-dau-co-tre-la-gi/) để hiểu nguyên nhân.
 
 Thứ Hai bạn tập chân lần đầu sau kỳ nghỉ. Thứ Ba hơi ê. Thứ Tư xuống cầu thang phải vịn tay. Hôm nay tập tiếp hay nghỉ cho cơ hồi phục? Hồi quay lại tập sau nhiều năm ngồi bàn, mình cũng từng đi lùi xuống bậc thang.
-
-Đáp án: ê nhẹ đến vừa thì tập tiếp. Giảm tạ 10 đến 20% hoặc chuyển sang nhóm cơ khác. Đau cơ muộn (DOMS) là phản ứng bình thường, thường đỉnh khoảng 24 đến 72 giờ rồi tự hết sau vài ngày. Đau đến mức đi khập khiễng thì nghỉ nhóm cơ đó. Đau nhói, sưng, tê, hoặc nước tiểu sậm màu thì dừng tập và đi khám ngay.
 
 > **Tóm nhanh:**
 > - DOMS hay gặp sau động tác hạ tạ chậm, bài mới, hoặc tăng khối lượng đột ngột.

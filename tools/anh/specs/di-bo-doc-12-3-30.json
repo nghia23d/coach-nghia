@@ -1,0 +1,42 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "chay-bo",
+    "prompt": "Asian adult exercising in a modern gym, natural lighting, no text, no logo"
+  },
+  {
+    "file": "y-nghia.webp",
+    "type": "table",
+    "title": "Đi bộ dốc 12-3-30 có giảm mỡ hơn chạy bộ?",
+    "head": [
+      "Con số",
+      "Ý nghĩa"
+    ],
+    "rows": [
+      [
+        "12",
+        "Độ dốc 12%"
+      ],
+      [
+        "3",
+        "3 dặm/giờ"
+      ],
+      [
+        "30",
+        "30 phút"
+      ]
+    ]
+  },
+  {
+    "file": "bat-dau.webp",
+    "type": "steps",
+    "title": "Bắt đầu từng bước",
+    "items": [
+      "Đi nhẹ trên mặt phẳng",
+      "Tăng dốc vừa sức",
+      "Giữ bước tự nhiên",
+      "Giảm dốc trước khi dừng"
+    ]
+  }
+]

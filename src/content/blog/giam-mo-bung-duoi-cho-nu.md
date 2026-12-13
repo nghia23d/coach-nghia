@@ -4,14 +4,16 @@ description: "Mỡ bụng dưới khó giảm vì sao? Gập bụng không đố
 category: gym-nu
 pose: nu-do-eo
 date: 2026-11-15
+updated: 2026-12-13
 cover: /assets/blog/giam-mo-bung-duoi-cho-nu/cover.webp
 coverAlt: "Phụ nữ tập plank trên thảm trong phòng gym"
 featured: false
 ---
+Bạn không chọn được chỗ mỡ giảm. Gập bụng làm cơ bụng khỏe hơn, nhưng không đốt mỡ ngay dưới nó. Mỡ giảm khi tổng năng lượng bạn ăn thấp hơn mức cơ thể dùng trong thời gian đủ dài, và bụng dưới thường là chỗ giảm sau cùng ở nhiều người. Đây là chuyện cơ địa, không phải lỗi của bạn.
+
+Bài này dành cho nữ đang quan tâm bụng dưới; đọc thêm [vì sao không giảm mỡ riêng một chỗ](/blog/giam-mo-bung-khong-giam-rieng-mot-cho/) để hiểu nguyên lý chung.
 
 Bạn mặc quần jeans, ngồi xuống thấy bụng dưới nhô ra một chút, rồi quyết tâm gập bụng mỗi tối cho "tan mỡ". Hai tuần sau bụng vẫn thế. Không phải bạn lười. Cách đó vốn không hoạt động như vậy.
-
-Sự thật ngắn gọn: bạn không chọn được chỗ mỡ giảm. Gập bụng làm cơ bụng khỏe hơn, nhưng không đốt mỡ ngay dưới nó. Mỡ giảm khi tổng năng lượng bạn ăn thấp hơn mức cơ thể dùng trong thời gian đủ dài, và bụng dưới thường là chỗ giảm sau cùng ở nhiều người. Đây là chuyện cơ địa, không phải lỗi của bạn.
 
 > **Tóm nhanh:**
 > - Tập một vùng không làm mỡ vùng đó mất đi. Phân tích gộp 13 nghiên cứu, 37 so sánh chi tập với chi không tập (Human Movement, 2022), không thấy giảm mỡ cục bộ.

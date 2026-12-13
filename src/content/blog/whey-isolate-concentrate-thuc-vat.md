@@ -3,14 +3,14 @@ title: "Whey isolate, concentrate hay đạm thực vật: chọn loại nào"
 description: "So sánh whey concentrate, isolate và đạm thực vật theo lactose, hàm lượng đạm, giá trên mỗi 25 g đạm và cách đọc nhãn, kèm lưu ý cho người có bệnh nền."
 category: thuc-pham-bo-sung
 date: 2026-11-21
+updated: 2026-12-13
 cover: /assets/blog/whey-isolate-concentrate-thuc-vat/cover.webp
 coverAlt: "Ba bát bột đạm khác màu đặt cạnh nhau trên bàn bếp tối"
 featured: false
 ---
+Concentrate là loại rẻ và đủ dùng với đa số người. Isolate đáng tiền khi bạn không dung nạp lactose tốt hoặc muốn đạm cao hơn với ít béo, ít đường hơn. Đạm thực vật hợp người ăn chay hoặc dị ứng sữa bò. Quan trọng hơn loại là tổng đạm cả ngày và việc bạn có hợp với sản phẩm đó không.
 
 Đứng trước kệ hay cuộn trang bán hàng, bạn gặp concentrate, isolate, hydrolyzed, rồi thêm "plant protein". Giá chênh rõ, quảng cáo thì chữ nào cũng "tinh khiết". Bạn chỉ muốn biết loại nào hợp mình mà khỏi trả tiền cho thứ không cần.
-
-Câu trả lời: concentrate là loại rẻ và đủ dùng với đa số người. Isolate đáng tiền khi bạn không dung nạp lactose tốt hoặc muốn đạm cao hơn với ít béo, ít đường hơn. Đạm thực vật hợp người ăn chay hoặc dị ứng sữa bò. Quan trọng hơn loại là tổng đạm cả ngày và việc bạn có hợp với sản phẩm đó không.
 
 > **Tóm nhanh:**
 > - Concentrate thường khoảng 70–80% đạm, còn lactose. Isolate thường từ 90% đạm trở lên, ít lactose hơn.

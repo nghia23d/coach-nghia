@@ -3,12 +3,14 @@ title: "Thực đơn giảm cân 1 tuần: tự lập, không theo mẫu cứng"
 description: "Thay vì sao chép thực đơn mẫu, hãy tự lập thực đơn tuần bằng khuôn 4 bước: ngân sách calo, đạm mỗi bữa, nửa đĩa rau, bảng thay thế món Việt."
 category: dinh-duong
 date: 2026-12-06
+updated: 2026-12-13
 cover: /assets/blog/thuc-don-giam-can-1-tuan-tu-lap/cover.webp
 coverAlt: "Ba bữa ăn trong ngày bày trên bàn với cơm, cá, rau và trái cây"
 featured: false
 ---
+Thực đơn mẫu có ích như một ví dụ, nhưng không phải kế hoạch của bạn. Cách bền hơn: tự lập thực đơn bằng một khuôn đơn giản, dùng món bạn thật sự thích và mua được ở chợ gần nhà.
 
-Bạn gõ "thực đơn giảm cân 1 tuần" vào Google, ra bảng 7 ngày với món lạ hoắc: ức gà luộc không gia vị, bông cải hấp, ngũ cốc yến mạch với hạt chia. Làm được ba ngày thì chán, hoặc tuần sau ra chợ không tìm được nguyên liệu. Thực đơn mẫu có ích như một ví dụ, nhưng không phải kế hoạch của bạn. Cách bền hơn: tự lập thực đơn bằng một khuôn đơn giản, dùng món bạn thật sự thích và mua được ở chợ gần nhà.
+Bạn gõ "thực đơn giảm cân 1 tuần" vào Google, ra bảng 7 ngày với món lạ hoắc: ức gà luộc không gia vị, bông cải hấp, ngũ cốc yến mạch với hạt chia. Làm được ba ngày thì chán, hoặc tuần sau ra chợ không tìm được nguyên liệu.
 
 > **Tóm nhanh:**
 > - Khuôn 4 bước: (1) chọn ngân sách calo, (2) chia đạm cho các bữa, (3) mỗi bữa nửa đĩa rau, (4) chọn tinh bột và đồ ăn thêm cho đủ calo.

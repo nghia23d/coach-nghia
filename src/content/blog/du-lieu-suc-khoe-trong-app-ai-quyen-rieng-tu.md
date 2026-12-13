@@ -3,14 +3,14 @@ title: "Dữ liệu sức khỏe trong app AI: nên chia sẻ gì, giữ lại g
 description: "Cân nặng, ảnh bữa ăn, nhịp tim, hồ sơ bệnh án đưa vào app AI đi đâu? Bảng 3 mức dữ liệu, cách ẩn danh khi hỏi AI và 6 mục cần xem trong cài đặt quyền riêng tư."
 category: ai-tap-luyen
 date: 2026-12-11
+updated: 2026-12-13
 cover: /assets/blog/du-lieu-suc-khoe-trong-app-ai-quyen-rieng-tu/cover.webp
 coverAlt: "Điện thoại hiển thị ổ khóa trên nền dữ liệu nhịp tim mờ đặt cạnh đồng hồ thể thao"
 featured: false
 ---
+Dữ liệu sức khỏe là loại nhạy cảm nhất, và app không bảo vệ nó như bệnh viện. Bạn không cần bỏ AI. Bạn cần chia dữ liệu thành mức, chỉ đưa những gì cần, bỏ phần định danh, và kiểm tra cài đặt quyền riêng tư của từng app.
 
 Bạn dán nguyên kết quả xét nghiệm máu vào ChatGPT để nhờ giải thích. Bạn cho app đếm calo truy cập ảnh, vị trí và danh bạ. Đồng hồ thì đồng bộ nhịp tim, giấc ngủ, chu kỳ kinh nguyệt lên đám mây. Mỗi bước đều tiện, và cả ba bước cộng lại thành một hồ sơ sức khỏe khá đầy đủ về bạn, nằm ở nơi bạn ít khi nhìn tới.
-
-Kết luận trước: dữ liệu sức khỏe là loại nhạy cảm nhất, và app không bảo vệ nó như bệnh viện. Bạn không cần bỏ AI. Bạn cần chia dữ liệu thành mức, chỉ đưa những gì cần, bỏ phần định danh, và kiểm tra cài đặt quyền riêng tư của từng app.
 
 > **Tóm nhanh:**
 > - Chia dữ liệu thành 3 mức: gần như vô hại (mục tiêu, số buổi tập), nên cân nhắc (cân nặng, ảnh bữa ăn, nhịp tim), nhạy cảm cao (bệnh án, xét nghiệm, thuốc, chu kỳ, ảnh cơ thể).

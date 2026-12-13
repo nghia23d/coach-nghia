@@ -3,12 +3,15 @@ title: "DOMS là gì? Đau cơ sau tập và cách xử lý có bằng chứng"
 description: "DOMS là đau cơ khởi phát muộn sau tập. Vì sao xảy ra, massage và các cách phục hồi nào giảm đau theo phân tích gộp 99 nghiên cứu, khi nào đau là dấu hiệu cần đi khám."
 category: kien-thuc
 date: 2026-12-06
+updated: 2026-12-13
 cover: /assets/blog/doms-dau-co-tre-la-gi/cover.webp
 coverAlt: "Người ngồi xuống ghế văn phòng, một tay ôm đùi sau buổi tập chân"
 featured: false
 ---
 
 DOMS (delayed onset muscle soreness) là cơn đau và cứng cơ xuất hiện muộn, sau buổi tập vài giờ đến vài ngày.
+
+Bài này giải thích DOMS và cách xử lý; để quyết định buổi tới, xem [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
 
 Sáng thứ Ba bạn không bước nổi xuống cầu thang, vì thứ Hai mới tập chân sau cả tháng nghỉ. Đồng nghiệp bảo "do axit lactic", người khác bảo "đau là cơ đang lên". Cả hai câu đều đáng nghi. DOMS hay đến khi bạn tập bài lạ, tập sau thời gian nghỉ dài, hoặc tập nhiều động tác hạ tạ (eccentric). Đau không chứng minh bạn tập hiệu quả, và axit lactic chỉ là một giả thuyết cũ, không phải lời giải thích đủ.
 

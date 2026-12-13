@@ -5,12 +5,12 @@ import BlogList from './BlogList.astro';
 import Pager from './Pager.astro';
 import PostCard from './PostCard.astro';
 import Icon from './Icon.astro';
-import { PER, pageUrl } from '../data/blog.js';
+import { PER, pageUrl, topPosts } from '../data/blog.js';
 import '../styles/blog.css';
 const { posts, page } = Astro.props;
 // Trang 1: 3 bài nổi bật mới nhất ở đầu (1 lớn + 2 nhỏ), phần còn lại phân trang như thường
-const top = page === 1 ? posts.filter((p) => p.data.featured).slice(0, 3) : [];
-const rest = posts.filter((p) => !top.includes(p));
+const feat = topPosts(posts), top = page === 1 ? feat : [];
+const rest = posts.filter((p) => !feat.includes(p));
 const pages = Math.ceil(rest.length / PER), list = rest.slice((page - 1) * PER, page * PER);
 import CATS from '../data/categories.json';
 // Chỉ mục tìm kiếm: tiêu đề, slug, mô tả, tên danh mục, các mục ##/### và cụm in đậm trong bài (nối bằng |).

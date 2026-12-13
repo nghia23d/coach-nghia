@@ -1,5 +1,6 @@
 ---
 title: "Tập lại sau ốm, COVID hoặc nghỉ dài: bắt đầu thế nào cho an toàn"
+seoTitle: "Tập lại sau ốm, COVID hoặc nghỉ dài cho an toàn"
 description: "Tập lại sau khi ốm, hậu COVID hoặc nghỉ nhiều tháng: khi nào đủ khỏe, lịch quay lại 4 tuần, mức nhịp độ, dấu hiệu cần khám tim phổi và câu hỏi cho bác sĩ."
 category: suc-khoe
 date: 2026-12-11

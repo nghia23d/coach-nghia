@@ -4,6 +4,13 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './src/config.mjs';
+// lastmod cho sitemap: ngày cập nhật (updated) hoặc ngày đăng (date) trong frontmatter từng bài blog
+const BLOG = 'src/content/blog';
+const blogDates = Object.fromEntries(await Promise.all((await readdir(BLOG)).filter((f) => f.endsWith('.md')).map(async (f) => {
+  const fm = (await readFile(join(BLOG, f), 'utf8')).split('---')[1] || '';
+  const d = fm.match(/^updated:\s*["']?([\d-]+)/m)?.[1] || fm.match(/^date:\s*["']?([\d-]+)/m)?.[1];
+  return [f.slice(0, -3), d];
+})));
 import { toiUuHtml, maPhienBan } from './tools/anh/toi-uu-build.mjs';
 
 // SITE_URL / BASE_PATH do GitHub Actions truyền vào khi deploy lên GitHub Pages (web nằm trong thư mục con).
@@ -45,5 +52,5 @@ export default defineConfig({
   base,
   // Tải trước HTML các link đang hiện trên màn hình (Safari/iPhone cũng chạy); Chrome còn dựng sẵn trang qua speculationrules ở Base.astro
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin') }), prefixBase],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin'), serialize: (item) => { const d = blogDates[item.url.match(/\/blog\/([^/]+)\/$/)?.[1]]; if (d) item.lastmod = new Date(d).toISOString(); return item; } }), prefixBase],
 });

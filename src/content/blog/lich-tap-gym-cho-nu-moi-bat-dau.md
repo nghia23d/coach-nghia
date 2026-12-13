@@ -1,5 +1,6 @@
 ---
 title: "Lịch tập gym cho nữ mới bắt đầu: mông, chân, lưng, 3 buổi/tuần"
+seoTitle: "Lịch tập gym cho nữ mới bắt đầu: 3 buổi/tuần"
 description: "Lịch tập gym 3 buổi mỗi tuần cho nữ mới bắt đầu, chú trọng mông, chân và lưng nhưng vẫn tập toàn thân: bảng bài, số hiệp, nghỉ, khởi động, tăng tạ."
 category: lich-tap
 date: 2026-12-03

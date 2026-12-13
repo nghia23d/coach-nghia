@@ -74,6 +74,9 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 
 ## SEO
 - Mỗi trang: title ≤ 60–65 ký tự (tự thêm "| Nghĩa PT" khi còn chỗ), description 120–170, 1 thẻ h1, canonical, Open Graph, sitemap, robots.txt.
+- Bài blog có thể đặt `seoTitle` (tiêu đề trên Google khi tiêu đề bài dài) và `updated` (ngày sửa nội dung đáng kể: hiện "Cập nhật", vào `dateModified` và `lastmod` của sitemap). Cả hai có trong CMS.
+- robots.txt chặn bot huấn luyện AI (GPTBot, ClaudeBot, Google-Extended, CCBot...) nhưng cho bot tìm kiếm của AI (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot) đọc để web được trích dẫn trong câu trả lời của ChatGPT, Claude, Perplexity. Không làm llms.txt: Google nói AI Overviews không dùng, đa số AI cũng không đọc.
+- Khi web còn khóa mật khẩu (`tools/khoa-web.mjs`), Google và AI không đọc được nội dung, SEO chưa có tác dụng.
 - JSON-LD: Person (mọi trang), WebSite (trang chủ), BreadcrumbList (blog, danh mục, bài), BlogPosting + FAQPage (bài viết, lấy từ mục "Câu hỏi thường gặp"), FAQPage (hỏi đáp trang chủ).
 - Phân trang blog có rel prev/next. Chạy `npm run build && npm run seo` trước khi deploy.
 

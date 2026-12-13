@@ -4,3 +4,5 @@ export const PER = 12;
 export const sortedPosts = async () => (await getCollection('blog')).sort((a, b) => b.data.date - a.data.date);
 // Đường dẫn trang n của danh sách blog: trang 1 là /blog/, từ trang 2 là /blog/trang/<n>/
 export const pageUrl = (n) => (n <= 1 ? '/blog/' : `/blog/trang/${n}/`);
+// 3 bài nổi bật mới nhất hiện ở đầu trang 1 (bố cục cần đủ 3 bài, thiếu thì không hiện) và bị bỏ khỏi danh sách phân trang
+export const topPosts = (posts) => { const f = posts.filter((p) => p.data.featured).slice(0, 3); return f.length === 3 ? f : []; };

@@ -15,6 +15,7 @@ content:
       sort: [date]
     fields:
       - { name: title, label: Tiêu đề (≤ 65 ký tự), type: string, required: true }
+      - { name: seoTitle, label: "Tiêu đề trên Google (tùy chọn, ≤ 60 ký tự; để trống thì dùng Tiêu đề)", type: string }
       - { name: description, label: Mô tả SEO (120–170 ký tự), type: text, required: true }
       - name: category
         label: Danh mục
@@ -23,6 +24,7 @@ content:
         options:
           values: [dan-van-phong, lich-tap, dinh-duong, thuc-pham-bo-sung, the-hinh, suc-khoe, ai-tap-luyen, hoi-dap, kien-thuc, gym-nu]
       - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: updated, label: "Ngày cập nhật (chỉ chọn khi sửa nội dung đáng kể, không chọn khi sửa lỗi chính tả)", type: date }
       - name: pose
         label: Ảnh nhân vật cho bìa (để trống = tự chọn theo danh mục; xem tên ở src/data/nhan-vat.json)
         type: select

@@ -17,7 +17,7 @@ npm run seo          # rà SEO mọi trang đã build: title, description, h1, c
 npm run anh          # tạo ảnh blog từ tools/anh/specs/*.json (thêm --force để tạo lại hết)
 npm run nhan-vat     # tạo ảnh nhân vật Gym Nghĩa
 npm run bai-tap      # ảnh + clip động tác (mp4) cho giáo án và /cong-cu/bai-tap/ (cần ffmpeg)
-node tools/anh/doi-mau.mjs --tat-ca   # đổi màu nhấn cũ (lime) trong mọi ảnh sang màu hiện tại
+node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>   # đổi màu nhấn cũ trong mọi ảnh sang ACCENT_HUE (vd. --tat-ca 145)
 ```
 
 Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt: `npx playwright-core install chromium`, hoặc đặt `CHROME=<đường dẫn Chrome>`.
@@ -92,7 +92,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 `npm run deploy:cf` (build ở gốc "/", khóa nếu có `.mat-khau`, đẩy lên project `nghia-pt`). Lần đầu trên máy cần `npx wrangler login`. Header cache và bảo mật ở `public/_headers`.
 
 ## Thiết kế
-- Tông "xanh lá": nền than ánh xanh `#141A17` (không đen kịt), màu nhấn xanh lá `#34E27F` (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: sửa `src/styles/tokens.css` + `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca`. `npm run nap-anh` tự đổi màu ảnh mới nạp.
+- Tông "xanh lá ngả vàng" (hue 108°, đổi từ xanh bạc hà 145° ngày 13/12/2026): nền than ánh xanh `#151A14` (không đen kịt), màu nhấn `#54E234` (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: xoay hue mọi mã màu xanh trong `src/` và `tools/` cùng một góc, sửa `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>`. `npm run nap-anh` tự đổi màu ảnh mới nạp.
 - Bài tập: dữ liệu ở `src/data/giao-an.js` (EX, FIX), độ khó 1–5 sao ở `KHO` (thiếu là build báo lỗi). Clip: free-exercise-db (Unlicense) ghép 2 tư thế, hoặc video CC0 gymatlas-media (bảng `VIDEO`, `CUT` trong `tools/anh/bai-tap.mjs`).
 - Mobile không có thanh liên hệ dính đáy (chủ web thấy phiền), đừng thêm lại.
 - Tiêu đề: Kanit ExtraBold Italic, viết hoa. Chữ thường: Be Vietnam Pro. Cả hai đủ dấu tiếng Việt.

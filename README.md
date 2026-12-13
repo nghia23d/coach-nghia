@@ -92,7 +92,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 `npm run deploy:cf` (build ở gốc "/", khóa nếu có `.mat-khau`, đẩy lên project `nghia-pt`). Lần đầu trên máy cần `npx wrangler login`. Header cache và bảo mật ở `public/_headers`.
 
 ## Thiết kế
-- Tông "xanh lá ngả vàng" (hue 108°, đổi từ xanh bạc hà 145° ngày 13/12/2026): nền than ánh xanh `#151A14` (không đen kịt), màu nhấn `#54E234` (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: xoay hue mọi mã màu xanh trong `src/` và `tools/` cùng một góc, sửa `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>`. `npm run nap-anh` tự đổi màu ảnh mới nạp.
+- Tông "xanh lá ngả vàng" (hue 108°, đổi từ xanh bạc hà 145° ngày 13/12/2026): nền than ánh xanh `#151A14` (không đen kịt), màu nhấn `#5BC244` (đã giảm độ bão hòa ~32% cho đỡ chói) (chữ trên nền xanh dùng đen `--on-accent`), chữ `#F2F5EE`. Đổi màu nhấn: xoay hue mọi mã màu xanh trong `src/` và `tools/` cùng một góc, sửa `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`, rồi chạy `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ> [satK]` (satK < 1 làm dịu màu ảnh). `npm run nap-anh` tự đổi màu ảnh mới nạp.
 - Bài tập: dữ liệu ở `src/data/giao-an.js` (EX, FIX), độ khó 1–5 sao ở `KHO` (thiếu là build báo lỗi). Clip: free-exercise-db (Unlicense) ghép 2 tư thế, hoặc video CC0 gymatlas-media (bảng `VIDEO`, `CUT` trong `tools/anh/bai-tap.mjs`).
 - Mobile không có thanh liên hệ dính đáy (chủ web thấy phiền), đừng thêm lại.
 - Tiêu đề: Kanit ExtraBold Italic, viết hoa. Chữ thường: Be Vietnam Pro. Cả hai đủ dấu tiếng Việt.

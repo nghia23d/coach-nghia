@@ -4,9 +4,10 @@
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 const SRC_HUE = 73;
-export const ACCENT_HUE = 108; // màu nhấn #54E234 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
+export const ACCENT_HUE = 108; // màu nhấn #5BC244 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
 // src: hue gốc cần dịch (mặc định lime 73° của ảnh AI mới); dải ảnh hưởng là src−23° … src+32°
-export async function doiMau(input, output, hue, src = SRC_HUE) {
+// satK: nhân độ bão hòa trong dải (1 = giữ nguyên; < 1 = dịu màu)
+export async function doiMau(input, output, hue, src = SRC_HUE, satK = 1) {
   const img = sharp(await readFile(input));
   const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
   const ch = info.channels, d = hue - src, lo = src - 23, hi = src + 32;
@@ -18,7 +19,7 @@ export async function doiMau(input, output, hue, src = SRC_HUE) {
     if (h < 0) h += 360;
     const w = h < lo || h > hi ? 0 : h < lo + 8 ? (h - lo) / 8 : h > hi - 10 ? (hi - h) / 10 : 1;
     if (!w) continue;
-    const s = c / max, v = max; let nh = (h + d * w + 360) % 360;
+    const s = (c / max) * (1 + (satK - 1) * w), v = max; let nh = (h + d * w + 360) % 360;
     const k = (n) => { const kk = (n + nh / 60) % 6; return v - v * s * Math.max(0, Math.min(kk, 4 - kk, 1)); };
     data[i] = Math.round(k(5) * 255); data[i + 1] = Math.round(k(3) * 255); data[i + 2] = Math.round(k(1) * 255);
   }
@@ -32,9 +33,9 @@ if (process.argv[1]?.endsWith('doi-mau.mjs')) {
   if (process.argv[2] === '--tat-ca') {
     const { globSync } = await import('node:fs');
     const files = ['public/assets/**/*.{webp,png,jpg}', 'public/og.jpg', 'brand/**/*.{webp,png,jpg}'].flatMap((g) => globSync(g)).filter((f) => !f.includes('/bai-tap/'));
-    // --tat-ca <hue_cũ>: đổi tại chỗ từ màu nhấn cũ sang ACCENT_HUE (vd. đổi thương hiệu 145 → 108: --tat-ca 145)
-    const from = +process.argv[3] || SRC_HUE;
-    for (const f of files) await doiMau(f, f, ACCENT_HUE, from);
+    // --tat-ca <hue_cũ> [satK]: đổi tại chỗ từ màu nhấn cũ sang ACCENT_HUE (vd. đổi thương hiệu 145 → 108: --tat-ca 145)
+    const from = +process.argv[3] || SRC_HUE, satK = +process.argv[4] || 1;
+    for (const f of files) await doiMau(f, f, ACCENT_HUE, from, satK);
     console.log(`Đã đổi màu ${files.length} ảnh.`);
   } else if (process.argv.length >= 5) await doiMau(process.argv[3], process.argv[4], +process.argv[2]);
 }

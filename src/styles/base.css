@@ -70,3 +70,10 @@ p{margin:0 0 1em}
 /* Ảnh nhân vật AI có nền chữ nhật tối: làm mờ mép cho hòa vào nền trang (trừ avatar tròn và khung trước/sau) */
 img[src*="/assets/nhan-vat/"]:not([src*="avatar"]):not(.cmp img){-webkit-mask-image:radial-gradient(ellipse 62% 68% at 50% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 68% at 50% 52%,#000 72%,transparent 100%)}
 .cmp img{-webkit-mask-image:none;mask-image:none}
+
+/* Khung ảnh chung (Khung.astro; ảnh trong bài blog tự bọc ở astro.config.mjs): viền + vạch màu nhấn + logo + chú thích, theo tokens.css */
+.khung{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));box-shadow:0 18px 40px -24px rgba(0,0,0,.7)}
+.khung>img{display:block;width:100%;height:auto}
+.khung figcaption{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:3px solid var(--accent);font-size:13.5px;line-height:1.45;color:var(--muted);text-align:left}
+.khung .khung-logo{flex:none;border-radius:6px}
+.khung .cmp{border-radius:0;border:0;margin:0}

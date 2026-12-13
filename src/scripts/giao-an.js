@@ -55,8 +55,17 @@ export function initGiaoAn() {
   if (g) { form.hidden = true; render(g); $('#gaOut').scrollIntoView({ block: 'start' }); }
   // Nút trong kết quả (không dùng onclick nội tuyến để giữ CSP chặt)
   const out = $('#gaOut');
-  out.addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'pdf') Promise.all([...out.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))).then(() => print()); if (a === 'lai') location.href = location.pathname; if (a === 'mail') { $('#gaOut').hidden = true; form.hidden = false; show(steps.length - 1); } });
+  out.addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (a === 'pdf') pdf(e.target.closest('[data-act]')); if (a === 'lai') location.href = location.pathname; if (a === 'mail') { $('#gaOut').hidden = true; form.hidden = false; show(steps.length - 1); } });
   show(0);
+  // In PDF: ảnh động tác để loading=lazy nên ngày đang ẩn chưa tải ảnh; decode() phải chờ rất lâu.
+  // Ép tải ngay mọi ảnh, chờ tối đa 4 giây rồi mở hộp in (ảnh nào chưa kịp thì trình duyệt in khi tải xong).
+  function pdf(btn) {
+    const imgs = [...out.querySelectorAll('img')], txt = btn.textContent;
+    imgs.forEach((i) => { i.loading = 'eager'; });
+    btn.disabled = true; btn.textContent = 'Đang chuẩn bị PDF…';
+    Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => {}))), new Promise((r) => setTimeout(r, 4000))])
+      .then(() => { btn.disabled = false; btn.textContent = txt; print(); });
+  }
 }
 
 // Mã giáo án trong link: các câu trả lời nối bằng "_" (vấn đề nối bằng "-"). Bộ tạo giáo án không ngẫu nhiên nên cùng mã → cùng giáo án.

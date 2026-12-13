@@ -19,29 +19,7 @@
   },
   {
     "file": "so-sanh.webp",
-    "type": "table",
-    "title": "So sánh trước khi đóng tiền",
-    "head": [
-      "Nội dung",
-      "Cần làm rõ"
-    ],
-    "rows": [
-      [
-        "Lịch tập",
-        "Số buổi và cách đổi"
-      ],
-      [
-        "Theo dõi",
-        "Cách ghi và điều chỉnh"
-      ],
-      [
-        "Chi phí",
-        "Tổng tiền, phí ngoài"
-      ],
-      [
-        "Điều khoản",
-        "Bảo lưu, hoàn tiền"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Học viên trò chuyện với huấn luyện viên trong phòng gym."
   }
 ]

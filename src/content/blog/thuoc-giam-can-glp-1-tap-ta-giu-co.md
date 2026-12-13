@@ -30,7 +30,7 @@ Cân điện tử chỉ cho bạn tổng khối lượng. Khi cân xuống, ph�
 
 Tập sức mạnh có lý do thực tế: bạn muốn đứng lên khỏi ghế dễ dàng, xách đồ và leo cầu thang mà không thấy yếu đi. Một tổng quan của Weinheimer và cộng sự (2010) cho thấy tập luyện kết hợp hạn chế năng lượng có thể giúp bảo tồn khối không mỡ ở người trung niên và lớn tuổi thừa cân hoặc béo phì. Bằng chứng này không chứng minh một giáo án cụ thể sẽ ngăn mọi mất cơ khi dùng từng loại thuốc; nghiên cứu trực tiếp cho từng phác đồ vẫn cần được mở rộng.
 
-![Phân biệt cân nặng, mỡ và khối nạc khi dùng thuốc](/assets/blog/thuoc-giam-can-glp-1-tap-ta-giu-co/phan-biet.webp)
+![Ảnh minh họa: Người tập đứng lên từ ghế với tạ nhẹ trong căn hộ.](/assets/blog/thuoc-giam-can-glp-1-tap-ta-giu-co/phan-biet.webp)
 
 Đừng chỉ nhìn cân từng sáng rồi kết luận. Ghi thêm mức tạ có thể kiểm soát, cảm giác khi đứng dậy và khả năng hoàn thành sinh hoạt thường ngày. Nếu yếu rõ, chóng mặt hoặc ăn uống rất kém, báo bác sĩ sớm. Máy đo thành phần cơ thể cũng có sai số và chịu ảnh hưởng của nước, nên dùng cùng điều kiện đo và nhìn xu hướng, không xem một lần đo là chẩn đoán.
 
@@ -40,7 +40,7 @@ WHO (2020) khuyến nghị người trưởng thành tập tăng cường cơ c�
 
 Một lịch thực hành có thể là thứ Ba tập toàn thân, thứ Sáu lặp lại, còn các ngày khác đi bộ vừa sức. Tập từng động tác chậm, nghỉ khi cần và ghi lại cảm giác sau buổi tập. Nếu tuần đó bạn buồn nôn hoặc vừa thay đổi thuốc, giảm khối lượng tập và hỏi bác sĩ; không cố bù bằng một buổi kiệt sức. [Lịch tập gym cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/) giúp bạn hình dung cách sắp xếp khi đã quen.
 
-![Các bước tập sức mạnh khi dùng thuốc giảm cân](/assets/blog/thuoc-giam-can-glp-1-tap-ta-giu-co/cac-buoc.webp)
+![Ảnh minh họa: Người trưởng thành tập đứng lên ngồi xuống với ghế tại nhà](/assets/blog/thuoc-giam-can-glp-1-tap-ta-giu-co/cac-buoc.webp)
 
 Đừng tập nặng khi đang chóng mặt, nôn nhiều hoặc không giữ được nước. Các tác dụng phụ tiêu hóa thường gặp của thuốc có thể khiến việc ăn uống khó hơn; bác sĩ cần biết nếu chúng kéo dài hay nghiêm trọng. Đau bụng dữ dội kéo dài, đặc biệt lan ra sau lưng, cần được đánh giá y tế ngay theo cảnh báo của thuốc. Nếu nghi phản ứng nặng, tìm cấp cứu thay vì đợi buổi tập kế tiếp.
 

@@ -7,26 +7,8 @@
   },
   {
     "file": "the-thuc.webp",
-    "type": "table",
-    "title": "HYROX là gì? Người đi làm mới tập có nên thử?",
-    "head": [
-      "Thành phần",
-      "Số lượng"
-    ],
-    "rows": [
-      [
-        "Chạy",
-        "8 chặng 1 km"
-      ],
-      [
-        "Trạm",
-        "8 trạm"
-      ],
-      [
-        "Tổng chạy",
-        "8 km"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Người tập đẩy xe tạ trên sàn phòng gym."
   },
   {
     "file": "xay-nen.webp",

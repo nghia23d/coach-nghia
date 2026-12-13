@@ -7,37 +7,12 @@
   },
   {
     "file": "so-sanh.webp",
-    "type": "table",
-    "title": "Trà sữa và cơm: phép tính",
-    "head": [
-      "Khẩu phần",
-      "Năng lượng"
-    ],
-    "rows": [
-      [
-        "Trà sữa 473 ml",
-        "299 kcal"
-      ],
-      [
-        "Cơm trắng 1 cup",
-        "205,4 kcal"
-      ],
-      [
-        "Tỷ lệ",
-        "khoảng 1,46 cup"
-      ]
-    ],
-    "note": "Min 2017; URMC. Khẩu phần giả định"
+    "type": "photo",
+    "alt": "Ly trà sữa trân châu đặt cạnh hai chén cơm trắng trên bàn làm việc"
   },
   {
     "file": "cach-chon.webp",
-    "type": "steps",
-    "title": "Chọn ly phù hợp",
-    "items": [
-      "Xem kích cỡ",
-      "Hỏi mức đường",
-      "Chọn topping yêu thích",
-      "Kiểm tra thông tin quán"
-    ]
+    "type": "photo",
+    "alt": "Nhân viên văn phòng chọn ly trà sữa nhỏ bên bữa cơm tại quán."
   }
 ]

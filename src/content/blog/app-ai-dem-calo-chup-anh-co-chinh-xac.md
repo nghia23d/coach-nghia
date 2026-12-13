@@ -33,7 +33,7 @@ Nghiên cứu thứ hai (Rodríguez-Jiménez và cộng sự, Nutrients, 2025) t
 
 Lưu ý trung thực: hai nghiên cứu không nhắm vào món Việt, và các mô hình đã được cập nhật nhiều lần. Chưa có nghiên cứu mình tìm thấy kiểm tra riêng món Việt. Món có nước lèo, nước sốt, nhiều lớp như bún bò, cơm tấm, bánh mì thường khó hơn.
 
-![Bảng kết quả nghiên cứu ChatGPT ước lượng dinh dưỡng từ ảnh](/assets/blog/app-ai-dem-calo-chup-anh-co-chinh-xac/ket-qua-nghien-cuu.webp)
+![Ảnh minh họa: Người chụp ảnh tô bún bò bằng điện thoại.](/assets/blog/app-ai-dem-calo-chup-anh-co-chinh-xac/ket-qua-nghien-cuu.webp)
 
 ## Vì sao ảnh chụp khó ước lượng calo
 

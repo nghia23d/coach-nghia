@@ -38,7 +38,7 @@ Hai kết quả này khớp với cách mình hiểu mô hình: đọc rất nhi
 | Chịu trách nhiệm khi chấn thương | Không | Có |
 | Chi phí | Gần như không | Có phí |
 
-![Bảng so sánh việc ChatGPT và PT làm được](/assets/blog/chatgpt-vs-pt-khac-nhau-o-dau/ai-va-pt.webp)
+![Ảnh minh họa: Huấn luyện viên quan sát người tập squat tại phòng gym.](/assets/blog/chatgpt-vs-pt-khac-nhau-o-dau/ai-va-pt.webp)
 
 Bảng này không để chọn phe. Nó cho thấy hai thứ khác loại. Giống như hồi viết code: trình biên dịch bắt lỗi cú pháp rất giỏi, nhưng không biết bạn đang xây sai thứ.
 

@@ -7,36 +7,12 @@
   },
   {
     "file": "so-sanh.webp",
-    "type": "table",
-    "title": "Pilates và tập tạ",
-    "head": [
-      "Mục tiêu",
-      "Lựa chọn"
-    ],
-    "rows": [
-      [
-        "Kiểm soát chuyển động",
-        "Pilates hoặc tạ"
-      ],
-      [
-        "Tăng tải rõ ràng",
-        "Tạ dễ theo dõi"
-      ],
-      [
-        "Đau lưng",
-        "Cần điều chỉnh bài"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Hai người tập Pilates trên thảm và tập tạ đơn trong phòng tập."
   },
   {
     "file": "lich-tap.webp",
-    "type": "steps",
-    "title": "Chọn lịch vừa sức",
-    "items": [
-      "Chọn buổi bạn thích",
-      "Thêm bài tăng sức mạnh",
-      "Đi bộ khi có thể",
-      "Theo dõi và điều chỉnh"
-    ]
+    "type": "photo",
+    "alt": "Thảm Pilates và tạ tay được chuẩn bị trong căn hộ."
   }
 ]

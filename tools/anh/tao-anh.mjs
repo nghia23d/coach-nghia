@@ -109,6 +109,7 @@ for (const [pi, slug] of posts.entries()) {
   mkdirSync(out, { recursive: true });
   for (const s of JSON.parse(readFileSync(`tools/anh/specs/${slug}.json`, 'utf8'))) {
     const file = `${out}/${s.file}`;
+    if (s.type === 'photo') continue; // ảnh chụp thật (tạo bằng AI ngoài công cụ này), không vẽ lại
     if (!force && existsSync(file)) continue;
     try {
       const html = s.type === 'cover' ? (coverThumb(post, slug) || cover(post, pi, s.pose || post.pose)) : s.type === 'table' ? table(s) : s.type === 'bars' ? bars(s) : s.type === 'steps' ? steps(s) : await exercise(s);

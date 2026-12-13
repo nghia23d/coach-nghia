@@ -70,7 +70,7 @@ Uống cùng bữa ăn hoặc cùng đồ uống có carbohydrate và đạm th�
 - Có kiểm nghiệm bên thứ ba (như Informed Sport hoặc NSF) nếu bạn thi đấu hoặc muốn yên tâm.
 - Hạn dùng còn dài và bao bì còn nguyên. Hàng không rõ nguồn nên tránh.
 
-![Lịch dùng creatine đơn giản cho người mới](/assets/blog/creatine-monohydrate-cho-nguoi-moi/lich-dung.webp)
+![Ảnh minh họa: Muỗng bột creatine và ly nước trên bàn bếp.](/assets/blog/creatine-monohydrate-cho-nguoi-moi/lich-dung.webp)
 
 ## Lịch dùng đơn giản cho người mới
 

@@ -26,7 +26,7 @@ Một tệp bài tập tải về chỉ cho bạn nội dung ban đầu. Coachin
 
 Mình từng ngồi code cả ngày, nên hiểu lịch họp có thể kéo dài và giờ rời văn phòng thay đổi. Điểm mạnh của online là bạn có thể tập gần nhà, ở phòng gym quen hoặc dùng dụng cụ mình có. Điểm đánh đổi là bạn cần tự dành thời gian, chuẩn bị không gian và báo lại khó khăn thay vì chờ người đứng cạnh nhìn thấy.
 
-![So sánh PT online và kèm trực tiếp](/assets/blog/pt-online-co-hieu-qua-khong/so-sanh.webp)
+![Ảnh minh họa: Người tập squat tại nhà với điện thoại đặt trên giá quay động tác.](/assets/blog/pt-online-co-hieu-qua-khong/so-sanh.webp)
 
 ## Bằng chứng nói gì về tập luyện từ xa?
 
@@ -57,7 +57,7 @@ Bạn không cần quay cả buổi. Hỏi PT bài nào cần quay, góc nào ch
 
 Nếu bạn hoàn toàn chưa quen dụng cụ, cần người nhắc liên tục, có đau nhiều hoặc không an tâm khi tập một mình, kèm trực tiếp có thể là điểm bắt đầu phù hợp hơn. Người có bệnh nền hoặc chấn thương nên hỏi bác sĩ về giới hạn vận động và chọn hỗ trợ theo chỉ định. Kết hợp một giai đoạn học trực tiếp với theo dõi từ xa về sau cũng là một lựa chọn để bàn với PT.
 
-![Cách phối hợp với PT online trong một tuần](/assets/blog/pt-online-co-hieu-qua-khong/phoi-hop.webp)
+![Ảnh minh họa: Người tập squat với tạ trước điện thoại đặt trên chân máy.](/assets/blog/pt-online-co-hieu-qua-khong/phoi-hop.webp)
 
 ## Một tuần coaching online nên diễn ra thế nào?
 

@@ -33,7 +33,7 @@ Ví dụ người 35 tuổi: 220 − 35 = 185 nhịp/phút. Theo Tanaka: 208 −
 
 CDC hiện nêu: cường độ vừa tương ứng 64–76% HRmax, cường độ mạnh tương ứng 77–93% HRmax. Với người 35 tuổi có HRmax ước lượng 185:
 
-![Bảng vùng nhịp tim theo phần trăm HRmax cho người 35 tuổi](/assets/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/bang-vung-nhip-tim.webp)
+![Ảnh minh họa: Người đi bộ nhanh trong công viên và nhìn đồng hồ thể thao.](/assets/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/bang-vung-nhip-tim.webp)
 
 Tính: 64% của 185 là khoảng 118, 76% là khoảng 141; 77% là khoảng 142, 93% là khoảng 172. Số liệu CDC cũ từng nêu khoảng 50–70% và 70–85%. Nếu bạn thấy các bảng khác nhau trên mạng, đó là do mốc đã được cập nhật.
 

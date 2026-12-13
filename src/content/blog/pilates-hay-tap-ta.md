@@ -22,7 +22,7 @@ Pilates là một hệ thống bài tập chú trọng kiểm soát chuyển đ�
 
 Tập tạ là cách gọi quen của tập kháng lực với tạ tự do hoặc máy. Bạn cũng có thể tạo sức cản bằng dây hay trọng lượng cơ thể. Điểm thuận tiện là dễ điều chỉnh mức tải và ghi lại số lần tập, từ đó tăng thử thách khi cơ thể đã quen. Một buổi tạ tốt không bắt buộc dùng thanh đòn nặng.
 
-![So sánh mục tiêu Pilates và tập tạ](/assets/blog/pilates-hay-tap-ta/so-sanh.webp)
+![Ảnh minh họa: Hai người tập Pilates trên thảm và tập tạ đơn trong phòng tập.](/assets/blog/pilates-hay-tap-ta/so-sanh.webp)
 
 | Điều bạn cần | Pilates | Tập tạ |
 |---|---|---|
@@ -59,7 +59,7 @@ WHO khuyến nghị người lớn tăng sức mạnh các nhóm cơ chính ít 
 
 Nếu chỉ có hai buổi dành cho tập, bạn có thể chọn hai buổi sức mạnh toàn thân, hoặc một buổi Pilates và một buổi sức mạnh rồi bổ sung bài kháng lực vào ngày khác. Nếu thích Pilates hơn, bắt đầu bằng lớp đó là hợp lý; sau khi có thói quen, thêm bài ngồi xuống đứng lên, kéo và đẩy phù hợp. Không cần thay đổi tất cả ngay tuần đầu.
 
-![Các bước chọn lịch tập Pilates và tập tạ](/assets/blog/pilates-hay-tap-ta/lich-tap.webp)
+![Ảnh minh họa: Thảm Pilates và tạ tay được chuẩn bị trong căn hộ.](/assets/blog/pilates-hay-tap-ta/lich-tap.webp)
 
 Một lịch gợi ý: đầu tuần tập tạ toàn thân, giữa tuần đi bộ khi có thời gian, cuối tuần tập Pilates và thêm buổi sức mạnh vào ngày phù hợp. Đây là ví dụ sắp lịch, không phải lịch bắt buộc. Nếu buổi Pilates đã rất nặng, hãy tính cả nó vào tổng tải và cho cơ thể thời gian hồi phục.
 

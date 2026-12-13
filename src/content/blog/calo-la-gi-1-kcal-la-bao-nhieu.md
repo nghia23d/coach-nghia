@@ -62,7 +62,7 @@ Nguyên lý bên dưới đơn giản: ăn nhiều hơn tiêu hao thì tăng câ
 4. **Ghi lại 1–2 tuần,** rồi dừng lại khi bạn đã nắm được khẩu phần quen thuộc.
 5. **So với cân nặng và vòng eo theo xu hướng.** Nếu số cân ba tuần liền không đổi, chỉnh lượng ăn 100–200 kcal chứ không cắt mạnh.
 
-![Năm bước dùng calo hợp lý, không cuồng](/assets/blog/calo-la-gi-1-kcal-la-bao-nhieu/cac-buoc.webp)
+![Ảnh minh họa: Người trưởng thành chuẩn bị bữa cơm có cá và rau tại nhà.](/assets/blog/calo-la-gi-1-kcal-la-bao-nhieu/cac-buoc.webp)
 
 Phần "trừ 300–500 kcal" là mức mình thường dùng trong thực hành, không phải số liệu từ một nghiên cứu cụ thể nêu ở trên. Người có bệnh nền (đái tháo đường, bệnh thận, rối loạn ăn uống) hoặc đang mang thai không tự áp dụng mà hỏi bác sĩ.
 

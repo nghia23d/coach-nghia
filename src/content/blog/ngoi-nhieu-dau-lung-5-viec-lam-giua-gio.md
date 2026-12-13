@@ -52,7 +52,7 @@ Ngồi thẳng ở mép ghế, hai tay đặt lên đùi. Hít vào, ưỡn nh�
 
 Việc "nhàm chán" này lại là việc hiệu quả nhất theo cả bằng chứng lẫn cảm nhận. Một phân tích gộp của Buffey và cộng sự (Sports Medicine, 2022) cho thấy ngắt quãng ngồi bằng đi bộ nhẹ làm đường huyết sau ăn thấp hơn so với ngồi liền. Với lưng, đi bộ là kiểu tải nhẹ, nhịp nhàng, rất hiền cho các đĩa đệm và khớp. Nếu trời nắng gắt thì đi vòng trong tòa nhà, lên xuống một hai tầng cầu thang.
 
-![5 việc làm giữa giờ cho người ngồi nhiều](/assets/blog/ngoi-nhieu-dau-lung-5-viec-lam-giua-gio/5-viec.webp)
+![Ảnh minh họa: Nhân viên văn phòng đi bộ nhẹ trong giờ nghỉ.](/assets/blog/ngoi-nhieu-dau-lung-5-viec-lam-giua-gio/5-viec.webp)
 
 ## Lịch nghỉ vi mô gợi ý trong một ngày
 

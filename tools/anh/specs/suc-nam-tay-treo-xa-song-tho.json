@@ -7,23 +7,12 @@
   },
   {
     "file": "hieu-dung.webp",
-    "type": "steps",
-    "title": "Hiểu đúng sức nắm",
-    "items": [
-      "Dùng lực kế để đo lực",
-      "Xem cùng sức khỏe chung",
-      "Không dự đoán tuổi thọ"
-    ]
+    "type": "photo",
+    "alt": "Người đàn ông nắm thanh xà trong phòng gym, chân đặt trên bục."
   },
   {
     "file": "treo-xa.webp",
-    "type": "steps",
-    "title": "Treo xà có chân hỗ trợ",
-    "items": [
-      "Chọn xà và bục chắc",
-      "Đặt chân lên bục",
-      "Chuyển tải từ từ",
-      "Đặt chân xuống chủ động"
-    ]
+    "type": "photo",
+    "alt": "Người tập nắm xà với hai chân đặt trên bục chắc chắn."
   }
 ]

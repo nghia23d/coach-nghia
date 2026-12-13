@@ -26,7 +26,7 @@ Collagen là protein cấu trúc có trong da, gân, dây chằng và nhiều m�
 
 Nếu ăn chay, kiểm tra nguồn nguyên liệu: collagen thương mại thường có nguồn động vật. Sản phẩm ghi “hỗ trợ tạo collagen” từ thực vật có thể không chứa collagen. Hãy đọc thành phần cụ thể thay vì chỉ nhìn hình quả trên nhãn.
 
-![Bằng chứng collagen đối với da và khớp](/assets/blog/collagen-co-tac-dung-khong/bang-chung.webp)
+![Ảnh minh họa: Người trưởng thành xem hũ bột không nhãn bên bữa ăn cân đối.](/assets/blog/collagen-co-tac-dung-khong/bang-chung.webp)
 
 ## Collagen có giúp da bớt nhăn không?
 
@@ -51,7 +51,7 @@ Nếu đau kéo dài, ảnh hưởng sinh hoạt hoặc có sưng, hãy gặp b�
 | Tái tạo sụn chắc chắn? | Chưa thể kết luận |
 | Thay điều trị? | Không tự thay chỉ định y tế |
 
-![Việc cần kiểm tra trước khi mua collagen](/assets/blog/collagen-co-tac-dung-khong/truoc-khi-mua.webp)
+![Ảnh minh họa: Bữa ăn với cá, trứng, đậu hũ và rau trên bàn.](/assets/blog/collagen-co-tac-dung-khong/truoc-khi-mua.webp)
 
 ## Collagen có thay được đạm để tăng cơ không?
 

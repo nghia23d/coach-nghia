@@ -17,21 +17,7 @@
   },
   {
     "file": "doc-nhan.webp",
-    "type": "table",
-    "title": "Đọc nhãn trước khi mua",
-    "head": [
-      "Kiểm tra",
-      "Trên nhãn"
-    ],
-    "rows": [
-      [
-        "Khẩu phần",
-        "Lượng uống thực tế"
-      ],
-      [
-        "Thành phần",
-        "Natri và đường"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Người đàn ông so sánh hai chai nước uống tại cửa hàng."
   }
 ]

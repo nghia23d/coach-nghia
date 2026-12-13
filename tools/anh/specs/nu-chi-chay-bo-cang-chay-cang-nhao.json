@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "chay-bo",
+    "prompt": "Asian adult in a thoughtful fitness or office setting, natural light, editorial photography, no text"
+  },
+  {
+    "file": "yeu-to.webp",
+    "type": "steps",
+    "title": "Những điều cần biết",
+    "items": [
+      "Thay đổi mỡ và khối nạc",
+      "Lượng ăn và phục hồi",
+      "Tập sức mạnh đều đặn",
+      "Kỳ vọng và cách quan sát"
+    ]
+  },
+  {
+    "file": "lich.webp",
+    "type": "steps",
+    "title": "Cách bắt đầu thực tế",
+    "items": [
+      "Chọn ngày tập sức mạnh",
+      "Giữ buổi chạy yêu thích",
+      "Ăn đủ và theo dõi sức",
+      "Điều chỉnh khi lịch đổi"
+    ]
+  }
+]

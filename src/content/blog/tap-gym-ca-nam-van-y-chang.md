@@ -34,7 +34,7 @@ Nếu buổi nào cũng đổi bài, đổi biên độ và không ghi gì, bạ
 
 Ví dụ, chọn mức tạ cho phép hoàn thành các lần lặp với kỹ thuật kiểm soát. Ghi lại kết quả. Khi bạn hoàn thành được đầu trên của khoảng lặp đặt ra trong các hiệp và còn kiểm soát tốt, thử tăng tạ vừa phải ở buổi sau. Nếu kỹ thuật xấu đi rõ, quay lại mức phù hợp. Xem [progressive overload](/blog/progressive-overload-cach-tang-tai-de-tang-co/) để hiểu thêm.
 
-![Sáu nguyên nhân khiến tiến độ gym khó thấy](/assets/blog/tap-gym-ca-nam-van-y-chang/nguyen-nhan.webp)
+![Ảnh minh họa: Người đàn ông tập tạ đơn trong phòng gym, bên cạnh là sổ ghi chép.](/assets/blog/tap-gym-ca-nam-van-y-chang/nguyen-nhan.webp)
 
 ## 3. Bạn tập rất nặng nhưng không phục hồi?
 
@@ -60,7 +60,7 @@ Nếu mục tiêu là mạnh hơn, ghi thành tích cùng kỹ thuật là quan 
 
 Một lịch phải đi gym xa sau giờ tan ca có thể thất bại dù lý thuyết rất đẹp. Hồi còn ngồi code, mình thấy chỉ cần cuộc họp trễ là cả buổi tối đổi lịch. Hãy chọn phòng thuận đường hoặc có phương án tập tại nhà, chuẩn bị đồ từ trước và thống nhất với người thân thời gian dành cho mình.
 
-![Các bước rà soát khi tập gym chững lại](/assets/blog/tap-gym-ca-nam-van-y-chang/ra-soat.webp)
+![Ảnh minh họa: Người làm văn phòng chuẩn bị túi tập và tạ tại nhà.](/assets/blog/tap-gym-ca-nam-van-y-chang/ra-soat.webp)
 
 Trong đợt rà soát tới, chọn một vấn đề rõ nhất: buổi tập thường bị bỏ, không có ghi chép hay bữa trưa thiếu nguồn đạm. Thay đổi nó trước, giữ các yếu tố khác tương đối ổn định và quan sát. Nếu tập đều mà sức giảm kéo dài, mệt bất thường hoặc có triệu chứng sức khỏe, nên đi khám thay vì tự quy hết cho thiếu quyết tâm. Cần người xem động tác và thiết kế lịch riêng, bạn có thể xem [PT tại Phú Nhuận](/pt-phu-nhuan/).
 

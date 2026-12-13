@@ -1,0 +1,11 @@
+---
+// Khung ảnh chung của web (giống khung ảnh trong bài blog): viền + vạch màu nhấn + logo + chú thích.
+// Dùng cho ảnh trước/sau, chứng chỉ, giải thưởng. Màu theo tokens.css, logo theo src/data/logo.mjs: đổi là đổi hết.
+// <Khung caption="..."><img .../></Khung>
+import { logoSvg } from '../data/logo.mjs';
+const { caption = '', class: cls = '' } = Astro.props;
+---
+<figure class:list={['khung', cls]}>
+  <slot />
+  <figcaption><Fragment set:html={logoSvg(20, 'khung-logo')} /><span>{caption}</span></figcaption>
+</figure>

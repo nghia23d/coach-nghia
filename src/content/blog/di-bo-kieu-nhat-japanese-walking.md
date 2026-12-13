@@ -24,7 +24,7 @@ Tổng quan của Nose và cộng sự (2009) mô tả phác đồ gồm các đ
 
 Đoạn nhanh trong nghiên cứu được xác định theo năng lực hiếu khí đỉnh khi đi bộ của từng người. Đồng hồ hay máy chạy ở phòng gym không tự biết chính xác ngưỡng đó. Với người mới, cách thực tế hơn là dùng cảm giác: đi nhanh tới mức thở rõ hơn và nói được câu ngắn, nhưng vẫn kiểm soát bước chân. Sau đoạn nhanh, giảm tốc tới khi hơi thở dịu lại. Đây là cách tự điều chỉnh gần đúng, không thay cho đo trong phòng thí nghiệm.
 
-![Nhịp đi bộ nhanh và chậm của phương pháp Nhật](/assets/blog/di-bo-kieu-nhat-japanese-walking/nhip-di.webp)
+![Ảnh minh họa: Người phụ nữ đi bộ nhanh trên lối đi trong công viên.](/assets/blog/di-bo-kieu-nhat-japanese-walking/nhip-di.webp)
 
 ## Nghiên cứu nói gì về Japanese walking?
 
@@ -47,7 +47,7 @@ Trước tiên chọn đường bằng, ít giao lộ hoặc máy chạy dễ ch
 
 Khi đã quen, bạn có thể thử đủ 5 cặp nhanh chậm như phác đồ trên. Đừng nhảy ngay từ ngồi bàn cả ngày sang nhiều buổi dài. Tăng một yếu tố mỗi lần, chẳng hạn thời gian hoặc số lần lặp, rồi xem chân và mức mệt đáp ứng ra sao. Những con số trong bảng là cấu trúc tập, không phải mức độ phù hợp cho mọi người.
 
-![Các bước bắt đầu đi bộ ngắt quãng](/assets/blog/di-bo-kieu-nhat-japanese-walking/bat-dau.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ nhanh trên đường trong công viên.](/assets/blog/di-bo-kieu-nhat-japanese-walking/bat-dau.webp)
 
 Hồi còn ngồi code, mình thấy điều khó nhất là rời ghế đúng lúc chứ không phải tìm bài tập hoàn hảo. Bạn có thể đi quanh khu làm việc sau giờ họp, chọn một đoạn ít xe rồi quay về. Ở Phú Nhuận, mặt đường đông và nhiều giao cắt có thể làm ngắt nhịp; an toàn quan trọng hơn việc giữ đồng hồ đúng từng giây. Trời nóng hoặc đường trơn thì đổi sang hành lang hay máy chạy.
 

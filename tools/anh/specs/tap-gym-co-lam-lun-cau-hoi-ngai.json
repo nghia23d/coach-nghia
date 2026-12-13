@@ -1,0 +1,31 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "suy-nghi",
+    "prompt": "Asian adult in a thoughtful fitness or office setting, natural light, editorial photography, no text"
+  },
+  {
+    "file": "cau-hoi.webp",
+    "type": "steps",
+    "title": "Những điều cần biết",
+    "items": [
+      "Tập đúng có làm lùn?",
+      "Nữ tập tạ có to nhanh?",
+      "Không đau có vô ích?",
+      "Mồ hôi có là mỡ?",
+      "Whey có bắt buộc?"
+    ]
+  },
+  {
+    "file": "bat-dau.webp",
+    "type": "steps",
+    "title": "Cách bắt đầu thực tế",
+    "items": [
+      "Chọn bài vừa sức",
+      "Học động tác có kiểm soát",
+      "Tăng tải khi đã quen",
+      "Dừng khi đau bất thường"
+    ]
+  }
+]

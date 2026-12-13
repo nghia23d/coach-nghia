@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-do-eo",
+    "prompt": "Asian adult in a thoughtful fitness or office setting, natural light, editorial photography, no text"
+  },
+  {
+    "file": "kiem-tra.webp",
+    "type": "steps",
+    "title": "Những điều cần biết",
+    "items": [
+      "Xem nhu cầu cá nhân",
+      "Nhận biết dấu hiệu cơ thể",
+      "Xét bệnh và thuốc đang dùng",
+      "Tìm hỗ trợ chuyên môn"
+    ]
+  },
+  {
+    "file": "ho-tro.webp",
+    "type": "steps",
+    "title": "Cách bắt đầu thực tế",
+    "items": [
+      "Ghi lại thực đơn hiện tại",
+      "Trao đổi với bác sĩ",
+      "Xem lại mức tập và phục hồi",
+      "Lập kế hoạch ăn phù hợp"
+    ]
+  }
+]

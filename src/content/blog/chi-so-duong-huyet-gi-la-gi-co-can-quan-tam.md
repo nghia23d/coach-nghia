@@ -30,7 +30,7 @@ Ví dụ văn phòng: GI là tốc độ tải một file. Cáp quang tải xong
 
 Đây là chỗ nhiều bảng trên mạng làm bạn tin quá mức vào một con số:
 
-![Bảng thang GI và vì sao một món có nhiều giá trị GI khác nhau](/assets/blog/chi-so-duong-huyet-gi-la-gi-co-can-quan-tam/bang-thang-gi.webp)
+![Ảnh minh họa: Bữa cơm Việt có cơm trắng, cá và rau.](/assets/blog/chi-so-duong-huyet-gi-la-gi-co-can-quan-tam/bang-thang-gi.webp)
 
 - **Cùng món, nhiều giá trị.** Boers và cộng sự (2015, tổng quan hệ thống) ghi GI của các loại gạo từ 48 đến 93, ba yếu tố giải thích phần lớn chênh lệch: đặc tính tinh bột của giống gạo (tỷ lệ amylose/amylopectin), xử lý sau thu hoạch (nhất là hấp sơ) và cách người dùng nấu, bảo quản, hâm lại. Vì vậy mình không đưa một con số GI duy nhất cho "cơm trắng" ở đây.
 - **GI đo thực phẩm ăn riêng lẻ,** trong khi bạn ăn cả bữa với đạm, chất béo, chất xơ, mà các thành phần này thường làm phản ứng đường huyết chậm lại. Đây là kiến thức dinh dưỡng chung, bài này không có số đo cụ thể.

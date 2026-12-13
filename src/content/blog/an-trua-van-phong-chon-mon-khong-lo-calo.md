@@ -69,7 +69,7 @@ Nhiều món Việt thiên về tinh bột. Phở không thêm thịt, hoặc b�
 4. **Nhìn đồ uống**: nước lọc, trà đá không đường, cà phê đen. Nếu muốn trà sữa, tính nó là một bữa phụ.
 5. **Ăn chậm và dừng khi 80% no**.
 
-![Quy trình chọn món ăn trưa trong 30 giây](/assets/blog/an-trua-van-phong-chon-mon-khong-lo-calo/chon-mon.webp)
+![Ảnh minh họa: Nhân viên văn phòng chọn cá, rau và cơm tại quán ăn.](/assets/blog/an-trua-van-phong-chon-mon-khong-lo-calo/chon-mon.webp)
 
 ## Gợi ý đặt ngân sách calo cho bữa trưa
 

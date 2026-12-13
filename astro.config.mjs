@@ -4,6 +4,18 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from './src/config.mjs';
+import { logoSvg, faviconSvg } from './src/data/logo.mjs';
+// favicon.svg sinh từ logo.mjs + màu trong tokens.css: đổi logo hay tông màu thì favicon đổi theo
+const tokens = Object.fromEntries([...(await readFile('src/styles/tokens.css', 'utf8')).matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+await writeFile('public/assets/favicon.svg', faviconSvg(tokens));
+// Khung ảnh trong bài blog: ảnh đứng riêng một đoạn (![mô tả](đường dẫn)) → <figure class="khung"> có chân khung gồm logo + chữ "Ảnh minh họa"
+// (chỉ với ảnh có mô tả bắt đầu bằng "Ảnh minh họa"; mô tả chi tiết vẫn nằm trong alt cho Google và trình đọc màn hình).
+// Khung vẽ bằng CSS (blog.css .khung) theo màu web, logo lấy từ logo.mjs: đổi logo hay tông màu không cần tạo lại ảnh.
+// Làm sau khi build (HTML tĩnh) vì bộ markdown mặc định của Astro 7 không nhận rehype plugin.
+const khungAnh = (html) => html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img) => {
+  const mh = /\balt="Ảnh minh họa/.test(img);
+  return `<figure class="khung">${img}<figcaption aria-hidden="true">${logoSvg(20, 'khung-logo')}<span>${mh ? 'Ảnh minh họa' : ''}</span></figcaption></figure>`;
+});
 // lastmod cho sitemap: ngày cập nhật (updated) hoặc ngày đăng (date) trong frontmatter từng bài blog
 const BLOG = 'src/content/blog';
 const blogDates = Object.fromEntries(await Promise.all((await readdir(BLOG)).filter((f) => f.endsWith('.md')).map(async (f) => {
@@ -37,7 +49,8 @@ const prefixBase = {
       const files = (await readdir(root, { recursive: true })).filter((f) => f.endsWith('.html')).map((f) => join(root, f));
       for (const f of files) {
         // Ảnh: bản nhỏ + srcset + lazy + màu giữ chỗ; mọi file /assets/ khác gắn ?v= theo nội dung (tools/anh/toi-uu-build.mjs)
-        let html = await maPhienBan(root, await toiUuHtml(root, await readFile(f, 'utf8')));
+        const raw = await readFile(f, 'utf8');
+        let html = await maPhienBan(root, await toiUuHtml(root, f.includes(`${join('blog', '')}`) ? khungAnh(raw) : raw));
         if (!b) { await writeFile(f, html); continue; }
         const out = html.replace(/\b(href|src|action|poster)="\/(?!\/)/g, (m, attr, i) => (html.startsWith(b + '/', i + attr.length + 2) ? m : `${attr}="${b}/`))
           .replace(/\bsrcset="([^"]*)"/g, (m, v) => `srcset="${v.replace(/(^|, )\/(?!\/)/g, `$1${b}/`)}"`);

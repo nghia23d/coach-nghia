@@ -7,37 +7,12 @@
   },
   {
     "file": "can-nang.webp",
-    "type": "table",
-    "title": "Cân sau detox nói gì?",
-    "head": [
-      "Quan sát",
-      "Ý nghĩa"
-    ],
-    "rows": [
-      [
-        "Cân giảm nhanh",
-        "Chưa biết lượng mỡ"
-      ],
-      [
-        "Ăn lại, cân tăng",
-        "Có thể do nước, thức ăn"
-      ],
-      [
-        "Nước ép thải độc",
-        "Chưa có bằng chứng tốt"
-      ]
-    ],
-    "note": "NCCIH; Olsson và Saltin 1970"
+    "type": "photo",
+    "alt": "Người phụ nữ đứng cạnh cân trong nhà, gần bàn ăn và ly nước ép."
   },
   {
     "file": "an-lai.webp",
-    "type": "steps",
-    "title": "Trở lại bữa ăn",
-    "items": [
-      "Chọn món quen, vừa sức",
-      "Thêm nguồn đạm và rau",
-      "Uống nước theo nhu cầu",
-      "Có triệu chứng: hỏi bác sĩ"
-    ]
+    "type": "photo",
+    "alt": "Bữa cơm Việt đủ cơm, cá, rau muống và canh, hai chai nước ép để sang bên"
   }
 ]

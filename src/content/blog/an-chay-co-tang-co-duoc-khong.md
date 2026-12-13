@@ -26,7 +26,7 @@ Con số này tính cho toàn bộ ngày. Đạm trong cơm, đậu, sữa đậ
 
 Nếu có bệnh thận, đang mang thai hoặc theo chế độ ăn điều trị, hãy hỏi bác sĩ hay chuyên gia dinh dưỡng trước khi thay đổi lượng đạm đáng kể. Đừng tự áp dụng khoảng dành cho người tập thể thao như đơn thuốc cá nhân.
 
-![Các bước xây bữa ăn chay hỗ trợ tăng cơ](/assets/blog/an-chay-co-tang-co-duoc-khong/xay-bua.webp)
+![Ảnh minh họa: Bữa cơm chay có đậu hũ, đậu, cơm và rau xanh.](/assets/blog/an-chay-co-tang-co-duoc-khong/xay-bua.webp)
 
 ## Đạm thực vật có đủ để xây cơ không?
 
@@ -51,7 +51,7 @@ Tô phở chay có thể nhiều bánh và rau nhưng ít đậu. Hỏi quán c�
 
 Lúc còn ngồi văn phòng, mình thấy phương án dự phòng quan trọng hơn thực đơn đẹp. Để một món phù hợp, dễ bảo quản tại nơi làm việc giúp ngày họp kéo dài không biến thành ngày bỏ bữa. Bảo quản thực phẩm theo hướng dẫn và tránh để món dễ hỏng ngoài nhiệt độ phòng quá lâu.
 
-![Các nguồn đạm theo kiểu ăn chay](/assets/blog/an-chay-co-tang-co-duoc-khong/chon-dam.webp)
+![Ảnh minh họa: Bữa cơm chay với đậu hũ, đậu nành và rau.](/assets/blog/an-chay-co-tang-co-duoc-khong/chon-dam.webp)
 
 ## Người ăn chay có cần chú ý B12 không?
 

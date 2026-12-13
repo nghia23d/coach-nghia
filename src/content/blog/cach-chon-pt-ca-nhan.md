@@ -72,7 +72,7 @@ Hỏi hạn báo trước, cách tính buổi vắng, thời gian bảo lưu, ch
 
 Bạn có quyền biết sản phẩm nào là tùy chọn, vì sao được đề xuất và ai hưởng lợi từ việc bán. Không có gói tập nào mặc nhiên cần mua whey, đốt mỡ hoặc thuốc. Nếu PT khuyên dùng thuốc, ngừng thuốc đang kê hoặc hứa điều trị bệnh bằng thực phẩm bổ sung, hãy dừng và hỏi bác sĩ.
 
-![Các bước so sánh PT trước khi thanh toán](/assets/blog/cach-chon-pt-ca-nhan/so-sanh.webp)
+![Ảnh minh họa: Học viên trò chuyện với huấn luyện viên trong phòng gym.](/assets/blog/cach-chon-pt-ca-nhan/so-sanh.webp)
 
 ## Đọc buổi tư vấn và buổi tập thử ra sao?
 

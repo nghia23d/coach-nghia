@@ -54,7 +54,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
         <h1>{post.data.title}</h1>
         <p class="art-meta"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40"><span><b>Nghĩa PT</b> · {fmt(post.data.date)}{post.data.updated && <> · Cập nhật {fmt(post.data.updated)}</>} · {mins} phút đọc</span></p>
       </header>
-      <div class="wrap art-cover">{post.data.cover ? <img src={post.data.cover} alt={post.data.coverAlt || post.data.title} width="1200" height="675" fetchpriority="high"> : <CoverArt post={post} big />}</div>
+      <div class="wrap art-cover"><CoverArt post={post} big title={false} /></div>
       <div class="wrap art-grid">
         <aside class="toc">
           <p>Trong bài</p>

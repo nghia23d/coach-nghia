@@ -78,7 +78,7 @@ Không cần ngày nào cũng đúng một con số. Làm thế này:
 4. Hấp, luộc, chưng nhiều hơn chiên.
 5. Trên 35 tuổi hoặc có người nhà bị bệnh tim sớm: kiểm tra mỡ máu ít nhất mỗi năm một lần.
 
-![Các bước chia trứng trong ngày cho người đi làm](/assets/blog/mot-ngay-an-bao-nhieu-qua-trung/chia-trung.webp)
+![Ảnh minh họa: Bữa cơm với trứng luộc, rau xanh và đậu hũ.](/assets/blog/mot-ngay-an-bao-nhieu-qua-trung/chia-trung.webp)
 
 ## Câu hỏi thường gặp
 

@@ -29,7 +29,7 @@ NCCIH thuộc NIH cho biết nghiên cứu về các chương trình detox còn 
 | Nước ép được gọi detox | Chưa chứng minh thải độc |
 | Ăn lại rồi cân tăng | Có thể có nước và thức ăn trở lại |
 
-![Cách hiểu số cân sau đợt nước ép](/assets/blog/detox-nuoc-ep-giam-can/can-nang.webp)
+![Ảnh minh họa: Người phụ nữ đứng cạnh cân trong nhà, gần bàn ăn và ly nước ép.](/assets/blog/detox-nuoc-ep-giam-can/can-nang.webp)
 
 Nếu một gói nước ép có giá cao so với bữa ăn bạn thường dùng, bạn đang trả tiền cho sản phẩm và sự tiện lợi, không phải bằng chứng thải độc. Bài này không gán một mức giá cụ thể: mỗi cửa hàng bán khác nhau. Cũng đừng cho rằng mọi người uống nước ép đều đang lãng phí. Vấn đề là khoản tiền có mua được điều quảng cáo hứa hay không.
 
@@ -57,7 +57,7 @@ Một thực đơn chỉ có nước ép có thể thiếu protein, chất béo 
 
 Ngày đi làm dài, một ly nước ép tiện cầm theo nhưng có thể không giải quyết được bữa trưa. Cơm với cá, rau và canh hoặc tô bún có nguồn đạm là những lựa chọn dễ tìm. Không cần gọi món đó là “detox” mới ăn được. Nếu thích trái cây, ăn nguyên quả cũng là một cách thêm thực phẩm vào bữa mà vẫn giữ phần chất xơ.
 
-![Các bước quay lại bữa ăn bình thường sau detox](/assets/blog/detox-nuoc-ep-giam-can/an-lai.webp)
+![Ảnh minh họa: Bữa cơm Việt đủ cơm, cá, rau muống và canh, hai chai nước ép để sang bên](/assets/blog/detox-nuoc-ep-giam-can/an-lai.webp)
 
 ## Lỡ detox rồi thì nên ăn lại thế nào?
 

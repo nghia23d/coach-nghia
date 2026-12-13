@@ -22,7 +22,7 @@ featured: false
 
 Mục đích không phải làm buổi đi bộ trông giống huấn luyện quân đội. Với người làm văn phòng, câu hỏi hữu ích hơn là: bạn có muốn thêm một chút thử thách và vẫn đi với bước ổn định không? Nếu câu trả lời là có, hãy chuẩn bị đường bằng, giày vừa chân và tải nhỏ dễ kiểm soát. Không có lý do phải mua áo đắt tiền trước khi biết mình thích hình thức này.
 
-![So sánh áo tạ và ba lô mang tải](/assets/blog/ao-ta-weighted-vest-rucking/so-sanh.webp)
+![Ảnh minh họa: Hai người đi bộ trong công viên, một người mặc áo tạ và một người đeo ba lô.](/assets/blog/ao-ta-weighted-vest-rucking/so-sanh.webp)
 
 Trước khi thêm tải, thử đi bộ bình thường và xem bạn có thể nói chuyện, giữ thăng bằng và phục hồi thoải mái không. Nếu đau tăng khi đi không tải, việc thêm ba lô chưa phải bước tiếp theo. Hãy tìm nguyên nhân và điều chỉnh hoạt động trước. Người có loãng xương, từng gãy xương, bệnh tim, vấn đề thăng bằng hay đau lưng tiến triển nên hỏi bác sĩ hoặc chuyên gia phục hồi chức năng trước khi tăng tải.
 
@@ -53,7 +53,7 @@ WHO (2020) khuyên người trưởng thành tập tăng cường cơ ít nhất
 | Bước chân mất ổn định | Chọn mặt phẳng, bỏ tải |
 | Đau tăng khi đi | Dừng và đánh giá |
 
-![Các bước bắt đầu đi bộ mang tải](/assets/blog/ao-ta-weighted-vest-rucking/bat-dau.webp)
+![Ảnh minh họa: Người trưởng thành mặc áo tạ đi bộ trên đường bằng trong công viên.](/assets/blog/ao-ta-weighted-vest-rucking/bat-dau.webp)
 
 Tăng từ từ một yếu tố, ví dụ quãng đường trước khi thêm tải. Không có phần trăm cân nặng thần kỳ phù hợp mọi người. Thời gian hồi phục, địa hình và tiền sử chấn thương đều quan trọng. Dốc, bậc thềm và mặt đường trơn có thể làm việc giữ thăng bằng khó hơn; đừng vừa tăng tải vừa chọn tuyến khó.
 

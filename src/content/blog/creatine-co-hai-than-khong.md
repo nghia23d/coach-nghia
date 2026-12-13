@@ -39,7 +39,7 @@ Examine.com cũng xếp creatine vào nhóm chất bổ sung được nghiên c�
 | Tăng cân, giữ nước | Thường 1–2 kg lúc đầu | Chủ yếu nước trong cơ |
 | Dùng liều rất cao lâu dài | Ít dữ liệu | Không cần thiết |
 
-![Bảng mối lo thường gặp về creatine và bằng chứng tương ứng](/assets/blog/creatine-co-hai-than-khong/moi-lo-bang-chung.webp)
+![Ảnh minh họa: Muỗng bột creatine cạnh ly nước và khăn tập trên bàn.](/assets/blog/creatine-co-hai-than-khong/moi-lo-bang-chung.webp)
 
 ## Ai không nên tự ý dùng
 
@@ -69,7 +69,7 @@ Về chọn sản phẩm: bài này không khuyên hãng nào. Điều đáng l�
 4. **Nếu muốn xét nghiệm lại sau vài tháng,** nói với bác sĩ là bạn đang dùng creatine. Họ có thể dùng thêm chỉ số khác như cystatin C để đánh giá thận mà không bị creatine ảnh hưởng.
 5. **Dừng và đi khám** nếu thấy phù mặt hoặc chân, nước tiểu ít bất thường hoặc có bọt nhiều kéo dài, đau vùng hông lưng không rõ nguyên nhân, mệt nhiều không giải thích được.
 
-![Các bước dùng creatine an tâm cho người đi làm](/assets/blog/creatine-co-hai-than-khong/cac-buoc-an-tam.webp)
+![Ảnh minh họa: Người chuẩn bị một muỗng bột bổ sung bên ly nước.](/assets/blog/creatine-co-hai-than-khong/cac-buoc-an-tam.webp)
 
 ## Liều dùng và tăng cân do nước
 

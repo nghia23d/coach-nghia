@@ -30,7 +30,7 @@ Có thêm một điểm riêng với người châu Á: nhiều nghiên cứu ch
 
 Bảng dưới là phân loại của American Council on Exercise (ACE), một trong những bảng được trích dẫn nhiều nhất. Đây là quy ước tham khảo, không phải ranh giới y khoa cứng.
 
-![Bảng phân loại phần trăm body fat theo ACE cho nam và nữ](/assets/blog/body-fat-la-gi-muc-body-fat-va-cach-do/bang-body-fat.webp)
+![Ảnh minh họa: Hai người trò chuyện sau buổi tập trong phòng gym.](/assets/blog/body-fat-la-gi-muc-body-fat-va-cach-do/bang-body-fat.webp)
 
 Vài điều cần hiểu khi đọc bảng:
 
@@ -70,7 +70,7 @@ DEXA dùng tia X liều rất thấp để tách mỡ, cơ nạc và xương. Đ
 
 Mục đích của việc đo là để biết bạn đang đi đúng hướng không, nên cần nhất quán hơn là chính xác.
 
-![Các bước đo body fat nhất quán mỗi tuần](/assets/blog/body-fat-la-gi-muc-body-fat-va-cach-do/cac-buoc-do.webp)
+![Ảnh minh họa: Người trưởng thành đo vòng eo bằng thước dây tại nhà.](/assets/blog/body-fat-la-gi-muc-body-fat-va-cach-do/cac-buoc-do.webp)
 
 Ví dụ số cụ thể: một người nam nặng 78 kg đo Navy được 22%. Sau 8 tuần ăn thiếu calo nhẹ và tập tạ 3 buổi mỗi tuần, đo lại cùng cách được 19%. Sai số của phương pháp có thể vài phần trăm, nên con số một mình chưa chứng minh gì. Nhưng nếu đồng thời vòng eo giảm 4 cm, cân giảm vài kg và tạ trong gym tăng, thì cả bộ dữ liệu cho thấy bạn đang đi đúng hướng. Hãy nhìn cả bộ như vậy: cân nặng, vòng eo, ảnh chụp cùng góc, và hiệu suất tập.
 

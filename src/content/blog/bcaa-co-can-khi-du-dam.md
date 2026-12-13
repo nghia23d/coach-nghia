@@ -69,7 +69,7 @@ Các lý do thường nghe như "bảo vệ cơ khi cutting" hay "giảm nhức 
 4. **Nếu vẫn muốn thử,** thử có kiểm soát: 4 tuần, ghi lại thay đổi về nhức cơ và hiệu suất, rồi quyết định.
 5. **Nếu có bệnh nền,** hỏi bác sĩ trước.
 
-![Sơ đồ quyết định có nên mua BCAA hay không](/assets/blog/bcaa-co-can-khi-du-dam/co-can-mua-khong.webp)
+![Ảnh minh họa: Bữa cơm với thịt gà, trứng, rau và bình lắc.](/assets/blog/bcaa-co-can-khi-du-dam/co-can-mua-khong.webp)
 
 ## Ai không nên dùng, và lưu ý đọc nhãn
 

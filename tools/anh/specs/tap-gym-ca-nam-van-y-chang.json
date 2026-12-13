@@ -7,26 +7,12 @@
   },
   {
     "file": "nguyen-nhan.webp",
-    "type": "steps",
-    "title": "Sáu điểm cần xem lại",
-    "items": [
-      "Số buổi thực tế",
-      "Mức tập và kỹ thuật",
-      "Khả năng phục hồi",
-      "Ăn theo mục tiêu",
-      "Cách đo tiến bộ",
-      "Lịch có phù hợp không"
-    ]
+    "type": "photo",
+    "alt": "Người đàn ông tập tạ đơn trong phòng gym, bên cạnh là sổ ghi chép."
   },
   {
     "file": "ra-soat.webp",
-    "type": "steps",
-    "title": "Rà soát tiến độ",
-    "items": [
-      "Chọn mục tiêu rõ",
-      "Ghi buổi tập thực tế",
-      "Chọn một điểm cần sửa",
-      "Theo dõi theo thời gian"
-    ]
+    "type": "photo",
+    "alt": "Người làm văn phòng chuẩn bị túi tập và tạ tại nhà."
   }
 ]

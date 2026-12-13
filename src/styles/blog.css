@@ -31,9 +31,13 @@
 .prose blockquote{margin:1.6em 0;padding:20px 24px;border-radius:var(--r);background:linear-gradient(135deg,rgba(63,135,229,.12),var(--surface));border:1px solid rgba(63,135,229,.3)}
 .prose blockquote p:last-child{margin:0}
 .prose img{width:100%;border-radius:var(--r);border:1px solid var(--line);margin:1.8em 0}
+.prose .khung{margin:2em 0}
+.prose .khung img{margin:0;border:0;border-radius:0}
 .prose table{width:100%;border-collapse:collapse;margin:1.6em 0;font-size:16px;display:block;overflow-x:auto}
 .prose th{text-align:left;color:var(--accent-ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 .prose td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+/* Điện thoại: tiêu đề cột được xuống dòng, ô hẹp lại để bảng vừa màn hình (bảng rộng quá vẫn vuốt ngang được) */
+@media (max-width:600px){.prose table{font-size:14.5px}.prose th{white-space:normal;letter-spacing:.03em}.prose th,.prose td{padding:10px 8px}}
 .prose code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface-2);padding:2px 6px;border-radius:6px}
 .prose pre{background:#0f0f12;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;overflow-x:auto;white-space:pre-wrap}
 .prose pre code{background:none;padding:0;font-size:14.5px;line-height:1.7}
@@ -75,4 +79,11 @@
 @media (max-width:899px){.chips{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 /* Thẻ nổi bật lấp đầy chiều cao cột phải (2 thẻ nhỏ), không chừa khoảng trống */
 .b-top .pcard.big .pcard-img{flex:1;aspect-ratio:auto}.b-top .pcard.big .cover-art{aspect-ratio:auto;height:100%}
-@media (max-width:900px){.b-top .pcard.big .pcard-img{aspect-ratio:16/9}}
+@media (max-width:900px){.b-top .pcard.big .pcard-img{aspect-ratio:16/9}
+  /* Bài nổi bật trên điện thoại: dải vuốt ngang, thẻ sau ló ra một chút để biết còn bài */
+  .b-top{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:12px calc(-1 * var(--pad, 20px)) 36px;padding:0 var(--pad, 20px);scrollbar-width:none}
+  .b-top::-webkit-scrollbar{display:none}
+  .b-top-side{display:contents}
+  .b-top .pcard,.b-top .pcard.big{flex:0 0 86%;scroll-snap-align:center}
+  .b-top .pcard.big .cover-art .cover-art-t{font-size:clamp(15px,6.2cqi,26px)}}
+.b-top-h{display:flex;align-items:center;gap:8px;margin:28px 0 0}

@@ -95,7 +95,7 @@ Dừng tập, ngồi xuống nghỉ, và đi khám nếu có:
 
 Về mốc hoãn tập: mình không tìm được một ngưỡng chung thống nhất trong các hướng dẫn. Một số tài liệu thực hành dùng khoảng 200/110 mmHg lúc nghỉ để hoãn buổi tập. Để thận trọng, mình đề xuất quy tắc này (quy tắc thực hành, không phải khuyến cáo chính thức): đo lúc nghỉ từ 180/110 trở lên thì không tập hôm đó và báo bác sĩ. Từ 180/120 trở lên kèm đau ngực, khó thở, đau đầu dữ dội, yếu hoặc tê một bên người thì cần cấp cứu. Con số riêng của bạn do bác sĩ đặt.
 
-![Ngưỡng dừng tập nên hỏi bác sĩ](/assets/blog/cao-huyet-ap-tap-gym-duoc-khong/dau-hieu-dung.webp)
+![Ảnh minh họa: Người đàn ông ngồi nghỉ tại nhà bên máy đo huyết áp.](/assets/blog/cao-huyet-ap-tap-gym-duoc-khong/dau-hieu-dung.webp)
 
 ## Đo huyết áp quanh buổi tập thế nào
 

@@ -82,7 +82,7 @@ Một lưu ý nữa: các thử nghiệm thường có người hướng dẫn v
 
 WHO 2020 cho người trưởng thành: 150 đến 300 phút mỗi tuần vận động aerobic cường độ vừa (hoặc 75 đến 150 phút cường độ mạnh), cộng tập tăng cường cơ bắp ít nhất 2 ngày mỗi tuần cho các nhóm cơ chính. Đó là mức nền cho sức khỏe, không phải ngưỡng để giảm mỡ. Muốn đổi thân hình thì bạn phải kiểm soát cả ăn uống.
 
-![Các bước chọn giữa chạy bộ và tập tạ](/assets/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/cac-buoc-chon.webp)
+![Ảnh minh họa: Người tập bên giày chạy bộ và tạ đơn tại khu vận động công viên.](/assets/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/cac-buoc-chon.webp)
 
 ## Thứ tự trong cùng một buổi
 

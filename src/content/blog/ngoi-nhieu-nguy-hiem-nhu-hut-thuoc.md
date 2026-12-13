@@ -24,7 +24,7 @@ CDC cho biết hút thuốc gây bệnh tim mạch và nhiều bệnh khác; kh�
 
 Nghiên cứu của Li và cộng sự năm 2022 trên nhiều quốc gia ghi nhận nhóm ngồi từ 8 giờ mỗi ngày trở lên có nguy cơ tử vong mọi nguyên nhân cao hơn so với nhóm ngồi dưới 4 giờ, với HR 1,20. Đây là tương quan sau các điều chỉnh trong nghiên cứu, không phải dự báo cá nhân của bạn và không chứng minh chỉ riêng việc ngồi tạo ra mức chênh đó. Bệnh sẵn có, điều kiện làm việc, thói quen vận động và các yếu tố khó đo khác có thể ảnh hưởng kết quả.
 
-![So sánh đúng bản chất bằng chứng ngồi và hút thuốc](/assets/blog/ngoi-nhieu-nguy-hiem-nhu-hut-thuoc/so-sanh.webp)
+![Ảnh minh họa: Nhân viên văn phòng đứng dậy vươn vai cạnh bàn làm việc.](/assets/blog/ngoi-nhieu-nguy-hiem-nhu-hut-thuoc/so-sanh.webp)
 
 | Câu hỏi | Cách hiểu phù hợp |
 |---|---|
@@ -53,7 +53,7 @@ Cường độ vừa là khi bạn thở nhanh hơn nhưng vẫn có thể nói 
 
 Đừng đặt lịch đứng dậy dày đến mức cuộc họp nào cũng bị cắt ngang. Hãy chọn các điểm chuyển tự nhiên: lấy nước, kết thúc cuộc gọi, chờ máy tính xử lý hoặc đi ăn trưa. Đứng lên, đi một đoạn ngắn và đổi tư thế khi quay lại. Một lời nhắc trên máy là công cụ, không phải luật y khoa bắt buộc cho mọi người.
 
-![Các cách giảm thời gian ngồi trong ngày làm việc](/assets/blog/ngoi-nhieu-nguy-hiem-nhu-hut-thuoc/thoi-quen.webp)
+![Ảnh minh họa: Nhân viên văn phòng đứng dậy khỏi ghế, vươn tay giãn cơ giữa giờ làm](/assets/blog/ngoi-nhieu-nguy-hiem-nhu-hut-thuoc/thoi-quen.webp)
 
 Nếu bạn đi làm bằng xe máy, hãy thử đỗ ở vị trí thuận tiện để có thêm đoạn đi bộ an toàn. Nếu họp nghe là chính và điều kiện cho phép, đứng hoặc đi lại trong lúc nghe. Bữa trưa vẫn có thể là phở hay cơm tấm; đi bộ đến quán gần công ty là một cách gắn vận động vào việc vốn đã làm. Bạn không cần mua bàn đứng mới mới bắt đầu được.
 

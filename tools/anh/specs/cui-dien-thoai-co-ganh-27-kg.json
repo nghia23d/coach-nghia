@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ban-lam-viec",
+    "prompt": "Asian adult in a thoughtful fitness or office setting, natural light, editorial photography, no text"
+  },
+  {
+    "file": "mo-hinh.webp",
+    "type": "steps",
+    "title": "Những điều cần biết",
+    "items": [
+      "Góc cúi trong mô hình: 60 độ",
+      "Lực tương đương: 60 pound",
+      "Xấp xỉ 27 kg lực",
+      "Không đo trực tiếp mọi người"
+    ]
+  },
+  {
+    "file": "thay-doi.webp",
+    "type": "steps",
+    "title": "Cách bắt đầu thực tế",
+    "items": [
+      "Nâng màn hình vừa tầm",
+      "Đỡ tay khi xem lâu",
+      "Đổi tư thế và đi lại",
+      "Đi khám nếu có dấu hiệu lạ"
+    ]
+  }
+]

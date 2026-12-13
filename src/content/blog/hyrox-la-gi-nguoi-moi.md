@@ -22,7 +22,7 @@ Theo hướng dẫn chính thức của HYROX, người thi chạy 1 km rồi th
 
 Điều làm cuộc thi khó không chỉ là từng động tác riêng lẻ. Bạn phải quay lại chạy sau khi chân và nhịp thở đã bị thử thách ở trạm. Chạy nhanh lúc đầu có thể khiến phần sau khó kiểm soát; còn tập tạ thật nặng nhưng ít tập sức bền cũng không chuẩn bị đầy đủ cho việc chuyển liên tục giữa hai kiểu vận động.
 
-![Thứ tự các phần của một cuộc thi HYROX](/assets/blog/hyrox-la-gi-nguoi-moi/the-thuc.webp)
+![Ảnh minh họa: Người tập đẩy xe tạ trên sàn phòng gym.](/assets/blog/hyrox-la-gi-nguoi-moi/the-thuc.webp)
 
 Có các hạng và hình thức tham gia khác nhau, trong đó có thi đôi. Đừng tự suy ra rằng thi đôi nghĩa là mọi phần đều được chia theo cùng một cách; hãy kiểm tra luật của đúng hạng và mùa bạn tham gia. Tên một phòng tập có chữ HYROX cũng không bảo đảm buổi tập đó giống điều kiện cuộc thi chính thức.
 

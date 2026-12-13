@@ -2,6 +2,7 @@
 // Kết quả thật trên trang chủ: chỉ hiện khi có học viên đã đồng ý (dongY) hoặc có giải thưởng/chứng chỉ trong src/data/ket-qua.json (sửa bằng Pages CMS).
 // Chưa có dữ liệu thật thì không render gì: không dùng ảnh minh họa ở trang chủ.
 import Compare from '../Compare.astro';
+import Khung from '../Khung.astro';
 import Icon from '../Icon.astro';
 import KQ from '../../data/ket-qua.json';
 import '../../styles/home/KetQua.css';
@@ -17,7 +18,7 @@ const giay = [...KQ.giaiThuong, ...KQ.chungChi].filter((c) => c.ten).slice(0, 6)
         <div class="kqh-grid">
           {hv.map((h, i) => (
             <article class="kqh card" data-rv style={`--d:${i}`}>
-              <Compare before={h.truoc} after={h.sau} alt={h.ten} />
+              <Khung caption={h.ten}><Compare before={h.truoc} after={h.sau} alt={h.ten} /></Khung>
               <p><b>{h.ten}</b>{h.thoiGian && <span>{h.thoiGian}</span>}</p>
               {h.chiSo?.[0] && <p class="kqh-num">{h.chiSo[0].ten}: {h.chiSo[0].truoc} → <b>{h.chiSo[0].sau}</b></p>}
             </article>

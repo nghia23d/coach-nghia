@@ -28,7 +28,7 @@ Min và cộng sự (2017) phân tích trà sữa và topping, rồi quy về kh
 | Cơm trắng nấu chín 1 cup | 205,4 kcal | Dữ liệu URMC |
 | 299 chia 205,4 | khoảng 1,46 | Số cup cơm tương đương |
 
-![Phép so năng lượng ly trà sữa và cơm theo khẩu phần giả định](/assets/blog/tra-sua-bang-may-chen-com/so-sanh.webp)
+![Ảnh minh họa: Ly trà sữa trân châu đặt cạnh hai chén cơm trắng trên bàn làm việc](/assets/blog/tra-sua-bang-may-chen-com/so-sanh.webp)
 
 Đây không phải tuyên bố trà sữa xấu hơn cơm về mọi mặt. So calo chỉ trả lời lượng năng lượng, không trả lời thức ăn nào giúp bạn no hơn, cung cấp chất nào hay phù hợp bữa nào. Cơm trong bữa thường đi cùng cá, thịt, đậu và rau; ly trà sữa là một tổ hợp khác. Đem một ly so với một bữa cơm tấm đầy đủ sẽ thành phép so lệch đối tượng.
 
@@ -52,7 +52,7 @@ Công cụ [ước tính TDEE](/cong-cu/tdee/) cho điểm xuất phát về nhu
 
 Bạn không cần đổi sang một loại đồ uống được quảng cáo là “healthy” nhưng không thích. Hãy xem các lựa chọn có sẵn: chọn ly nhỏ hơn nếu vừa đủ thỏa mãn, hỏi về đường, chọn topping bạn thật sự thích và dùng bảng dinh dưỡng nếu có. Nếu không có bảng, ghi nhận đây là ước lượng thay vì cố đưa ra số chính xác đến từng calo.
 
-![Các bước chọn trà sữa phù hợp](/assets/blog/tra-sua-bang-may-chen-com/cach-chon.webp)
+![Ảnh minh họa: Nhân viên văn phòng chọn ly trà sữa nhỏ bên bữa cơm tại quán.](/assets/blog/tra-sua-bang-may-chen-com/cach-chon.webp)
 
 Trong ngày có trà sữa, vẫn ăn bữa chính bình thường. Một đĩa cơm với thịt hoặc đậu, rau và phần cơm phù hợp thường dễ tổ chức hơn việc bỏ bữa trưa rồi tối đói quá mức. Nếu bạn đã ăn cơm tấm, không cần cắt sạch cơm tối. Chỉ cần nhìn toàn bộ thói quen qua nhiều ngày và thay đổi phần thực sự khiến kế hoạch khó giữ.
 

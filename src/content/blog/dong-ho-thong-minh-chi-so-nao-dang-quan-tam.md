@@ -27,7 +27,7 @@ Shcherbina và cộng sự (Journal of Personalized Medicine, 2017) thử 7 thi�
 
 Đây là thiết bị đời 2017. Cảm biến ngày nay tốt hơn, nhưng mình chưa tìm thấy nghiên cứu nào cho thấy vấn đề calo đã hết. Đừng dùng "calo đốt" để quyết định hôm nay ăn thêm bao nhiêu. Bạn đang lấy một ước lượng lệch hàng chục phần trăm để bù cho một ước lượng khác cũng lệch.
 
-![Bảng độ chính xác nhịp tim và calo trên đồng hồ thông minh](/assets/blog/dong-ho-thong-minh-chi-so-nao-dang-quan-tam/do-chinh-xac.webp)
+![Ảnh minh họa: Đồng hồ thông minh màn hình trống trên cổ tay người đi bộ.](/assets/blog/dong-ho-thong-minh-chi-so-nao-dang-quan-tam/do-chinh-xac.webp)
 
 ## Điểm ngủ: tin phần nào
 

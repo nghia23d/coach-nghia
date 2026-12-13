@@ -24,7 +24,7 @@ NHS khuyến khích vận động đều, bao gồm bài chịu trọng lượng
 
 Đừng mặc định mệt mỏi kéo dài chỉ do nội tiết. Nếu triệu chứng ảnh hưởng sinh hoạt, ra máu sau mãn kinh, đau ngực hoặc có vấn đề mới đáng lo, hãy đi khám. Với đau ngực kèm khó thở, ngất hoặc dấu hiệu cấp tính, cần cấp cứu. Bác sĩ có thể đánh giá nguyên nhân và trao đổi lựa chọn điều trị; mình không thể thay vai trò đó bằng giáo án.
 
-![Những điều cần xem trước buổi tập tạ](/assets/blog/tap-ta-tien-man-kinh/chuan-bi.webp)
+![Ảnh minh họa: Người phụ nữ trung niên chọn tạ đơn nhẹ trước buổi tập.](/assets/blog/tap-ta-tien-man-kinh/chuan-bi.webp)
 
 ## Lịch tập tạ tiền mãn kinh cho người mới bắt đầu ra sao?
 

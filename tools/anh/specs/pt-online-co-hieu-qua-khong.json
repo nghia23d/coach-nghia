@@ -7,41 +7,12 @@
   },
   {
     "file": "so-sanh.webp",
-    "type": "table",
-    "title": "PT online và trực tiếp",
-    "head": [
-      "Tiêu chí",
-      "Online",
-      "Trực tiếp"
-    ],
-    "rows": [
-      [
-        "Phản hồi",
-        "Theo thỏa thuận",
-        "Tại chỗ"
-      ],
-      [
-        "Địa điểm",
-        "Tự chọn phù hợp",
-        "Chốt nơi gặp"
-      ],
-      [
-        "Quan sát",
-        "Qua video",
-        "Trực tiếp"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Người tập squat tại nhà với điện thoại đặt trên giá quay động tác."
   },
   {
     "file": "phoi-hop.webp",
-    "type": "steps",
-    "title": "Phối hợp với PT online",
-    "items": [
-      "Chốt lịch và dụng cụ",
-      "Tập, ghi mức tạ",
-      "Gửi video có ngữ cảnh",
-      "Báo khó khăn và cảm giác",
-      "Nhận điều chỉnh kế hoạch"
-    ]
+    "type": "photo",
+    "alt": "Người tập squat với tạ trước điện thoại đặt trên chân máy."
   }
 ]

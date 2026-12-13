@@ -27,7 +27,7 @@ Một nghiên cứu khác (De Busser và cộng sự, 2025, trên tạp chí dư
 
 AI khá ổn khi bạn hỏi "đạm quan trọng thế nào". Nó vấp khi bạn hỏi "tôi 45 tuổi, uống thuốc huyết áp, có nên dùng X không".
 
-![Bảng tóm tắt nghiên cứu về độ chính xác của AI khi tư vấn bổ sung](/assets/blog/ai-tu-van-dinh-duong-bo-sung-sai-cho-nao/nghien-cuu-ai-bo-sung.webp)
+![Ảnh minh họa: Người xem hộp thực phẩm bổ sung cạnh điện thoại ở nhà.](/assets/blog/ai-tu-van-dinh-duong-bo-sung-sai-cho-nao/nghien-cuu-ai-bo-sung.webp)
 
 ## 5 kiểu sai AI hay mắc về dinh dưỡng và bổ sung
 

@@ -65,7 +65,7 @@ Có thể thay bằng bảng. Quan trọng là mỗi ngày cùng một khuôn. K
 | Cân nặng không đổi 3 tuần | Ăn nhiều hơn ước tính, hoặc đang giữ nước | Cân khẩu phần 3 ngày, xem xu hướng |
 | Đau nhói, tê, đau kéo dài | Không phải chuyện tối ưu | Dừng bài đó, đi khám |
 
-![Các bước debug khi tập không tiến triển](/assets/blog/coi-co-the-nhu-he-thong-nguoi-lam-code-tap-gym/cac-buoc-debug.webp)
+![Ảnh minh họa: Người làm văn phòng chuẩn bị túi tập cạnh máy tính đã đóng.](/assets/blog/coi-co-the-nhu-he-thong-nguoi-lam-code-tap-gym/cac-buoc-debug.webp)
 
 Chú ý dòng cuối cùng. Một lỗi phần mềm có thể thử đi thử lại. Cơ thể thì có những dấu hiệu bạn không được thử đi thử lại.
 

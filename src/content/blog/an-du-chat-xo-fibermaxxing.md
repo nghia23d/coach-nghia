@@ -47,7 +47,7 @@ Bữa sáng phở hoặc bún không cần bị loại khỏi thực đơn. Hãy
 
 Bữa trưa cơm tấm có thể gọi thêm dưa leo, đồ chua hoặc một phần rau. Bữa cơm văn phòng có thể thêm canh rau, rau luộc hay món đậu. Buổi tối, thử đậu nấu cùng món mặn hoặc một phần khoai còn vỏ đã rửa sạch và nấu chín, nếu bạn hợp món đó. Những gợi ý này không kèm số gram xơ vì khẩu phần ngoài hàng thay đổi.
 
-![Gợi ý thêm chất xơ vào bữa ăn Việt](/assets/blog/an-du-chat-xo-fibermaxxing/mon-viet.webp)
+![Ảnh minh họa: Cơm thịt nướng với dưa leo, đồ chua, canh rau và trái cây.](/assets/blog/an-du-chat-xo-fibermaxxing/mon-viet.webp)
 
 Hồi còn ngồi code, mình hay ăn trưa vội rồi quay lại màn hình. Chuẩn bị một hộp trái cây hoặc chọn quán có sẵn rau sẽ thực tế hơn đặt mục tiêu nấu công phu mỗi ngày. Nếu bạn thường ăn phở sáng, cơm trưa và bún tối, hãy chọn một bữa dễ thay đổi trước; khi quen mới xem bữa tiếp theo.
 

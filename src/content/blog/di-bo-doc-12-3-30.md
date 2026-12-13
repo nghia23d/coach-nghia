@@ -22,7 +22,7 @@ Tên gọi mô tả cách chỉnh máy chạy: độ dốc 12%, tốc độ 3 d�
 
 Đây là một thử thách phổ biến trên mạng, không phải hướng dẫn y khoa hay một chương trình đã được chứng minh tốt nhất cho mọi người. Với người đi bộ thường xuyên, tốc độ này trên mặt phẳng có thể dễ, nhưng thêm độ dốc lớn sẽ thay đổi đáng kể cảm giác ở bắp chân, cổ chân và hơi thở. Nếu phải bám chặt tay vịn và ngả người ra sau để theo máy, mức hiện tại quá khó để thực hiện theo cách dự định.
 
-![Ý nghĩa các con số trong bài đi bộ dốc](/assets/blog/di-bo-doc-12-3-30/y-nghia.webp)
+![Ảnh minh họa: Người đi bộ trên máy chạy bộ có độ dốc trong phòng tập.](/assets/blog/di-bo-doc-12-3-30/y-nghia.webp)
 
 Không nhất thiết bắt đầu buổi tập bằng độ dốc cao. Đi nhẹ trên mặt phẳng trước, sau đó tăng dần tới mức có thể kiểm soát. Khi kết thúc, giảm dốc và tốc độ rồi mới bước xuống. Giữ kẹp an toàn của máy theo hướng dẫn nhà sản xuất, không bước lên hoặc xuống băng đang chạy nhanh.
 

@@ -7,14 +7,8 @@
   },
   {
     "file": "chuan-bi.webp",
-    "type": "steps",
-    "title": "Trước buổi tập tạ",
-    "items": [
-      "Xem giấc ngủ và triệu chứng",
-      "Chọn tải vừa sức",
-      "Chuẩn bị nước",
-      "Hỏi bác sĩ nếu có bệnh"
-    ]
+    "type": "photo",
+    "alt": "Người phụ nữ trung niên chọn tạ đơn nhẹ trước buổi tập."
   },
   {
     "file": "squat.webp",

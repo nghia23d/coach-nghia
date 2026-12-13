@@ -7,32 +7,12 @@
   },
   {
     "file": "xay-bua.webp",
-    "type": "steps",
-    "title": "Xây bữa chay hỗ trợ tăng cơ",
-    "items": [
-      "Chọn nguồn đạm rõ ràng",
-      "Thêm cơm hoặc bún",
-      "Thêm rau và chất béo",
-      "Xem tổng đạm trong ngày"
-    ]
+    "type": "photo",
+    "alt": "Bữa cơm chay có đậu hũ, đậu, cơm và rau xanh."
   },
   {
     "file": "chon-dam.webp",
-    "type": "table",
-    "title": "Chọn nguồn đạm phù hợp",
-    "head": [
-      "Kiểu ăn",
-      "Nguồn đạm"
-    ],
-    "rows": [
-      [
-        "Thuần chay",
-        "Đậu và đậu nành"
-      ],
-      [
-        "Có trứng sữa",
-        "Đậu, trứng, sữa"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Bữa cơm chay với đậu hũ, đậu nành và rau."
   }
 ]

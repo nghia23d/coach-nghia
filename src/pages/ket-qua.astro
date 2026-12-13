@@ -1,4 +1,5 @@
 ---
+import Khung from '../components/Khung.astro';
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import StoryCard from '../components/StoryCard.astro';
@@ -27,9 +28,9 @@ const DO = [
 
   <section class="wrap kq">
     <div class="kq-me">
-      {me.truoc && me.sau
+      <Khung caption={me.truoc && me.sau ? 'Hành trình của Nghĩa' : 'Ảnh minh họa'}>{me.truoc && me.sau
         ? <Compare before={me.truoc} after={me.sau} alt="hành trình của Nghĩa" />
-        : <Compare before="/assets/nhan-vat/truoc.webp" after="/assets/nhan-vat/sau.webp" alt="hành trình của Nghĩa" demo />}
+        : <Compare before="/assets/nhan-vat/truoc.webp" after="/assets/nhan-vat/sau.webp" alt="hành trình của Nghĩa" demo />}</Khung>
       <div>
         <p class="eyebrow">Người đầu tiên: chính mình</p>
         <h2 class="h2">Từ dân code <span class="hl">thành PT</span></h2>
@@ -58,7 +59,7 @@ const DO = [
     <p class="eyebrow">Chứng chỉ & giải thưởng</p>
     <h2 class="h2">Học bài bản, <span class="hl">có giấy tờ</span></h2>
     <div class="kq-grid">
-      {[...KQ.chungChi, ...KQ.giaiThuong].map((c) => <article class="card cert">{c.anh ? <img src={c.anh} alt={c.ten} loading="lazy"> : <Icon name="award" size={40} />}<h3>{c.ten}</h3><p>{c.noiCap} · {c.nam}</p></article>)}
+      {[...KQ.chungChi, ...KQ.giaiThuong].map((c) => <article class="card cert">{c.anh ? <Khung caption={`${c.ten} · ${c.noiCap} · ${c.nam}`}><img src={c.anh} alt={c.ten} loading="lazy"></Khung> : <Icon name="award" size={40} />}<h3>{c.ten}</h3><p>{c.noiCap} · {c.nam}</p></article>)}
     </div>
   </section>}
 </Base>

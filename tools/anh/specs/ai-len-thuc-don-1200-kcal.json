@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "laptop-ai",
+    "prompt": "Asian adult in a thoughtful fitness or office setting, natural light, editorial photography, no text"
+  },
+  {
+    "file": "kiem-tra.webp",
+    "type": "steps",
+    "title": "Những điều cần biết",
+    "items": [
+      "Hỏi rõ nhu cầu và bệnh sử",
+      "Kiểm tra khẩu phần thực tế",
+      "Đối chiếu nguồn và phép cộng",
+      "Hỏi chuyên gia khi cần"
+    ]
+  },
+  {
+    "file": "doi-chieu.webp",
+    "type": "steps",
+    "title": "Cách bắt đầu thực tế",
+    "items": [
+      "Tên món không đủ",
+      "Cân sống hay chín?",
+      "Dầu và nước sốt?",
+      "Có phù hợp bệnh sử?"
+    ]
+  }
+]

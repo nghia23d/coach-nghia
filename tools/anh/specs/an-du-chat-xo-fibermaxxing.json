@@ -18,29 +18,7 @@
   },
   {
     "file": "mon-viet.webp",
-    "type": "table",
-    "title": "Thêm chất xơ vào bữa Việt",
-    "head": [
-      "Bữa",
-      "Gợi ý"
-    ],
-    "rows": [
-      [
-        "Phở hoặc bún",
-        "Thêm rau ăn kèm"
-      ],
-      [
-        "Cơm tấm",
-        "Gọi thêm rau"
-      ],
-      [
-        "Bữa phụ",
-        "Trái cây nguyên quả"
-      ],
-      [
-        "Cơm nhà",
-        "Thêm đậu, canh rau"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Cơm thịt nướng với dưa leo, đồ chua, canh rau và trái cây."
   }
 ]

@@ -1,11 +1,18 @@
 ---
-// Ảnh bìa ghép bằng HTML/CSS khi bài không có file cover: ảnh nhân vật + tiêu đề. Dùng ở thẻ bài và đầu bài viết.
+// Ảnh bìa dựng bằng HTML/CSS, không in sẵn chữ vào ảnh: ảnh nền + tiêu đề + logo, màu theo tokens.css.
+// Đổi logo (src/data/logo.mjs) hay tông màu (tokens.css) thì mọi ảnh bìa đổi theo, không cần tạo lại ảnh.
+// Ảnh nền: public/assets/blog/<slug>/nen.webp nếu có (ảnh chụp, không chữ), không thì ghép ảnh nhân vật (pose).
+// Ảnh chia sẻ Facebook/Zalo (og) vẫn là file cover.webp in sẵn chữ: đổi tông thì chạy lại `npm run anh -- --force`.
+import { existsSync } from 'node:fs';
 import { poseOf } from '../data/pose.js';
-const { post, big = false } = Astro.props;
-const pose = poseOf(post);
+import { logoSvg } from '../data/logo.mjs';
+const { post, big = false, title = true } = Astro.props;
+const nen = `/assets/blog/${post.id}/nen.webp`, photo = existsSync(`public${nen}`);
 ---
-<span class:list={['cover-art', { big }]}>
-  <img src={`/assets/nhan-vat/${pose}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="760">
-  <span class="cover-art-t">{post.data.title}</span>
-  <span class="cover-art-b">NGHĨA PT<b>.</b></span>
+<span class:list={['cover-art', { big, photo }]}>
+  {photo
+    ? <img class="cover-bg" src={nen} alt="" loading={big ? 'eager' : 'lazy'} width="1200" height="675">
+    : <img src={`/assets/nhan-vat/${poseOf(post)}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="760">}
+  {title && <span class="cover-art-t">{post.data.title}</span>}
+  <span class="cover-art-b"><Fragment set:html={logoSvg(18, 'cover-logo')} /><span>NGHĨA PT<b>.</b></span></span>
 </span>

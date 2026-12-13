@@ -7,36 +7,12 @@
   },
   {
     "file": "phan-biet.webp",
-    "type": "table",
-    "title": "Thuốc giảm cân GLP-1: vì sao vẫn cần tập tạ?",
-    "head": [
-      "Chỉ số",
-      "Ý nghĩa"
-    ],
-    "rows": [
-      [
-        "Cân nặng",
-        "Tổng cơ thể"
-      ],
-      [
-        "Khối nạc",
-        "Gồm cơ và nước"
-      ],
-      [
-        "Sức mạnh",
-        "Theo dõi khả năng tập"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Người tập đứng lên từ ghế với tạ nhẹ trong căn hộ."
   },
   {
     "file": "cac-buoc.webp",
-    "type": "steps",
-    "title": "Bắt đầu từng bước",
-    "items": [
-      "Hỏi bác sĩ về vận động",
-      "Chọn bài toàn thân nhẹ",
-      "Ghi sức tập và cảm giác",
-      "Báo bác sĩ nếu yếu rõ"
-    ]
+    "type": "photo",
+    "alt": "Người trưởng thành tập đứng lên ngồi xuống với ghế tại nhà"
   }
 ]

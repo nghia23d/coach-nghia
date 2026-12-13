@@ -49,7 +49,7 @@ Hãy nhìn toàn bộ kế hoạch: có nơi nghỉ mát không, bạn có mang 
 | Ra mồ hôi nhiều giờ trong nóng | Cân nhắc điện giải, nghỉ mát |
 | Nôn hoặc tiêu chảy | Hỏi về dung dịch bù nước đường uống |
 
-![Các bước đọc nhãn nước điện giải](/assets/blog/nuoc-dien-giai-khi-nao-can/doc-nhan.webp)
+![Ảnh minh họa: Người đàn ông so sánh hai chai nước uống tại cửa hàng.](/assets/blog/nuoc-dien-giai-khi-nao-can/doc-nhan.webp)
 
 ## Đọc nhãn nước điện giải thế nào?
 

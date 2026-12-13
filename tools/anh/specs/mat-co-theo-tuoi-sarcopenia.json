@@ -7,27 +7,8 @@
   },
   {
     "file": "phan-biet.webp",
-    "type": "table",
-    "title": "Thay đổi cơ và sarcopenia",
-    "head": [
-      "Điều quan sát",
-      "Ý nghĩa"
-    ],
-    "rows": [
-      [
-        "Thay đổi theo tuổi",
-        "Khác nhau từng người"
-      ],
-      [
-        "Sức mạnh thấp",
-        "Dấu hiệu gợi ý"
-      ],
-      [
-        "Sarcopenia",
-        "Cần đánh giá thêm"
-      ]
-    ],
-    "note": "Nguồn: EWGSOP2, 2019"
+    "type": "photo",
+    "alt": "Người lớn tuổi tập đứng lên từ ghế trong căn hộ."
   },
   {
     "file": "giu-co.webp",

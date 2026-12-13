@@ -22,7 +22,7 @@ NIH năm 2025 cho biết cơ thể có thể bắt đầu mất khối cơ từ 
 
 Sarcopenia là tình trạng suy giảm sức mạnh và khối lượng hoặc chất lượng cơ liên quan đến nguy cơ sức khỏe. Theo EWGSOP2, sức mạnh thấp gợi ý sarcopenia; cần đánh giá khối lượng hoặc chất lượng cơ để xác nhận, còn hiệu suất vận động giúp đánh giá mức độ nặng. Cân điện tử ở nhà không đủ để tự chẩn đoán.
 
-![Phân biệt thay đổi cơ theo tuổi và sarcopenia](/assets/blog/mat-co-theo-tuoi-sarcopenia/phan-biet.webp)
+![Ảnh minh họa: Người lớn tuổi tập đứng lên từ ghế trong căn hộ.](/assets/blog/mat-co-theo-tuoi-sarcopenia/phan-biet.webp)
 
 Không vận động, ăn thiếu, nằm lâu vì bệnh và một số bệnh mạn tính cũng có thể góp phần làm yếu cơ. Vì thế, người trẻ không nên xem mọi thay đổi sức lực là do tuổi, còn người lớn tuổi không nên mặc định khó đứng dậy là chuyện phải chịu. Đi tìm nguyên nhân giúp chọn hướng xử lý đúng hơn.
 

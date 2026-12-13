@@ -58,7 +58,7 @@ Mình thấy cách dùng thực tế nhất là xem nó như một camera có v�
 5. Chỉ đổi một chi tiết mỗi tuần.
 6. Có chỗ nghi ngờ, hoặc chuẩn bị tăng tạ nặng: nhờ người có chuyên môn xem.
 
-![Các bước quay video để tự kiểm tra tư thế](/assets/blog/app-ai-kiem-tra-tu-the-tap-gioi-han/cach-quay-video.webp)
+![Ảnh minh họa: Người tập squat và đặt điện thoại trên giá để quay toàn thân.](/assets/blog/app-ai-kiem-tra-tu-the-tap-gioi-han/cach-quay-video.webp)
 
 ## Dùng ChatGPT nhận xét video thì sao
 

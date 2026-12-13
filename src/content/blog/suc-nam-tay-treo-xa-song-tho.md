@@ -24,7 +24,7 @@ Leong và cộng sự năm 2015 trong nghiên cứu PURE dùng lực kế đo s�
 
 Đây là nghiên cứu quan sát. Bệnh sẵn có, dinh dưỡng, tuổi, hoạt động và nhiều yếu tố khác có thể ảnh hưởng cả sức nắm lẫn sức khỏe. Dù nhà nghiên cứu đã điều chỉnh các yếu tố, không thể loại hết sai lệch. Chưa thể kết luận chỉ cần bóp dụng cụ mạnh hơn sẽ kéo dài đời sống.
 
-![Sức nắm là dấu hiệu sức khỏe, không dự báo tuổi thọ cá nhân](/assets/blog/suc-nam-tay-treo-xa-song-tho/hieu-dung.webp)
+![Ảnh minh họa: Người đàn ông nắm thanh xà trong phòng gym, chân đặt trên bục.](/assets/blog/suc-nam-tay-treo-xa-song-tho/hieu-dung.webp)
 
 Khi còn ngồi code cả ngày, mình dễ nghĩ một chỉ số đẹp là đủ để yên tâm. Cơ thể không vận hành như một bài kiểm tra đơn. Nếu chỉ tập bóp tay mà vẫn bỏ vận động, ngủ quá ít và không kiểm soát bệnh nền, con số ấy không kể được toàn bộ câu chuyện.
 
@@ -48,7 +48,7 @@ Chọn xà chắc, có bục hoặc ghế vững dưới chân. Nắm xà thoả
 
 Nếu vai khó chịu, thử nắm xà thấp hơn hoặc giảm tải bằng chân. Bạn cũng có thể bắt đầu bằng xách hai quả tạ nhẹ đi chậm trên mặt phẳng, giữ thân ổn định và đặt tạ xuống trước khi mất kiểm soát. Bài kéo cáp ngồi cũng giúp tập lưng và nắm. Lựa chọn động tác không nhất thiết phải giống video của người khác.
 
-![Các bước làm quen với treo xà có chân hỗ trợ](/assets/blog/suc-nam-tay-treo-xa-song-tho/treo-xa.webp)
+![Ảnh minh họa: Người tập nắm xà với hai chân đặt trên bục chắc chắn.](/assets/blog/suc-nam-tay-treo-xa-song-tho/treo-xa.webp)
 
 Tập xen ngày và ghi cảm giác ở lòng bàn tay, khuỷu, vai. Tăng dần tải hoặc thời gian khi lần trước còn dễ và không làm đau kéo dài. Đừng tăng tất cả cùng lúc. Da tay rát, tê, đau nhói hay đau vai tăng là lý do dừng; nếu triệu chứng không hết hoặc tái phát, đi khám thay vì cố chịu.
 

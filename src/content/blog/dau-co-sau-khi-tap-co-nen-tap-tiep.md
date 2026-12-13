@@ -87,7 +87,7 @@ Các dấu hiệu này phải đi khám, không tự xử lý:
 
 Tiêu cơ vân hiếm, nhưng xảy ra khi người mới tập quá sức đột ngột, nhất là ở nơi nóng. Không cần lo thái quá. Chỉ cần biết dấu hiệu để dừng kịp.
 
-![Các bước xử lý khi đau cơ sau tập](/assets/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/cac-buoc.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ nhẹ nhàng trong công viên.](/assets/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/cac-buoc.webp)
 
 ## Câu hỏi thường gặp
 

@@ -40,7 +40,7 @@ Về quy mô, dùng quy ước xấp xỉ: khoảng 7.700 kcal tương ứng 1 k
 | Uống lại 1 lít nước | tăng lại gần đủ | không liên quan đến mỡ |
 | Thâm hụt calo nhiều tuần | giảm dần 0,25 đến 0,5 kg/tuần | có, đây là mỡ (và một ít nước, cơ) |
 
-![Bảng so sánh cân giảm do mồ hôi và giảm mỡ thật](/assets/blog/do-mo-hoi-nhieu-co-giam-mo-khong/bang-mo-hoi-mo.webp)
+![Ảnh minh họa: Người tập lau mồ hôi và uống nước sau buổi tập.](/assets/blog/do-mo-hoi-nhieu-co-giam-mo-khong/bang-mo-hoi-mo.webp)
 
 Mức 0,25 đến 0,5 kg mỗi tuần là khoảng giảm từ từ thường dùng trong tư vấn. Đó là khoảng tham khảo, không phải cam kết. Mỗi người khác nhau tùy cân nặng ban đầu, lịch tập, giấc ngủ.
 

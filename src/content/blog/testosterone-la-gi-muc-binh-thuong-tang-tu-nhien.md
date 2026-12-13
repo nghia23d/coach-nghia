@@ -30,7 +30,7 @@ Testosterone ảnh hưởng đến khối cơ, mật độ xương, phân bố m
 
 Nhiều bài viết mập mờ chỗ này, nên mình nói số cụ thể. Travison và cộng sự (2017, J Clin Endocrinol Metab) chuẩn hóa xét nghiệm của 9.054 nam giới ở Mỹ và châu Âu theo phương pháp chuẩn của CDC. Ở nam 19–39 tuổi khỏe mạnh, không béo phì, các mốc phần trăm của total testosterone là:
 
-![Bảng khoảng tham chiếu total testosterone ở nam 19–39 tuổi](/assets/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/bang-muc-tham-chieu.webp)
+![Ảnh minh họa: Người đàn ông tập tạ đơn trong phòng gym.](/assets/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/bang-muc-tham-chieu.webp)
 
 Đổi đơn vị: 1 nmol/L tương đương khoảng 28,8 ng/dL. Vậy 264 ng/dL là khoảng 9,2 nmol/L và 916 ng/dL là khoảng 31,8 nmol/L. Phòng xét nghiệm ở Việt Nam có thể in khoảng tham chiếu khác. Đọc theo khoảng in trên phiếu của chính phòng đó.
 
@@ -75,7 +75,7 @@ Sau buổi tập tạ nặng, testosterone trong máu có thể tăng nhẹ tron
 
 ## Làm gì ngay
 
-![Năm việc làm trước khi nghĩ tới xét nghiệm testosterone](/assets/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/cac-buoc.webp)
+![Ảnh minh họa: Người đàn ông Việt tập tạ đơn trong phòng tập sáng tự nhiên.](/assets/blog/testosterone-la-gi-muc-binh-thuong-tang-tu-nhien/cac-buoc.webp)
 
 1. **Ngủ 7 tiếng trở lên, giờ đi ngủ cố định.** Cái này rẻ nhất, bằng chứng rõ nhất.
 2. **Giảm mỡ thừa nếu bạn thừa cân.** Tính nhu cầu bằng [máy tính TDEE](/cong-cu/tdee/), thâm hụt vừa phải thay vì nhịn đói.

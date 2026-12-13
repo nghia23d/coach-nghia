@@ -7,37 +7,12 @@
   },
   {
     "file": "so-sanh.webp",
-    "type": "table",
-    "title": "Ngồi lâu và hút thuốc",
-    "head": [
-      "Vấn đề",
-      "Cách hiểu"
-    ],
-    "rows": [
-      [
-        "Ngồi lâu",
-        "Liên quan sức khỏe"
-      ],
-      [
-        "Hút thuốc",
-        "Gây nhiều bệnh"
-      ],
-      [
-        "So sánh tương đương",
-        "Không có cơ sở"
-      ]
-    ],
-    "note": "WHO; CDC; Ma 2022"
+    "type": "photo",
+    "alt": "Nhân viên văn phòng đứng dậy vươn vai cạnh bàn làm việc."
   },
   {
     "file": "thoi-quen.webp",
-    "type": "steps",
-    "title": "Bớt ngồi trong ngày",
-    "items": [
-      "Đứng sau cuộc gọi",
-      "Đi lấy nước",
-      "Đi bộ đến quán ăn",
-      "Giữ lịch tập phù hợp"
-    ]
+    "type": "photo",
+    "alt": "Nhân viên văn phòng đứng dậy khỏi ghế, vươn tay giãn cơ giữa giờ làm"
   }
 ]

@@ -43,7 +43,7 @@ Hướng dẫn chung của ACSM, Hiệp hội Dinh dưỡng và Ăn kiêng Hoa K
 
 Cách làm đơn giản: ăn thứ bạn quen và dễ tiêu. Ngày tập chân hoặc tập nặng, hãy ăn thêm một chút tinh bột. Ngày đi bộ nhẹ thì không cần.
 
-![Bảng gợi ý ăn trước khi tập theo khoảng cách giờ](/assets/blog/an-gi-truoc-sau-khi-tap/truoc-tap.webp)
+![Ảnh minh họa: Chuối, sữa chua và nước cạnh túi tập trước buổi vận động.](/assets/blog/an-gi-truoc-sau-khi-tap/truoc-tap.webp)
 
 ## Sau khi tập
 
@@ -69,7 +69,7 @@ Có người tập sáng lúc đói thấy ổn hoàn toàn. Có người choán
 
 Nếu bạn đang nhịn ăn theo khung giờ, xem bài [nhịn ăn gián đoạn 16/8](/blog/nhin-an-gian-doan-16-8-nguoi-di-lam/) để xếp giờ ăn cho khớp lịch tập.
 
-![Hai cách xử lý buổi tập sáng](/assets/blog/an-gi-truoc-sau-khi-tap/tap-sang.webp)
+![Ảnh minh họa: Người chuẩn bị chuối và nước trước buổi tập sáng.](/assets/blog/an-gi-truoc-sau-khi-tap/tap-sang.webp)
 
 ## Đồ uống: nước, cà phê, nước điện giải
 

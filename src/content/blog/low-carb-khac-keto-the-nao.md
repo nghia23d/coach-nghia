@@ -106,7 +106,7 @@ Mẹo thực tế khi ăn ngoài: gọi cơm tấm thì bỏ nửa phần cơm, 
 
 Phần đạm không nên bỏ qua. Cách tính đạm mỗi ngày nằm ở bài [ăn gì để tăng cơ mà không tăng mỡ](/blog/an-gi-de-tang-co-khong-tang-mo/), áp dụng cho cả khi giảm carb. Còn tổng calo vẫn tính theo [công cụ TDEE](/cong-cu/tdee/).
 
-![So sánh low carb và keto](/assets/blog/low-carb-khac-keto-the-nao/so-sanh.webp)
+![Ảnh minh họa: Đĩa cơm Việt với thịt nướng, trứng, rau và phần cơm vừa phải.](/assets/blog/low-carb-khac-keto-the-nao/so-sanh.webp)
 
 ## Nếu muốn thử, làm thế nào
 

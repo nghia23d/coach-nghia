@@ -70,14 +70,13 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
         <div class="scan-frame">
           <div class="scan-zoom" id="scZoom">
           {STAGES.map((st, i) => (
-            <img src={`/assets/anh/tich-tu-${i}.webp`} alt={`Ảnh minh họa AI, ${st.t.toLowerCase()}: ${st.h}`} width="900" height="900" decoding="async" loading={i ? 'lazy' : 'eager'} style={`z-index:${i};opacity:${i ? 0 : 1}`}>
+            <img src={`/assets/anh/tich-tu-${i}.webp`} alt={`Ảnh minh họa, ${st.t.toLowerCase()}: ${st.h}`} width="900" height="900" decoding="async" loading={i ? 'lazy' : 'eager'} style={`z-index:${i};opacity:${i ? 0 : 1}`}>
           ))}
           <div class="scan-bugs" id="scBugTags" aria-hidden="true">
             {BUGS.map((b) => <span class:list={['bug', b.side]}><i></i><b>{b.t}</b></span>)}
           </div>
           </div>
           <i class="scan-beam" aria-hidden="true"></i>
-          <span class="scan-mh">Ảnh minh họa AI</span>
           <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
         <p class="hud-note">*Ước tính: 8 tiếng và 1 lần trà sữa hoặc ăn vặt mỗi ngày làm, 250 ngày mỗi năm. Tải lên cổ theo góc cúi, mô hình Hansraj 2014.</p>

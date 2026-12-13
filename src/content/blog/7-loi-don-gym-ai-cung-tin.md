@@ -34,7 +34,7 @@ Tập tạ không khiến mọi phụ nữ bỗng có hình thể đồ sộ. M�
 
 Hãy bắt đầu bằng mức tạ cho phép kiểm soát động tác và tăng độ khó dần khi đã quen. Nếu mục tiêu là khỏe để bế con, leo cầu thang hoặc bớt sợ phòng gym, các bài kéo, đẩy và tập chân đều có ích. Bạn được quyền chọn hình thể mình thích, nhưng đừng để lời dọa vô căn cứ cản việc tập.
 
-![Bảy lời đồn và cách hiểu đúng khi tập gym](/assets/blog/7-loi-don-gym-ai-cung-tin/su-that.webp)
+![Ảnh minh họa: Phòng gym bình dân, người tập kéo tạ đơn trên ghế, giá tạ phía trước](/assets/blog/7-loi-don-gym-ai-cung-tin/su-that.webp)
 
 ## Lời đồn gym 4: Đau cơ mới là buổi tập hiệu quả?
 
@@ -60,7 +60,7 @@ Tăng tải có ích khi phù hợp khả năng, nhưng mức tạ trên bảng 
 
 Chọn động tác phù hợp khớp và kinh nghiệm của bạn. Giữ cách thực hiện tương đối nhất quán để so sánh giữa các buổi. Khi mức hiện tại đã vững, tăng thêm một chút hoặc thêm lần lặp trong phạm vi kiểm soát. Ngày ngủ kém hoặc đau bất thường, điều chỉnh thay vì cố đạt con số cũ bằng mọi giá.
 
-![Các bước kiểm tra một lời khuyên tập gym](/assets/blog/7-loi-don-gym-ai-cung-tin/kiem-chung.webp)
+![Ảnh minh họa: Người tập squat với tạ tay dưới sự quan sát của huấn luyện viên trong phòng gym](/assets/blog/7-loi-don-gym-ai-cung-tin/kiem-chung.webp)
 
 Một cách lọc lời khuyên nhanh là hỏi nó có chỉ rõ đối tượng không, có nguồn không và có hứa kết quả cho tất cả mọi người không. Câu nói mạnh trên mạng không thay thế dữ liệu. Nếu bạn cần người xem trực tiếp kỹ thuật, tham khảo [PT tại Phú Nhuận](/pt-phu-nhuan/).
 

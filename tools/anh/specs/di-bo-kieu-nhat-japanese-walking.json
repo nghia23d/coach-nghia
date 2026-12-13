@@ -7,36 +7,12 @@
   },
   {
     "file": "nhip-di.webp",
-    "type": "table",
-    "title": "Đi bộ kiểu Nhật: 30 phút ngắt quãng có đáng thử?",
-    "head": [
-      "Pha",
-      "Thời lượng"
-    ],
-    "rows": [
-      [
-        "Đi nhanh",
-        "3 phút"
-      ],
-      [
-        "Đi chậm",
-        "3 phút"
-      ],
-      [
-        "Lặp lại",
-        "5 cặp"
-      ]
-    ]
+    "type": "photo",
+    "alt": "Người phụ nữ đi bộ nhanh trên lối đi trong công viên."
   },
   {
     "file": "bat-dau.webp",
-    "type": "steps",
-    "title": "Bắt đầu từng bước",
-    "items": [
-      "Chọn đường bằng an toàn",
-      "Đi nhẹ để khởi động",
-      "Đổi nhịp nhanh và chậm",
-      "Giảm tốc trước khi dừng"
-    ]
+    "type": "photo",
+    "alt": "Người trưởng thành đi bộ nhanh trên đường trong công viên."
   }
 ]

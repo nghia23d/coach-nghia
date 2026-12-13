@@ -55,7 +55,7 @@ Dùng quy tắc nói chuyện được: nói câu ngắn được, hát thì kh�
 
 Đây chỉ là mẫu. Nếu bạn bận, chia nhỏ cũng được: 10 phút sau mỗi bữa ăn, 3 lần mỗi ngày, vẫn cộng dồn được. Bạn có thể dùng [công cụ lịch tập](/cong-cu/giao-an/) để xếp lịch theo ngày rảnh.
 
-![Lịch 8 tuần tăng dần cho người gan nhiễm mỡ](/assets/blog/gan-nhiem-mo-tap-luyen-the-nao/lich-8-tuan.webp)
+![Ảnh minh họa: Người đi bộ thoải mái trong công viên khu phố](/assets/blog/gan-nhiem-mo-tap-luyen-the-nao/lich-8-tuan.webp)
 
 ### Tập sức mạnh
 

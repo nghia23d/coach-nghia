@@ -64,7 +64,7 @@ Bắt đầu mức vừa, nói chuyện được (RPE 4 đến 6). Tăng thời 
 
 Bạn có thể xếp theo lịch cá nhân bằng [công cụ lịch tập](/cong-cu/giao-an/).
 
-![Lịch tập 4 tuần cho người hen suyễn](/assets/blog/hen-suyen-tap-the-thao/lich-4-tuan.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ trong công viên](/assets/blog/hen-suyen-tap-the-thao/lich-4-tuan.webp)
 
 ### Môn nào dễ hơn
 
@@ -110,7 +110,7 @@ Gọi cấp cứu 115 hoặc đến cơ sở y tế gần nhất nếu:
 - Nói không thành câu, thở rất nhanh, co kéo cơ cổ và ngực khi thở.
 - Môi hoặc đầu ngón tay tím tái, lơ mơ.
 
-![Các bước xử lý khi lên cơn hen lúc tập](/assets/blog/hen-suyen-tap-the-thao/xu-ly-len-con.webp)
+![Ảnh minh họa: Người đi bộ nghỉ trên ghế, túi tập có ống hít bên cạnh.](/assets/blog/hen-suyen-tap-the-thao/xu-ly-len-con.webp)
 
 ## Câu hỏi nên hỏi bác sĩ
 

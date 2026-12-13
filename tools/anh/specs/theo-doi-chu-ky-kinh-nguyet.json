@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-tu-tin",
+    "prompt": "Asian adult in a modern gym or office, natural light, respectful editorial photography, no text"
+  },
+  {
+    "file": "nhat-ky.webp",
+    "type": "steps",
+    "title": "Ghi gì trong chu kỳ?",
+    "items": [
+      "Ngày bắt đầu ra kinh",
+      "Lượng máu và cơn đau",
+      "Giấc ngủ và ảnh hưởng"
+    ]
+  },
+  {
+    "file": "quyen-rieng-tu.webp",
+    "type": "steps",
+    "title": "Trước khi chọn ứng dụng",
+    "items": [
+      "Đọc chính sách dữ liệu",
+      "Kiểm tra cách xóa dữ liệu",
+      "Khóa màn hình điện thoại"
+    ]
+  }
+]

@@ -60,7 +60,7 @@ Khởi động 5 đến 10 phút và hạ nhiệt 5 đến 10 phút ở cuối. 
 
 Nếu muốn xếp lịch theo ngày rảnh của bạn, [công cụ lịch tập](/cong-cu/giao-an/) giúp chia buổi cho hợp lý. Còn nếu muốn biết cân nặng đang ở đâu so với mức khuyến nghị, bạn có thể thử [máy tính BMI](/cong-cu/bmi/), nhưng nhớ nó chỉ là một con số tham khảo.
 
-![Lịch 4 tuần đầu cho người cao huyết áp](/assets/blog/cao-huyet-ap-tap-gym-duoc-khong/lich-4-tuan.webp)
+![Ảnh minh họa: Người trung niên đi bộ nhẹ trên máy chạy ở phòng gym](/assets/blog/cao-huyet-ap-tap-gym-duoc-khong/lich-4-tuan.webp)
 
 ### Cách tập tạ cho người huyết áp cao
 

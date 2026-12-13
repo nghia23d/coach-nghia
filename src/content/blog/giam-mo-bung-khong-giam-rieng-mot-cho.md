@@ -30,7 +30,7 @@ Bằng chứng khá nhất quán:
 
 Nghiên cứu này nhỏ và ngắn, nên đừng coi là bằng chứng tuyệt đối. Nhưng nó khớp với những gì sinh lý học cho thấy.
 
-![Sơ đồ vì sao tập bụng không đốt mỡ bụng](/assets/blog/giam-mo-bung-khong-giam-rieng-mot-cho/so-do.webp)
+![Ảnh minh họa: Người trưởng thành tập plank trên thảm tại nhà.](/assets/blog/giam-mo-bung-khong-giam-rieng-mot-cho/so-do.webp)
 
 ## Vì sao bụng thường là chỗ "giảm sau cùng"
 
@@ -75,7 +75,7 @@ WHO khuyến nghị 150–300 phút hoạt động aerobic cường độ vừa 
 - **Bia rượu**: cồn có khoảng 7 kcal/g. Một lon bia 330 ml khoảng 130–150 kcal (ước lượng). Uống 3–4 lon cuối tuần là đã vài trăm kcal, chưa kể đồ nhắm.
 - **Căng thẳng kéo dài** làm ăn uống lộn xộn. Không có phép màu nào ở đây, nhưng đáng để ý.
 
-![Các bước giảm mỡ bụng thay vì tập riêng một chỗ](/assets/blog/giam-mo-bung-khong-giam-rieng-mot-cho/ke-hoach.webp)
+![Ảnh minh họa: Người chuẩn bị bữa cơm cân đối trong bếp.](/assets/blog/giam-mo-bung-khong-giam-rieng-mot-cho/ke-hoach.webp)
 
 ## Kế hoạch tuần mẫu cho dân văn phòng
 

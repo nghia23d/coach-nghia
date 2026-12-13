@@ -49,7 +49,7 @@ Mình làm như code review: chưa có bằng chứng thì không merge.
 2. **Tra ở nguồn gốc.** Các nơi đáng tin để tra: Hội Dinh dưỡng Thể thao Quốc tế (ISSN) với các bản lập trường, Examine.com để xem bằng chứng tổng hợp, Văn phòng Thực phẩm bổ sung của NIH (NIH ODS) để xem thông tin an toàn và liều.
 3. **Đánh giá rủi ro cá nhân.** Có thuốc đang dùng, bệnh nền, mang thai, cho con bú, hoặc dưới 18 tuổi thì hỏi bác sĩ hoặc dược sĩ.
 
-![Ba bước kiểm chứng lời khuyên bổ sung từ AI](/assets/blog/ai-tu-van-dinh-duong-bo-sung-sai-cho-nao/kiem-chung-3-buoc.webp)
+![Ảnh minh họa: Người kiểm tra thông tin dinh dưỡng bên cạnh thực phẩm tươi](/assets/blog/ai-tu-van-dinh-duong-bo-sung-sai-cho-nao/kiem-chung-3-buoc.webp)
 
 ## Prompt giúp AI bớt trả lời bừa
 

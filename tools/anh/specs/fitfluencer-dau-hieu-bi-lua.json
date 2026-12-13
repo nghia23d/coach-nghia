@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"dien-thoai","prompt":"Young Asian adult watching fitness video on phone in a gym, realistic, no text"},
+ {"file":"dau-hieu.webp","type":"table","title":"Dấu hiệu cần kiểm tra","head":["Lời quảng cáo","Điều cần hỏi"],"rows":[["Ai cũng thành công","Có giới hạn không?"],["Đốt mỡ đúng chỗ","Nguồn nghiên cứu?"],["Món ăn là chất độc","Có bán sản phẩm?"],["Ảnh trước và sau","Còn yếu tố khác?"]]},
+ {"file":"kiem-tra.webp","type":"steps","title":"Kiểm tra trước khi làm theo","items":["Xem người đưa lời khuyên","Tìm nguồn gốc thông tin","Kiểm tra tài trợ","Đối chiếu sức khỏe và lịch"]}
+]

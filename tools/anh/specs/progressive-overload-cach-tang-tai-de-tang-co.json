@@ -1,5 +1,17 @@
 [
- { "file": "cover.webp", "type": "cover", "prompt": "Asian man writing in workout log beside a dumbbell rack, dark moody gym, dramatic side lighting, no text" },
- { "file": "5-cach-tang-tai.webp", "type": "steps", "title": "5 cách tăng tải", "items": ["Thêm tạ", "Thêm reps", "Thêm hiệp", "Biên độ đầy đủ hơn", "Hạ chậm, nghỉ ngắn hơn"] },
- { "file": "cac-buoc-ghi-so.webp", "type": "steps", "title": "Ghi sổ tập mỗi buổi", "items": ["Ghi tên bài và mức tạ", "Ghi reps từng hiệp", "Ghi chú: ngủ, đau, mệt", "Chụp lại ngay sau buổi", "Đọc lại trước buổi sau", "Chọn 1 cách tăng tải"] }
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "prompt": "Asian man writing in workout log beside a dumbbell rack, dark moody gym, dramatic side lighting, no text"
+  },
+  {
+    "file": "5-cach-tang-tai.webp",
+    "type": "photo",
+    "alt": "Người tập chọn tạ đơn có kích cỡ khác nhau trên giá."
+  },
+  {
+    "file": "cac-buoc-ghi-so.webp",
+    "type": "photo",
+    "alt": "Người ghi chép buổi tập bên cạnh tạ tay."
+  }
 ]

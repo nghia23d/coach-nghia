@@ -11,15 +11,7 @@
   },
   {
     "file": "cach-dung.webp",
-    "type": "steps",
-    "title": "5 cách giảm lệch khi chụp ảnh",
-    "items": [
-      "Đặt thìa hoặc tay cạnh đĩa",
-      "Gõ thêm nguyên liệu, cách nấu",
-      "Chỉnh khẩu phần thủ công",
-      "Cân chén cơm quen 3 lần",
-      "Nhìn trung bình 7 ngày"
-    ],
-    "note": "AI hay ước thấp: đối chiếu cân nặng"
+    "type": "photo",
+    "alt": "Người chụp ảnh đĩa cơm trưa bằng điện thoại"
   }
 ]

@@ -7,13 +7,8 @@
   },
   {
     "file": "chon-nuoc.webp",
-    "type": "steps",
-    "title": "Chọn nước theo hoàn cảnh",
-    "items": [
-      "Tập vừa: chọn nước lọc",
-      "Ra mồ hôi lâu: cân nhắc",
-      "Nghỉ và làm mát khi nóng"
-    ]
+    "type": "photo",
+    "alt": "Người chọn nước uống sau khi tập thể dục"
   },
   {
     "file": "doc-nhan.webp",

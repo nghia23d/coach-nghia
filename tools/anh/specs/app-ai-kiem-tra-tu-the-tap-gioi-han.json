@@ -6,36 +6,8 @@
   },
   {
     "file": "nghien-cuu-goc-quay.webp",
-    "type": "table",
-    "title": "Góc camera ảnh hưởng độ chính xác",
-    "head": [
-      "Góc camera",
-      "Độ lệch góc khớp",
-      "Ghi chú"
-    ],
-    "rows": [
-      [
-        "Phía trước bên trái",
-        "~23,8 độ",
-        "Lệch nhiều nhất"
-      ],
-      [
-        "Ba góc còn lại",
-        "14,1 đến 14,9 độ",
-        "Vẫn lệch"
-      ],
-      [
-        "Phía sau",
-        "Phần trăm lệch thấp",
-        "Tốt nhất"
-      ],
-      [
-        "Khớp vai",
-        "Không góc nào đạt",
-        "Các khớp khác khá"
-      ]
-    ],
-    "note": "Baldinger 2025, Sensors: 16 người, lunge, OpenPose"
+    "type": "photo",
+    "alt": "Người đàn ông tập lunge trước điện thoại đặt trên chân máy."
   },
   {
     "file": "cach-quay-video.webp",

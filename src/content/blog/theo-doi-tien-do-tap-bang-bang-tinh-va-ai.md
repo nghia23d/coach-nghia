@@ -35,7 +35,7 @@ App chỉ cho bạn xem những gì nhà phát triển nghĩ bạn cần. Bảng
 
 Bảng này cố tình nhẹ. Càng nhiều cột, bạn càng bỏ sớm. Mình đã thấy nhiều người làm bảng 20 cột và bỏ sau 5 ngày.
 
-![Bảng 7 cột nhật ký tập luyện](/assets/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/bang-7-cot.webp)
+![Ảnh minh họa: Người xem nhật ký tập luyện bên bàn làm việc.](/assets/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/bang-7-cot.webp)
 
 ## Công thức để nhìn xu hướng
 
@@ -97,7 +97,7 @@ Hãy làm các việc sau:
 
 Bạn cũng có thể dán dạng CSV, mỗi dòng một ngày, các cột cách nhau bằng dấu phẩy. Dân code quen định dạng này, và AI đọc nó ổn hơn bảng chụp màn hình. Đừng dán thông tin định danh nào ngoài số liệu. Hai chỗ bạn phải tự kiểm. Một, phép tính: mô hình ngôn ngữ hay sai số học khi bảng dài, nên hãy đối chiếu với cột trung bình trong bảng tính. Hai, suy diễn: dữ liệu 28 dòng không đủ để kết luận "ngủ trễ làm bạn giảm hiệu suất". Nó chỉ gợi ý để bạn thử.
 
-![Vòng lặp ghi, đọc, chỉnh nhật ký tập luyện](/assets/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/vong-lap.webp)
+![Ảnh minh họa: Người xem tiến độ tập luyện bên máy tính và sổ tay](/assets/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/vong-lap.webp)
 
 ## Vòng lặp 2 tuần
 

@@ -36,7 +36,7 @@ Schoenfeld, Ogborn và Krieger (2017, J Sports Sci) gộp 15 nghiên cứu (34 n
 
 Nhiều set hơn thường tốt hơn, nhưng mỗi set thêm chỉ cộng thêm một chút. Với 3 buổi mỗi tuần và thời gian eo hẹp, bạn không cần chạy theo con số kỷ lục. Bắt đầu khoảng 10 set mỗi nhóm cơ lớn mỗi tuần, theo dõi mức tạ và vòng đo, rồi tăng từ từ nếu hồi phục tốt. "10 set" là điểm xuất phát mình chọn vì phân tích trên có nhóm 10+, không phải ngưỡng cứng (kết quả theo ba mức <5, 5–9, 10+ cũng chưa đạt ý nghĩa thống kê, P = 0,074).
 
-![Bảng các biến số tăng cơ và mức bằng chứng từ phân tích gộp](/assets/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/bang-bien-so.webp)
+![Ảnh minh họa: Người trưởng thành tập kéo tạ đơn trong phòng gym.](/assets/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/bang-bien-so.webp)
 
 ## Tạ nhẹ hay tạ nặng
 
@@ -78,7 +78,7 @@ Tập mà ăn thiếu thì cơ khó lên. Hai điều kiện cơ bản là đủ
 4. **Tăng tạ hoặc rep đều đặn** thay vì chạy theo cảm giác mệt.
 5. **Ăn đủ đạm và đủ năng lượng,** ngủ đủ.
 
-![Năm bước để cơ có lý do to lên](/assets/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/cac-buoc.webp)
+![Ảnh minh họa: Người tập kéo tạ đơn tại phòng gym.](/assets/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/cac-buoc.webp)
 
 Nếu bạn đau khớp, đang chấn thương, bệnh tim mạch hoặc huyết áp cao, hãy hỏi bác sĩ trước khi tăng khối lượng tập.
 

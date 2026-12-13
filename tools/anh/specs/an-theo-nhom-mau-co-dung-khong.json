@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "suy-nghi",
+    "prompt": "Asian adult in a modern gym or office, natural light, respectful editorial photography, no text"
+  },
+  {
+    "file": "kiem-chung.webp",
+    "type": "steps",
+    "title": "Kiểm tra lời quảng cáo",
+    "items": [
+      "Xem nghiên cứu so sánh",
+      "Hỏi lợi ích theo nhóm máu",
+      "Kiểm tra món bị cấm"
+    ]
+  },
+  {
+    "file": "chon-bua.webp",
+    "type": "steps",
+    "title": "Chọn bữa trưa thực tế",
+    "items": [
+      "Chọn nguồn đạm",
+      "Thêm rau bạn thích",
+      "Ăn lượng cơm phù hợp"
+    ]
+  }
+]

@@ -36,7 +36,7 @@ Quy tắc được nhiều tổ chức nhãn khoa (như American Academy of Opht
 
 Nói thật về bằng chứng: các thử nghiệm riêng cho quy tắc này không nhiều, và chất lượng chưa cao. Tuy nhiên, hướng dẫn nghỉ ngắn thường xuyên phù hợp với cơ chế mỏi mắt, rủi ro thấp, chi phí bằng 0. Nên mình xem nó là thói quen hợp lý để thử, không phải liệu pháp đã được chứng minh chắc chắn.
 
-![Quy tắc 20-20-20 cho người nhìn màn hình](/assets/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/quy-tac.webp)
+![Ảnh minh họa: Người làm văn phòng nghỉ mắt và nhìn ra cửa sổ](/assets/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/quy-tac.webp)
 
 Cách dùng thực tế khi bạn không muốn bị cắt ngang công việc:
 - Gắn với việc đứng dậy: mỗi lần uống nước hoặc đứng giãn, nhìn ra cửa sổ xa 20 giây.
@@ -84,7 +84,7 @@ Mỏi mắt thường đi cùng mỏi cổ vai vì cùng một nguyên nhân là
 
 ## Khi nào cần đi khám bác sĩ mắt
 
-![Dấu hiệu mỏi mắt cần đi khám](/assets/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/kham-mat.webp)
+![Ảnh minh họa: Nhân viên văn phòng nhìn ra cửa sổ để mắt nghỉ ngơi.](/assets/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/kham-mat.webp)
 
 Mỏi mắt thông thường sẽ giảm khi bạn nghỉ ngơi. Hãy đi khám nhãn khoa nếu:
 

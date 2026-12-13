@@ -33,7 +33,7 @@ Theo NIH ODS, RDA của người lớn từ 19 tuổi là 11 mg mỗi ngày cho 
 | Nữ trưởng thành | 8 mg | 40 mg |
 | Người ăn chay | có thể cần thêm đến 50% | 40 mg |
 
-![Thang liều kẽm: nhu cầu và giới hạn trên theo NIH ODS](/assets/blog/kem-ai-can-bo-sung/thang-lieu-kem.webp)
+![Ảnh minh họa: Trứng, thịt bò, đậu hũ và hạt bí trên bàn bếp.](/assets/blog/kem-ai-can-bo-sung/thang-lieu-kem.webp)
 
 NIH ODS lưu ý người ăn chay có thể cần nhiều hơn khoảng 50% so với RDA, vì đạm thực vật chứa phytate làm giảm hấp thu kẽm. Nhớ rằng giới hạn 40 mg tính tổng, nên viên bạn uống cộng với phần có trong thức ăn và viên đa vi chất.
 
@@ -67,7 +67,7 @@ Dùng kẽm quá giới hạn có thể gây:
 
 Một sai lầm hay gặp là gộp nhiều nguồn: viên đa vi chất có kẽm, viên kẽm riêng, viên tăng đề kháng và viên cho nam giới. Mỗi viên chỉ 10–15 mg nhưng cộng lại có thể vượt 40 mg mà bạn không để ý. Đọc nhãn từng chai và cộng lại.
 
-![Các bước kiểm tra trước khi bổ sung kẽm](/assets/blog/kem-ai-can-bo-sung/cac-buoc-kiem-tra.webp)
+![Ảnh minh họa: Người chuẩn bị bữa ăn với thịt, đậu và rau tại nhà](/assets/blog/kem-ai-can-bo-sung/cac-buoc-kiem-tra.webp)
 
 ## Các bước làm ngay
 

@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"squat","prompt":"Asian male beginner preparing to train in a moody gym, no text"},
+ {"file":"squat.webp","type":"exercise","id":"Bodyweight_Squat","label":"Squat không tạ","cues":["Chân vững","Hạ có kiểm soát"]},
+ {"file":"chong-day.webp","type":"exercise","id":"Pushups","label":"Chống đẩy cơ bản","cues":["Thân ổn định","Đẩy có kiểm soát"]}
+]

@@ -76,7 +76,7 @@ Nói rõ chỗ nào mình nên chủ động bớt (nước béo, cơm, đườn
 
 Khoảng calo cho món ngoài rất rộng. Cơm tấm sườn khoảng 600 đến 750 kcal tùy phần cơm và mỡ hành, tô phở bò khoảng 400 đến 550 kcal tùy tô lớn nhỏ. Đây là ước lượng, quán nào cũng có thể lệch. Dùng làm điểm tựa, đừng coi là số đo.
 
-![Bảng ví dụ ước lượng calo món Việt thường gặp](/assets/blog/prompt-chatgpt-thuc-don-mon-viet/calo-mon-viet.webp)
+![Ảnh minh họa: Đĩa cơm tấm sườn và tô phở bò trên bàn quán ăn.](/assets/blog/prompt-chatgpt-thuc-don-mon-viet/calo-mon-viet.webp)
 
 ## Vì sao phải kiểm lại con số của AI
 
@@ -91,7 +91,7 @@ Với món Việt thì khó hơn nữa, vì dữ liệu huấn luyện của mô
 3. Cân thử khẩu phần 3 ngày bằng cân bếp. Sau đó bạn biết "một chén cơm" của mình nặng bao nhiêu.
 4. Theo dõi cân nặng trung bình tuần (xem bài về [theo dõi tiến độ bằng bảng tính và AI](/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/)). Cân nặng không đổi hoặc đổi ngược hướng thì chỉnh khẩu phần, không đổ lỗi cho ý chí.
 
-![Các bước kiểm tra thực đơn do AI soạn](/assets/blog/prompt-chatgpt-thuc-don-mon-viet/kiem-tra-thuc-don.webp)
+![Ảnh minh họa: Người cân khẩu phần cơm cạnh bữa ăn có cá và rau.](/assets/blog/prompt-chatgpt-thuc-don-mon-viet/kiem-tra-thuc-don.webp)
 
 ## Chỗ cần hỏi chuyên gia
 

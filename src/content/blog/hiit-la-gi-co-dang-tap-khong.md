@@ -30,7 +30,7 @@ Gibala và cộng sự (2014, Appl Physiol Nutr Metab) mô tả rằng kiểu "a
 
 Wewege và cộng sự (2017, Obes Rev) gộp 13 thử nghiệm so sánh HIIT với cardio vừa liên tục ở người 18–45 tuổi thừa cân, béo phì, trung bình 10 tuần, 3 buổi mỗi tuần.
 
-![Bảng so sánh HIIT và cardio vừa liên tục theo phân tích gộp](/assets/blog/hiit-la-gi-co-dang-tap-khong/bang-hiit-vs-cardio.webp)
+![Ảnh minh họa: Hai người đạp xe tại phòng tập khu phố.](/assets/blog/hiit-la-gi-co-dang-tap-khong/bang-hiit-vs-cardio.webp)
 
 - Cả HIIT và cardio vừa đều giảm đáng kể mỡ toàn thân và vòng eo.
 - Không có khác biệt đáng kể giữa hai kiểu ở mọi chỉ số thành phần cơ thể.
@@ -54,7 +54,7 @@ Mẫu dưới đây là gợi ý thực hành của mình, không phải phác �
 4. **Hạ nhiệt 5 phút.**
 5. **Tần suất:** 1–2 buổi mỗi tuần, cách nhau ít nhất một ngày, không tập ngay trước buổi chân nặng.
 
-![Một buổi HIIT mẫu cho người mới bắt đầu](/assets/blog/hiit-la-gi-co-dang-tap-khong/cac-buoc.webp)
+![Ảnh minh họa: Người mới tập squat không tạ tại phòng gym](/assets/blog/hiit-la-gi-co-dang-tap-khong/cac-buoc.webp)
 
 Chọn hình thức ít chấn thương: đạp xe, máy chạy dốc, đi bộ nhanh leo dốc, thay vì sprint ngay nếu lâu không chạy. Tránh tập HIIT khi bạn thiếu ngủ nặng, đang ốm hoặc đau khớp.
 

@@ -61,7 +61,7 @@ BMR = 700 + 1062,5 − 150 + 5 = **1.617 kcal**.
 - Ngồi bàn, không tập (×1,2): khoảng **1.940 kcal**.
 - Tập nhẹ 2 đến 3 buổi mỗi tuần (×1,375): khoảng **2.220 kcal**.
 
-![Nhu cầu calo ước tính của hai ví dụ](/assets/blog/dan-van-phong-can-bao-nhieu-calo/bang-calo.webp)
+![Ảnh minh họa: Nhân viên văn phòng ăn cơm trưa với cá và rau.](/assets/blog/dan-van-phong-can-bao-nhieu-calo/bang-calo.webp)
 
 Hai người cùng cân nặng, tuổi, chiều cao vẫn có thể chênh nhau vài trăm kcal mỗi ngày do khối cơ, di truyền, hormone và giấc ngủ.
 
@@ -88,7 +88,7 @@ Ví dụ tham khảo, khoảng 1.700 đến 1.800 kcal. Calo món Việt chỉ l
 
 Một số tham chiếu ước lượng để bạn hình dung: cơm tấm sườn khoảng 600 đến 750 kcal tùy phần, phở bò một tô khoảng 400 đến 500 kcal, trà sữa size vừa có đường thường khoảng 300 đến 450 kcal. Các con số này lệch nhiều theo quán, nên đừng lấy làm chuẩn tuyệt đối.
 
-![Bữa trưa văn phòng cân đối với cơm, đạm, rau](/assets/blog/dan-van-phong-can-bao-nhieu-calo/bua-trua.webp)
+![Ảnh minh họa: Bữa trưa văn phòng với cơm, thịt nướng và rau](/assets/blog/dan-van-phong-can-bao-nhieu-calo/bua-trua.webp)
 
 ## Đạm, rau và nước: phần nhiều người quên
 

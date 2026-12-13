@@ -30,7 +30,7 @@ Insulin cũng tham gia lưu trữ năng lượng và xây mô sau ăn. Thiếu h
 
 Tiêu chuẩn chẩn đoán của Hiệp hội Đái tháo đường Hoa Kỳ (ADA) và CDC:
 
-![Bảng mốc đường huyết lúc đói và HbA1c](/assets/blog/insulin-la-gi-khang-insulin-va-duong-huyet/bang-moc.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ nhẹ trong khu phố](/assets/blog/insulin-la-gi-khang-insulin-va-duong-huyet/bang-moc.webp)
 
 Chẩn đoán đái tháo đường cần hai kết quả bất thường (từ cùng mẫu hoặc hai mẫu khác nhau) nếu không có triệu chứng rõ. Nếu có triệu chứng kinh điển như khát nhiều, tiểu nhiều, sụt cân, đường huyết ngẫu nhiên từ 200 mg/dL trở lên là đủ. ADA cũng ghi nguy cơ là liên tục, tăng dần ngay cả dưới ngưỡng, không phải "99 an toàn, 100 là bệnh".
 
@@ -71,7 +71,7 @@ Nhiều người đổ cơn buồn ngủ buổi chiều lên insulin. Các ngu�
 5. **Ăn đều bữa, đủ đạm và rau.** Để hiểu vì sao cùng một chén cơm gây phản ứng đường huyết khác nhau, đọc bài [chỉ số đường huyết GI](/blog/chi-so-duong-huyet-gi-la-gi-co-can-quan-tam/).
 6. **Xét nghiệm định kỳ nếu bạn có yếu tố nguy cơ.** Gia đình có người đái tháo đường, vòng eo lớn, huyết áp cao.
 
-![Sáu việc cải thiện độ nhạy insulin trong ngày làm việc](/assets/blog/insulin-la-gi-khang-insulin-va-duong-huyet/cac-buoc.webp)
+![Ảnh minh họa: Nhân viên văn phòng đi bộ ngoài trời trong giờ nghỉ.](/assets/blog/insulin-la-gi-khang-insulin-va-duong-huyet/cac-buoc.webp)
 
 Lịch tập có thể lấy từ công cụ [giáo án](/cong-cu/giao-an/), còn lượng ăn tính bằng [TDEE](/cong-cu/tdee/).
 

@@ -60,7 +60,7 @@ Quy trình mình thấy ổn, giống quy trình review code:
 4. Chạy thử 2 tuần, ghi lại cảm giác và mức tạ, rồi đưa kết quả về cho AI chỉnh.
 5. Có đau nhói, tê, hoặc bệnh nền thì dừng lại và hỏi bác sĩ hoặc người có chuyên môn.
 
-![Các bước dùng ChatGPT để lên lịch tập an toàn](/assets/blog/chatgpt-vs-pt-khac-nhau-o-dau/quy-trinh.webp)
+![Ảnh minh họa: Người xem kế hoạch tập luyện trên máy tính tại nhà](/assets/blog/chatgpt-vs-pt-khac-nhau-o-dau/quy-trinh.webp)
 
 Nếu muốn một khung lịch nền để so với bản AI soạn, bạn có thể xem công cụ [lịch tập](/cong-cu/giao-an/) và [tính TDEE](/cong-cu/tdee/) trên trang này. Mình cũng viết sẵn mẫu prompt ở bài [prompt ChatGPT lập lịch tập gym](/blog/prompt-chatgpt-lap-lich-tap-gym/).
 

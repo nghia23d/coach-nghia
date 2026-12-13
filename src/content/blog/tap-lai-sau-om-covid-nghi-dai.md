@@ -59,7 +59,7 @@ Dùng RPE 1 đến 10. Tuần đầu giữ ở mức 3 đến 4 (dễ, nói chuy
 
 Nếu hôm sau bạn mệt hơn bình thường, bạn lùi một bước: lặp lại tuần trước thay vì đi tiếp. Việc lùi lại không có nghĩa thất bại. Bạn có thể xếp buổi tập quanh lịch cá nhân trong [công cụ lịch tập](/cong-cu/giao-an/).
 
-![Lịch quay lại tập 4 tuần](/assets/blog/tap-lai-sau-om-covid-nghi-dai/lich-4-tuan.webp)
+![Ảnh minh họa: Người đi bộ nhẹ nhàng trong công viên buổi sáng.](/assets/blog/tap-lai-sau-om-covid-nghi-dai/lich-4-tuan.webp)
 
 ### Nhịp độ (pacing) cho người còn mệt kéo dài
 
@@ -108,7 +108,7 @@ Nếu bạn cần tham khảo nhu cầu năng lượng khi bắt đầu lại, [
 - Mệt nặng hơn nhiều vào hôm sau hoặc kéo dài vài ngày sau tập.
 - Sưng đau một bắp chân, đột ngột khó thở (nghi huyết khối, cần cấp cứu).
 
-![Dấu hiệu dừng và đi khám khi quay lại tập](/assets/blog/tap-lai-sau-om-covid-nghi-dai/dau-hieu-dung.webp)
+![Ảnh minh họa: Người nghỉ ngơi sau buổi tập nhẹ tại phòng gym](/assets/blog/tap-lai-sau-om-covid-nghi-dai/dau-hieu-dung.webp)
 
 ## Câu hỏi nên hỏi bác sĩ
 

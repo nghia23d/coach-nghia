@@ -63,7 +63,7 @@ Một quy tắc thực hành nhiều chuyên gia vật lý trị liệu dùng, g
 
 Mức 4/10 là mốc thực hành, không phải ngưỡng khoa học tuyệt đối. Đau nhói, bị kẹt, khuỵu thì dừng ngay.
 
-![Đèn giao thông mức đau khi tập gối](/assets/blog/dau-khop-goi-squat-leo-cau-thang/den-giao-thong.webp)
+![Ảnh minh họa: Người tập ngồi xuống ghế có kiểm soát trong phòng khách.](/assets/blog/dau-khop-goi-squat-leo-cau-thang/den-giao-thong.webp)
 
 ### Lịch 4 tuần
 

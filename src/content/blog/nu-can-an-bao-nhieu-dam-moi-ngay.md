@@ -38,7 +38,7 @@ Những nghiên cứu này không tách riêng nữ, và mình không có số l
 
 Nếu bạn thừa cân nhiều, hãy tính theo cân nặng mục tiêu hợp lý, không tính hết theo cân hiện tại, và hỏi chuyên gia dinh dưỡng. Nhiều người ép ăn quá khả năng rồi thấy đầy bụng, bỏ cuộc.
 
-![Bảng đạm mỗi ngày theo cân nặng cho người tập tạ](/assets/blog/nu-can-an-bao-nhieu-dam-moi-ngay/bang-dam.webp)
+![Ảnh minh họa: Người phụ nữ dùng bữa với cá, đậu hũ, cơm và rau](/assets/blog/nu-can-an-bao-nhieu-dam-moi-ngay/bang-dam.webp)
 
 ## Đạm có trong món Việt nào
 

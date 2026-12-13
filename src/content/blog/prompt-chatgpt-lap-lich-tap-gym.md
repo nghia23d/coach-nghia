@@ -33,7 +33,7 @@ Nghiên cứu cũng cho thấy chỗ yếu này. Zaleski và cộng sự (JMIR M
 | Thiết bị | Nơi tập, dụng cụ có | Phòng gym có đủ máy và tạ đơn |
 | Giới hạn | Đau, chấn thương, bài muốn tránh | Đau thắt lưng nhẹ khi ngồi lâu |
 
-![Bảng 5 phần của một prompt lịch tập](/assets/blog/prompt-chatgpt-lap-lich-tap-gym/khung-5-phan.webp)
+![Ảnh minh họa: Người lên kế hoạch tập gym bên máy tính và sổ tay](/assets/blog/prompt-chatgpt-lap-lich-tap-gym/khung-5-phan.webp)
 
 ## Mẫu 1: lịch full body 3 buổi cho người mới
 
@@ -114,7 +114,7 @@ Cách này an toàn hơn vì bạn dùng AI làm máy soi, không để nó làm
 5. **Có bài nào xung đột với chỗ đau của bạn không?** Ví dụ đau thắt lưng mà lịch xếp deadlift nặng ngay tuần đầu.
 6. **Mức tăng tạ mỗi tuần có đột ngột không?** ACSM (2009) gợi ý tăng khoảng 2 đến 10% khi bạn làm được thêm 1 đến 2 lần so với mục tiêu. Tăng nhỏ, đều, và cho phép lùi lại.
 
-![Các bước kiểm tra lịch tập do AI soạn](/assets/blog/prompt-chatgpt-lap-lich-tap-gym/kiem-tra-lich.webp)
+![Ảnh minh họa: Người tập xem kế hoạch trên máy tính cạnh tạ tay](/assets/blog/prompt-chatgpt-lap-lich-tap-gym/kiem-tra-lich.webp)
 
 Bạn cũng có thể đối chiếu với [công cụ lịch tập](/cong-cu/giao-an/) trên trang này để xem khung chuẩn, rồi dùng [công cụ TDEE](/cong-cu/tdee/) nếu muốn biết nhu cầu năng lượng. Để hiểu AI hơn kém người thế nào, đọc thêm bài [ChatGPT có thay được PT không](/blog/chatgpt-vs-pt-khac-nhau-o-dau/).
 

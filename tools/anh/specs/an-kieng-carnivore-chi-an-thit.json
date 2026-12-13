@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Asian adult in a modern gym or office, natural light, respectful editorial photography, no text"
+  },
+  {
+    "file": "nhom-thuc-pham.webp",
+    "type": "steps",
+    "title": "Carnivore thường loại gì?",
+    "items": [
+      "Rau và trái cây",
+      "Cơm và ngũ cốc",
+      "Đậu và các loại hạt"
+    ]
+  },
+  {
+    "file": "bua-an.webp",
+    "type": "steps",
+    "title": "Xây bữa ăn linh hoạt",
+    "items": [
+      "Chọn món giàu đạm",
+      "Thêm rau hoặc trái cây",
+      "Điều chỉnh phần cơm"
+    ]
+  }
+]

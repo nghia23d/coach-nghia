@@ -26,7 +26,7 @@ Mồ hôi làm mất nước và muối, nhưng bạn không cần tự động 
 
 Sau buổi tập tạ gần văn phòng, nếu bạn về ăn cơm và thấy bình thường, nước lọc là cách đơn giản. Không cần tự pha thêm muối chỉ vì thấy áo ướt. Cũng đừng xem một chai nước là bảo hiểm chống chuột rút: nguyên nhân chuột rút phức tạp và không thể xác định chỉ bằng lượng mồ hôi nhìn thấy.
 
-![Chọn nước uống theo hoàn cảnh tập luyện](/assets/blog/nuoc-dien-giai-khi-nao-can/chon-nuoc.webp)
+![Ảnh minh họa: Người chọn nước uống sau khi tập thể dục](/assets/blog/nuoc-dien-giai-khi-nao-can/chon-nuoc.webp)
 
 ## Khi nào nước lọc thường là đủ?
 

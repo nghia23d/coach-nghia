@@ -58,7 +58,7 @@ Nhiều người đi khám xong chỉ nghe "tránh mang vác nặng" rồi về.
 
 Mang theo danh sách này và ghi lại câu trả lời. Chỉ dẫn của bác sĩ điều trị luôn có ưu tiên hơn bất kỳ bài viết nào.
 
-![Câu hỏi nên hỏi bác sĩ trước khi tập gym](/assets/blog/thoat-vi-dia-dem-tap-gym-khi-nao-duoc/cau-hoi.webp)
+![Ảnh minh họa: Người trao đổi kế hoạch vận động với chuyên gia tại bàn.](/assets/blog/thoat-vi-dia-dem-tap-gym-khi-nao-duoc/cau-hoi.webp)
 
 ## Nhóm vận động nhẹ thường được cân nhắc
 

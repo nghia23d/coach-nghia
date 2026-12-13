@@ -34,7 +34,7 @@ NIH ODS mô tả (đơn vị 25(OH)D trong máu):
 | từ 20 ng/mL (50 nmol/L) | Đủ cho đa số người |
 | trên 50 ng/mL (125 nmol/L) | Nguy cơ tác dụng bất lợi tăng |
 
-![Các mức 25(OH)D trong máu và ý nghĩa](/assets/blog/vitamin-d-cho-nguoi-it-ra-nang/muc-25-oh-d.webp)
+![Ảnh minh họa: Người đi bộ dưới nắng sáng trên đường rợp cây.](/assets/blog/vitamin-d-cho-nguoi-it-ra-nang/muc-25-oh-d.webp)
 
 Nhắc lại cho dễ nhớ: 1 ng/mL tương đương 2.5 nmol/L. Có tổ chức khác chọn ngưỡng cao hơn cho "đủ", nên đừng hoảng nếu kết quả của bạn nằm giữa 20 và 30. Hãy hỏi bác sĩ xem mức đó có cần can thiệp với hoàn cảnh của bạn không.
 
@@ -68,7 +68,7 @@ Không phải ai cũng cần. Cách tiếp cận thực tế:
 
 Triệu chứng của thiếu vitamin D thường mơ hồ (mệt, đau xương, yếu cơ), trùng với rất nhiều tình trạng khác, nên nếu bạn có triệu chứng thì đi khám chứ đừng chỉ tự bổ sung.
 
-![Các bước quyết định bổ sung vitamin D](/assets/blog/vitamin-d-cho-nguoi-it-ra-nang/cac-buoc-quyet-dinh.webp)
+![Ảnh minh họa: Người đi bộ dưới ánh sáng ban ngày giữa hàng cây](/assets/blog/vitamin-d-cho-nguoi-it-ra-nang/cac-buoc-quyet-dinh.webp)
 
 Tập luyện ngoài trời một cách vừa phải cũng cho thêm nắng và giúp xương cơ. Nếu bạn cần khung tập, xem [công cụ lập lịch tập](/cong-cu/giao-an/).
 

@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"ta-don","prompt":"Young Asian adult learning dumbbell exercise at gym, realistic, no text"},
+ {"file":"hieu-dung.webp","type":"table","title":"Hiểu đúng về skinny fat","head":["Điều bạn thấy","Điều cần nhớ"],"rows":[["Cân nặng","Không đo riêng cơ và mỡ"],["Bụng khi ngồi","Nếp gấp là bình thường"],["Vòng eo","Theo dõi cùng điều kiện"]]},
+ {"file":"bat-dau.webp","type":"steps","title":"Bắt đầu xây sức mạnh","items":["Xếp lịch tập vừa sức","Học động tác toàn thân","Ăn đều và đủ chất","Ghi lại sức tập"]}
+]

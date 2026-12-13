@@ -7,14 +7,8 @@
   },
   {
     "file": "tang-dan.webp",
-    "type": "steps",
-    "title": "Tăng chất xơ từ từ",
-    "items": [
-      "Thêm một món thực vật",
-      "Uống đủ nước",
-      "Theo dõi tiêu hóa",
-      "Tăng tiếp khi thấy ổn"
-    ]
+    "type": "photo",
+    "alt": "Người chuẩn bị rau và đậu cho bữa cơm tại nhà"
   },
   {
     "file": "mon-viet.webp",

@@ -36,7 +36,7 @@ Protein cũng có vai trò khác: giúp no lâu hơn, tham gia miễn dịch, v�
 
 ISSN còn nêu mức 2,3–3,1 g/kg có thể cần để giữ nạc ở người tập tạ đang ăn thiếu calo. Đó là trường hợp đặc biệt khi cắt mỡ. Người giảm cân nhẹ không cần lên tới đó.
 
-![Bảng lượng đạm mỗi ngày theo mục tiêu và ví dụ cho người 65 kg](/assets/blog/protein-la-gi-can-bao-nhieu-moi-ngay/bang-luong-dam.webp)
+![Ảnh minh họa: Trứng, cá, đậu phụ và các loại đậu trên bàn](/assets/blog/protein-la-gi-can-bao-nhieu-moi-ngay/bang-luong-dam.webp)
 
 ## Ví dụ số cho người 65 kg
 
@@ -77,7 +77,7 @@ Kết luận về thận chỉ áp dụng cho người khỏe. Nếu bạn có b
 4. **Đọc nhãn sản phẩm đạm,** chỉ dùng bột khi thật sự thiếu.
 5. **Theo dõi 2–4 tuần** và nhìn xu hướng sức mạnh, vòng đo. Lịch tập tham khảo ở công cụ [giáo án](/cong-cu/giao-an/).
 
-![Năm bước đưa đạm vào bữa ăn văn phòng](/assets/blog/protein-la-gi-can-bao-nhieu-moi-ngay/cac-buoc.webp)
+![Ảnh minh họa: Hộp cơm văn phòng với gà, đậu hũ và rau](/assets/blog/protein-la-gi-can-bao-nhieu-moi-ngay/cac-buoc.webp)
 
 Cơ chế tăng cơ nằm ở bài [phì đại cơ](/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/). Calo và năng lượng nằm ở bài [calo là gì](/blog/calo-la-gi-1-kcal-la-bao-nhieu/).
 

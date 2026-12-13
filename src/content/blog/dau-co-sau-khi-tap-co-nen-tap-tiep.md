@@ -47,7 +47,7 @@ Tùy mức đau. Dùng bảng này:
 
 Bảng trên là quy tắc kinh nghiệm của mình, không phải ngưỡng từ nghiên cứu. Hướng chung khớp với tổng quan Cheung: người phải tập hằng ngày nên giảm cường độ và thời lượng 1 đến 2 ngày sau buổi gây DOMS, hoặc tập các phần cơ thể ít đau hơn để nhóm đau được hồi phục.
 
-![Bảng gợi ý tập tiếp hay nghỉ theo mức đau cơ](/assets/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/bang-muc-dau.webp)
+![Ảnh minh họa: Người tập khởi động nhẹ trong phòng gym](/assets/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/bang-muc-dau.webp)
 
 Ê nhẹ thì hôm sau tập lại, ưu tiên nhóm cơ khác. Lịch chia theo nhóm cơ như [upper lower](/blog/upper-lower-hay-ppl-chon-kieu-chia/) hay PPL tự cho một nhóm nghỉ trong lúc nhóm khác làm việc.
 

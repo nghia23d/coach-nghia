@@ -1,0 +1,43 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Vietnamese adult preparing a balanced meal in a bright modern kitchen, natural light, no text"
+  },
+  {
+    "file": "so-sanh.webp",
+    "type": "table",
+    "title": "So sánh lịch nhịn ăn",
+    "head": [
+      "Kiểu",
+      "Cách ăn"
+    ],
+    "rows": [
+      [
+        "16/8",
+        "Ăn trong 8 giờ"
+      ],
+      [
+        "5:2",
+        "2 ngày hạn chế"
+      ],
+      [
+        "OMAD",
+        "Một bữa mỗi ngày"
+      ]
+    ],
+    "note": "Các kiểu thường gặp"
+  },
+  {
+    "file": "chon-lich.webp",
+    "type": "steps",
+    "title": "Chọn lịch phù hợp",
+    "items": [
+      "Xem lịch làm và tập",
+      "Chọn giờ ăn thuận tiện",
+      "Theo dõi đói và sức tập",
+      "Điều chỉnh khi cần"
+    ]
+  }
+]

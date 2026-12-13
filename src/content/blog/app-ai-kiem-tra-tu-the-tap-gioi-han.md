@@ -37,7 +37,7 @@ Wade và cộng sự (PLOS ONE, 2023) thử camera đơn 2D khi đi bộ, với 
 
 Kết luận của mình: cùng một người, cùng một set, đặt điện thoại hai chỗ có thể ra hai kết quả khác nhau. Đặt cố định một chỗ.
 
-![Bảng tóm tắt nghiên cứu về góc camera và độ chính xác ước lượng tư thế](/assets/blog/app-ai-kiem-tra-tu-the-tap-gioi-han/nghien-cuu-goc-quay.webp)
+![Ảnh minh họa: Người đàn ông tập lunge trước điện thoại đặt trên chân máy.](/assets/blog/app-ai-kiem-tra-tu-the-tap-gioi-han/nghien-cuu-goc-quay.webp)
 
 ## 5 giới hạn của app chấm tư thế
 

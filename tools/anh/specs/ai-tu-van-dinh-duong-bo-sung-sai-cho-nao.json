@@ -11,13 +11,7 @@
   },
   {
     "file": "kiem-chung-3-buoc.webp",
-    "type": "steps",
-    "title": "3 bước kiểm chứng lời khuyên AI",
-    "items": [
-      "Hỏi AI nêu rõ nguồn",
-      "Tra ở ISSN, Examine, NIH ODS",
-      "Có thuốc hay bệnh nền: hỏi bác sĩ"
-    ],
-    "note": "Không thay thế tư vấn y tế"
+    "type": "photo",
+    "alt": "Người kiểm tra thông tin dinh dưỡng bên cạnh thực phẩm tươi"
   }
 ]

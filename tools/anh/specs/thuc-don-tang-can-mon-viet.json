@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Vietnamese meals with rice, fish, vegetables and eggs on a dining table, realistic natural light, no text"
+  },
+  {
+    "file": "buoc-lam.webp",
+    "type": "steps",
+    "title": "Lập thực đơn tăng cân",
+    "items": [
+      "Giữ các bữa chính",
+      "Thêm bữa phụ thuận tiện",
+      "Chọn món quen đa dạng",
+      "Điều chỉnh theo cân"
+    ]
+  },
+  {
+    "file": "theo-doi.webp",
+    "type": "steps",
+    "title": "Theo dõi thực đơn",
+    "items": [
+      "Cân cùng điều kiện",
+      "Ghi bữa thường bỏ",
+      "Theo dõi sức tập",
+      "Hỏi bác sĩ khi sụt cân"
+    ]
+  }
+]

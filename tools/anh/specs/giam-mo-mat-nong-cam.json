@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "suy-nghi",
+    "prompt": "Asian adult looking thoughtfully in a mirror, neutral expression, realistic natural light, no text"
+  },
+  {
+    "file": "buoc-lam.webp",
+    "type": "steps",
+    "title": "Tiếp cận nọng cằm",
+    "items": [
+      "Xem sức khỏe tổng thể",
+      "Ăn phù hợp nhu cầu",
+      "Tập toàn thân vừa sức",
+      "Theo dõi trong cùng ánh sáng"
+    ]
+  },
+  {
+    "file": "theo-doi.webp",
+    "type": "steps",
+    "title": "Kiểm tra trước khi giảm cân",
+    "items": [
+      "Nhận biết thay đổi góc chụp",
+      "Lưu ý sưng mới xuất hiện",
+      "Không ép cân khi nhẹ cân",
+      "Hỏi bác sĩ khi bất thường"
+    ]
+  }
+]

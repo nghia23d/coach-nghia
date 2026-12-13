@@ -47,7 +47,7 @@ Ví dụ số: người 70 kg, mức đạm 1,6–2,2 g/kg tương ứng khoản
 
 Phần còn lại: ưu tiên tinh bột quanh buổi tập, rau và chất béo vừa phải. Ngủ 7–9 tiếng vì giấc ngủ ảnh hưởng đến phục hồi và cảm giác đói.
 
-![Gợi ý đạm mỗi ngày theo cân nặng](/assets/blog/recomp-giam-mo-tang-co-cung-luc/dam-theo-can-nang.webp)
+![Ảnh minh họa: Bữa cơm có thịt gà, trứng, cơm và rau.](/assets/blog/recomp-giam-mo-tang-co-cung-luc/dam-theo-can-nang.webp)
 
 ## Cách tập khi recomp
 
@@ -66,7 +66,7 @@ Nếu bạn chưa có lịch, [công cụ lịch tập](/cong-cu/giao-an/) giúp
 
 Điểm khó của recomp là cân nặng gần như đứng yên trong nhiều tuần, dễ làm bạn nản. Hãy nhìn các chỉ số khác:
 
-![Các chỉ số theo dõi khi recomp](/assets/blog/recomp-giam-mo-tang-co-cung-luc/chi-so-theo-doi.webp)
+![Ảnh minh họa: Người đo vòng eo bằng thước dây trong phòng ngủ.](/assets/blog/recomp-giam-mo-tang-co-cung-luc/chi-so-theo-doi.webp)
 
 - **Vòng eo** đo mỗi tuần, cùng vị trí. Nếu eo nhỏ lại mà cân không đổi, đó là tín hiệu tốt.
 - **Ảnh** chụp cùng ánh sáng, cùng góc, mỗi 2–4 tuần.

@@ -24,7 +24,7 @@ Chất xơ là thành phần của thực phẩm thực vật không được ti
 
 NHS nêu rằng chế độ ăn giàu chất xơ liên quan với nguy cơ thấp hơn của bệnh tim, đột quỵ, đái tháo đường type 2 và ung thư ruột. Đây là lợi ích được quan sát ở chế độ ăn tổng thể, không phải lời bảo đảm rằng thêm một món sẽ phòng được bệnh. Tùy nguồn chất xơ, tác động đến tiêu hóa cũng không giống nhau.
 
-![Cách tăng chất xơ mà không chạy theo cực đoan](/assets/blog/an-du-chat-xo-fibermaxxing/tang-dan.webp)
+![Ảnh minh họa: Người chuẩn bị rau và đậu cho bữa cơm tại nhà](/assets/blog/an-du-chat-xo-fibermaxxing/tang-dan.webp)
 
 ## Người lớn cần bao nhiêu gram chất xơ mỗi ngày?
 

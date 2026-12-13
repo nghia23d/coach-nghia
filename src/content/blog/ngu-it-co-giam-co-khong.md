@@ -67,7 +67,7 @@ Sáu việc nhỏ, làm được ngay:
 5. **Không ăn quá no, không uống rượu bia sát giờ ngủ.** Rượu làm ngủ chập chờn (xem [uống bia rượu ảnh hưởng tập gym](/blog/uong-bia-ruou-co-anh-huong-tap-gym/)).
 6. **Không tập quá sát giờ ngủ** nếu tập xong bạn khó ngủ. Bài [tập sau giờ làm, giữ năng lượng, ngủ đủ](/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/) nói kỹ hơn.
 
-![Các việc giúp ngủ đủ khi đi làm bận](/assets/blog/ngu-it-co-giam-co-khong/viec-giup-ngu.webp)
+![Ảnh minh họa: Người kéo rèm và đặt điện thoại xuống trước giờ ngủ.](/assets/blog/ngu-it-co-giam-co-khong/viec-giup-ngu.webp)
 
 ## Hôm nào chỉ ngủ được 5 tiếng thì tập thế nào
 

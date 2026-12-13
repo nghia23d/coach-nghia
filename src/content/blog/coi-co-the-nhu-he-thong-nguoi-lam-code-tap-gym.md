@@ -29,7 +29,7 @@ Có một kiểu người rất quen trong giới lập trình: cái gì cũng m
 
 **5. Bắt đầu từ cấu hình mặc định.** Trước khi tinh chỉnh, hãy chạy bản cơ bản: tập đều ít nhất 3 tháng, ngủ đủ, ăn đủ đạm. Phần lớn lợi ích đến từ các nguyên tắc nền tảng. Tinh chỉnh chi tiết là thứ để sau.
 
-![Bảng so sánh tư duy debug phần mềm và theo dõi tập luyện](/assets/blog/coi-co-the-nhu-he-thong-nguoi-lam-code-tap-gym/code-va-co-the.webp)
+![Ảnh minh họa: Người làm việc bên máy tính chuẩn bị túi tập và bình nước](/assets/blog/coi-co-the-nhu-he-thong-nguoi-lam-code-tap-gym/code-va-co-the.webp)
 
 ## Nền tảng: đừng tối ưu trước khi có "bản chạy được"
 

@@ -15,7 +15,8 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.png'))) {
   const spec = JSON.parse(readFileSync(specP, 'utf8')), s = spec.find((x) => x.file === file);
   if (!s) { console.log(`bỏ qua ${f}: spec không có ${file}`); continue; }
   if (s.type === 'photo') continue; // đã gắn
-  await sharp(`${dir}/${f}`).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/assets/blog/${slug}/${file}`);
+  try { await sharp(`${dir}/${f}`).resize({ width: 1200, withoutEnlargement: true }).webp({ quality: 80 }).toFile(`public/assets/blog/${slug}/${file}`); }
+  catch (e) { console.log(`✗ ${f}: file ảnh hỏng (${e.message}), cần tạo lại`); continue; }
   Object.keys(s).forEach((k) => k !== 'file' && delete s[k]); Object.assign(s, { type: 'photo', alt });
   writeFileSync(specP, JSON.stringify(spec, null, 2) + '\n');
   const md = readFileSync(mdP, 'utf8'), re = new RegExp(`!\\[[^\\]]*\\]\\((/assets/blog/${slug}/${file.replace('.', '\\.')})\\)`);

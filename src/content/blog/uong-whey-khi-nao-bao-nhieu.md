@@ -56,7 +56,7 @@ ISSN 2017 nhận xét "cửa sổ đồng hóa" sau tập rộng hơn nhiều so
 4. **Không cần ép mình uống ngay trong 30 phút sau tập.** Nếu ăn bữa đủ đạm trong vài tiếng quanh buổi tập, bạn đã ổn.
 5. **Không uống để thay cả bữa ăn thường xuyên.** Bột đạm thiếu chất xơ và vi chất so với bữa cơm.
 
-![Các bước thêm whey vào ngày ăn của bạn](/assets/blog/uong-whey-khi-nao-bao-nhieu/cac-buoc-them-whey.webp)
+![Ảnh minh họa: Bình lắc và muỗng bột đạm cạnh bữa cơm cá rau.](/assets/blog/uong-whey-khi-nao-bao-nhieu/cac-buoc-them-whey.webp)
 
 Hồi còn ngồi code cả ngày, mình cũng từng nghĩ cứ có "thuốc" là tập sẽ hiệu quả hơn. Sau mới thấy dân văn phòng thiếu đạm thường vì bữa trưa toàn cơm và rau, ít thịt cá, chứ không phải vì thiếu một hũ bột.
 

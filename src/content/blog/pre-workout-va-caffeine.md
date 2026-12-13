@@ -35,7 +35,7 @@ Ví dụ người 70 kg:
 
 Điều đó nghĩa là với dân văn phòng, mức hợp lý thường là 2–3 mg/kg, tức khoảng 140–210 mg, chứ không cần chạy lên mức tối đa. Ngoài ra bạn phải cộng cả caffeine đã uống trong ngày, không chỉ phần trước tập.
 
-![Liều caffeine theo cân nặng cho người 50, 60, 70, 80 kg](/assets/blog/pre-workout-va-caffeine/lieu-theo-can-nang.webp)
+![Ảnh minh họa: Cốc cà phê đen cạnh ly nước và túi tập](/assets/blog/pre-workout-va-caffeine/lieu-theo-can-nang.webp)
 
 ## Caffeine trong thứ bạn hay uống
 
@@ -70,7 +70,7 @@ Ngủ ít rồi dùng caffeine bù là vòng lặp dễ trượt. Nếu bạn ha
 4. **Ghi lại tập có tốt hơn không,** và đêm đó bạn ngủ thế nào.
 5. **Nghỉ vài ngày mỗi tuần** nếu bạn nhận ra mình phụ thuộc, vì dung nạp có thể tăng.
 
-![Các bước dùng caffeine trước tập](/assets/blog/pre-workout-va-caffeine/cac-buoc-dung-caffeine.webp)
+![Ảnh minh họa: Ly cà phê nhỏ đặt cạnh túi đồ tập](/assets/blog/pre-workout-va-caffeine/cac-buoc-dung-caffeine.webp)
 
 ## Ai không nên dùng, và tương tác
 

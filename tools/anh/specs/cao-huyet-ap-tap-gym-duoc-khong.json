@@ -6,36 +6,8 @@
   },
   {
     "file": "lich-4-tuan.webp",
-    "type": "table",
-    "title": "Lịch 4 tuần đầu khi huyết áp cao",
-    "head": [
-      "Tuần",
-      "Aerobic",
-      "Tạ nhẹ"
-    ],
-    "rows": [
-      [
-        "1",
-        "Đi bộ 15 phút x4",
-        "Chưa"
-      ],
-      [
-        "2",
-        "Đi bộ nhanh 20 phút x4",
-        "1 buổi"
-      ],
-      [
-        "3",
-        "25 phút x4",
-        "2 buổi"
-      ],
-      [
-        "4",
-        "30 phút x4–5",
-        "2 buổi"
-      ]
-    ],
-    "note": "Mức nói chuyện được, RPE 4–6. Hỏi bác sĩ trước."
+    "type": "photo",
+    "alt": "Người trung niên đi bộ nhẹ trên máy chạy ở phòng gym"
   },
   {
     "file": "dau-hieu-dung.webp",

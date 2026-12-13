@@ -35,7 +35,7 @@ Nói thẳng: với mất ngủ mạn tính, liệu pháp hành vi nhận thức
 
 Mỗi người phản ứng khác nhau. Tự thử trong 2 tuần và ghi lại: giờ tập, giờ ngủ, thời gian vào giấc, cảm giác sáng hôm sau.
 
-![Giờ tập và giấc ngủ](/assets/blog/mat-ngu-stress-tap-luyen/gio-tap.webp)
+![Ảnh minh họa: Người đi bộ nhẹ trong công viên dưới nắng sáng.](/assets/blog/mat-ngu-stress-tap-luyen/gio-tap.webp)
 
 ## Khi nào cần gặp bác sĩ
 
@@ -67,7 +67,7 @@ Mức vừa: nói chuyện được, RPE 4 đến 6. Bạn không cần "tập t
 
 Nếu bạn có thể xếp buổi tập theo lịch tuần, [công cụ lịch tập](/cong-cu/giao-an/) giúp chia buổi cho hợp với giờ làm.
 
-![Lịch 4 tuần cho người mất ngủ và căng thẳng](/assets/blog/mat-ngu-stress-tap-luyen/lich-4-tuan.webp)
+![Ảnh minh họa: Người đi bộ nhẹ vào buổi sáng trong khu phố](/assets/blog/mat-ngu-stress-tap-luyen/lich-4-tuan.webp)
 
 ### Thói quen đi kèm
 

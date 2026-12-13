@@ -78,7 +78,7 @@ Ví dụ 3 buổi tập, kết hợp đi bộ nhẹ các ngày còn lại. Bạn
 
 Cách chia "toàn thân 3 buổi" là lựa chọn đơn giản, dễ theo cho người bận, vì lỡ một buổi vẫn không mất cân bằng. Nếu muốn lịch cụ thể theo số ngày rảnh, thử công cụ [lịch tập](/cong-cu/giao-an/). WHO (2020) khuyến cáo 150 đến 300 phút vận động vừa mỗi tuần và tập sức mạnh từ 2 ngày, nên lịch này đáp ứng phần tập sức mạnh, và tiến gần mức vận động vừa khi bạn cộng thêm các buổi đi bộ.
 
-![Tuần tập mẫu cho người đi làm văn phòng](/assets/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/tuan-mau.webp)
+![Ảnh minh họa: Người đi làm thay giày tập cạnh túi đồ](/assets/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/tuan-mau.webp)
 
 ## Chuẩn bị để khỏi bỏ buổi tập
 
@@ -102,7 +102,7 @@ Ngủ là phần phục hồi quan trọng, và thiếu ngủ thì cảm giác t
 6. Không ăn quá no hoặc uống nhiều nước sát giờ ngủ.
 7. Nếu chuỗi mất ngủ kéo dài vài tuần, hãy gặp bác sĩ thay vì tự dùng thuốc ngủ.
 
-![Checklist giấc ngủ cho người tập buổi tối](/assets/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/ngu-du.webp)
+![Ảnh minh họa: Người trưởng thành ngủ trong phòng ngủ yên tĩnh tại nhà.](/assets/blog/tap-sau-gio-lam-giu-nang-luong-ngu-du/ngu-du.webp)
 
 ## Dấu hiệu tập quá sức hoặc cần nghỉ
 

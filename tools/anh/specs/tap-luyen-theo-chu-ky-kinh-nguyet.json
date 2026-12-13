@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-ta-don",
+    "prompt": "Asian adult in a modern gym or office, natural light, respectful editorial photography, no text"
+  },
+  {
+    "file": "chon-muc.webp",
+    "type": "steps",
+    "title": "Chọn mức tập hôm nay",
+    "items": [
+      "Ổn: tập theo kế hoạch",
+      "Khó chịu: giảm khối lượng",
+      "Triệu chứng nặng: dừng tập"
+    ]
+  },
+  {
+    "file": "dieu-chinh.webp",
+    "type": "steps",
+    "title": "Điều chỉnh buổi tập",
+    "items": [
+      "Khởi động và tự đánh giá",
+      "Giảm tạ hoặc bớt hiệp",
+      "Ghi lại phản ứng"
+    ]
+  }
+]

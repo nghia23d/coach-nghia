@@ -11,14 +11,7 @@
   },
   {
     "file": "cac-buoc.webp",
-    "type": "steps",
-    "title": "5 bước ăn khôn, không thuộc bảng GI",
-    "items": [
-      "Nhìn cả bữa: đạm, rau, chất xơ",
-      "Giảm đồ uống có đường trước",
-      "Đi bộ 10–15 phút sau bữa chính",
-      "Có nguy cơ thì xét nghiệm",
-      "Tính tổng năng lượng bằng TDEE"
-    ]
+    "type": "photo",
+    "alt": "Bữa cơm Việt có cá, rau và cơm"
   }
 ]

@@ -26,7 +26,7 @@ Mình từng làm lập trình viên và ngồi bàn nhiều giờ, nên mình h
 
 WHO khuyến nghị người lớn tập tăng cường cơ ít nhất hai ngày mỗi tuần, bên cạnh vận động aerobic phù hợp. Đó là định hướng sức khỏe chung, không phải hợp đồng bắt bạn mua một số buổi nhất định. Cách đi từ lịch hiện tại tới mức vận động phù hợp cần được bàn riêng, đặc biệt nếu bạn đang ít vận động hoặc có bệnh nền.
 
-![Những điều cần kiểm tra khi chọn PT cá nhân](/assets/blog/cach-chon-pt-ca-nhan/kiem-tra.webp)
+![Ảnh minh họa: Người trao đổi với huấn luyện viên tại phòng gym](/assets/blog/cach-chon-pt-ca-nhan/kiem-tra.webp)
 
 ## Hỏi gì về chuyên môn và an toàn?
 

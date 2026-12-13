@@ -69,7 +69,7 @@ GI chỉ là một mảnh trong bức tranh. Cơ co bóp đưa glucose vào tế
 4. **Nếu có nguy cơ đái tháo đường, xét nghiệm** đường huyết lúc đói và HbA1c.
 5. **Tính tổng năng lượng bằng [TDEE](/cong-cu/tdee/)** rồi chia bữa hợp lý. Cần mẫu lịch tập đi kèm, dùng [giáo án](/cong-cu/giao-an/).
 
-![Năm bước ăn có chiến lược mà không cần thuộc bảng GI](/assets/blog/chi-so-duong-huyet-gi-la-gi-co-can-quan-tam/cac-buoc.webp)
+![Ảnh minh họa: Bữa cơm Việt có cá, rau và cơm](/assets/blog/chi-so-duong-huyet-gi-la-gi-co-can-quan-tam/cac-buoc.webp)
 
 Nếu bạn khát nhiều, tiểu nhiều, sụt cân không rõ lý do, mờ mắt, hoặc mệt kéo dài, hãy đi khám thay vì tự đổi thực đơn.
 

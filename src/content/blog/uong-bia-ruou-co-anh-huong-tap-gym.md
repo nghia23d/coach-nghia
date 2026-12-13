@@ -30,7 +30,7 @@ Rượu cung cấp khoảng 7 kcal mỗi gram cồn (MedlinePlus), cao hơn carb
 
 Một lon bia khoảng 13 g cồn, một ly vang khoảng 14 g, một shot rượu mạnh 40% khoảng 12 g. Xem lại nhãn sản phẩm cụ thể. Đi nhậu thường 4 đến 6 lon, tức 500 đến 900 kcal chưa tính đồ nhắm như đồ chiên, lẩu, nướng. Một buổi nhậu dễ bằng một đến hai bữa ăn.
 
-![Bảng calo ước lượng của các loại đồ uống có cồn](/assets/blog/uong-bia-ruou-co-anh-huong-tap-gym/bang-calo-do-uong.webp)
+![Ảnh minh họa: Ly bia và ly rượu vang trên bàn ăn](/assets/blog/uong-bia-ruou-co-anh-huong-tap-gym/bang-calo-do-uong.webp)
 
 Đang giảm mỡ thì đó là phần năng lượng lớn. Tính ngân sách calo bằng [công cụ TDEE](/cong-cu/tdee/) trước khi đi nhậu để biết "giá" của buổi đó.
 
@@ -72,7 +72,7 @@ Tiệc tùng, tiếp khách là chuyện có thật. Giảm thiệt hại như s
 6. **Không tập nặng sáng hôm sau.** Đi bộ, tập nhẹ, ngủ bù, uống đủ nước.
 7. **Không uống ngay sau buổi tập** nếu đang cố tăng cơ. Ăn bữa có đạm trước, hoặc giãn buổi uống xa buổi tập.
 
-![Các bước hạn chế thiệt hại khi đi nhậu](/assets/blog/uong-bia-ruou-co-anh-huong-tap-gym/cach-di-nhau.webp)
+![Ảnh minh họa: Bạn bè dùng cá nướng, rau và nước tại quán ăn](/assets/blog/uong-bia-ruou-co-anh-huong-tap-gym/cach-di-nhau.webp)
 
 ## Uống tối đa bao nhiêu
 

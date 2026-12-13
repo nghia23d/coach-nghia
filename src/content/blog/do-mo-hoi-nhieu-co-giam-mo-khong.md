@@ -72,7 +72,7 @@ Làm thế này:
 4. Ăn bữa sau tập có chút muối (canh, cháo, bữa chính). Nước lọc bù nước nhưng không bù muối.
 5. Tập quá 60 đến 90 phút, trời nóng, mồ hôi nhiều thì cân nhắc nước có điện giải. Tập ngắn vừa phải thì nước lọc và bữa ăn là đủ.
 
-![Các bước bù nước sau buổi tập nhiều mồ hôi](/assets/blog/do-mo-hoi-nhieu-co-giam-mo-khong/bu-nuoc.webp)
+![Ảnh minh họa: Người uống nước từ bình sau buổi tập.](/assets/blog/do-mo-hoi-nhieu-co-giam-mo-khong/bu-nuoc.webp)
 
 Đừng uống quá nhiều nước lọc trong thời gian ngắn khi ra mồ hôi rất nhiều và kéo dài (chạy dài nhiều giờ chẳng hạn), vì có thể gây hạ natri máu. Người đi làm tập 45 đến 60 phút thì nguy cơ này rất thấp. Tổng lượng nước cả ngày xem ở [một ngày uống bao nhiêu nước](/blog/mot-ngay-uong-bao-nhieu-nuoc/).
 

@@ -46,7 +46,7 @@ Vậy chỉnh bàn ghế có ích gì? Nó giúp cơ thể được đỡ ở nh
 - **Laptop:** đây là thiết bị "dở" cho tư thế vì màn hình và bàn phím dính nhau. Kê laptop lên chồng sách hoặc giá đỡ để màn hình ngang tầm mắt, rồi dùng bàn phím rời.
 - **Ánh sáng:** màn hình vuông góc với cửa sổ để tránh chói và phản chiếu, đỡ phải nheo mắt và nhô đầu về trước. Phần nghỉ mắt có thể xem thêm ở bài [mỏi mắt do màn hình](/blog/moi-mat-do-man-hinh-quy-tac-20-20-20/).
 
-![Các góc chỉnh bàn ghế khi dùng máy tính](/assets/blog/cach-ngoi-dung-tu-the-may-tinh/goc-chinh.webp)
+![Ảnh minh họa: Người ngồi làm việc trước máy tính với bàn ghế phù hợp](/assets/blog/cach-ngoi-dung-tu-the-may-tinh/goc-chinh.webp)
 
 ## Bảng các thông số khởi đầu
 
@@ -75,7 +75,7 @@ Mỗi sáng hoặc khi bạn thấy mỏi, dừng 1 phút và tự hỏi:
 
 Nếu trả lời "không" cho câu nào, chỉnh đúng câu đó. Đừng sửa tất cả cùng lúc rồi bỏ cuộc.
 
-![Bàn làm việc đã chỉnh màn hình ngang tầm mắt](/assets/blog/cach-ngoi-dung-tu-the-may-tinh/ban-lam-viec.webp)
+![Ảnh minh họa: Nhân viên văn phòng ngồi trước màn hình được nâng gần ngang tầm mắt.](/assets/blog/cach-ngoi-dung-tu-the-may-tinh/ban-lam-viec.webp)
 
 ## Ngồi "đúng" rồi vẫn phải đổi tư thế
 

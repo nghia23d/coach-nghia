@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"shaker","prompt":"Asian man preparing a shake beside ordinary food in a moody gym, no text"},
+ {"file":"quyet-dinh.webp","type":"steps","title":"Có cần mass gainer?","items":["Xem bữa ăn có đủ không","Thử thêm bữa phụ","Chọn bột nếu cần tiện","Theo dõi cân và tiêu hóa"]},
+ {"file":"doc-nhan.webp","type":"table","title":"Đọc nhãn trước khi mua","head":["Kiểm tra","Cần xem"],"rows":[["Khẩu phần","Số muỗng thực uống"],["Dinh dưỡng","Calo, đạm, đường"],["Thành phần","Dị ứng, nguồn đạm"],["Chi phí","Giá mỗi lần pha"]]}
+]

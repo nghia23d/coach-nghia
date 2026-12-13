@@ -66,7 +66,7 @@ Giờ giấc văn phòng ở TP.HCM thường là 8 giờ đến 17 giờ, có t
 
 Nếu tập buổi sáng, cả khung 12h–20h lẫn 11h–19h đều có thể khó. Xem bài [ăn gì trước và sau khi tập](/blog/an-gi-truoc-sau-khi-tap/) để thu xếp.
 
-![Ba khung giờ ăn 16/8 cho người đi làm](/assets/blog/nhin-an-gian-doan-16-8-nguoi-di-lam/khung-gio.webp)
+![Ảnh minh họa: Người làm văn phòng ăn bữa trưa cân đối](/assets/blog/nhin-an-gian-doan-16-8-nguoi-di-lam/khung-gio.webp)
 
 ## Cách làm thử trong hai tuần
 

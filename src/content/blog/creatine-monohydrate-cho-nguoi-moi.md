@@ -36,7 +36,7 @@ Theo ISSN 2017, có hai cách:
 | Duy trì sau khi nạp | 3–5 g/ngày | giữ nguyên |
 | Người to con | 5–10 g/ngày | tùy cơ thể |
 
-![Bảng so sánh các cách dùng creatine và thời gian cơ đầy](/assets/blog/creatine-monohydrate-cho-nguoi-moi/bang-lieu.webp)
+![Ảnh minh họa: Cân một muỗng bột bổ sung bên ly nước](/assets/blog/creatine-monohydrate-cho-nguoi-moi/bang-lieu.webp)
 
 Một muỗng gạt bột creatine monohydrate khoảng 5 g, nhưng muỗng đi kèm hộp có kích thước mỗi hãng một khác. Hãy đọc nhãn: nhà sản xuất thường ghi một muỗng bao nhiêu gam, và cân thử một lần bằng cân nhà bếp để biết chắc. Bạn không cần chính xác từng gram, nhưng đừng đoán.
 

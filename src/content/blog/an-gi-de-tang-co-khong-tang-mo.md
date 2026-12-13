@@ -90,7 +90,7 @@ Cảm giác không đáng tin. Hãy theo dõi bốn thứ:
 
 Vài tuần đầu khi bắt đầu tập tạ và ăn nhiều tinh bột hơn, một phần cân tăng thêm có thể là nước và glycogen trong cơ, không phải mỡ.
 
-![Các bước ăn để tăng cơ](/assets/blog/an-gi-de-tang-co-khong-tang-mo/cac-buoc.webp)
+![Ảnh minh họa: Bữa cơm với cá nướng, rau và canh bên túi tập gym.](/assets/blog/an-gi-de-tang-co-khong-tang-mo/cac-buoc.webp)
 
 ## Những lỗi hay gặp
 

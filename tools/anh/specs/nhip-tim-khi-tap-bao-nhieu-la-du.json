@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"chay-bo","prompt":"Asian person checking a fitness watch while walking in a moody gym, no text"},
+ {"file":"vung-tap.webp","type":"table","title":"Vùng nhịp tim tham khảo","head":["Mức","% tối đa ước tính"],"rows":[["Vừa","50–70%"],["Mạnh","70–85%"]],"note":"Nguồn: AHA; chỉ là ước tính"},
+ {"file":"kiem-tra.webp","type":"steps","title":"Kiểm tra cường độ","items":["Bắt đầu chậm","Thử nói một câu","Điều chỉnh tốc độ","Giảm dần khi kết thúc"]}
+]

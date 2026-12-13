@@ -58,7 +58,7 @@ Sau khi đạm và rau đã xếp, phần calo còn lại phân bổ cho tinh b�
 - **Chất béo**: dầu nấu, nước cốt dừa, bơ đậu phộng, hạt. Đo bằng muỗng thay vì ước.
 - **Bữa phụ**: sữa chua không đường, trái cây, hạt.
 
-![Khuôn 4 bước để lập thực đơn giảm cân](/assets/blog/thuc-don-giam-can-1-tuan-tu-lap/khuon-4-buoc.webp)
+![Ảnh minh họa: Người chuẩn bị hộp cơm với đạm, rau và cơm](/assets/blog/thuc-don-giam-can-1-tuan-tu-lap/khuon-4-buoc.webp)
 
 ## Khuôn thực đơn một ngày (ngân sách khoảng 1.400 kcal, ước lượng)
 
@@ -96,7 +96,7 @@ Nguyên tắc đổi: giữ nguyên lượng đạm và rau, chỉ đổi món c
 5. **Viết danh sách đi chợ** ngay từ thực đơn.
 6. **Chuẩn bị trước** khoảng 90 phút cuối tuần nếu có thể, xem bài [meal prep cho cả tuần](/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/).
 
-![Quy trình lập thực đơn tuần trong 20 phút](/assets/blog/thuc-don-giam-can-1-tuan-tu-lap/lap-thuc-don.webp)
+![Ảnh minh họa: Người chuẩn bị thực đơn bên rau, trứng và gạo](/assets/blog/thuc-don-giam-can-1-tuan-tu-lap/lap-thuc-don.webp)
 
 ## Theo dõi và chỉnh sau tuần đầu
 

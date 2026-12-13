@@ -40,7 +40,7 @@ Không có nghĩa magie vô dụng: người thật sự thiếu sẽ có lợi,
 | Oxide | Hàm lượng magie cao, hấp thu kém | Hay dùng cho táo bón |
 | Threonate | Quảng bá cho não | Bằng chứng người còn ít |
 
-![Bảng so sánh các dạng magie và ghi chú](/assets/blog/magie-glycinate-hay-citrate/dang-magie.webp)
+![Ảnh minh họa: Người trưởng thành xem lọ thực phẩm bổ sung tại bàn](/assets/blog/magie-glycinate-hay-citrate/dang-magie.webp)
 
 NIH ODS ghi các dạng aspartate, citrate, lactate, chloride có sinh khả dụng tốt hơn oxide và sulfate. Với glycinate, mình chưa thấy NIH ODS nêu số liệu riêng, nên nhận xét "dịu với bụng" chủ yếu dựa trên kinh nghiệm sử dụng, chưa phải kết luận mạnh. Dạng glycinate là magie gắn với amino acid glycine, và bản thân glycine cũng được thử nghiệm cho giấc ngủ ở liều lớn hơn nhiều, nhưng đó là câu chuyện khác.
 
@@ -58,7 +58,7 @@ Cách làm thận trọng:
 4. **Thử 2–4 tuần** rồi đánh giá. Ghi lại giờ đi ngủ và thời gian thức giấc để so sánh.
 5. **Ngưng nếu bị tiêu chảy.** Đó là dấu hiệu bạn dư hoặc dạng đó không hợp.
 
-![Các bước thử magie an toàn](/assets/blog/magie-glycinate-hay-citrate/cac-buoc-thu-magie.webp)
+![Ảnh minh họa: Hạt bí, rau lá xanh và ly sữa đậu nành trên bàn ăn.](/assets/blog/magie-glycinate-hay-citrate/cac-buoc-thu-magie.webp)
 
 ## Thức ăn có sẵn magie
 

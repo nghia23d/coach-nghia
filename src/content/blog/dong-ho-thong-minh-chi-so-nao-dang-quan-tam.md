@@ -59,7 +59,7 @@ Bốn chỉ số này có điểm chung: bạn đọc được xu hướng, và 
 - **Giai đoạn ngủ:** không nên lo vì con số REM hay ngủ sâu của một đêm.
 - **Nhịp tim lúc tập khi đeo lỏng hoặc tập tạ:** đồng hồ quang học đọc kém khi cổ tay gồng cơ liên tục. Đai ngực thường ổn định hơn. Đây là kinh nghiệm chung chứ mình không có con số nghiên cứu cho điểm này.
 
-![Bốn chỉ số smartwatch nên theo dõi mỗi tuần](/assets/blog/dong-ho-thong-minh-chi-so-nao-dang-quan-tam/bon-chi-so.webp)
+![Ảnh minh họa: Người xem đồng hồ thể thao sau khi đi bộ trong công viên.](/assets/blog/dong-ho-thong-minh-chi-so-nao-dang-quan-tam/bon-chi-so.webp)
 
 ## Đưa dữ liệu đồng hồ cho AI phân tích thế nào
 

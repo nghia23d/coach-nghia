@@ -58,7 +58,7 @@ Mức vừa nghĩa là tim đập nhanh hơn, thở sâu hơn, nhưng vẫn nói
 
 Tổng chưa đạt 150 phút ngay, và không sao. Hãy tăng dần mỗi tuần 5 đến 10 phút. Người ngồi lâu nên thêm một việc rẻ tiền: cứ mỗi 30 phút đứng lên đi lại 2 đến 3 phút. Cách xếp lịch theo thời gian rảnh có thể thử trong [công cụ lịch tập](/cong-cu/giao-an/).
 
-![Lịch mẫu 4 tuần cho tiểu đường type 2](/assets/blog/tieu-duong-type-2-nen-tap-gi/lich-mau.webp)
+![Ảnh minh họa: Người trung niên tập đứng lên ngồi xuống với ghế chắc chắn.](/assets/blog/tieu-duong-type-2-nen-tap-gi/lich-mau.webp)
 
 ### Tập sức mạnh thế nào
 
@@ -98,7 +98,7 @@ Dừng tập, ngồi xuống và xử lý nếu có:
 - Mắt đột ngột nhìn mờ, thấy chấm đen hoặc "màn" che.
 - Vết loét hoặc chân sưng nóng đỏ sau tập.
 
-![Các bước xử lý khi nghi hạ đường huyết](/assets/blog/tieu-duong-type-2-nen-tap-gi/xu-ly-ha-duong.webp)
+![Ảnh minh họa: Người nghỉ trên ghế công viên cạnh nước và ly nước trái cây.](/assets/blog/tieu-duong-type-2-nen-tap-gi/xu-ly-ha-duong.webp)
 
 ## Câu hỏi nên hỏi bác sĩ
 

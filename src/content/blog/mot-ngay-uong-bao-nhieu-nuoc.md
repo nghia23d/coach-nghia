@@ -39,7 +39,7 @@ Cả hai là mức đủ cho người khỏe mạnh, điều kiện bình thư�
 | Mang thai, cho con bú | nhu cầu tăng | EFSA: thêm khoảng 300 ml khi mang thai, khoảng 700 ml khi cho con bú |
 | Sốt, tiêu chảy, nôn | mất nước | bù nước, đi khám nếu kéo dài |
 
-![Bảng nhu cầu nước theo EFSA và các yếu tố làm thay đổi](/assets/blog/mot-ngay-uong-bao-nhieu-nuoc/bang-nhu-cau-nuoc.webp)
+![Ảnh minh họa: Nhân viên văn phòng uống nước bên bàn làm việc.](/assets/blog/mot-ngay-uong-bao-nhieu-nuoc/bang-nhu-cau-nuoc.webp)
 
 Ngồi văn phòng máy lạnh thì nhu cầu gần mức cơ bản. Chạy ngoài trời ở Sài Gòn thì cao hơn hẳn.
 
@@ -73,7 +73,7 @@ Cách làm đơn giản:
 
 Có, nhưng hiếm với người đi làm bình thường. Uống rất nhiều nước lọc trong thời gian ngắn làm loãng natri trong máu (hạ natri máu). Biểu hiện là buồn nôn, đau đầu, lú lẫn. Ca nặng thì nguy hiểm. Nó chủ yếu gặp ở người chạy đường dài uống quá nhiều hoặc người có bệnh lý đặc biệt. Bệnh thận, suy tim, hoặc đang được bác sĩ dặn hạn chế nước thì theo hướng dẫn riêng, đừng áp con số đại trà.
 
-![Các bước giữ đủ nước trong ngày làm việc](/assets/blog/mot-ngay-uong-bao-nhieu-nuoc/giu-nuoc-ngay-lam.webp)
+![Ảnh minh họa: Ly nước và bình nước trên bàn làm việc](/assets/blog/mot-ngay-uong-bao-nhieu-nuoc/giu-nuoc-ngay-lam.webp)
 
 ## Ví dụ cho một ngày
 

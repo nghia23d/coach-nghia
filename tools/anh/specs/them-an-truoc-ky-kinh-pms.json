@@ -1,0 +1,28 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "nu-uong-nuoc",
+    "prompt": "Asian adult in a modern gym or office, natural light, respectful editorial photography, no text"
+  },
+  {
+    "file": "ghi-nhan.webp",
+    "type": "steps",
+    "title": "Ghi lại cơn thèm ăn",
+    "items": [
+      "Thời điểm trong chu kỳ",
+      "Bữa ăn và giấc ngủ",
+      "Ảnh hưởng đến sinh hoạt"
+    ]
+  },
+  {
+    "file": "van-dong.webp",
+    "type": "steps",
+    "title": "Chọn vận động khi PMS",
+    "items": [
+      "Khởi động nhẹ",
+      "Chỉnh bài theo cảm giác",
+      "Nghỉ khi cần"
+    ]
+  }
+]

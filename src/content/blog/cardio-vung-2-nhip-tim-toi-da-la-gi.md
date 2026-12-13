@@ -78,7 +78,7 @@ Kế hoạch mẫu của mình cho người đi làm (gợi ý thực hành, kh�
 4. **Chen 1–2 buổi cường độ cao** khi bạn đã quen và cơ thể hồi phục tốt.
 5. **Giữ 2 buổi tập tạ mỗi tuần.** Tính calo bằng [TDEE](/cong-cu/tdee/) để ăn đủ.
 
-![Bốn bước tập cardio vùng 2 an toàn cho người đi làm](/assets/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/cac-buoc.webp)
+![Ảnh minh họa: Người đi bộ nhanh trên con đường có cây ở Sài Gòn](/assets/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/cac-buoc.webp)
 
 Nếu bạn có bệnh tim, huyết áp cao, đau ngực, khó thở bất thường, chóng mặt hoặc ngất khi gắng sức, đừng tự đặt vùng nhịp tim. Đi khám tim mạch trước.
 

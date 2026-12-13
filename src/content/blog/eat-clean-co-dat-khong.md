@@ -65,7 +65,7 @@ Lượng đạm tham khảo (ước lượng, thực phẩm nấu chín hoặc �
 
 Nhìn bảng, bạn thấy lựa chọn "đắt" nhất chưa chắc là đắt nhất khi tính theo đạm, và lựa chọn "rẻ" chưa chắc rẻ. Bạn lấy giá chợ của mình điền vào là có đáp án.
 
-![Lượng thực phẩm cho 20 g đạm](/assets/blog/eat-clean-co-dat-khong/20g-dam.webp)
+![Ảnh minh họa: Trứng, đậu hũ, cá và thịt gà bày tại chợ.](/assets/blog/eat-clean-co-dat-khong/20g-dam.webp)
 
 ## Chợ truyền thống: có lợi thế gì
 
@@ -93,7 +93,7 @@ Danh sách này là ví dụ về cấu trúc. Khối lượng thay đổi theo 
 
 Một số quy tắc ngắn khi đi chợ: có danh sách, đừng đi khi đói, luân phiên đạm trong tuần, ưu tiên thứ đang mùa, mua cả đợt thay vì 5 lần lắt nhắt.
 
-![Các bước đi chợ ăn lành mạnh với ngân sách thường](/assets/blog/eat-clean-co-dat-khong/di-cho.webp)
+![Ảnh minh họa: Người mua rau, trứng và đậu hũ tại chợ dân sinh.](/assets/blog/eat-clean-co-dat-khong/di-cho.webp)
 
 ## Ăn ngoài vẫn lành mạnh được không
 

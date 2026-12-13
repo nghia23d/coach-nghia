@@ -38,7 +38,7 @@ ISSN 2017 (Jäger) nhận xét đạm whey có hàm lượng leucine cao và h�
 | Hợp với | đa số người | lactose nhạy cảm | ăn chay, dị ứng sữa |
 | Cần lưu ý | đầy bụng nếu nhạy | vẫn là sữa | mùi vị, đủ amino acid |
 
-![So sánh whey concentrate, isolate và đạm thực vật](/assets/blog/whey-isolate-concentrate-thuc-vat/bang-so-sanh.webp)
+![Ảnh minh họa: Ba bát bột đạm cạnh sữa và hạt đậu nành trên bàn bếp.](/assets/blog/whey-isolate-concentrate-thuc-vat/bang-so-sanh.webp)
 
 Các số trong bảng là khoảng phổ biến, không phải cam kết của một hãng nào. Sản phẩm thật có thể lệch, nên hãy đọc nhãn.
 
@@ -56,7 +56,7 @@ giá hũ ÷ (số gam bột trong hũ × phần trăm đạm) × 25
 
 Ví dụ giả định (không phải giá thật của hãng nào): một hũ 900 g giá 900.000 đồng, đạm 75% thì có 675 g đạm. Chi phí cho 25 g đạm là 900.000 ÷ 675 × 25, khoảng 33.000 đồng. Cùng cách tính cho một hũ khác giá 1.300.000 đồng, 900 g, đạm 90% (810 g đạm) cho khoảng 40.000 đồng. Bạn thấy chênh lệch thật sự giữa hai loại nhỏ hơn cảm giác ban đầu, nhưng vẫn là chênh lệch.
 
-![Các bước tính chi phí cho mỗi 25 g đạm](/assets/blog/whey-isolate-concentrate-thuc-vat/cac-buoc-tinh-gia.webp)
+![Ảnh minh họa: Muỗng bột đạm bên ly sữa và hộp không nhãn](/assets/blog/whey-isolate-concentrate-thuc-vat/cac-buoc-tinh-gia.webp)
 
 Rồi đặt cạnh đồ ăn thật: 100 g ức gà nấu chín cho khoảng 31 g đạm, 3 quả trứng cho khoảng 18 g. Nhiều khi thức ăn thật rẻ hơn, và bột chỉ thắng ở sự tiện lợi.
 

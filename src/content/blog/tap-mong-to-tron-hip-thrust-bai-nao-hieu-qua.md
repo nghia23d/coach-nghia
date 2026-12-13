@@ -83,7 +83,7 @@ Tập cách nhau ít nhất một ngày nghỉ (ví dụ thứ Hai và thứ Nă
 
 Chọn mức tạ sao cho hiệp cuối còn dư khoảng 2 rep. Khi bạn làm đủ 3 hiệp ở mức rep cao nhất của khoảng (ví dụ 3 × 12) với kỹ thuật sạch, tuần sau tăng 2,5–5 kg cho bài thanh đòn hoặc 1–2 kg cho tạ tay. Chi tiết xem [progressive overload](/blog/progressive-overload-cach-tang-tai-de-tang-co/). Đừng tăng cả ba bài trong cùng một tuần nếu bạn thấy kỹ thuật bị xô lệch.
 
-![Bảng tóm tắt khối lượng tập mông cho người mới](/assets/blog/tap-mong-to-tron-hip-thrust-bai-nao-hieu-qua/khoi-luong.webp)
+![Ảnh minh họa: Người mới tập hip thrust với tạ nhẹ tại phòng gym](/assets/blog/tap-mong-to-tron-hip-thrust-bai-nao-hieu-qua/khoi-luong.webp)
 
 ## Ăn và ngủ: nửa còn lại của chuyện tập mông
 

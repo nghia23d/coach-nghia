@@ -65,7 +65,7 @@ Sụn đã đóng thì không có bài tập, thuốc hay thực phẩm bổ sun
 
 Bắt đầu từ cái dễ nhất: ngủ trước 23 giờ và có đạm trong mỗi bữa. Hai việc này tốn ít nhất và có lợi cho tăng trưởng nhất. Tạ chỉ là phần thêm, cho sức khỏe và tư thế.
 
-![Bảng gợi ý cho người còn trong tuổi lớn](/assets/blog/tap-gym-co-cao-them-khong/bang-tuoi-lon.webp)
+![Ảnh minh họa: Người trưởng thành trẻ tuổi chơi bóng rổ ngoài trời.](/assets/blog/tap-gym-co-cao-them-khong/bang-tuoi-lon.webp)
 
 ## Treo xà, bơi, bóng rổ có giúp cao không
 

@@ -33,7 +33,7 @@ Nhiều người không để ý điểm này: dữ liệu bạn đưa vào app 
 | 2. Nên cân nhắc | Cân nặng, chiều cao, nhịp tim, giấc ngủ, ảnh bữa ăn, giờ giấc sinh hoạt | Gửi số liệu, bỏ định danh, xem cài đặt app |
 | 3. Nhạy cảm cao | Kết quả xét nghiệm, bệnh án, thuốc đang dùng, chu kỳ, thai kỳ, ảnh cơ thể, giấy tờ tùy thân | Không dán nguyên bản. Hỏi bác sĩ. Nếu cần AI, chỉ đưa số liệu đã ẩn danh |
 
-![Bảng 3 mức dữ liệu sức khỏe và cách xử lý](/assets/blog/du-lieu-suc-khoe-trong-app-ai-quyen-rieng-tu/ba-muc-du-lieu.webp)
+![Ảnh minh họa: Người xem cài đặt quyền riêng tư trên điện thoại](/assets/blog/du-lieu-suc-khoe-trong-app-ai-quyen-rieng-tu/ba-muc-du-lieu.webp)
 
 ## Cách ẩn danh khi hỏi AI
 
@@ -63,7 +63,7 @@ Tên mục thay đổi theo từng app và từng phiên bản, nên bạn hãy 
 5. **Đồng bộ lên đám mây ở đâu?** Có mã hóa không, có tài khoản đăng nhập nào dùng chung với dịch vụ khác không.
 6. **Điều khoản khi bạn xóa tài khoản.** Dữ liệu được giữ bao lâu.
 
-![Sáu mục cần xem trong cài đặt quyền riêng tư của app sức khỏe](/assets/blog/du-lieu-suc-khoe-trong-app-ai-quyen-rieng-tu/kiem-tra-cai-dat.webp)
+![Ảnh minh họa: Người làm văn phòng kiểm tra điện thoại](/assets/blog/du-lieu-suc-khoe-trong-app-ai-quyen-rieng-tu/kiem-tra-cai-dat.webp)
 
 ## Những thói quen nhỏ nhưng hiệu quả
 

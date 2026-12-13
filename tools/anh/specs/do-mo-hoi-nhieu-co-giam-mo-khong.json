@@ -11,15 +11,7 @@
   },
   {
     "file": "bu-nuoc.webp",
-    "type": "steps",
-    "title": "Bù nước sau buổi tập",
-    "items": [
-      "Cân trước và sau buổi tập",
-      "Uống từng ngụm trong lúc tập",
-      "Bù 125 đến 150% cân mất",
-      "Chia nhỏ trong 2 đến 4 giờ",
-      "Ăn bữa có chút muối"
-    ],
-    "note": "Nguồn: ACSM 2007"
+    "type": "photo",
+    "alt": "Người uống nước từ bình sau buổi tập."
   }
 ]

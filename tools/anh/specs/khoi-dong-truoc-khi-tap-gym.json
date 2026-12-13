@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"squat","prompt":"Asian man warming up before lifting in a moody gym, no text"},
+ {"file":"tam-phut.webp","type":"table","title":"Lịch khởi động 8 phút mẫu","head":["Thời gian","Hoạt động"],"rows":[["2 phút","Đi bộ nhẹ"],["2 phút","Vận động khớp"],["2 phút","Ôn động tác"],["2 phút","Thử bài với tải nhẹ"]],"note":"Gợi ý thực hành, chỉnh theo buổi tập"},
+ {"file":"tang-tai.webp","type":"steps","title":"Chuẩn bị cho hiệp chính","items":["Chọn mức tải nhẹ","Tập thử có kiểm soát","Tăng tải từng bước","Thêm thời gian nếu cần"]}
+]

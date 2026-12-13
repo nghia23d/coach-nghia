@@ -79,7 +79,7 @@ Ngủ ít thường làm bạn đói hơn và khó tự kiểm soát bữa ăn h
 
 ## Ví dụ một tuần cho người đi làm văn phòng
 
-![Kế hoạch giảm cân thực tế cho người ngồi bàn](/assets/blog/giam-can-cho-dan-van-phong/ke-hoach.webp)
+![Ảnh minh họa: Người làm văn phòng ăn cơm với thịt gà và rau](/assets/blog/giam-can-cho-dan-van-phong/ke-hoach.webp)
 
 | Ngày | Ăn uống | Vận động |
 |---|---|---|

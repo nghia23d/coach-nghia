@@ -46,7 +46,7 @@ Kết luận thực dụng: giờ ăn có thể giúp hoặc cản, nhưng tổn
 | Người có trào ngược dạ dày | dễ khó chịu | ăn sớm hơn, tránh đồ chiên, cay |
 | Người làm ca đêm | ăn theo giờ làm | chia nhỏ bữa, ưu tiên đạm và rau |
 
-![Bảng các tình huống ăn khuya và gợi ý](/assets/blog/an-khuya-co-beo-khong/bang-an-khuya.webp)
+![Ảnh minh họa: Người ăn một bữa nhẹ vào buổi tối tại nhà](/assets/blog/an-khuya-co-beo-khong/bang-an-khuya.webp)
 
 ## Ăn gì nếu đói buổi tối
 
@@ -74,7 +74,7 @@ Không. Chưa có mốc giờ thần kỳ nào được chứng minh cho mọi n
 
 Tập tối lúc 19 đến 20 giờ thì bữa sau tập vẫn phải có đạm và carb vừa phải, dù đã 21 giờ. Đó là bữa phục hồi, không phải ăn khuya vô tội vạ.
 
-![Các bước xử lý khi đói buổi tối](/assets/blog/an-khuya-co-beo-khong/xu-ly-doi-toi.webp)
+![Ảnh minh họa: Người đàn ông ăn cơm gà và rau sau buổi tập tối.](/assets/blog/an-khuya-co-beo-khong/xu-ly-doi-toi.webp)
 
 ## Khi nào ăn khuya đáng lo
 

@@ -68,7 +68,7 @@ Người mới làm theo khung này:
 | Đạm | khoảng 1,4 đến 2,0 g/kg | theo ISSN 2017 |
 | Ngủ | 7 giờ trở lên | hồi phục |
 
-![Bảng nguyên tắc tập tạ cho nữ để săn chắc](/assets/blog/nu-tap-ta-co-bi-to-co-khong/bang-nguyen-tac.webp)
+![Ảnh minh họa: Phụ nữ Việt tập squat với tạ đơn trong phòng gym.](/assets/blog/nu-tap-ta-co-bi-to-co-khong/bang-nguyen-tac.webp)
 
 Cần khung cụ thể thì xem [lịch tập gym cho nữ mới bắt đầu](/blog/lich-tap-gym-cho-nu-moi-bat-dau/), hoặc dùng [công cụ giáo án](/cong-cu/giao-an/) để tự tạo.
 
@@ -80,7 +80,7 @@ Lưu ý sức khỏe: tập rất nặng, ăn rất ít, mất kinh kéo dài l�
 
 Đang mang thai, mới sinh, hoặc có bệnh xương khớp, tim mạch thì hỏi bác sĩ trước khi tăng tạ.
 
-![Các bước bắt đầu tập tạ cho nữ](/assets/blog/nu-tap-ta-co-bi-to-co-khong/cac-buoc-bat-dau.webp)
+![Ảnh minh họa: Phụ nữ tập tạ tay nhẹ tại phòng gym.](/assets/blog/nu-tap-ta-co-bi-to-co-khong/cac-buoc-bat-dau.webp)
 
 ## Khi cơ tăng mà bạn chưa muốn
 

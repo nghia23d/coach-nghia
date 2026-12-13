@@ -53,7 +53,7 @@ Bạn tự tập được nếu:
 
 Tự tập thì phải có giáo án rõ. [Giáo án tập miễn phí](/cong-cu/giao-an/) trên trang này là điểm bắt đầu, kết hợp với [lịch tập 3 buổi mỗi tuần cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/). Ghi lại số tạ mỗi buổi, như [bài theo dõi tiến độ](/blog/theo-doi-tien-do-tap-bang-bang-tinh-va-ai/) mô tả.
 
-![Bảng so sánh tự tập, vài buổi học kỹ thuật và PT dài hạn](/assets/blog/di-tap-gym-co-can-thue-pt-khong/bang-so-sanh.webp)
+![Ảnh minh họa: Huấn luyện viên hướng dẫn người mới tập tạ tại phòng gym](/assets/blog/di-tap-gym-co-can-thue-pt-khong/bang-so-sanh.webp)
 
 ## Các lựa chọn tiết kiệm hơn
 
@@ -100,7 +100,7 @@ Một PT đáng tiền thường:
 
 Câu số 6 là câu mình thích nhất. PT tốt muốn bạn dần tự lập, không phụ thuộc mãi.
 
-![Các bước chọn có thuê PT hay không](/assets/blog/di-tap-gym-co-can-thue-pt-khong/cac-buoc-chon.webp)
+![Ảnh minh họa: Huấn luyện viên hướng dẫn người mới dùng máy tập](/assets/blog/di-tap-gym-co-can-thue-pt-khong/cac-buoc-chon.webp)
 
 ## Quyết định nhanh
 

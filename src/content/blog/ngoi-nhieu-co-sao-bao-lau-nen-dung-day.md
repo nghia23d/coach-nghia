@@ -37,7 +37,7 @@ Theo WHO 2020:
 
 150 phút mỗi tuần nghe có vẻ nhiều, nhưng chia ra là 30 phút mỗi ngày làm việc, tức một cuốc đi bộ nhanh ngắn buổi trưa và một cuốc buổi tối.
 
-![Số liệu chính về ngồi và vận động](/assets/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/so-lieu.webp)
+![Ảnh minh họa: Hai nhân viên văn phòng đứng dậy đi lại trong hành lang.](/assets/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/so-lieu.webp)
 
 ## Bao lâu nên đứng dậy một lần
 
@@ -63,7 +63,7 @@ Từ đó, mốc thực tế mình dùng là: **đứng dậy khoảng 30 đến
 
 Cộng cả ngày khoảng 45 đến 85 phút vận động nhẹ rải rác. Đó là cường độ nhẹ, chưa bằng mức "vừa" trong nghiên cứu của Ekelund, nên mỗi tuần vẫn nên có vài buổi đi bộ nhanh hoặc tập thật sự.
 
-![Lịch đứng dậy mẫu trong ngày làm việc](/assets/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/lich-dung-day.webp)
+![Ảnh minh họa: Người làm văn phòng đứng dậy vươn vai cạnh bàn](/assets/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/lich-dung-day.webp)
 
 ## Mẹo giữ thói quen mà không phải nhớ
 

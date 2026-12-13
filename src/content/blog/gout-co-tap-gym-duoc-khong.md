@@ -69,7 +69,7 @@ Mức vừa, nói chuyện được (RPE 4 đến 6). Giai đoạn đầu ưu ti
 
 Sau 4 tuần ổn định, bạn có thể tăng thêm 5 phút mỗi buổi. Nếu muốn đo mức tiêu hao để giảm cân từ từ, [máy tính TDEE](/cong-cu/tdee/) cho ước lượng ban đầu. Đừng ép thâm hụt calo quá sâu. Giảm khoảng 0,25 đến 0,5 kg mỗi tuần là mức nhiều người thấy dễ duy trì, nhưng với bệnh nền hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.
 
-![Lịch tập mẫu mỗi tuần cho người bị gout](/assets/blog/gout-co-tap-gym-duoc-khong/lich-tuan.webp)
+![Ảnh minh họa: Người đạp xe nhẹ trên máy tại phòng gym](/assets/blog/gout-co-tap-gym-duoc-khong/lich-tuan.webp)
 
 ![Đạp xe tại chỗ nhẹ nhàng cho khớp](/assets/blog/gout-co-tap-gym-duoc-khong/dap-xe.webp)
 

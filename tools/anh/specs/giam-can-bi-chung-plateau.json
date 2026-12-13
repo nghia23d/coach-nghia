@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "can-nang",
+    "prompt": "Asian office worker examining a weight tracking notebook at a desk, realistic natural light, no text"
+  },
+  {
+    "file": "buoc-lam.webp",
+    "type": "steps",
+    "title": "Xử lý khi cân chững",
+    "items": [
+      "Kiểm tra xu hướng cân",
+      "Xem lại bữa ăn",
+      "Chọn một thay đổi",
+      "Theo dõi sức hồi phục"
+    ]
+  },
+  {
+    "file": "theo-doi.webp",
+    "type": "steps",
+    "title": "Theo dõi đúng cách",
+    "items": [
+      "Cân cùng điều kiện",
+      "So trung bình theo tuần",
+      "Đo eo cùng vị trí",
+      "Ghi lịch tập và giấc ngủ"
+    ]
+  }
+]

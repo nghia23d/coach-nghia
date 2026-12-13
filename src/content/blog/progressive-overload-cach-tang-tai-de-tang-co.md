@@ -28,7 +28,7 @@ Về mức tạ, Schoenfeld và cộng sự (2017, J Strength Cond Res) gộp 21
 
 ## 5 cách tăng tải
 
-![5 cách tăng tải trong progressive overload](/assets/blog/progressive-overload-cach-tang-tai-de-tang-co/5-cach-tang-tai.webp)
+![Ảnh minh họa: Người tập chọn tạ đơn có kích cỡ khác nhau trên giá.](/assets/blog/progressive-overload-cach-tang-tai-de-tang-co/5-cach-tang-tai.webp)
 
 1. **Thêm tạ.** Tăng nhỏ (1–2,5 kg cho bài thân trên, 2,5–5 kg cho chân) khi bạn đạt đỉnh khoảng reps ở tất cả các hiệp.
 2. **Thêm reps.** Cùng mức tạ, làm 9 reps thay vì 8. Rất hợp với tạ đơn khi tạ chỉ tăng được từng 2 kg một.
@@ -60,7 +60,7 @@ Ví dụ này chỉ để minh họa cách làm. Thực tế sẽ không thẳng
 
 Không ghi lại thì rất khó biết tuần trước bạn làm gì. Chỉ cần ghi 4 thứ: tên bài, tạ, reps mỗi hiệp, và ghi chú ngắn (ví dụ "vai hơi đau" hoặc "ngủ 5 tiếng"). Dùng ghi chú điện thoại hoặc sổ giấy đều được.
 
-![Các bước đặt kế hoạch tăng tải mỗi tuần](/assets/blog/progressive-overload-cach-tang-tai-de-tang-co/cac-buoc-ghi-so.webp)
+![Ảnh minh họa: Người ghi chép buổi tập bên cạnh tạ tay.](/assets/blog/progressive-overload-cach-tang-tai-de-tang-co/cac-buoc-ghi-so.webp)
 
 Một mẹo cho dân văn phòng: chụp ảnh màn hình ghi chú ngay sau buổi tập. Mở lại trước buổi sau chỉ mất 30 giây và bạn biết mục tiêu của mình hôm nay. Nếu bạn đang cần một khung 3–5 buổi để áp dụng, [công cụ lịch tập](/cong-cu/giao-an/) giúp lên sườn.
 

@@ -47,7 +47,7 @@ Mình khuyên làm quen với máy ở mặt phẳng trước. Khi bạn đã b�
 
 Bảng là gợi ý tự điều chỉnh, không phải nghiệm pháp chẩn đoán. CDC mô tả cách kiểm tra bằng lời nói: ở cường độ vừa, bạn thường nói được nhưng khó hát; ở cường độ mạnh, chỉ nói được vài từ trước khi phải lấy hơi. Thuốc và tình trạng sức khỏe có thể ảnh hưởng cảm giác, vì vậy trao đổi với bác sĩ nếu bạn không chắc cường độ nào phù hợp.
 
-![Các bước làm quen máy chạy dốc](/assets/blog/di-bo-doc-12-3-30/bat-dau.webp)
+![Ảnh minh họa: Người tập đi bộ trên máy chạy dốc nhẹ tại phòng gym](/assets/blog/di-bo-doc-12-3-30/bat-dau.webp)
 
 Thử đặt máy thấp hơn con số lan truyền và tăng từng yếu tố sau khi thấy dễ kiểm soát. Bạn không cần đạt cả độ dốc, tốc độ và thời lượng cùng một lúc. Một buổi ngắn, kết thúc mà vẫn đi lại bình thường, là dữ liệu tốt hơn một buổi cố sức khiến bạn nghỉ tập nhiều ngày. Giữ bước ngắn tự nhiên, nhìn phía trước và chạm tay vịn khi cần giữ an toàn; đừng treo trọng lượng người lên tay vịn để chạy theo con số.
 

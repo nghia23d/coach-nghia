@@ -41,7 +41,7 @@ DOMS cũng có thể làm giảm tầm vận động khớp và lực cơ tối 
 
 Dupuy và cộng sự (2018, Front Physiol) gộp 99 nghiên cứu về các kỹ thuật phục hồi sau tập. Kết quả:
 
-![Bảng hiệu quả của các cách phục hồi với DOMS theo phân tích gộp](/assets/blog/doms-dau-co-tre-la-gi/bang-phuc-hoi.webp)
+![Ảnh minh họa: Người đi bộ nhẹ ngoài trời để phục hồi sau tập](/assets/blog/doms-dau-co-tre-la-gi/bang-phuc-hoi.webp)
 
 - Vận động nhẹ chủ động, massage, quần áo nén, ngâm nước, liệu pháp nước tương phản và liệu pháp lạnh đều giảm DOMS ở mức từ nhỏ đến lớn. Các phương pháp còn lại trong phân tích (như giãn cơ, kích thích điện) không thay đổi gì.
 - Massage được xem là kỹ thuật mạnh nhất để giảm DOMS và mệt mỏi.
@@ -73,7 +73,7 @@ Cheung 2003 khuyên đưa bài eccentric hoặc hoạt động mới vào từ t
 4. **Giảm cường độ 1–2 ngày** hoặc tập nhóm cơ khác.
 5. **Lần sau tăng tải từ từ,** đừng nhảy từ nghỉ cả tháng sang buổi chân nặng.
 
-![Năm việc xử lý khi bị đau cơ khởi phát muộn](/assets/blog/doms-dau-co-tre-la-gi/cac-buoc.webp)
+![Ảnh minh họa: Người tập dùng con lăn nhẹ cho chân tại nhà](/assets/blog/doms-dau-co-tre-la-gi/cac-buoc.webp)
 
 ## Khi nào đau không còn là DOMS
 

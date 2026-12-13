@@ -44,7 +44,7 @@ Thói quen mới dễ chết khi đòi hỏi quá nhiều. Với 3 bữa, bạn 
 
 Chạy nhiều việc cùng lúc là chìa khóa: cơm đang nấu thì rửa rau, thịt đang nướng thì luộc trứng. Mình thấy cái khó nhất không phải nấu mà là dọn dẹp, nên rửa dụng cụ trong lúc chờ.
 
-![Lịch meal prep 90 phút cho 3 bữa trưa](/assets/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/lich-90-phut.webp)
+![Ảnh minh họa: Chuẩn bị ba hộp cơm với gà và rau tại nhà](/assets/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/lich-90-phut.webp)
 
 ## Công thức ghép hộp: đạm + tinh bột + rau + sốt
 
@@ -77,7 +77,7 @@ Thời tiết TP.HCM nóng ẩm, thức ăn nấu chín để ngoài hỏng rấ
 
 Nếu bạn dự định ăn một hộp vào ngày thứ 5 trở đi, hãy bỏ nó vào ngăn đá từ đầu thay vì để ngăn mát.
 
-![Quy tắc bảo quản thức ăn chuẩn bị sẵn](/assets/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/bao-quan.webp)
+![Ảnh minh họa: Người trưởng thành cất hộp cơm, gà và rau vào tủ lạnh.](/assets/blog/meal-prep-ca-tuan-bat-dau-tu-3-bua/bao-quan.webp)
 
 ## Danh sách đi chợ mẫu cho 3 bữa trưa (1 người)
 

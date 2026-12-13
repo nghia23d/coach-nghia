@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"gian-co","prompt":"Asian person gently stretching after exercise in a moody gym, no text"},
+ {"file":"muc-dich.webp","type":"table","title":"Giãn cơ và thả lỏng","head":["Hoạt động","Mục đích"],"rows":[["Giãn cơ","Tập biên độ, thư giãn"],["Đi chậm dần","Giảm nhịp vận động"],["Đau cơ hôm sau","Không kỳ vọng hết đau"]],"note":"Đau cơ: Herbert và cộng sự 2011"},
+ {"file":"cach-gian.webp","type":"steps","title":"Giãn nhẹ sau tập","items":["Chọn vùng cần giãn","Đến mức căng nhẹ","Thở đều, không ép","Dừng nếu đau nhói"]}
+]

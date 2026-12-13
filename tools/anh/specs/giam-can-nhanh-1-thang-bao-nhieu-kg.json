@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "can-nang",
+    "prompt": "Asian office worker checking a bathroom scale beside a notebook, realistic natural light, no text"
+  },
+  {
+    "file": "buoc-lam.webp",
+    "type": "steps",
+    "title": "Bắt đầu giảm cân",
+    "items": [
+      "Chọn bữa ăn đủ chất",
+      "Tập sức mạnh vừa sức",
+      "Đi bộ khi có thể",
+      "Theo dõi rồi điều chỉnh"
+    ]
+  },
+  {
+    "file": "theo-doi.webp",
+    "type": "steps",
+    "title": "Theo dõi tiến độ",
+    "items": [
+      "Cân cùng điều kiện",
+      "Xem trung bình theo tuần",
+      "Đo vòng eo định kỳ",
+      "Ghi lại sức tập"
+    ]
+  }
+]

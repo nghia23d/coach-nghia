@@ -30,7 +30,7 @@ Nhịp này giải thích vì sao xét nghiệm cortisol phải ghi rõ giờ l�
 
 Theo MedlinePlus, mẫu máu lấy lúc 8 giờ sáng có giá trị bình thường khoảng 5–25 mcg/dL (138–690 nmol/L). Trang này cũng nhắc rằng khoảng bình thường khác nhau giữa các phòng xét nghiệm, nên đọc theo khoảng tham chiếu in trên phiếu của bạn.
 
-![Bảng mức cortisol buổi sáng và ý nghĩa khi cao hoặc thấp](/assets/blog/cortisol-la-gi-stress-va-tap-luyen/bang-cortisol.webp)
+![Ảnh minh họa: Người vươn vai thư giãn bên cửa sổ vào buổi sáng.](/assets/blog/cortisol-la-gi-stress-va-tap-luyen/bang-cortisol.webp)
 
 Cortisol cao hơn bình thường có thể gặp ở hội chứng Cushing (tuyến yên, khối u ngoài tuyến yên hoặc khối u thượng thận gây ra), hoặc khi căng thẳng cấp, bệnh nặng. Thấp hơn bình thường có thể do bệnh Addison, suy tuyến yên, hoặc do dùng thuốc corticoid (viên uống, kem, thuốc xịt, tiêm khớp). Hai nhóm bệnh này cần bác sĩ nội tiết chẩn đoán. Một lần đo ngoài khoảng không đủ để kết luận.
 
@@ -71,7 +71,7 @@ Muốn biết mình ăn bao nhiêu là đủ, tính bằng [máy tính TDEE](/co
 4. **Nghỉ giữa giờ.** Đứng dậy đi lại 3–5 phút mỗi 45 phút, tốt hơn nhiều so với ngồi liền ba tiếng.
 5. **Giữ một lịch tập đều, không gồng.** Ba buổi mỗi tuần làm được còn hơn sáu buổi bỏ dở. Mẫu lịch có trong công cụ [giáo án](/cong-cu/giao-an/).
 
-![Năm việc kiểm soát stress và cortisol hằng ngày](/assets/blog/cortisol-la-gi-stress-va-tap-luyen/cac-buoc.webp)
+![Ảnh minh họa: Người đi bộ thư giãn giữa khu phố nhiều cây](/assets/blog/cortisol-la-gi-stress-va-tap-luyen/cac-buoc.webp)
 
 ## Khi nào cần đi khám
 

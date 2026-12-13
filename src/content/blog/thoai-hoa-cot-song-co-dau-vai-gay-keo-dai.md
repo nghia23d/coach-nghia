@@ -65,7 +65,7 @@ Bác sĩ có thể chỉ định chụp X quang, MRI hoặc đo điện cơ. Khi
 | 3 | Thêm kéo cáp ngồi (row) nhẹ, giãn ngực | 2 đến 3 hiệp x 10 lần |
 | 4 | Tăng dần số hiệp, đi bộ 30 phút | Chỉ tăng nếu không đau hơn |
 
-![Lịch 4 tuần cho đau cổ vai gáy kéo dài](/assets/blog/thoai-hoa-cot-song-co-dau-vai-gay-keo-dai/lich-4-tuan.webp)
+![Ảnh minh họa: Người tập kéo dây kháng lực ngang ngực tại nhà](/assets/blog/thoai-hoa-cot-song-co-dau-vai-gay-keo-dai/lich-4-tuan.webp)
 
 ### Các bài chính
 
@@ -100,7 +100,7 @@ Không để ai bẻ, nắn mạnh cột sống cổ của bạn. Chỉ người
 - Đi vụng về, rối loạn tiểu tiện.
 - Sốt, đau cổ cứng, không cúi được cằm xuống ngực.
 
-![Dấu hiệu dừng tập và đi khám cho cột sống cổ](/assets/blog/thoai-hoa-cot-song-co-dau-vai-gay-keo-dai/dau-hieu-canh-bao.webp)
+![Ảnh minh họa: Nhân viên văn phòng điều chỉnh màn hình ngang tầm mắt.](/assets/blog/thoai-hoa-cot-song-co-dau-vai-gay-keo-dai/dau-hieu-canh-bao.webp)
 
 ## Thay đổi nhỏ ngoài giờ tập
 

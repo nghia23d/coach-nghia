@@ -32,7 +32,7 @@ Bảng cộng dồn nhanh, nhân từ số liệu một quả (làm tròn):
 | 3 quả | khoảng 216 kcal | 18,9 g | 558 mg |
 | 4 quả | khoảng 288 kcal | 25,2 g | 744 mg |
 
-![Bảng năng lượng, đạm và cholesterol theo số quả trứng mỗi ngày](/assets/blog/mot-ngay-an-bao-nhieu-qua-trung/bang-so-trung.webp)
+![Ảnh minh họa: Bữa ăn có trứng luộc, rau và cơm trên bàn](/assets/blog/mot-ngay-an-bao-nhieu-qua-trung/bang-so-trung.webp)
 
 ## Cholesterol trong trứng có làm tăng cholesterol máu không
 

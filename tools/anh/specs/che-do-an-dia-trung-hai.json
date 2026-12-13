@@ -1,0 +1,47 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "an-uong",
+    "prompt": "Vietnamese adult preparing a balanced meal in a bright modern kitchen, natural light, no text"
+  },
+  {
+    "file": "thay-the.webp",
+    "type": "table",
+    "title": "Chọn món quen thuộc",
+    "head": [
+      "Nhóm",
+      "Ví dụ món Việt"
+    ],
+    "rows": [
+      [
+        "Cá",
+        "Cá kho, cá hấp"
+      ],
+      [
+        "Đậu",
+        "Đậu phụ, đậu luộc"
+      ],
+      [
+        "Rau quả",
+        "Rau theo mùa"
+      ],
+      [
+        "Ngũ cốc",
+        "Cơm, gạo lứt"
+      ]
+    ],
+    "note": "Gợi ý, không thay thế giống hệt"
+  },
+  {
+    "file": "thuc-don.webp",
+    "type": "steps",
+    "title": "Gợi ý bữa ăn trong ngày",
+    "items": [
+      "Sáng: bánh mì trứng",
+      "Trưa: cơm cá và rau",
+      "Xế: sữa chua, hạt",
+      "Tối: bún cá, rau"
+    ]
+  }
+]

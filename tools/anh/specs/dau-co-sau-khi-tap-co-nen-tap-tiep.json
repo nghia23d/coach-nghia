@@ -6,31 +6,8 @@
   },
   {
     "file": "bang-muc-dau.webp",
-    "type": "table",
-    "title": "Tập tiếp hay nghỉ theo mức đau",
-    "head": [
-      "Mức đau",
-      "Nên làm"
-    ],
-    "rows": [
-      [
-        "Ê nhẹ",
-        "Tập thường, giảm 10 đến 20%"
-      ],
-      [
-        "Đau vừa",
-        "Tập nhóm khác hoặc tập nhẹ"
-      ],
-      [
-        "Đau nhiều",
-        "Nghỉ nhóm cơ đó, đi bộ nhẹ"
-      ],
-      [
-        "Đau nhói, sưng, tê",
-        "Dừng tập, đi khám"
-      ]
-    ],
-    "note": "DOMS đỉnh khoảng 24 đến 72 giờ"
+    "type": "photo",
+    "alt": "Người tập khởi động nhẹ trong phòng gym"
   },
   {
     "file": "cac-buoc.webp",

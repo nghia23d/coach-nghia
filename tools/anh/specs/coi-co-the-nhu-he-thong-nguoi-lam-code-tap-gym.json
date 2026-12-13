@@ -6,41 +6,8 @@
   },
   {
     "file": "code-va-co-the.webp",
-    "type": "table",
-    "title": "Debug phần mềm và theo dõi cơ thể",
-    "head": [
-      "Trong lập trình",
-      "Với tập luyện",
-      "Lưu ý"
-    ],
-    "rows": [
-      [
-        "Ghi log",
-        "Nhật ký 7 cột",
-        "Mỗi ngày 1 phút"
-      ],
-      [
-        "Đổi một biến",
-        "Một thay đổi/2 tuần",
-        "Đổi nhiều thì không biết"
-      ],
-      [
-        "Dùng trung bình",
-        "Cân nặng tuần",
-        "Đừng đọc từng ngày"
-      ],
-      [
-        "Điều kiện dừng",
-        "Đau nhói, tê, chóng mặt",
-        "Dừng và đi khám"
-      ],
-      [
-        "Bản mặc định",
-        "3 buổi full body đều",
-        "Tinh chỉnh để sau"
-      ]
-    ],
-    "note": "Cơ thể có nhiễu và độ trễ"
+    "type": "photo",
+    "alt": "Người làm việc bên máy tính chuẩn bị túi tập và bình nước"
   },
   {
     "file": "cac-buoc-debug.webp",

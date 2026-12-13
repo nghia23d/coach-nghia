@@ -12,13 +12,7 @@
   },
   {
     "file": "bat-dau.webp",
-    "type": "steps",
-    "title": "Bắt đầu từng bước",
-    "items": [
-      "Đi nhẹ trên mặt phẳng",
-      "Tăng dốc vừa sức",
-      "Giữ bước tự nhiên",
-      "Giảm dốc trước khi dừng"
-    ]
+    "type": "photo",
+    "alt": "Người tập đi bộ trên máy chạy dốc nhẹ tại phòng gym"
   }
 ]

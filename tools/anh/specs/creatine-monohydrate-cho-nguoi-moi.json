@@ -6,36 +6,8 @@
   },
   {
     "file": "bang-lieu.webp",
-    "type": "table",
-    "title": "Liều creatine theo nghiên cứu",
-    "head": [
-      "Cách dùng",
-      "Liều",
-      "Thời gian đầy cơ"
-    ],
-    "rows": [
-      [
-        "Không nạp",
-        "3–5 g/ngày",
-        "khoảng 3–4 tuần"
-      ],
-      [
-        "Có nạp (tùy chọn)",
-        "20 g/ngày, chia 4",
-        "5–7 ngày"
-      ],
-      [
-        "Duy trì sau nạp",
-        "3–5 g/ngày",
-        "giữ nguyên"
-      ],
-      [
-        "Người to con",
-        "5–10 g/ngày",
-        "tùy cơ thể"
-      ]
-    ],
-    "note": "Nguồn: ISSN 2017, Examine.com"
+    "type": "photo",
+    "alt": "Cân một muỗng bột bổ sung bên ly nước"
   },
   {
     "file": "lich-dung.webp",

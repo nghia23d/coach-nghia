@@ -51,7 +51,7 @@ Một buổi toàn thân có thể bắt đầu bằng ngồi xuống ghế rồ
 
 Khi bài tập đã dễ và không gây khó chịu bất thường, tăng nhẹ số lần hoặc tải, rồi tiếp tục ghi nhận. Đừng cố tăng cả hai thứ trong cùng buổi nếu kỹ thuật chưa ổn. Bạn có thể dùng [giáo án cho người mới](/blog/lich-tap-gym-nguoi-moi-4-tuan-dau/) làm điểm tham khảo và xem [cách tăng tải](/blog/progressive-overload-cach-tang-tai-de-tang-co/) để biết lúc nào nên tăng.
 
-![Các bước giữ cơ cho người có lịch bận](/assets/blog/mat-co-theo-tuoi-sarcopenia/giu-co.webp)
+![Ảnh minh họa: Người trung niên tập đứng lên ngồi xuống với ghế tại nhà](/assets/blog/mat-co-theo-tuoi-sarcopenia/giu-co.webp)
 
 Hai buổi có thể đặt vào những ngày cách nhau để dễ hồi phục. Giữa các buổi, đi bộ, lên cầu thang trong khả năng và đứng dậy sau thời gian ngồi dài. Hôm có cuộc họp kéo dài, một buổi ngắn vẫn có ích cho việc giữ nhịp, nhưng không cần bù bằng một buổi tập quá sức ngày hôm sau.
 

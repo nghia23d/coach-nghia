@@ -22,7 +22,7 @@ Bạn nghe trên mạng "tập đến thất bại mới to", rồi hôm sau l�
 
 RPE (rating of perceived exertion) là điểm tự chấm độ nặng của hiệp tập, từ 1 đến 10. RIR (reps in reserve) là số reps còn dư khi bạn dừng. Hai cái này gắn với nhau: Zourdos và cộng sự (2016, J Strength Cond Res) xây dựng thang RPE dựa trên RIR, trong đó RPE 10 nghĩa là không còn rep nào, RPE 9 là còn 1, RPE 8 là còn 2, và cứ thế. Helms và cộng sự (2016, Strength Cond J) hướng dẫn cách đưa thang này vào chương trình tập thực tế. Nghiên cứu gốc nhỏ (29 người, bài squat), nên xem đây là công cụ thực hành, không phải thước đo chính xác.
 
-![Bảng quy đổi RPE sang RIR](/assets/blog/rpe-rir-tap-gan-that-bai-la-gi/bang-rpe-rir.webp)
+![Ảnh minh họa: Người tập tạ đơn có kiểm soát trong phòng gym](/assets/blog/rpe-rir-tap-gan-that-bai-la-gi/bang-rpe-rir.webp)
 
 Ưu điểm của cách này: bạn không cần biết mức 1RM chính xác (mức tạ tối đa một lần), và thang tự điều chỉnh theo hôm đó bạn khỏe hay mệt. Hôm ngủ ít, cùng mức tạ có thể ở RPE 9 thay vì 7.
 
@@ -52,7 +52,7 @@ Một cách dễ nhớ: bài lớn để dư vài reps và dồn công sức và
 
 Ước lượng RIR là kỹ năng, và người mới thường đoán sai. Halperin và cộng sự (2022, Sports Med) gộp 12 nghiên cứu, 414 người: trung bình người tập đoán thiếu khoảng 1 rep còn dư (0,95), tức là nghĩ mình gần thất bại hơn thực tế, và sai lệch giữa các nghiên cứu rất lớn. Đoán chính xác hơn khi hiệp gần thất bại và khi số reps ít.
 
-![Các bước tập ước lượng RIR](/assets/blog/rpe-rir-tap-gan-that-bai-la-gi/cac-buoc-rir.webp)
+![Ảnh minh họa: Người tập kéo cáp ngồi trong phòng gym](/assets/blog/rpe-rir-tap-gan-that-bai-la-gi/cac-buoc-rir.webp)
 
 Cách luyện đơn giản:
 

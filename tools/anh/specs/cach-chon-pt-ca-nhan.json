@@ -7,15 +7,8 @@
   },
   {
     "file": "kiem-tra.webp",
-    "type": "steps",
-    "title": "Chọn PT: những điều cần hỏi",
-    "items": [
-      "Chuyên môn và giới hạn",
-      "Kế hoạch theo lịch của bạn",
-      "Cách xử lý đau",
-      "Giá và phí phát sinh",
-      "Điều khoản đổi buổi"
-    ]
+    "type": "photo",
+    "alt": "Người trao đổi với huấn luyện viên tại phòng gym"
   },
   {
     "file": "so-sanh.webp",

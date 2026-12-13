@@ -48,7 +48,7 @@ Với lịch văn phòng, mình sẽ ưu tiên các buổi có mục đích khá
 
 Đây là ví dụ sắp xếp, không phải khối lượng bắt buộc. Bạn có thể gộp hoặc chia nhỏ phù hợp sức khỏe và lịch. Khi những buổi này đã ổn định, tăng dần thời gian chạy hoặc khối lượng bài tập, không tăng mọi thứ cùng lúc. Xem [lịch gym cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/) và [cách tăng tải](/blog/progressive-overload-cach-tang-tai-de-tang-co/) để tự điều chỉnh.
 
-![Các bước xây nền trước khi tập HYROX](/assets/blog/hyrox-la-gi-nguoi-moi/xay-nen.webp)
+![Ảnh minh họa: Người tập xách tạ nhẹ đi bộ trong phòng gym](/assets/blog/hyrox-la-gi-nguoi-moi/xay-nen.webp)
 
 Đừng cố mô phỏng toàn bộ trạm mỗi tuần. Tập từng kỹ năng khi còn tỉnh táo giúp bạn nhận ra mức tải hợp lý và giữ chất lượng động tác. Sau đó mới ghép các phần lại, giữ tốc độ có thể kiểm soát. Một chiếc xe đẩy trên sàn phòng gym có thể cho cảm giác khác xe trong cuộc thi, nên con số trên bánh tạ không nói lên toàn bộ độ khó.
 

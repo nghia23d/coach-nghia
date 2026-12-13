@@ -61,7 +61,7 @@ Hãy ước lượng calo và đạm theo khoảng (thấp nhất đến cao nh�
 Nói rõ phần nào bạn không chắc. Đây chỉ là ước lượng để theo dõi xu hướng, không phải số đo, và không dùng cho chế độ ăn điều trị.
 ```
 
-![Các bước dùng app đếm calo bằng ảnh cho đỡ lệch](/assets/blog/app-ai-dem-calo-chup-anh-co-chinh-xac/cach-dung.webp)
+![Ảnh minh họa: Người chụp ảnh đĩa cơm trưa bằng điện thoại](/assets/blog/app-ai-dem-calo-chup-anh-co-chinh-xac/cach-dung.webp)
 
 ## Thử nhanh tại nhà để biết app của bạn lệch bao nhiêu
 

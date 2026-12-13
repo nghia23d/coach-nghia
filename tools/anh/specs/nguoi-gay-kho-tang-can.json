@@ -1,0 +1,30 @@
+[
+  {
+    "file": "cover.webp",
+    "type": "cover",
+    "pose": "ta-don",
+    "prompt": "Asian office worker preparing a strength training session with dumbbells, realistic natural light, no text"
+  },
+  {
+    "file": "buoc-lam.webp",
+    "type": "steps",
+    "title": "Tăng cân từ bữa ăn",
+    "items": [
+      "Giữ bữa chính đều đặn",
+      "Thêm bữa phụ thuận tiện",
+      "Chọn thực phẩm đa dạng",
+      "Điều chỉnh theo xu hướng"
+    ]
+  },
+  {
+    "file": "theo-doi.webp",
+    "type": "steps",
+    "title": "Theo dõi tăng cân",
+    "items": [
+      "Cân cùng điều kiện",
+      "Ghi bữa hay bỏ",
+      "Theo dõi sức tập",
+      "Đi khám khi sụt cân"
+    ]
+  }
+]

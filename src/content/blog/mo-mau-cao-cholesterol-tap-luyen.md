@@ -53,7 +53,7 @@ Mức vừa: nói chuyện được, RPE 4 đến 6. Sau vài tuần, nếu kh�
 
 Sau đó duy trì và tăng dần tới 150 phút mỗi tuần. Nếu bạn cần xếp thời gian, dùng [công cụ lịch tập](/cong-cu/giao-an/).
 
-![Lịch 6 tuần cho người mỡ máu cao](/assets/blog/mo-mau-cao-cholesterol-tap-luyen/lich-6-tuan.webp)
+![Ảnh minh họa: Người trung niên đi bộ nhanh trên đường rợp cây.](/assets/blog/mo-mau-cao-cholesterol-tap-luyen/lich-6-tuan.webp)
 
 ### Tạ và cơ bắp
 
@@ -94,7 +94,7 @@ Statin là nhóm thuốc phổ biến để hạ LDL. Một số người gặp 
 - Đau cơ nhiều, yếu cơ, nước tiểu sẫm màu khi dùng statin.
 - Một chân sưng đau, bắp chân căng nóng.
 
-![Dấu hiệu dừng tập và đi khám khi mỡ máu cao](/assets/blog/mo-mau-cao-cholesterol-tap-luyen/dau-hieu-dung.webp)
+![Ảnh minh họa: Người nghỉ trên ghế ở phòng gym sau khi vận động nhẹ](/assets/blog/mo-mau-cao-cholesterol-tap-luyen/dau-hieu-dung.webp)
 
 ## Câu hỏi nên hỏi bác sĩ
 

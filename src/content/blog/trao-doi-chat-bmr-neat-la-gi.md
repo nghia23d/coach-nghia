@@ -38,7 +38,7 @@ Công thức Mifflin-St Jeor (Mifflin và cộng sự, 1990, Am J Clin Nutr) t�
 
 Ví dụ: nam 30 tuổi, 70 kg, 170 cm: 700 + 1.062,5 − 150 + 5 = khoảng 1.618 kcal/ngày. Nữ 30 tuổi, 55 kg, 158 cm: 550 + 987,5 − 150 − 161 = khoảng 1.227 kcal/ngày. Công thức giải thích 71% biến thiên (R² = 0,71), tức là còn sai lệch. Coi nó là điểm xuất phát, rồi chỉnh theo cân nặng thực tế sau 2–3 tuần.
 
-![Bốn thành phần của tổng tiêu hao năng lượng mỗi ngày](/assets/blog/trao-doi-chat-bmr-neat-la-gi/bang-tdee.webp)
+![Ảnh minh họa: Người làm văn phòng đi cầu thang và xách túi thực phẩm.](/assets/blog/trao-doi-chat-bmr-neat-la-gi/bang-tdee.webp)
 
 ## Trao đổi chất có chậm lại sau tuổi 30 không
 
@@ -79,7 +79,7 @@ Hall và cộng sự (2011, Lancet) dựng mô hình toán học cho thấy cân
 4. **Ăn đủ đạm mỗi bữa** (xem bài [protein cần bao nhiêu](/blog/protein-la-gi-can-bao-nhieu-moi-ngay/)).
 5. **Theo dõi cân nặng 2–3 tuần rồi mới chỉnh.** Đừng hoảng sau một đêm ăn tiệc.
 
-![Năm việc tăng tiêu hao năng lượng cho dân văn phòng](/assets/blog/trao-doi-chat-bmr-neat-la-gi/cac-buoc.webp)
+![Ảnh minh họa: Nhân viên văn phòng đi cầu thang trong giờ nghỉ.](/assets/blog/trao-doi-chat-bmr-neat-la-gi/cac-buoc.webp)
 
 Nếu bạn sụt hoặc tăng cân nhanh bất thường kèm mệt, hồi hộp, rụng tóc, sợ lạnh hoặc sợ nóng, hãy đi khám tuyến giáp và nội tiết. Đó là lúc bệnh có thể ảnh hưởng thật đến chuyển hóa.
 

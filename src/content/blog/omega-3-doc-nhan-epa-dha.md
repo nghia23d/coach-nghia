@@ -52,7 +52,7 @@ Các bước đọc nhãn:
 4. **Xem dạng:** triglyceride tái cấu trúc, ethyl ester, dầu tảo. Dầu tảo hợp người ăn chay.
 5. **Tìm chứng nhận kiểm nghiệm bên thứ ba** về kim loại nặng, độ oxy hóa. Viên có mùi tanh nặng hoặc ôi thì nên bỏ.
 
-![Các bước đọc nhãn omega-3](/assets/blog/omega-3-doc-nhan-epa-dha/doc-nhan-omega-3.webp)
+![Ảnh minh họa: Người xem lọ thực phẩm bổ sung trong bếp](/assets/blog/omega-3-doc-nhan-epa-dha/doc-nhan-omega-3.webp)
 
 ## Bằng chứng nói gì
 
@@ -68,7 +68,7 @@ Theo NIH ODS, FDA coi tổng EPA + DHA tới 3 g/ngày từ mọi nguồn là m�
 
 Tác dụng phụ thường gặp: ợ có mùi cá, buồn nôn, khó chịu bụng, tiêu chảy nhẹ. Uống cùng bữa ăn thường giảm hơn. Một số nghiên cứu gợi ý liều cao kéo dài có thể liên quan tăng nguy cơ rung nhĩ, nên người có rối loạn nhịp tim cần hỏi bác sĩ trước.
 
-![Ai nên cân nhắc, ai cần hỏi bác sĩ về omega-3](/assets/blog/omega-3-doc-nhan-epa-dha/ai-can-hoi-bac-si.webp)
+![Ảnh minh họa: Người trưởng thành chuẩn bị cá và rau cho bữa ăn](/assets/blog/omega-3-doc-nhan-epa-dha/ai-can-hoi-bac-si.webp)
 
 ## Ai không nên tự ý dùng, và tương tác
 

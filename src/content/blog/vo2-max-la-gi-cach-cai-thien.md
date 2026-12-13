@@ -30,7 +30,7 @@ Trong y học, thể lực tim phổi thường được biểu thị bằng đ�
 
 Kodama và cộng sự (2009, JAMA) gộp 33 nghiên cứu quan sát, 102.980 người cho nguy cơ tử vong mọi nguyên nhân và 84.323 người cho bệnh tim mạch. Kết quả chính:
 
-![Bảng các mốc nguy cơ theo mức thể lực tim phổi](/assets/blog/vo2-max-la-gi-cach-cai-thien/bang-nguy-co.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ nhanh trong công viên](/assets/blog/vo2-max-la-gi-cach-cai-thien/bang-nguy-co.webp)
 
 - Mỗi MET tăng thêm (tương đương chạy nhanh hơn 1 km/h) đi kèm nguy cơ tử vong mọi nguyên nhân thấp hơn 13% (RR 0,87) và biến cố tim mạch thấp hơn 15% (RR 0,85).
 - So với nhóm thể lực cao, nhóm thể lực thấp có nguy cơ tử vong mọi nguyên nhân cao hơn 70% (RR 1,70) và biến cố tim mạch cao hơn 56% (RR 1,56).
@@ -79,7 +79,7 @@ Kế hoạch mẫu của mình cho người đi làm (gợi ý thực hành): 2 
 4. **Đo lại sau 8–12 tuần** bằng cùng một cách (cùng đồng hồ, cùng tuyến đường).
 5. **Giữ 2 buổi tập tạ,** ăn đủ. Tính nhu cầu bằng [TDEE](/cong-cu/tdee/).
 
-![Năm bước cải thiện thể lực tim phổi cho người đi làm](/assets/blog/vo2-max-la-gi-cach-cai-thien/cac-buoc.webp)
+![Ảnh minh họa: Người trưởng thành đi bộ nhanh trong công viên nhiều cây.](/assets/blog/vo2-max-la-gi-cach-cai-thien/cac-buoc.webp)
 
 Nếu bạn lâu rồi không tập, có bệnh tim, huyết áp cao, đái tháo đường, đau ngực hoặc khó thở khi gắng sức, hãy khám trước khi tập cường độ cao.
 

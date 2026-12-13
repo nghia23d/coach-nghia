@@ -69,7 +69,7 @@ Hai người này cho thấy vì sao con số 1.200 hay 2.000 trên mạng khôn
 
 Bạn không muốn bấm máy tính thì dùng [công cụ tính TDEE](/cong-cu/tdee/) trên trang này, nhập cân nặng, chiều cao, tuổi và mức vận động là có kết quả.
 
-![Bảng ví dụ tính TDEE cho hai người](/assets/blog/tinh-tdee-calo-moi-ngay/vi-du-tdee.webp)
+![Ảnh minh họa: Hai người chuẩn bị bữa ăn cân đối trong bếp](/assets/blog/tinh-tdee-calo-moi-ngay/vi-du-tdee.webp)
 
 ## Bước 3: Chọn mục tiêu và trừ hoặc cộng calo
 
@@ -104,7 +104,7 @@ Chị Lan giảm mỡ ở mức 1.430 kcal:
 
 Nghe nhiều số, nhưng thực tế bạn chỉ cần nhớ một mục tiêu đạm và một con số calo tổng. Phần còn lại tự điều chỉnh.
 
-![Các bước tính TDEE và macro](/assets/blog/tinh-tdee-calo-moi-ngay/cac-buoc.webp)
+![Ảnh minh họa: Người chuẩn bị bữa cơm cân đối với thịt nạc và rau](/assets/blog/tinh-tdee-calo-moi-ngay/cac-buoc.webp)
 
 ## Cách kiểm tra và chỉnh lại sau 2–3 tuần
 

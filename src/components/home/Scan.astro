@@ -8,7 +8,7 @@ import '../../styles/home/Scan.css';
 const STAGES = [
   { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng mỗi ngày. Lưng còn thẳng, chưa thấy gì.', load: 5 },
   { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Tối lướt TikTok tới khuya, sáng dậy vẫn mệt. Cổ chúi dần về màn hình.', load: 12 },
-  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Áo cũ chật dần. Ngồi đâu cũng muốn dựa, đi vài bước đã ngại.', load: 18 },
+  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Bụng nhô ra, áo cũ bắt đầu chật. Ngồi đâu cũng muốn dựa, đi vài bước đã ngại.', load: 18 },
   { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Lưng mỏi, cổ cứng, bụng to. Ngồi lâu đứng dậy phải vịn lưng.', load: 22 },
   { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần. Bắt đầu từ buổi tập đầu tiên.', load: 5 },
   { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Mỗi lần một thói quen. Tập đúng kỹ thuật trước, tạ nặng tính sau.', load: 5 },
@@ -16,13 +16,13 @@ const STAGES = [
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [
-  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [39, 22], [44, 26], [49, 30], [33, 8], [41, 25], [38, 11]] },
-  { t: 'Cổ chúi', from: 1, pos: [[35, 29], [37, 30], [42, 33], [47, 36], [34, 15], [40, 32], [37, 18]] },
-  { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [45, 58], [48, 57], [49, 42], [41, 58], [37, 38]] },
-  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [36, 30], [40, 21], [29, 14], [32, 31], [31, 17]] },
-  { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [31, 39], [33, 38], [28, 22], [33, 43], [31, 22]] },
-  { t: 'Gù lưng', side: 'l', from: 3, pos: [[25, 40], [23, 41], [23, 43], [26, 29], [24, 31], [27, 38], [28, 26]] },
-  { t: 'Lưng dưới mỏi', side: 'l', from: 3, pos: [[27, 58], [25, 58], [23, 60], [20, 52], [25, 45], [20, 59], [30, 40]] },
+  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [39, 22], [46, 28], [50, 28], [37, 8], [39, 24], [38, 11]] },
+  { t: 'Cổ chúi', from: 1, pos: [[35, 29], [37, 30], [44, 34], [47, 37], [36, 15], [38, 31], [37, 18]] },
+  { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [42, 58], [44, 56], [44, 46], [38, 55], [37, 38]] },
+  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [37, 30], [38, 25], [29, 14], [32, 30], [31, 17]] },
+  { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [33, 40], [33, 40], [29, 22], [31, 38], [31, 22]] },
+  { t: 'Gù lưng', side: 'l', from: 3, pos: [[25, 40], [23, 41], [23, 42], [29, 33], [26, 28], [27, 40], [28, 26]] },
+  { t: 'Mỏi lưng', side: 'l', from: 3, pos: [[27, 58], [25, 58], [24, 58], [24, 54], [27, 47], [21, 58], [30, 40]] },
 ];
 // Nhật ký lỗi kiểu terminal: s = hiện từ ảnh nào
 const LOG = [

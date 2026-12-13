@@ -4,7 +4,7 @@
 .scan.bad .scan-pin{--glow:255,72,96}
 .scan-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
 .scan-clock{font:italic 800 clamp(52px,7vw,104px)/1 var(--display);margin:0 0 14px;font-variant-numeric:tabular-nums;text-transform:uppercase;background:linear-gradient(90deg,var(--text),var(--accent-ink));-webkit-background-clip:text;background-clip:text;color:transparent;transition:filter .3s}
-.scan-clock.long{font-size:clamp(40px,4.6vw,68px)}
+.scan-clock.long{font-size:clamp(36px,3.7vw,54px)}
 .scan-clock.bad{background-image:linear-gradient(90deg,#fff,#FF5C7A)}
 .scan-clock.good{background-image:linear-gradient(90deg,var(--text),var(--accent))}
 .scan-stages{list-style:none;margin:0;padding:0;display:grid}
@@ -32,7 +32,7 @@
 .scan-vis{position:relative}
 .scan-frame{position:relative;aspect-ratio:1;width:100%;max-height:calc(100vh - 140px);max-width:calc(100vh - 140px);margin:0 auto;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:#141A17;isolation:isolate}
 .scan-zoom{position:absolute;inset:0;transform-origin:36% 40%;will-change:transform}
-.scan-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity}
 .scan-frame img.glitch{animation:glitch .5s steps(2) infinite}
 @keyframes glitch{
   0%{clip-path:inset(12% 0 70% 0);transform:translateX(-8px);filter:hue-rotate(-40deg) saturate(2)}

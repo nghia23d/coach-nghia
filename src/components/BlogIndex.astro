@@ -27,7 +27,7 @@ const suffix = page > 1 ? ` (trang ${page})` : '';
     
   </section>
   <section class="wrap blog-list">
-    <div class="b-search"><Icon name="search" size={20} /><input type="search" id="bSearch" placeholder={`Tìm trong ${posts.length} bài: creatine, đau lưng, lịch tập…`} aria-label="Tìm bài viết" data-index={index}></div>
+    <div class="b-search"><Icon name="search" size={20} /><input type="search" id="bSearch" placeholder={`Tìm trong ${posts.length} bài, ví dụ: creatine`} aria-label="Tìm bài viết" data-index={index}></div>
     <ul class="b-results" id="bResults" hidden></ul>
     {top.length === 3 && <p class="eyebrow b-top-h">Bài nổi bật</p>}
     {top.length === 3 && <div class="b-top"><PostCard post={top[0]} big /><div class="b-top-side"><PostCard post={top[1]} /><PostCard post={top[2]} /></div></div>}

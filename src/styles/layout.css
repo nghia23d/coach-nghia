@@ -28,3 +28,9 @@
 .hd-tel{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--text);white-space:nowrap}.hd-tel .icon{color:var(--accent)}
 @media (max-width:1360px){.hd-tel{display:none}}
 .ft-bot a{display:inline-block;padding:12px 4px;margin:-12px -4px}
+
+/* Menu điện thoại đang mở: khóa cuộn trang, nút menu đổi thành X */
+html.menu-open{overflow:hidden}
+.burger .i-dong,.burger[aria-expanded=true] .i-mo{display:none}.burger[aria-expanded=true] .i-dong{display:block}
+/* Lớp tối phủ phần trang dưới menu điện thoại đang mở (header z-index 50 nằm trên) */
+html.menu-open body::after{content:"";position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.6)}

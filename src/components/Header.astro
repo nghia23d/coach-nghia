@@ -19,6 +19,6 @@ const { page } = Astro.props;
     {Astro.url.pathname.includes('/cong-cu/giao-an')
       ? <a class="btn btn-main hd-cta" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hẹn buổi đầu</a>
       : <a class="btn btn-main hd-cta" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án free</a>}
-    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><Icon name="menu" /></button>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><Icon name="menu" class="i-mo" /><Icon name="x" class="i-dong" /></button>
   </div>
 </header>

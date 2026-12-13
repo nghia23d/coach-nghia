@@ -77,3 +77,8 @@ img[src*="/assets/nhan-vat/"]:not([src*="avatar"]):not(.cmp img){-webkit-mask-im
 .khung figcaption{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:3px solid var(--accent);font-size:13.5px;line-height:1.45;color:var(--muted);text-align:left}
 .khung .khung-logo{flex:none;border-radius:6px}
 .khung .cmp{border-radius:0;border:0;margin:0}
+
+/* Cụm nút (dùng ở hero, cuối bài blog, 404, trang Phú Nhuận): luôn có khoảng cách, tự xuống dòng */
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+html{scroll-padding-top:88px}
+.crumbs a,.eyebrow a{display:inline-block;padding-block:12px;margin-block:-12px}

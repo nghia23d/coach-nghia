@@ -46,12 +46,13 @@
 .promo img{width:220px}
 .promo>div{padding-bottom:40px}
 .promo h2{font-size:clamp(28px,3.4vw,42px)}
+.promo .hero-cta{margin-top:22px}.promo .hero-cta .btn{flex:1 1 220px;justify-content:center}
 .author{display:flex;gap:20px;align-items:center;padding:24px;border-radius:var(--r);border:1px solid var(--line);margin-bottom:64px}
 .author img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top;background:var(--accent);flex:none}
-.author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:var(--accent-ink)}
+.author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:var(--accent-ink);white-space:nowrap}
 .rel-h{font-size:40px;margin-bottom:24px}
 @media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.pgrid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>div{padding-bottom:0}}
+@media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>div{padding-bottom:0}.author{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.author img{width:64px;height:64px}}
 .lp{min-height:100vh}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pager>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);text-decoration:none;font-weight:600}
@@ -60,9 +61,11 @@
 .pager-n a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;text-decoration:none;font-weight:700;color:var(--muted);border:1px solid transparent}
 .pager-n a:hover{color:var(--text);border-color:var(--line-2)}
 .pager-n a[aria-current]{background:var(--accent);color:var(--on-accent)}
-@media (max-width:560px){.pager>a{padding:0 12px;font-size:14px}.pager-n a{min-width:38px;height:40px}}
+.pager-gap{display:grid;place-items:center;min-width:24px;height:44px;color:var(--muted)}
+/* Điện thoại: dãy số một hàng riêng ở trên, Trước/Sau ở hàng dưới */
+@media (max-width:560px){.pager{flex-wrap:wrap}.pager-n{order:-1;width:100%;flex-wrap:nowrap}.pager>a{padding:0 16px;font-size:15px}.pager>span:empty{display:none}.pager>a[rel=next]{margin-left:auto}}
 .b-search{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border-radius:16px;border:1px solid var(--line-2);background:var(--surface);margin-bottom:12px}
-.b-search .icon{color:var(--accent)}.b-search input{flex:1;background:none;border:0;color:var(--text);font:16px var(--body);outline:none}
+.b-search .icon{color:var(--accent)}.b-search input{flex:1;align-self:stretch;min-height:52px;background:none;border:0;color:var(--text);font:16px var(--body);outline:none}
 .b-results{list-style:none;margin:0 0 24px;padding:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);display:grid;gap:2px}
 .b-results a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none}.b-results a:hover,.b-results a:focus{background:var(--surface-2);outline:none}
 .b-results b{display:block;font-size:15.5px}.b-results span{display:block;font-size:13px;color:var(--muted)}
@@ -81,7 +84,7 @@
 .b-top .pcard.big .pcard-img{flex:1;aspect-ratio:auto}.b-top .pcard.big .cover-art{aspect-ratio:auto;height:100%}
 @media (max-width:900px){.b-top .pcard.big .pcard-img{aspect-ratio:16/9}
   /* Bài nổi bật trên điện thoại: dải vuốt ngang, thẻ sau ló ra một chút để biết còn bài */
-  .b-top{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:12px calc(-1 * var(--pad, 20px)) 36px;padding:0 var(--pad, 20px);scrollbar-width:none}
+  .b-top{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:12px -16px 36px;padding:0 16px;scrollbar-width:none}
   .b-top::-webkit-scrollbar{display:none}
   .b-top-side{display:contents}
   .b-top .pcard,.b-top .pcard.big{flex:0 0 86%;scroll-snap-align:center}

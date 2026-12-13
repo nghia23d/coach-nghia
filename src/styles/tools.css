@@ -12,7 +12,8 @@
 .opt-row,.ga-opts.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.opt-row .opt,.ga-opts.row .opt{flex:1;min-width:90px}
 .ga-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .num-row,.sel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
-.num{display:grid;gap:6px;font-size:14px;color:var(--muted);font-weight:600}
+.num{display:grid;gap:6px;align-content:end;font-size:14px;color:var(--muted);font-weight:600}
+.calc>.num{margin-bottom:12px}
 .num input,.num select{min-height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);padding:0 16px;font:600 18px var(--body);width:100%}
 .num input:focus,.num select:focus{outline:none;border-color:var(--accent)}
 .ga-top{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-weight:700;color:var(--muted);font-size:14px}

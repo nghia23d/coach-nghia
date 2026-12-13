@@ -1,14 +1,15 @@
 ---
-// Thanh phân trang: ← Trước 1 2 3 … Sau →
+// Thanh phân trang: ← Trước 1 … 7 8 9 … 12 Sau → (chỉ hiện trang đầu, cuối và 1 trang mỗi bên trang đang xem)
 import Icon from './Icon.astro';
 import { pageUrl } from '../data/blog.js';
 const { page, pages } = Astro.props;
-const nums = Array.from({ length: pages }, (_, i) => i + 1);
+const keep = [...new Set([1, page - 1, page, page + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+const nums = keep.flatMap((n, i) => (i && n - keep[i - 1] > 1 ? [n - keep[i - 1] === 2 ? n - 1 : '…', n] : [n]));
 ---
 {pages > 1 && (
   <nav class="pager" aria-label="Phân trang">
     {page > 1 ? <a href={pageUrl(page - 1)} rel="prev"><Icon name="arrow-left" size={18} />Trước</a> : <span aria-hidden="true"></span>}
-    <div class="pager-n">{nums.map((n) => <a href={pageUrl(n)} aria-current={n === page ? 'page' : undefined} aria-label={`Trang ${n}`}>{n}</a>)}</div>
+    <div class="pager-n">{nums.map((n) => (n === '…' ? <span class="pager-gap" aria-hidden="true">…</span> : <a href={pageUrl(n)} aria-current={n === page ? 'page' : undefined} aria-label={`Trang ${n}`}>{n}</a>))}</div>
     {page < pages ? <a href={pageUrl(page + 1)} rel="next">Sau<Icon name="arrow-right" size={18} /></a> : <span aria-hidden="true"></span>}
   </nav>
 )}

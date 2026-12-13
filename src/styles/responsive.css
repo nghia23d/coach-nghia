@@ -41,7 +41,7 @@
   html .scan-clock{font-size:38px;margin-bottom:6px}
   html .scan-stages b{font-size:18px}
   html .scan-stages span{font-size:14.5px;min-height:2.9em}
-  html .hud{margin-top:10px;gap:6px}html .hud div{padding:8px 10px}html .hud span{font-size:11px}
+  html .hud{margin-top:10px;gap:6px}html .hud div{padding:8px 10px}html .hud span{font-size:12px}
   html .hud b{font-size:20px}
   html .hud-note,html .scan-log,html .hud-neck{display:none}
   html .hud{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -81,3 +81,4 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:700px){html .bg-plan{grid-template-columns:1fr;padding:14px 14px 20px}html .bg-plan .bg-plan-img img{aspect-ratio:16/10}html .bg-plan-img img{object-position:50% 20%}html .bg-plan-tx{padding:4px 6px 0}html .bg-plan-hook{font-size:17px}html .bg-on-img{aspect-ratio:16/10}}
 @media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:44px}html .bg-card{padding:22px 20px}html .bg-hd{flex-wrap:wrap;gap:12px 14px}html .bg-hd>div{display:contents}html .bg-hd h2{flex:1;margin:0}html .bg-hd p{flex-basis:100%}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{flex-direction:column;padding:24px 20px;gap:12px}html .bg-flow{grid-template-columns:1fr}html .bg-h3{margin-top:36px}}
 @media (max-width:900px){html .bg-promises{grid-template-columns:1fr}}
+@media (max-width:560px){html .why-peep{margin-inline:auto}}

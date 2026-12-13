@@ -60,7 +60,7 @@ const ld = {
         <div class="bg-range">
           <label for="rThang">Thời gian cam kết <output id="oThang">{M0.thang} tháng</output></label>
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
-          <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang} th</span>)}</div>
+          <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang}</span>)}</div>
         </div>
       </div>
       <div class="bg-out card" aria-live="polite">

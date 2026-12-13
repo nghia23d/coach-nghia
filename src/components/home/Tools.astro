@@ -9,6 +9,7 @@ const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
   <div class="wrap">
     {!Astro.props.all && <><p class="eyebrow" data-rv>Công cụ miễn phí</p>
     <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2></>}
+    {Astro.props.all && <h2 class="sr-only">Danh sách công cụ miễn phí</h2>}
     <div class:list={['tl-grid', { all: Astro.props.all }]}>
       {TOOLS.map((t, i) => (
         <a class:list={['tool card glow tilt', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>

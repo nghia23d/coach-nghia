@@ -4,8 +4,8 @@
 .ss-row>span{padding:16px 20px;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55}
 .ss-row>span:first-child{font-weight:700;color:var(--text)}
 .ss-row>span:nth-child(2){color:var(--muted)}.ss-row>span:nth-child(2) .icon{color:#FF8A8A;flex:none;margin-top:4px}
-.ss-row>span.pt{background:rgba(91,194,68,.07)}.ss-row>span.pt .icon{color:var(--accent);flex:none;margin-top:4px}
+.ss-row>span.pt{background:rgba(228,124,54,.07)}.ss-row>span.pt .icon{color:var(--accent);flex:none;margin-top:4px}
 .ss-head>span{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:14px 20px;background:var(--surface)}
-.ss-head>span:last-child{background:rgba(91,194,68,.14);color:var(--accent)}
+.ss-head>span:last-child{background:rgba(228,124,54,.14);color:var(--accent)}
 .ss-note{color:var(--muted);font-size:14.5px;margin:16px 0 0}
 .sosanh .hero-cta{margin:24px 0 0}

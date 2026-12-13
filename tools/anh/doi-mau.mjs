@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 const SRC_HUE = 73;
-export const ACCENT_HUE = 108; // màu nhấn #5BC244 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
+export const ACCENT_HUE = 24; // màu nhấn #E47C36 (src/styles/tokens.css); đổi màu thương hiệu thì sửa cả hai
 // src: hue gốc cần dịch (mặc định lime 73° của ảnh AI mới); dải ảnh hưởng là src−23° … src+32°
 // satK: nhân độ bão hòa trong dải (1 = giữ nguyên; < 1 = dịu màu)
 export async function doiMau(input, output, hue, src = SRC_HUE, satK = 1) {
@@ -19,7 +19,7 @@ export async function doiMau(input, output, hue, src = SRC_HUE, satK = 1) {
     if (h < 0) h += 360;
     const w = h < lo || h > hi ? 0 : h < lo + 8 ? (h - lo) / 8 : h > hi - 10 ? (hi - h) / 10 : 1;
     if (!w) continue;
-    const s = (c / max) * (1 + (satK - 1) * w), v = max; let nh = (h + d * w + 360) % 360;
+    const s = Math.min(1, (c / max) * (1 + (satK - 1) * w)), v = max; let nh = (h + d * w + 360) % 360;
     const k = (n) => { const kk = (n + nh / 60) % 6; return v - v * s * Math.max(0, Math.min(kk, 4 - kk, 1)); };
     data[i] = Math.round(k(5) * 255); data[i + 1] = Math.round(k(3) * 255); data[i + 2] = Math.round(k(1) * 255);
   }

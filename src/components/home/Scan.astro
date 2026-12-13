@@ -57,14 +57,14 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
         </ol>
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
-          <div><span>Trà sữa, ăn vặt*</span><b id="scSnack">250 lần</b></div>
+          <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
           <div class="hud-neck"><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
           <div><span>Lỗi đang mở</span><b id="scBugs">0</b></div>
         </div>
         <ol class="scan-log" id="scLog" aria-hidden="true">
           {LOG.map((l) => <li data-s={l.s} class={l.k}><i>{TAG[l.k]}</i>{l.t}</li>)}
         </ol>
-        <a class="btn btn-main scan-cta" href="/cong-cu/giao-an/?van-de=lung,co,vai"><Icon name="wrench" />Sửa lỗi của bạn</a>
+        <a class="btn btn-main scan-cta" href="/bang-gia/">Xem bảng giá, đăng ký ngay<Icon name="arrow-right" /></a>
       </div>
       <div class="scan-vis">
         <div class="scan-frame">

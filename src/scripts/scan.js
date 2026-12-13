@@ -1,5 +1,5 @@
 // "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi, hiện log.
-// Ảnh 0–3: tích tụ (viền đỏ dày dần, chuyển cảnh nhiễu); 4: quyết định (tia xanh quét qua, lỗi chuyển xanh); 5: đang tập; 6: bây giờ.
+// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (tia xanh quét qua, lỗi chuyển xanh); 5: đang tập; 6: bây giờ.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
@@ -18,12 +18,11 @@ export function initScan() {
   imgs.forEach((im) => im.decode?.().catch(() => {}));
 
   const draw = (k) => {
-    // Mỗi ảnh đứng yên một lúc rồi mới chuyển: đoạn 0.35–0.75 của mỗi khoảng là chuyển cảnh
-    const raw = k * N, i0 = Math.min(N - 1, Math.floor(raw)), t = ease(clamp((raw - i0 - 0.35) / 0.4)), f = i0 + t, s = Math.round(f);
+    // Mỗi ảnh đứng yên một lúc rồi mới chuyển: đoạn 0.25–0.8 của mỗi khoảng là chuyển cảnh
+    const raw = k * N, i0 = Math.min(N - 1, Math.floor(raw)), t = ease(clamp((raw - i0 - 0.25) / 0.55)), f = i0 + t, s = Math.round(f);
     imgs.forEach((im, i) => {
       const o = String(i <= i0 ? 1 : i === i0 + 1 ? +t.toFixed(3) : 0);
       if (im.style.opacity !== o) im.style.opacity = o;
-      im.classList.toggle('glitch', i === i0 + 1 && i <= 3 && t > 0.04 && t < 0.96);
     });
     stages.forEach((li, i) => li.classList.toggle('on', i === s));
     put(clock, LABELS[s], 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (LABELS[s].length > 7 ? ' long' : ''));
@@ -34,6 +33,7 @@ export function initScan() {
     frame.style.setProperty('--danger', (0.8 * heavy).toFixed(3));
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
+    sec.classList.toggle('done', s === N);
     // Tia quét lúc ảnh "quyết định" đứng yên (raw 3.8 → 4.35): đi tới đâu lỗi xanh tới đó
     const beam = clamp((raw - 3.8) / 0.55), beaming = beam > 0 && beam < 1;
     sec.classList.toggle('beaming', beaming); frame.style.setProperty('--beam', `${(beam * 105 - 3).toFixed(2)}%`);

@@ -46,7 +46,7 @@
   html .hud-note,html .scan-log,html .hud-neck{display:none}
   html .hud{grid-template-columns:repeat(3,minmax(0,1fr))}
   html .scan-cta{margin-top:10px;min-height:46px}
-  html .bug{font-size:10.5px;gap:4px}html .bug b{padding:4px 7px}html .bug i{width:10px;height:10px}
+  html .bug{font-size:9px;gap:3px}html .bug b{padding:2px 5px}html .bug i{width:7px;height:7px}html .bug i::after{inset:-3px;border-width:1.5px}html .scan-mh{font-size:9.5px;padding:2px 7px}
 }
 @media (max-width:1024px){html .cta-form{grid-template-columns:1fr 1fr;max-width:none}html .cta-form .btn{grid-column:1/-1}}
 @media (max-width:560px){html .cta-form{grid-template-columns:1fr}}

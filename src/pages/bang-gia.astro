@@ -62,7 +62,6 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang} th</span>)}</div>
         </div>
-        <p class="bg-goi-y"><Icon name="lightbulb" size={18} /><span>Chọn gói là thanh kéo tự về mức mình khuyên. Kéo lại tùy lịch của bạn.</span></p>
       </div>
       <div class="bg-out card" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>

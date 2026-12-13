@@ -69,7 +69,6 @@
 .bg-promise-ap{color:var(--muted);font-size:14px!important;margin:0!important}
 .bg-faq .faq-list{max-width:820px;margin-top:20px}
 /* Gợi ý dưới thanh kéo */
-.bg-goi-y{display:flex;gap:8px;margin:0;color:var(--muted);font-size:14px;line-height:1.5}.bg-goi-y .icon{color:var(--gold);flex:none;margin-top:1px}
 /* Kế hoạch theo mục tiêu (đổi khi chọn mục tiêu) */
 .bg-plans{margin-top:18px}
 .bg-plan{display:grid;grid-template-columns:300px 1fr;gap:32px;padding:22px;align-items:start}

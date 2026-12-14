@@ -1,7 +1,7 @@
 // Công cụ tính: phân tích cơ thể (hình người, % mỡ, BMI, TDEE & macro) và 1RM. Tính ngay khi nhập.
 // Chỉ số cơ thể (giới, tuổi, cao, nặng) lưu trên máy (localStorage) để điền sẵn ở các công cụ khác.
 import { bmi, bmiClass, energy } from './calc.js';
-import { plan } from './body-figure.js';
+import { plan, navyBf } from './body-figure.js';
 
 const PROFILE = 'coach-profile', KEYS = ['sex', 'age', 'cm', 'kg'];
 // Mức vận động (hệ số thông dụng 1,2–1,9)
@@ -111,6 +111,9 @@ function body(d) {
     const missing = [['waist', 'vòng eo'], ['neck', 'vòng cổ'], ...(nu ? [['hip', 'vòng mông']] : [])].find(([k]) => !d[k]);
     say.push(missing ? `Cần thêm hoặc sửa ${missing[1]} để tính % mỡ bằng thước dây.` : d.waist <= d.neck ? 'Vòng eo cần lớn hơn vòng cổ để tính % mỡ bằng thước dây.' : 'Các số đo chưa phù hợp để tính % mỡ bằng thước dây, hãy kiểm tra lại.');
   }
+  // Nhập cả % mỡ (máy) lẫn thước dây: đối chiếu hai cách đo
+  const nv = d.bf ? navyBf(d) : null;
+  if (nv) say.push(`Theo thước dây, % mỡ khoảng ${n1(nv)}%, ${Math.abs(nv - d.bf) <= 3 ? 'khớp với số bạn nhập' : `lệch ${n1(Math.abs(nv - d.bf))}% so với số bạn nhập; đo lại cùng giờ, cùng cách để so cho chuẩn`}.`);
   if (b < 23 && i >= 4) say.push('BMI bình thường nhưng % mỡ ước tính cao, có thể thuộc kiểu “gầy béo”. Nên kiểm tra thêm số đo.');
   else if (b >= 25 && i <= 2) say.push('BMI cao nhưng % mỡ ước tính thấp, có thể do khối cơ nhiều. Nên kiểm tra thêm số đo.');
   if (whtr >= 0.5) say.push(`Eo ${P.M.real.waist ? '' : '~'}${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc nửa chiều cao: ưu tiên giảm mỡ bụng.`);

@@ -20,7 +20,7 @@ export function navyBf({ sex, cm, waist, neck, hip }) {
 export const estBf = ({ sex, cm, kg, age }) => clamp(1.2 * bmi(kg, cm) + 0.23 * age - (sex === 'nu' ? 0 : 10.8) - 5.4, 4, 55);
 
 // Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck) ghi đè.
-export function measures({ sex, cm, kg, bf, waist, hip, neck }) {
+export function measures({ sex, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf }) {
   const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100;
   const FMI = clamp(fat / m2, 1, 22), FFMI = clamp((kg - fat) / m2, 11, 27); // tổ hợp phi thực tế (vd 130 cm, 200 kg, 4% mỡ) không làm hình vỡ
   const h = (cm / (nu ? 160 : 172)) ** 0.6; // người cao hơn thì các vòng lớn hơn một chút ở cùng BMI
@@ -28,8 +28,8 @@ export function measures({ sex, cm, kg, bf, waist, hip, neck }) {
     ? { waist: 40.4 + 3.34 * FMI + 0.69 * FFMI, hip: 60 + 3 * FMI + FFMI, chest: 50 + 2.6 * FMI + 1.6 * FFMI, arm: 9 + FMI + 0.8 * FFMI, thigh: 20 + 2.2 * FMI + 1.4 * FFMI, calf: 17 + 0.7 * FMI + 0.9 * FFMI, neck: 18 + 0.5 * FMI + 0.65 * FFMI }
     : { waist: 43.7 + 3.69 * FMI + 1.09 * FFMI, hip: 62 + 2.2 * FMI + 1.3 * FFMI, chest: 48 + 1.8 * FMI + 2.2 * FFMI, arm: 10 + 0.9 * FMI + 0.9 * FFMI, thigh: 22 + 1.5 * FMI + 1.5 * FFMI, calf: 18 + 0.5 * FMI + 0.9 * FFMI, neck: 20 + 0.6 * FMI + 0.8 * FFMI };
   for (const k in e) e[k] *= h;
-  const real = { waist: !!waist, hip: !!hip, neck: !!neck };
-  if (waist) e.waist = waist; if (hip) e.hip = hip; if (neck) e.neck = neck;
+  const got = { waist, hip, neck, chest, arm, thigh, calf }, real = {};
+  for (const k in got) if ((real[k] = !!got[k])) e[k] = got[k];
   // Nửa bề ngang vai (mỏm vai + cơ delta)
   e.sh = nu ? cm * 0.115 + (FFMI - 15) * 0.55 + FMI * 0.15 : cm * 0.127 + (FFMI - 18) * 0.7 + FMI * 0.2;
   return { ...e, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
@@ -171,8 +171,8 @@ export function plan(d) {
   const navy = navyBf(d), bf = d.bf || navy || estBf(d), src = d.bf ? 'nhap' : navy ? 'navy' : 'bmi';
   const M = measures({ ...d, bf }), g = goalBody(d, bf), G = measures({ sex: d.sex, cm: d.cm, kg: g.kg, bf: g.bf });
   // Có số đo thật: dáng mục tiêu giữ đúng tỉ lệ riêng của người đó (vd. eo thật nhỏ hơn ước tính)
-  const E = measures({ sex: d.sex, cm: d.cm, kg: d.kg, bf });
-  for (const k of ['waist', 'hip', 'neck']) if (M.real[k]) G[k] *= M[k] / E[k];
+  const E = measures({ sex: d.sex, cm: d.cm, kg: d.kg, bf }); // cùng người, chỉ dùng ước tính: để biết số đo thật lệch bao nhiêu
+  for (const k in M.real) if (M.real[k]) G[k] *= M[k] / E[k];
   // Đã ít mỡ mà chọn giảm mỡ: ăn duy trì, không khuyên thâm hụt khi dáng mục tiêu không đổi
   const goal = d.goal === 'giam' && g.fatLoss <= 0.3 ? 'giu' : d.goal;
   const e = energy({ ...d, goal, bf: src === 'bmi' ? 0 : bf });

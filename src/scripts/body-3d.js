@@ -66,21 +66,92 @@ export async function mount3D(box) {
   // Toạ độ trên lưới gốc (tư thế chữ A): độ cao tương đối và |x|. Shader dùng để "mặc" đồ tập, đường may thẳng và mượt.
   // Ở vùng ngực thân rộng tối đa ~1,4 dm, tay bắt đầu từ ~2,1 dm nên lọc theo |x| là không lem sang tay.
   let b0 = Infinity, b1 = -Infinity; for (let v = 1; v < D.base.length; v += 3) { b0 = Math.min(b0, D.base[v]); b1 = Math.max(b1, D.base[v]); }
-  const hx = new Float32Array(n * 2); for (let v = 0; v < n; v++) { hx[v * 2] = (D.base[v * 3 + 1] - b0) / (b1 - b0); hx[v * 2 + 1] = Math.abs(D.base[v * 3]); }
-  geo.setAttribute('aHX', new BufferAttribute(hx, 2));
+  // aB = (x có dấu, độ cao tương đối, hướng mặt trước) trên lưới gốc: dùng cho đồ tập và bản đồ cơ (bám theo giải phẫu khi dáng đổi)
+  const bg = new BufferGeometry(); bg.setAttribute('position', new BufferAttribute(D.base, 3)); bg.setIndex(new BufferAttribute(D.idx, 1)); bg.computeVertexNormals();
+  const bn = bg.getAttribute('normal').array, hx = new Float32Array(n * 3);
+  for (let v = 0; v < n; v++) { hx[v * 3] = D.base[v * 3]; hx[v * 3 + 1] = (D.base[v * 3 + 1] - b0) / (b1 - b0); hx[v * 3 + 2] = bn[v * 3 + 2]; }
+  bg.dispose(); geo.setAttribute('aB', new BufferAttribute(hx, 3));
   const mat = new ShaderMaterial({
-    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uDeep: { value: new Color('#161c27') }, uMid: { value: new Color('#9aa6ba') }, uLine: { value: col('--accent-ink', '#8DBBF8') }, uBra: { value: 0 } },
-    vertexShader: `attribute vec2 aHX; varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vHX;
-      void main(){ vHX = aHX; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; vY = position.y; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uRim; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uLine; uniform float uBra; varying vec3 vN; varying vec3 vV; varying float vY; varying vec2 vHX;
+    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uDeep: { value: new Color('#161c27') }, uMid: { value: new Color('#9aa6ba') }, uLine: { value: col('--accent-ink', '#8DBBF8') }, uBra: { value: 0 }, uDef: { value: 0.3 } },
+    vertexShader: `attribute vec3 aB; varying vec3 vN; varying vec3 vV; varying float vY; varying vec3 vB; varying vec3 vTx; varying vec3 vTy;
+      void main(){ vB = aB; vTx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vTy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0)); vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; vY = position.y; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uRim; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uLine; uniform float uBra; uniform float uDef; varying vec3 vN; varying vec3 vV; varying float vY; varying vec3 vB; varying vec3 vTx; varying vec3 vTy;
+      float gl(float d, float w){ return 1.0 - smoothstep(0.0, w, d); }
+      float seg(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)); }
+      // Cơ bụng dạng địa hình (dm trên lưới gốc cao 14,94 dm), theo đề xuất của Codex: khối bầu dục chồng mép, hẹp dần về dưới, mép ngoài cong chữ S, cơ liên sườn mềm.
+      // Trả về (độ cao, vùng cơ). Đạo hàm của độ cao dùng để nghiêng pháp tuyến (bump), nên múi có khối và đổ bóng thật khi xoay.
+      vec2 H(vec2 p) {
+        // p.x is signed; p.y is height in dm on the 14.94 dm base mesh.
+        float x = abs(p.x);
+        float y = p.y;
+
+        // Small left/right stagger; zero at the center so the field is continuous.
+        float side = p.x / (abs(p.x) + 0.08);
+        float stagger = 0.035 * side;
+
+        // Rectus becomes narrower below the ribcage. The small sinusoidal
+        // displacement gives the outer edge a soft semilunaris S-curve.
+        float t = smoothstep(8.45, 10.55, y);
+        float outer = mix(0.48, 0.76, t)
+                    + 0.045 * sin((y - 8.6) * 2.5);
+        float edge = 1.0 - smoothstep(outer - 0.12, outer + 0.12, x);
+
+        // Elliptical, overlapping volumes. Curved row centers avoid straight seams.
+        float xc = mix(0.27, 0.39, t);
+        float dx = (x - xc) / mix(0.30, 0.37, t);
+        float curve = 0.12 * (x - 0.30) * (x - 0.30);
+
+        float yTop = (y - (10.29 + curve + stagger)) / 0.38;
+        float yMid = (y - (9.73  + curve - 0.6 * stagger)) / 0.36;
+        float yLow = (y - (9.19  + curve + 0.5 * stagger)) / 0.38;
+
+        float top = exp(-2.0 * (dx * dx + yTop * yTop));
+        float mid = exp(-2.0 * (dx * dx + yMid * yMid));
+        float low = exp(-2.0 * (dx * dx + yLow * yLow));
+
+        // Upper row blends into the ribcage; lower definition fades toward the navel.
+        float ribFade = 1.0 - smoothstep(10.48, 10.85, y);
+        float lowerFade = smoothstep(8.70, 9.25, y);
+        float rectus = edge * ribFade * lowerFade
+                     * (0.07 * top + 0.062 * mid + 0.035 * low);
+
+        // A shallow linea alba: strongest above, fades below the navel.
+        float center = exp(-x * x / 0.012)
+                     * smoothstep(8.90, 9.55, y)
+                     * (1.0 - smoothstep(10.45, 10.85, y));
+        float groove = 0.014 * center;
+
+        // Broad, diffuse oblique volume above the hip, not a drawn V-line.
+        float ox = (x - 0.78) / 0.38;
+        float oy = (y - (8.65 + 0.20 * (x - 0.78))) / 0.48;
+        float oblique = 0.018 * exp(-2.0 * (ox * ox + oy * oy));
+
+        // Continuous support mask: includes the finite-difference sample halo.
+        float mask = (1.0 - smoothstep(1.05, 1.25, x))
+                   * smoothstep(7.95, 8.25, y)
+                   * (1.0 - smoothstep(10.85, 11.15, y));
+
+        return vec2(rectus - groove + oblique, mask);
+      }
       float band(float v, float a, float b){ float e = fwidth(v) * 1.5; return smoothstep(a - e, a + e, v) * (1.0 - smoothstep(b - e, b + e, v)); }
       void main(){ vec3 N = normalize(vN), V = normalize(vV);
+        // Bump: chỉ mặt trước, mạnh dần khi ít mỡ (uDef)
+        float fr = smoothstep(.3, .7, vB.z) * uDef; vec2 P = vec2(vB.x, vB.y * 14.94), hm = H(P);
+        if (fr > .001 && hm.y > .001) { float e = .025;
+          float gx = (H(P + vec2(e, 0.0)).x - H(P - vec2(e, 0.0)).x) / (2.0 * e), gy = (H(P + vec2(0.0, e)).x - H(P - vec2(0.0, e)).x) / (2.0 * e);
+          N = normalize(N - fr * 2.0 * (gx * vTx + gy * vTy)); }
         float f = pow(1.0 - abs(dot(N, V)), 2.2);
-        float l = max(dot(N, normalize(vec3(.35,.55,.85))), 0.0); l = l * l * .9 + l * .1;
+        // Ánh sáng kiểu tượng studio: đèn chính chéo trên, đèn phụ yếu, bóng nhẹ; ít mỡ thì tăng độ nổi khối (uDef)
+        vec3 K = normalize(vec3(.55,.75,.6)), Fl = normalize(vec3(-.6,.1,.8));
+        float k = max(dot(N, K), 0.0), fl = max(dot(N, Fl), 0.0) * .28;
+        float l = pow(k, 1.0 + uDef * .7) * .9 + fl + .1;
+        float sp = pow(max(dot(N, normalize(K + V)), 0.0), 14.0 + uDef * 14.0) * (.06 + uDef * .12);
+        float cav = clamp(length(fwidth(N)) * 2.0, 0.0, 1.0) * .12; // rãnh tối nhẹ
         float d = abs(fract(vY / 5.0) - .5), w = fwidth(vY / 5.0);
         float line = smoothstep(.5 - w * 1.5, .5, d);
-        vec3 c = mix(uDeep, uMid, l) + uRim * f * 1.25 + uLine * line * .06;
-        c = mix(c, vec3(.03,.035,.05) + vec3(.1,.11,.14) * l + uRim * f * .55, max(band(vHX.x, .375, .556) * (1.0 - band(vHX.y, 2.0, 99.0)), uBra * band(vHX.x, .642, .768) * (1.0 - band(vHX.y, 1.5, 99.0)))); // đồ tập màu đen: quần short, nữ thêm áo bra
+        float ao = 1.0;
+        vec3 c = mix(uDeep, uMid, clamp(l, 0.0, 1.0)) * (1.0 - cav) * ao + vec3(sp) + uRim * f * 1.1 + uLine * line * .05;
+        c = mix(c, vec3(.03,.035,.05) + vec3(.1,.11,.14) * l + uRim * f * .55, max(band(vB.y, .375, .556) * (1.0 - band(abs(vB.x), 2.0, 99.0)), uBra * band(vB.y, .642, .768) * (1.0 - band(abs(vB.x), 1.5, 99.0)))); // đồ tập màu đen: quần short, nữ thêm áo bra
         gl_FragColor = vec4(c, 1.0); }`,
   });
   const mesh = new Mesh(geo, mat), scene = new Scene(); scene.add(mesh);
@@ -89,7 +160,9 @@ export async function mount3D(box) {
   box.append(ren.domElement); ren.domElement.className = 'bf-cv';
   ren.domElement.setAttribute('role', 'img'); ren.domElement.setAttribute('aria-label', 'Người 3D theo chỉ số đã nhập, kéo để xoay');
 
-  let A, Bp, t = 0, cur = null, from = null, tw = 0, tws = 0, H = 170;
+  // Độ nổi cơ: ít mỡ và nhiều cơ thì rõ; mỡ vừa thì mờ nhanh; nữ nhẹ hơn (Codex hiệu chỉnh)
+  const def = (M) => { const lean = clamp(((M.nu ? 26 : 22) - M.bf) / (M.nu ? 12 : 14), 0, 1); return lean * lean * clamp((M.FFMI - (M.nu ? 13 : 16)) / 5 + 0.5, 0.4, 1) * (M.nu ? 0.45 : 1); };
+  let dA = 0.3, dB = 0.3, A, Bp, t = 0, cur = null, from = null, tw = 0, tws = 0, H = 170;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = (P) => {
     pos.array.set(P); pos.needsUpdate = true; geo.computeVertexNormals();
@@ -123,12 +196,12 @@ export async function mount3D(box) {
   return {
     // Đặt dáng hiện tại M và mục tiêu G; tween từ hình đang hiện sang hình mới
     set(M, G) {
-      const prev = cur; mat.uniforms.uBra.value = M.nu ? 1 : 0; A = shape(M); Bp = G ? shape(G) : A;
+      const prev = cur; mat.uniforms.uBra.value = M.nu ? 1 : 0; dA = def(M); dB = G ? def(G) : dA; mat.uniforms.uDef.value = dA + (dB - dA) * t; A = shape(M); Bp = G ? shape(G) : A;
       cur = mixP(A, Bp, t);
       if (prev && !reduce) { from = prev; tws = performance.now(); } else show(cur);
       kick();
     },
     // Vị trí trên thanh Hôm nay → Mục tiêu (0..1), không tween
-    at(v) { t = v; if (!A) return; cur = mixP(A, Bp, t); from = null; show(cur); kick(); },
+    at(v) { t = v; mat.uniforms.uDef.value = dA + (dB - dA) * t; if (!A) return; cur = mixP(A, Bp, t); from = null; show(cur); kick(); },
   };
 }

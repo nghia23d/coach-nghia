@@ -218,7 +218,7 @@ html:has(.bt-dlg[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.bt-dlg[open]{animation:btIn .22s ease-out}.bt-dlg[open]::backdrop{animation:btFade .22s}}
 @keyframes btIn{from{opacity:0;transform:translateY(14px) scale(.98)}}@keyframes btFade{from{opacity:0}}
 /* Phân tích cơ thể: hình người kiểu máy quét, thanh kéo Hôm nay → Mục tiêu */
-.calc .bd-tape{grid-template-columns:repeat(3,1fr)}.bd-bf{margin-bottom:14px}.bd-bf input::placeholder{font-size:15px;font-weight:500}.bd-or{margin:4px 0 10px}
+.calc .bd-tape{grid-template-columns:repeat(3,1fr)}.bd-bf{margin-bottom:14px}.bd-bf input::placeholder{font-size:15px;font-weight:500}.bd-or{margin:4px 0 10px}.bd-more{margin:2px 0 4px}.bd-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--accent-ink);list-style:none}.bd-more summary::-webkit-details-marker{display:none}.bd-more summary::before{content:'+';font:700 18px var(--body);width:18px;text-align:center}.bd-more[open] summary::before{content:'−'}.bd-more .bd-tape{grid-template-columns:repeat(4,1fr);margin-top:4px}
 .bf-card{position:relative;overflow:hidden;padding:22px 22px 18px;background:radial-gradient(90% 70% at 30% 38%,rgba(63,135,229,.16),transparent 70%),var(--surface)}
 .bf-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(238,241,245,.045) 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,rgba(238,241,245,.045) 1px,transparent 1px) 0 0/20px 100%;-webkit-mask:radial-gradient(75% 65% at 50% 45%,#000,transparent);mask:radial-gradient(75% 65% at 50% 45%,#000,transparent)}
 .bf-card>*{position:relative}

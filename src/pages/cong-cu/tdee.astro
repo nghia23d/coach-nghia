@@ -1,23 +1,8 @@
 ---
+// Trang cũ giữ link cho Google: tiêu đề riêng theo từ khóa, công cụ dùng chung (BodyTool)
 import ToolPage from '../../components/ToolPage.astro';
-import BodyFields from '../../components/BodyFields.astro';
-import { ACT } from '../../scripts/tools.js';
+import BodyTool from '../../components/BodyTool.astro';
 ---
-<ToolPage id="tdee" title="Tính TDEE, calo và macro mỗi ngày" h1='TDEE & <span class="hl">macro</span>' lead="Bạn đốt bao nhiêu calo mỗi ngày, nên ăn bao nhiêu để giảm mỡ hay tăng cơ, cần bao nhiêu gam đạm." description="Tính TDEE theo Mifflin-St Jeor hoặc Katch-McArdle, calo mục tiêu, đạm béo tinh bột, chia bữa và đổi ra món ăn quen thuộc. Miễn phí, kết quả ngay." src="BMR: Mifflin-St Jeor 1990; Katch-McArdle khi có % mỡ. Đạm: ISSN 2017 (1,4–2,0 g/kg), Morton 2018. Kết quả là điểm xuất phát, theo dõi cân nặng 2–3 tuần rồi chỉnh.">
-  <form id="calc" data-tool="tdee" class="calc card" novalidate>
-    <h2 class="calc-h"><span>1</span>Thông tin cơ bản</h2>
-    <BodyFields />
-    <h2 class="calc-h"><span>2</span>Vận động và mục tiêu</h2>
-    <label class="num"><span>Mức vận động</span><select name="act"><option value="1.2">Ngồi văn phòng, gần như không tập</option><option value="1.375" selected>Tập nhẹ 1–3 buổi/tuần</option><option value="1.55">Tập vừa 3–5 buổi/tuần</option><option value="1.725">Tập nặng 6–7 buổi/tuần</option><option value="1.9">Lao động nặng hoặc tập 2 lần/ngày</option></select></label>
-    <p class="ga-hint">Mục tiêu</p>
-    <div class="opt-row"><label class="opt"><input type="radio" name="goal" value="giam" checked><span><b>Giảm mỡ</b></span></label><label class="opt"><input type="radio" name="goal" value="giu"><span><b>Giữ cân</b></span></label><label class="opt"><input type="radio" name="goal" value="tang"><span><b>Tăng cơ</b></span></label><label class="opt"><input type="radio" name="goal" value="recomp"><span><b>Vừa giảm mỡ vừa tăng cơ</b></span></label></div>
-    <div class="only-giam"><p class="ga-hint">Tốc độ giảm mỡ</p>
-    <div class="opt-row"><label class="opt"><input type="radio" name="pace" value="nhe"><span><b>Nhẹ nhàng (−10%)</b></span></label><label class="opt"><input type="radio" name="pace" value="vua" checked><span><b>Vừa (−20%)</b></span></label><label class="opt"><input type="radio" name="pace" value="nhanh"><span><b>Nhanh (−25%)</b></span></label></div></div>
-    <h2 class="calc-h"><span>3</span>Thêm cho chính xác <small>Không bắt buộc</small></h2>
-    <div class="num-row two">
-      <label class="num only-giam"><span>Cân nặng mong muốn</span><span class="fld"><input name="target" type="number" inputmode="decimal" min="35" max="200" placeholder="62" aria-label="Cân nặng mong muốn (kg, không bắt buộc)"><em aria-hidden="true">kg</em></span></label>
-      <label class="num"><span>% mỡ nếu biết</span><span class="fld"><input name="bf" type="number" inputmode="decimal" min="4" max="60" placeholder="22" aria-label="% mỡ nếu biết (không bắt buộc)"><em aria-hidden="true">%</em></span></label>
-    </div>
-  </form>
-  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
+<ToolPage id="co-the" title="Tính TDEE, calo và macro mỗi ngày (kèm hình dáng cơ thể)" h1='TDEE & <span class="hl">macro</span>' lead="Bạn đốt bao nhiêu calo mỗi ngày, nên ăn bao nhiêu để giảm mỡ hay tăng cơ, cần bao nhiêu gam đạm. Kèm hình dáng cơ thể và dáng mục tiêu." description="Tính TDEE theo Mifflin-St Jeor hoặc Katch-McArdle, calo mục tiêu, đạm béo tinh bột, chia bữa. Kèm hình dáng cơ thể, % mỡ, BMI và dáng sau khi giảm mỡ. Miễn phí." src="Hình người: ước tính tỉ lệ từ chiều cao, cân nặng, % mỡ, không phải ảnh chụp. % mỡ: Hodgdon &amp; Beckett 1984 (Hải quân Mỹ, ±3–4%) hoặc Deurenberg 1991 (từ BMI). BMI châu Á: WHO, Lancet 2004. Eo/chiều cao &lt; 0,5: Ashwell 2012. FFMI: Kouri 1995. BMR: Mifflin-St Jeor 1990, Katch-McArdle khi có % mỡ đo được. Đạm: ISSN 2017, Morton 2018.">
+  <BodyTool />
 </ToolPage>

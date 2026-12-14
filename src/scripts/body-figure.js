@@ -1,0 +1,177 @@
+// Hình người 2D (nhìn trước + nhìn nghiêng) vẽ bằng SVG từ chỉ số cơ thể, đơn vị cm thật.
+// Các vòng (eo, mông, ngực, tay, đùi…) ước tính từ chỉ số khối mỡ FMI và khối nạc FFMI (kg/m²);
+// hệ số chọn cho khớp số đo trung bình người trưởng thành (nam 172 cm, nữ 160 cm). Có số đo thước dây thì dùng số thật.
+// shortcut: hình minh họa tỉ lệ, không phải quét 3D; muốn sát người thật hơn thì cần ảnh hoặc máy đo.
+import { bmi, energy } from './calc.js';
+
+const PI = Math.PI;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const r2 = (n) => Math.round(n * 10) / 10;
+
+// % mỡ: công thức Hải quân Mỹ (Hodgdon & Beckett 1984) khi có thước dây; không thì ước tính từ BMI (Deurenberg 1991).
+export function navyBf({ sex, cm, waist, neck, hip }) {
+  if (!waist || !neck || waist <= neck) return null;
+  const bf = sex === 'nu'
+    ? hip ? 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.221 * Math.log10(cm)) - 450 : null
+    : 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(cm)) - 450;
+  return bf && isFinite(bf) && bf >= 3 && bf <= 60 ? bf : null;
+}
+export const estBf = ({ sex, cm, kg, age }) => clamp(1.2 * bmi(kg, cm) + 0.23 * age - (sex === 'nu' ? 0 : 10.8) - 5.4, 4, 55);
+
+// Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck) ghi đè.
+export function measures({ sex, cm, kg, bf, waist, hip, neck }) {
+  const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100, FMI = fat / m2, FFMI = (kg - fat) / m2;
+  const h = (cm / (nu ? 160 : 172)) ** 0.6; // người cao hơn thì các vòng lớn hơn một chút ở cùng BMI
+  const e = nu
+    ? { waist: 40.4 + 3.34 * FMI + 0.69 * FFMI, hip: 60 + 3 * FMI + FFMI, chest: 50 + 2.6 * FMI + 1.6 * FFMI, arm: 9 + FMI + 0.8 * FFMI, thigh: 20 + 2.2 * FMI + 1.4 * FFMI, calf: 17 + 0.7 * FMI + 0.9 * FFMI, neck: 18 + 0.5 * FMI + 0.65 * FFMI }
+    : { waist: 43.7 + 3.69 * FMI + 1.09 * FFMI, hip: 62 + 2.2 * FMI + 1.3 * FFMI, chest: 48 + 1.8 * FMI + 2.2 * FFMI, arm: 10 + 0.9 * FMI + 0.9 * FFMI, thigh: 22 + 1.5 * FMI + 1.5 * FFMI, calf: 18 + 0.5 * FMI + 0.9 * FFMI, neck: 20 + 0.6 * FMI + 0.8 * FFMI };
+  for (const k in e) e[k] *= h;
+  const real = { waist: !!waist, hip: !!hip, neck: !!neck };
+  if (waist) e.waist = waist; if (hip) e.hip = hip; if (neck) e.neck = neck;
+  // Nửa bề ngang vai (mỏm vai + cơ delta)
+  e.sh = nu ? cm * 0.115 + (FFMI - 15) * 0.55 + FMI * 0.15 : cm * 0.127 + (FFMI - 18) * 0.7 + FMI * 0.2;
+  return { ...e, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
+}
+
+// Dáng mục tiêu tham khảo theo mục tiêu: giảm mỡ giữ cơ, tăng cơ, vừa giảm vừa tăng, giữ dáng.
+export function goalBody(d, bf) {
+  const nu = d.sex === 'nu', lean = d.kg * (1 - bf / 100);
+  const fit = nu ? 24 : 15, floor = nu ? 20 : 11;
+  const T = {
+    giam: { lean, bf: bf > fit + 1 ? fit : Math.max(floor, bf - 3) },
+    tang: { lean: lean + (nu ? 2.5 : 4), bf: Math.max(floor, bf - 1) },
+    recomp: { lean: lean + (nu ? 1.5 : 2.5), bf: Math.max(floor, Math.min(bf - 4, bf > fit ? fit + 2 : bf)) },
+    giu: { lean: lean + (nu ? 1 : 1.5), bf: Math.max(floor, bf - 2) },
+  }[d.goal] || { lean, bf: Math.max(floor, Math.min(bf, fit)) };
+  T.bf = Math.min(bf, T.bf); // đã ít mỡ sẵn thì không đặt mục tiêu mỡ cao hơn hiện tại
+  const kg = T.lean / (1 - T.bf / 100), fatLoss = Math.max(0, (d.kg * bf) / 100 - (kg * T.bf) / 100), leanGain = Math.max(0, T.lean - lean);
+  return { kg: r2(kg), bf: r2(T.bf), fatLoss: r2(fatLoss), leanGain: r2(leanGain) };
+}
+
+// Đường cong mượt qua các điểm (Catmull-Rom → Bézier bậc 3)
+const pt = (p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`;
+function spline(P, closed = true) {
+  const n = P.length, g = (i) => (closed ? P[(i + n) % n] : P[clamp(i, 0, n - 1)]);
+  let d = `M${pt(P[0])}`;
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    d += `C${pt([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6])} ${pt([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6])} ${pt(p2)}`;
+  }
+  return d + (closed ? 'Z' : '');
+}
+const mirror = (P) => P.map(([x, y]) => [-x, y]);
+
+const FEET = 212; // mặt đất: người cao hơn thì đỉnh đầu cao hơn trên hình
+// Nhìn trước: thân + chân (1 đường), tay, đầu. Trả về các đường SVG và vị trí để ghi số đo.
+function front(M) {
+  const top = FEET - M.cm, y = (f) => top + f * M.cm, r = (c) => c / (2 * PI);
+  const kw = M.nu ? clamp(0.68 + 0.015 * (M.FMI - 6), 0.62, 0.95) : clamp(0.72 + 0.02 * (M.FMI - 4), 0.65, 1);
+  const W = M.waist / (PI * (1 + kw)), H = M.hip / (PI * (M.nu ? 1.75 : 1.8)), C = M.chest / (PI * 1.7), N = r(M.neck) * 0.9, S = M.sh;
+  const tR = r(M.thigh), kR = r(M.thigh * 0.66), cR = r(M.calf), aR = 3.3 + M.FMI * 0.04;
+  const belly = M.nu ? lerp(W, H, 0.55) : Math.max(W * 1.02, lerp(W, H, 0.4));
+  const legC = Math.max(tR + 0.4, H - tR * 0.95), midC = legC * 0.93, kneeC = Math.max(kR + 1.2, legC * 0.74), calfC = kneeC * 0.96, ankC = Math.max(aR + 1.4, kneeC * 0.78);
+  const outer = [[N, y(0.133)], [N * 1.12, y(0.152)], [lerp(N, S, 0.62), y(0.165)], [S * 0.95, y(0.18)], [S * 0.98, y(0.205)], [C * 1.04, y(0.24)], [C * (M.nu ? 1.01 : 1), y(0.275)], [lerp(C, W, 0.5), y(0.32)], [W, y(0.39)], [belly, y(0.44)], [H, y(0.5)],
+    [legC + tR, y(0.56)], [midC + r(M.thigh * 0.86), y(0.63)], [kneeC + kR, y(0.715)], [calfC + cR, y(0.79)], [ankC + aR * 1.05, y(0.94)], [ankC + aR + 1.6, y(0.985)], [ankC + aR + 1.2, y(1)]];
+  const inner = [[ankC - aR - 0.4, y(1)], [ankC - aR, y(0.95)], [calfC - cR * 0.85, y(0.8)], [kneeC - kR, y(0.715)], [Math.max(0.35, midC - r(M.thigh * 0.86)), y(0.63)], [Math.max(0.35, legC - tR), y(0.548)]];
+  const body = spline([...outer, ...inner, [0, y(0.528)], ...mirror(inner).reverse(), ...mirror(outer).reverse()]);
+  // Tay thả hai bên, không cắm vào thân: khuỷu ngoài eo, cổ tay ngoài hông
+  const capR = r(M.arm) * 1.12, armR = r(M.arm), elR = armR * 0.82, foR = armR * 0.86, wrR = 2.5 + M.FMI * 0.05;
+  const ax = S - capR * 0.82, ux = Math.max(lerp(ax, ax + 1.5, 0.5), C * 1.04 + armR + 0.5), ex = Math.max(ux + 0.4, W + elR + 1.2), wx = Math.max(ex + 0.5, H + wrR + 1.4), fx = lerp(ex, wx, 0.3);
+  const arm = [[ax - capR * 0.2, y(0.172)], [ax + capR * 0.75, y(0.185)], [ax + capR, y(0.215)], [ux + armR, y(0.28)], [ex + elR, y(0.385)], [fx + foR, y(0.42)], [wx + wrR, y(0.49)], [wx + wrR * 1.25, y(0.535)], [wx + 0.3, y(0.578)], [wx - wrR * 1.1, y(0.535)], [wx - wrR, y(0.49)], [fx - foR, y(0.42)], [ex - elR, y(0.385)], [ux - armR, y(0.285)], [C * 1.04 + 0.2, y(0.242)], [ax - capR * 0.7, y(0.2)]];
+  const hx = (M.nu ? 6.5 : 7.1) + M.FMI * 0.06, hy = M.cm * 0.066;
+  const head = `M${-hx} ${y(0.066)}a${hx} ${hy} 0 1 0 ${2 * hx} 0a${hx} ${hy} 0 1 0 ${-2 * hx} 0Z`;
+  const hairR = M.nu
+    ? [[0, y(-0.007)], [hx * 0.75, y(0.003)], [hx + 1.1, y(0.04)], [hx + 1.6, y(0.1)], [hx + 2.2, y(0.168)], [hx + 0.2, y(0.172)], [hx - 0.5, y(0.11)], [hx - 0.9, y(0.05)], [hx * 0.35, y(0.022)]]
+    : [[0, y(-0.005)], [hx * 0.8, y(0.006)], [hx + 0.35, y(0.04)], [hx + 0.1, y(0.062)], [hx - 0.7, y(0.05)], [hx * 0.4, y(0.024)]];
+  const hair = spline([...hairR, [0, y(M.nu ? 0.017 : 0.021)], ...mirror(hairR).reverse()]);
+  return { body, arms: [spline(arm), spline(mirror(arm))], head, hair, marks: { chest: [C, y(0.27)], waist: [W, y(0.39)], hip: [H, y(0.5)], thigh: [legC + tR, y(0.58)] }, top };
+}
+
+// Nhìn nghiêng (mặt quay sang phải): thân + chân, tay, đầu có mũi
+function side(M) {
+  const top = FEET - M.cm, y = (f) => top + f * M.cm, r = (c) => c / (2 * PI);
+  const kw = M.nu ? clamp(0.68 + 0.015 * (M.FMI - 6), 0.62, 0.95) : clamp(0.72 + 0.02 * (M.FMI - 4), 0.65, 1);
+  const W = M.waist / (PI * (1 + kw)), H = M.hip / (PI * (M.nu ? 1.75 : 1.8)), C = M.chest / (PI * 1.7), N = r(M.neck);
+  const cD = 2 * C * 0.7, wD = 2 * W * kw, hD = 2 * H * (M.nu ? 0.75 : 0.8), tR = r(M.thigh), kR = r(M.thigh * 0.66), cR = r(M.calf), aR = 3.3;
+  const bust = M.nu ? 2.2 + M.FMI * 0.22 : M.FMI * 0.08, sag = Math.max(0, M.FMI - (M.nu ? 7 : 4)) * (M.nu ? 0.3 : 0.45);
+  const frontE = [[N * 0.95, y(0.14)], [N * 1.05, y(0.165)], [cD * 0.5, y(0.215)], [cD * 0.55 + bust, y(0.27)], [lerp(cD * 0.5, wD * 0.55, 0.5) + bust * 0.3, y(0.315)], [wD * 0.55, y(0.385)], [wD * 0.55 + sag, y(0.435)], [hD * 0.38 + sag * 0.4, y(0.5)], [tR * 1.05, y(0.58)], [kR * 1.05, y(0.71)], [cR * 0.72, y(0.8)], [aR, y(0.94)], [aR + M.cm * 0.1, y(0.985)], [aR + M.cm * 0.1, y(1)]];
+  const backE = [[-aR * 1.4, y(1)], [-aR * 1.25, y(0.95)], [-cR * 1.25, y(0.8)], [-kR * 0.95, y(0.715)], [-tR * 1.05, y(0.62)], [-hD * 0.5, y(0.545)], [-hD * 0.62, y(0.485)], [-wD * 0.42, y(0.38)], [-cD * 0.5, y(0.245)], [-N * 1.15, y(0.165)], [-N, y(0.14)]];
+  const body = spline([...frontE, ...backE]);
+  const armR = r(M.arm) * 0.9, sx = -cD * 0.14;
+  const arm = spline([[sx - armR * 1.05, y(0.19)], [sx + armR * 1.1, y(0.19)], [sx + armR * 1.05, y(0.27)], [sx + 0.6 + armR * 0.85, y(0.385)], [sx + 1.6 + armR * 0.75, y(0.45)], [sx + 2.2 + 2.6, y(0.49)], [sx + 2.6 + 3, y(0.54)], [sx + 2.4, y(0.575)], [sx + 2.2 - 2.6, y(0.5)], [sx + 1.4 - armR * 0.75, y(0.44)], [sx + 0.4 - armR * 0.85, y(0.385)], [sx - armR, y(0.27)]]);
+  const hx = M.cm * 0.058, hy = M.cm * 0.066, cx = 1.2, cy = y(0.066);
+  const head = spline([...[-90, -45, 0].map((a) => [cx + hx * Math.cos((a * PI) / 180), cy + hy * Math.sin((a * PI) / 180)]), [cx + hx + 1.4, cy + hy * 0.18], [cx + hx * 0.92, cy + hy * 0.42], [cx + hx * 0.55, cy + hy * 0.92], [cx - hx * 0.1, cy + hy], ...[135, 180, 225].map((a) => [cx + hx * Math.cos((a * PI) / 180), cy + hy * Math.sin((a * PI) / 180)])]);
+  const H2 = (a, b) => [cx + hx * a, cy + hy * b];
+  const hair = spline(M.nu
+    ? [H2(0.45, -1.06), H2(-0.5, -1.02), H2(-1.1, -0.45), H2(-1.18, 0.4), H2(-1.05, 1.35), H2(-0.55, 1.4), H2(-0.35, 0.55), H2(-0.1, 0.05), H2(0.25, -0.35), H2(0.75, -0.7)]
+    : [H2(0.55, -1.05), H2(-0.45, -1.04), H2(-1.06, -0.5), H2(-1.06, 0.15), H2(-0.7, 0.2), H2(-0.35, -0.15), H2(0.2, -0.55), H2(0.8, -0.72)]);
+  return { body, arm, head, hair };
+}
+
+const fmt = (n) => String(Math.round(n));
+const LAB = { chest: 'Ngực', waist: 'Eo', hip: 'Mông', thigh: 'Đùi' };
+// SVG đầy đủ: hình hiện tại (có thể đang chuyển dần sang mục tiêu), đường mục tiêu nét đứt, số đo vòng.
+// id: tiền tố cho gradient/clipPath (mỗi trang chỉ có 1 hình nên mặc định 'bf').
+export function bodySVG(M, G, { ghost = true, label = true, id = 'bf' } = {}) {
+  const F = front(M), Sd = side(M), off = 92, gf = G && ghost ? front(G) : null, gs = G && ghost ? side(G) : null;
+  const top = Math.min(F.top, G ? FEET - G.cm : F.top) - 10, fatA = clamp((M.FMI - (M.nu ? 6 : 3.5)) / 12, 0, 0.55).toFixed(2);
+  const frontShapes = [F.body, ...F.arms, F.head], sideShapes = [Sd.body, Sd.head];
+  const shapes = (list, cls = '') => list.map((d) => `<path${cls} d="${d}"/>`).join('');
+  const lab = label ? Object.keys(LAB).map((k) => {
+    const [x, yy] = F.marks[k], X = (x + 0.9).toFixed(1), Y = yy.toFixed(1);
+    return `<g class="bf-lab"><path d="M${X} ${Y}H40"/><circle cx="${X}" cy="${Y}" r="1"/><text x="41.5" y="${(yy - 0.6).toFixed(1)}">${LAB[k]}</text><text class="v" x="41.5" y="${(yy + 4).toFixed(1)}">${M.real[k] ? '' : '~'}${fmt(M[k])}<tspan> cm</tspan></text></g>`;
+  }).join('') : '';
+  return `<svg viewBox="-46 ${top.toFixed(1)} 196 ${(FEET - top + 14).toFixed(1)}" class="bf-svg" role="img" aria-label="Hình minh họa dáng người nhìn trước và nhìn nghiêng theo chỉ số đã nhập">
+<defs>
+<linearGradient id="${id}F" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".42"/><stop offset=".55" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".08"/></linearGradient>
+<radialGradient id="${id}Fat" cx=".5" cy="${M.nu ? '.5' : '.43'}" r="${M.nu ? '.36' : '.3'}"><stop offset="0" stop-color="var(--warn)" stop-opacity="${fatA}"/><stop offset="1" stop-color="var(--warn)" stop-opacity="0"/></radialGradient>
+<pattern id="${id}Scan" width="6" height="1.6" patternUnits="userSpaceOnUse"><rect width="6" height=".32" fill="var(--accent)" opacity=".35"/></pattern>
+<linearGradient id="${id}Sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".85" stop-color="var(--accent)" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+<filter id="${id}Glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>
+<clipPath id="${id}Clip">${shapes(frontShapes)}<g transform="translate(${off} 0)">${shapes(sideShapes)}<path d="${Sd.arm}"/></g></clipPath>
+</defs>
+<g class="bf-floor"><ellipse cx="0" cy="${FEET + 0.8}" rx="${(M.sh + 6).toFixed(1)}" ry="2.4"/><ellipse cx="${off}" cy="${FEET + 0.8}" rx="20" ry="2.2"/></g>
+<g class="bf-glow" filter="url(#${id}Glow)">${shapes([F.body, F.head])}<g transform="translate(${off} 0)">${shapes(sideShapes)}</g></g>
+<g class="bf-fig">${shapes(F.arms)}<path d="${F.body}"/><path d="${F.head}"/><path class="bf-hair" d="${F.hair}"/>
+<g transform="translate(${off} 0)"><path d="${Sd.body}"/><path d="${Sd.head}"/><path class="bf-hair" d="${Sd.hair}"/><path class="bf-arm" d="${Sd.arm}"/></g></g>
+<g clip-path="url(#${id}Clip)"><rect x="-46" y="${top.toFixed(1)}" width="196" height="${(FEET - top).toFixed(1)}" fill="url(#${id}Scan)"/>
+<path d="${F.body}" fill="url(#${id}Fat)"/><path d="${Sd.body}" fill="url(#${id}Fat)" transform="translate(${off} 0)"/>
+<rect class="bf-sweep" x="-46" y="${(F.top - 22).toFixed(1)}" width="196" height="22" fill="url(#${id}Sw)"/></g>
+${gf ? `<g class="bf-ghost"><path d="${gf.body}"/><path d="${gs.body}" transform="translate(${off} 0)"/></g>` : ''}
+${lab}
+<text class="bf-cap" x="0" y="${FEET + 9}">NHÌN TRƯỚC</text><text class="bf-cap" x="${off}" y="${FEET + 9}">NHÌN NGHIÊNG</text>
+<g class="bf-h"><path d="M-40 ${F.top.toFixed(1)}h6M-37 ${F.top.toFixed(1)}V${FEET}M-40 ${FEET}h6"/><text x="-35" y="${(F.top + M.cm / 2).toFixed(1)}" transform="rotate(-90 -35 ${(F.top + M.cm / 2).toFixed(1)})">${fmt(M.cm)} cm</text></g>
+</svg>`;
+}
+
+// Trộn 2 bộ số đo (để chuyển dần hình)
+export const mix = (A, B, t) => { const o = { ...A }; for (const k in A) if (typeof A[k] === 'number' && typeof B[k] === 'number') o[k] = lerp(A[k], B[k], t); return o; };
+
+// Gom một lần cho cả hình và phần phân tích: % mỡ (nguồn), số đo hiện tại, dáng mục tiêu, calo, số tuần ước tính.
+export function plan(d) {
+  const navy = navyBf(d), bf = d.bf || navy || estBf(d), src = d.bf ? 'nhap' : navy ? 'navy' : 'bmi';
+  const M = measures({ ...d, bf }), g = goalBody(d, bf), G = measures({ sex: d.sex, cm: d.cm, kg: g.kg, bf: g.bf });
+  // Có số đo thật: dáng mục tiêu giữ đúng tỉ lệ riêng của người đó (vd. eo thật nhỏ hơn ước tính)
+  const E = measures({ sex: d.sex, cm: d.cm, kg: d.kg, bf });
+  for (const k of ['waist', 'hip', 'neck']) if (M.real[k]) G[k] *= M[k] / E[k];
+  const e = energy({ ...d, bf: src === 'bmi' ? 0 : bf });
+  const def = d.goal === 'recomp' ? e.td * 0.05 : e.td - e.kcal;
+  const fatW = g.fatLoss > 0.3 && def > 50 ? (g.fatLoss * 7700) / (def * 7) : 0;
+  const leanW = g.leanGain / (d.sex === 'nu' ? 0.12 : 0.22); // người mới: nam ~1 kg cơ/tháng, nữ ~0,5 kg
+  return { bf, src, M, G, g, e, weeks: Math.max(4, Math.round(Math.max(fatW, leanW))) };
+}
+
+// Tự kiểm tra nhanh: node src/scripts/body-figure.js
+if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.js')) {
+  const ok = (c, m) => { if (!c) throw new Error(m); };
+  const nam = plan({ sex: 'nam', age: 30, cm: 172, kg: 70, act: 1.375, goal: 'giam', pace: 'vua' });
+  ok(nam.M.waist > 75 && nam.M.waist < 90, 'eo nam 172/70 khoảng 80 cm');
+  ok(Math.abs(navyBf({ sex: 'nam', cm: 175, waist: 85, neck: 38 }) - 16.9) < 0.2, 'Navy nam 175/85/38 ≈ 16,9%');
+  const beo = plan({ sex: 'nam', age: 35, cm: 170, kg: 95, act: 1.2, goal: 'giam', pace: 'vua' });
+  ok(beo.g.kg < 95 && beo.weeks > 10, 'người béo: mục tiêu nhẹ hơn, cần nhiều tuần');
+  const that = plan({ sex: 'nam', age: 30, cm: 172, kg: 70, waist: 76, neck: 37, act: 1.375, goal: 'giam' });
+  ok(that.src === 'navy' && that.M.waist === 76 && that.G.waist <= 76.01, 'số đo thật dùng cho hình và mục tiêu');
+  ok(bodySVG(nam.M, nam.G).includes('<svg'), 'vẽ được SVG');
+  console.log('body-figure: ok');
+}

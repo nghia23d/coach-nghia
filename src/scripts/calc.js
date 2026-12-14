@@ -17,3 +17,13 @@ export function targets({ sex, kg, cm, age, job, sessions, goal }) {
   const carb = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
   return { bmr: Math.round(base), tdee: Math.round(tdee), kcal, protein, fat, carb, water: Math.round(Math.min(3.2, Math.max(1.6, kg * 0.033)) * 10) / 10 };
 }
+// TDEE và calo mục tiêu (công cụ phân tích cơ thể). Có % mỡ đo được thì BMR theo Katch-McArdle, không thì Mifflin-St Jeor.
+export function energy(d) {
+  const lbm = d.bf ? d.kg * (1 - d.bf / 100) : 0;
+  const base = lbm ? 370 + 21.6 * lbm : bmr(d);
+  const act = +d.act || 1.2, td = base * act, pace = { nhe: 0.1, vua: 0.2, nhanh: 0.25 }[d.pace] || 0.2;
+  const factor = { giam: 1 - pace, giu: 1, tang: 1.1, recomp: 0.95 }[d.goal] ?? 1;
+  const floor = Math.max(d.sex === 'nu' ? 1200 : 1500, base);
+  let kcal = td * factor; const low = d.goal === 'giam' && kcal < floor; if (low) kcal = floor;
+  return { lbm, bmr: base, act, td, pace, kcal, low, floor };
+}

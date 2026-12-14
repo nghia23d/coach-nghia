@@ -1,6 +1,6 @@
 # Nghĩa PT: web PT cho dân văn phòng
 
-Web giới thiệu PT Lê Trọng Nghĩa (hơn 10 năm lập trình viên AI, giờ làm PT): landing kể chuyện, blog 9 danh mục, công cụ miễn phí (giáo án 3/6/9 tháng, TDEE, BMI), trang kết quả và liên hệ. Astro 7, web tĩnh, deploy GitHub Pages. Toàn bộ tiếng Việt.
+Web giới thiệu PT Lê Trọng Nghĩa (hơn 10 năm lập trình viên AI, giờ làm PT): landing kể chuyện, blog 9 danh mục, công cụ miễn phí (giáo án 3/6/9 tháng, phân tích cơ thể có hình người, thư viện bài tập, 1RM), trang kết quả và liên hệ. Astro 7, web tĩnh, deploy GitHub Pages. Toàn bộ tiếng Việt.
 
 - Web: https://nghia23d.github.io/coach-nghia/
 - Repo: https://github.com/nghia23d/coach-nghia
@@ -49,7 +49,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Ảnh bìa tự ghép (bài không có cover) | thẻ bài, đầu bài | `components/CoverArt.astro`, `data/pose.js` | `pose` trong frontmatter |
 | Công cụ: trang chung | `/cong-cu/` | `src/pages/cong-cu/index.astro` | |
 | Giáo án 3/6/9 tháng (form nhiều bước → giáo án + PDF) | `/cong-cu/giao-an/` | `src/pages/cong-cu/giao-an.astro`, `scripts/giao-an.js`, `scripts/calc.js` | `src/data/giao-an.js` (bài tập, ngày tập, giai đoạn, thực đơn) |
-| TDEE & macro, BMI & vòng eo | `/cong-cu/tdee/`, `/cong-cu/bmi/` | `src/pages/cong-cu/*.astro`, `scripts/tools.js`, `scripts/calc.js` | |
+| Phân tích cơ thể (hình người 2D, % mỡ, BMI, FFMI, TDEE & macro, dáng mục tiêu) | `/cong-cu/co-the/`; link cũ `/tdee/`, `/bmi/`, `/mo-co-the/` dùng chung công cụ, tiêu đề riêng cho SEO | `components/BodyTool.astro`, `scripts/body-figure.js` (vẽ hình, số đo, mục tiêu; tự kiểm tra: `node src/scripts/body-figure.js`), `scripts/body-tool.js` (thanh kéo, chuyển hình), `scripts/tools.js` (phân tích), `scripts/calc.js` | |
 | Liên hệ (form → Google Sheet hoặc Zalo) | `/lien-he/` | `src/pages/lien-he.astro`, `scripts/lead.js` | |
 | Trang quản trị chăm sóc khách (đăng nhập bằng ADMIN_KEY) | `/admin/` | `src/pages/admin.astro`, `scripts/admin.js`, `styles/admin.css` | Google Sheet qua Apps Script |
 | Lưu khách hàng, đếm lượt tạo giáo án | Google Sheet | `integrations/google-sheets/Code.gs` | xem `integrations/google-sheets/README.md` |

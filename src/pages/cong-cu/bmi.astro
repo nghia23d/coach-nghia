@@ -1,13 +1,8 @@
 ---
+// Trang cũ giữ link cho Google: tiêu đề riêng theo từ khóa, công cụ dùng chung (BodyTool)
 import ToolPage from '../../components/ToolPage.astro';
-import BodyFields from '../../components/BodyFields.astro';
+import BodyTool from '../../components/BodyTool.astro';
 ---
-<ToolPage id="bmi" title="Tính BMI chuẩn châu Á và tỉ lệ vòng eo" h1='BMI & <span class="hl">vòng eo</span>' lead="BMI theo ngưỡng cho người châu Á, kèm tỉ lệ eo trên chiều cao để biết mỡ bụng có đáng lo không." description="Tính BMI theo ngưỡng châu Á (WHO 2004) và tỉ lệ vòng eo trên chiều cao. Biết ngay cân nặng hợp lý với chiều cao của bạn." src="Ngưỡng BMI châu Á: WHO Expert Consultation, Lancet 2004. Tỉ lệ eo/chiều cao dưới 0,5: Ashwell 2012. BMI không phân biệt cơ và mỡ; người tập tạ nhiều cơ có thể bị xếp thừa cân.">
-  <form id="calc" data-tool="bmi" class="calc card">
-    <h2 class="calc-h"><span>1</span>Chiều cao và cân nặng</h2>
-    <BodyFields sex={false} age={false} />
-    <h2 class="calc-h"><span>2</span>Vòng eo <small>Không bắt buộc</small></h2>
-    <label class="num"><span>Vòng eo ngang rốn</span><span class="fld"><input name="waist" type="number" inputmode="numeric" min="40" max="200" placeholder="82" aria-label="Vòng eo ngang rốn (cm, không bắt buộc)"><em aria-hidden="true">cm</em></span></label>
-  </form>
-  <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
+<ToolPage id="co-the" title="Tính BMI chuẩn châu Á, vòng eo và hình dáng cơ thể" h1='BMI & <span class="hl">vòng eo</span>' lead="BMI theo ngưỡng cho người châu Á, tỉ lệ eo trên chiều cao, kèm hình dáng cơ thể và % mỡ để biết BMI có nói đúng về bạn không." description="Tính BMI theo ngưỡng châu Á (WHO 2004), tỉ lệ vòng eo trên chiều cao, cân nặng hợp lý. Kèm hình dáng cơ thể, % mỡ, calo mỗi ngày. Miễn phí." src="Hình người: ước tính tỉ lệ từ chiều cao, cân nặng, % mỡ, không phải ảnh chụp. % mỡ: Hodgdon &amp; Beckett 1984 (Hải quân Mỹ, ±3–4%) hoặc Deurenberg 1991 (từ BMI). BMI châu Á: WHO, Lancet 2004. Eo/chiều cao &lt; 0,5: Ashwell 2012. FFMI: Kouri 1995. BMR: Mifflin-St Jeor 1990, Katch-McArdle khi có % mỡ đo được. Đạm: ISSN 2017, Morton 2018.">
+  <BodyTool />
 </ToolPage>

@@ -6,6 +6,16 @@
 .tool.main{background:radial-gradient(120% 120% at 100% 0,rgba(63,135,229,.3),transparent 55%),var(--surface)}
 .tool.main .tool-ic{background:var(--accent);color:var(--on-accent)}
 .tool-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink)}
-.tl-grid.all{grid-template-columns:repeat(2,1fr);margin:0 auto;max-width:880px}
+.tl-grid.all{grid-template-columns:repeat(3,1fr);margin:0 auto;max-width:1080px}
 /* Trang /cong-cu/: lưới 3 x 2 đều nhau, không có tiêu đề phụ */
 .sec.tools-all{padding-top:8px}
+/* Thẻ nổi bật (Phân tích cơ thể): hình người phát sáng của công cụ, nhãn Mới. Trang /cong-cu/: chiếm cả hàng. */
+.tool.feat{position:relative;overflow:hidden;border-color:rgba(63,135,229,.45);background:radial-gradient(70% 90% at 85% 55%,rgba(63,135,229,.28),transparent 70%),var(--surface);padding-right:44%}
+.tool.feat .tool-ic{background:var(--accent);color:var(--on-accent)}
+.tool.feat>*:not(.tool-fig,.tool-new){position:relative;z-index:1}.tool-new{z-index:2}
+.tool-new{position:absolute;top:22px;right:22px;padding:4px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 5px rgba(63,135,229,.18)}
+.tool-fig{position:absolute;right:2%;top:8%;bottom:0;width:52%;display:flex;align-items:flex-end;justify-content:center;gap:2%;pointer-events:none}
+.tool-fig img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(63,135,229,.35))}.tool-fig img:first-child{opacity:.45;height:94%}
+.tl-grid.all .tool.feat{grid-column:1/-1;order:-1;min-height:300px;padding:40px 52% 40px 40px}
+.tl-grid.all .tool.feat h3{font-size:clamp(28px,3vw,38px)}.tl-grid.all .tool.feat p{font-size:17px;max-width:420px}
+.tl-grid.all .tool-fig{width:50%;right:3%;top:6%}

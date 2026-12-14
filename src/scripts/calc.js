@@ -24,6 +24,6 @@ export function energy(d) {
   const act = +d.act || 1.2, td = base * act, pace = { nhe: 0.1, vua: 0.2, nhanh: 0.25 }[d.pace] || 0.2;
   const factor = { giam: 1 - pace, giu: 1, tang: 1.1, recomp: 0.95 }[d.goal] ?? 1;
   const floor = Math.max(d.sex === 'nu' ? 1200 : 1500, base);
-  let kcal = td * factor; const low = d.goal === 'giam' && kcal < floor; if (low) kcal = floor;
+  let kcal = td * factor; const low = d.goal === 'giam' && kcal < floor; if (low) kcal = floor > td ? td : floor;
   return { lbm, bmr: base, act, td, pace, kcal, low, floor };
 }

@@ -27,7 +27,7 @@ export function initCalc() {
     if (bad) { if (!out.dataset.summary) out.replaceChildren(el('p', 'calc-empty', `${name(bad)[0].toUpperCase()}${name(bad).slice(1)}: nhập từ ${bad.min} đến ${bad.max}.`)), (out.hidden = false); return; }
     const d = Object.fromEntries(new FormData(f));
     for (const k in d) if (d[k] !== '' && !isNaN(+d[k]) && k !== 'sex') d[k] = +d[k];
-    f.querySelectorAll('input[type=number]:not([required])').forEach((x) => { if (!x.checkValidity()) d[x.name] = ''; }); // số ngoài khoảng ở ô không bắt buộc: bỏ qua
+    d.invalid = []; f.querySelectorAll('input[type=number]:not([required])').forEach((x) => { if (!x.checkValidity()) { d.invalid.push(x.name); d[x.name] = ''; } }); // số ngoài khoảng ở ô không bắt buộc: bỏ qua
     try { const p = JSON.parse(localStorage.getItem(PROFILE) || '{}'); KEYS.forEach((k) => d[k] !== undefined && d[k] !== '' && (p[k] = d[k])); localStorage.setItem(PROFILE, JSON.stringify(p)); } catch {}
     const res = { body, orm }[tool](d);
     out.replaceChildren(...res.nodes); out.hidden = false;
@@ -73,19 +73,19 @@ const Z = { lo: 'var(--gold)', ok: 'var(--accent)', ok2: 'color-mix(in srgb,var(
 
 // TDEE & macro. Có % mỡ thì dùng Katch-McArdle, không thì Mifflin-St Jeor.
 function tdee(d) {
-  const { lbm, bmr, act, td, pace, kcal, low, floor } = energy(d);
+  const { lbm, bmr, act, td, kcal, low, floor } = energy(d);
   const ref = lbm ? lbm / 0.8 : bmi(d.kg, d.cm) >= 25 ? 24 * (d.cm / 100) ** 2 : d.kg; // người thừa cân tính đạm theo cân nặng hợp lý
-  const pg = Math.round(ref * ({ giam: 2, tang: 1.8, recomp: 2.2 }[d.goal] ?? 1.6));
-  const fg = Math.round((kcal * 0.27) / 9), cg = Math.max(0, Math.round((kcal - pg * 4 - fg * 9) / 4));
+  const fg = Math.floor((Math.round(kcal) * 0.27) / 9), pg = Math.min(Math.round(ref * ({ giam: 2, tang: 1.8, recomp: 2.2 }[d.goal] ?? 1.6)), Math.floor((Math.round(kcal) - fg * 9) / 4));
+  const cg = Math.max(0, Math.floor((Math.round(kcal) - pg * 4 - fg * 9) / 4));
   const pct = (g, k) => `${Math.round(((g * k) / kcal) * 100)}% calo`;
   // Thanh chia calo theo đạm, tinh bột, béo (tỉ lệ đúng theo calo của từng chất)
   const mac = el('div', 'mac-bar'); mac.setAttribute('aria-hidden', 'true');
   [[pg * 4, 'p', 'Đạm'], [cg * 4, 'c', 'Tinh bột'], [fg * 9, 'f', 'Béo']].forEach(([k, c, t]) => { const i = el('i', `m-${c}`, `${t} ${Math.round((k / kcal) * 100)}%`); i.style.flexGrow = k; mac.append(i); });
   const nodes = [
-    hero('Calo mục tiêu mỗi ngày', `${fmt(kcal)} kcal`, `${{ giam: `Thâm hụt ${Math.round(pace * 100)}% so với TDEE`, giu: 'Bằng TDEE để giữ cân', tang: 'Dư 10% so với TDEE để tăng cơ', recomp: 'Thấp hơn TDEE một chút' }[d.goal]} (${fmt(td)} kcal).`, '', mac),
+    hero('Calo mục tiêu mỗi ngày', `${fmt(kcal)} kcal`, `${{ giam: low && floor > td ? 'Ăn quanh mức TDEE và hỏi Nghĩa để có kế hoạch riêng' : `Thâm hụt ${Math.round((td - kcal) / td * 100)}% so với TDEE`, giu: 'Bằng TDEE để giữ cân', tang: 'Dư 10% so với TDEE để tăng cơ', recomp: 'Thấp hơn TDEE một chút' }[d.goal]} (${fmt(td)} kcal).`, '', mac),
     grid(stat('Đạm · giữ và xây cơ', `${pg} g`, pct(pg, 4), 'dot m-p'), stat('Tinh bột · năng lượng tập', `${cg} g`, pct(cg, 4), 'dot m-c'), stat('Chất béo · hormone', `${fg} g`, pct(fg, 9), 'dot m-f'), stat('TDEE mỗi ngày', `${fmt(td)} kcal`, `BMR ${fmt(bmr)} kcal`)),
   ];
-  if (low) nodes.push(el('p', 'calc-warn', `Calo đã chạm mức tối thiểu an toàn (${fmt(floor)} kcal). Đừng ăn thấp hơn, nên giảm tốc độ hoặc tăng vận động.`));
+  if (low) nodes.push(el('p', 'calc-warn', floor > td ? 'Mức sàn cao hơn TDEE ước tính. Hãy ăn quanh TDEE và hỏi Nghĩa để có kế hoạch riêng.' : `Calo đã chạm mức sàn tham khảo (${fmt(floor)} kcal). Nên giảm tốc độ hoặc hỏi Nghĩa để có kế hoạch riêng.`));
   if (d.goal === 'giam' && d.target && d.target < d.kg) { const wk = Math.ceil(((d.kg - d.target) * 7700) / ((td - kcal) * 7)); if (isFinite(wk) && wk > 0) nodes.push(note(`Ước tính chạm ${d.target} kg sau khoảng ${wk} tuần nếu giữ đều. Cơ thể thật sẽ chậm dần, đây chỉ là mốc tham khảo.`)); }
   nodes.push(el('h3', 'go-sub', 'Đổi ra đồ ăn quen thuộc'), table(['Món', 'Lượng để đủ đạm cả ngày'], [['Chỉ ăn ức gà chín', `khoảng ${fmt((pg / 31) * 100)} g`], ['Chỉ ăn trứng gà', `khoảng ${Math.round(pg / 6.3)} quả`], ['Kết hợp thực tế', `${fmt(((pg * 0.5) / 31) * 100)} g ức gà + ${Math.round((pg * 0.25) / 6.3)} trứng + ${Math.round((pg * 0.25) / 8)} hũ sữa chua Hy Lạp`]]));
   nodes.push(el('h3', 'go-sub', 'Chia bữa'), table(['Bữa', 'Calo', 'Đạm'], [['Sáng', fmt(kcal * 0.25), `${Math.round(pg * 0.25)} g`], ['Trưa', fmt(kcal * 0.35), `${Math.round(pg * 0.35)} g`], ['Xế', fmt(kcal * 0.1), `${Math.round(pg * 0.1)} g`], ['Tối', fmt(kcal * 0.3), `${Math.round(pg * 0.3)} g`]]));
@@ -102,18 +102,21 @@ function body(d) {
   const cuts = nu ? [[14, 'Rất thấp'], [21, 'Vận động viên'], [25, 'Săn chắc'], [32, 'Trung bình'], [99, 'Cao']] : [[6, 'Rất thấp'], [14, 'Vận động viên'], [18, 'Săn chắc'], [25, 'Trung bình'], [99, 'Cao']];
   const i = cuts.findIndex(([m]) => bf < m), lvl = cuts[i][1].toLowerCase(), tone = [Z.lo, Z.ok, Z.ok2, Z.mid, Z.hi];
   // FFMI: nam theo Kouri 1995; nữ là ngưỡng tham khảo thường dùng
-  const fc = nu ? [[14, 'thấp'], [16, 'trung bình'], [18, 'khá'], [99, 'rất tốt']] : [[18, 'thấp'], [20, 'trung bình'], [22, 'khá'], [99, 'rất tốt']];
-  const mi = fc.findIndex(([m]) => ffmi < m);
-  const T = tdee({ ...d, bf: P.src === 'bmi' ? '' : bf, target: '' });
-  const srcT = { nhap: 'theo số bạn nhập', navy: 'đo bằng thước dây (công thức Hải quân Mỹ, sai số ±3–4%)', bmi: 'ước tính từ BMI và tuổi, sai số lớn: đo thêm vòng eo, cổ để chính xác hơn' }[P.src];
+  const fc = nu ? [[14, 'thấp'], [16, 'trung bình'], [18, 'khá'], [99, 'rất tốt']] : [[18, 'thấp'], [20, 'trung bình'], [22, 'khá'], [99, 'rất tốt']], mi = fc.findIndex(([m]) => ffmi < m);
+  const T = tdee({ ...d, goal: P.goal, bf: P.src === 'bmi' ? '' : bf, target: '' });
+  const srcT = { nhap: 'theo số bạn nhập', navy: 'đo bằng thước dây (công thức Hải quân Mỹ, có thể lệch vài %)', bmi: 'ước tính từ BMI và tuổi, sai số lớn: đo thêm vòng eo, cổ để chính xác hơn' }[P.src];
 
   const say = [];
-  if (b < 23 && i >= 4) say.push('BMI đẹp nhưng nhiều mỡ, kiểu “gầy béo”. Tập tạ và ăn đủ đạm, đừng ăn kiêng thêm.');
-  else if (b >= 25 && i <= 2) say.push('BMI cao nhưng ít mỡ: phần lớn là cơ, BMI không nói đúng về bạn.');
+  if (P.src === 'bmi' && (d.waist || d.neck || d.hip || d.invalid?.some((x) => ['waist', 'neck', 'hip'].includes(x)))) {
+    const missing = [['waist', 'vòng eo'], ['neck', 'vòng cổ'], ...(nu ? [['hip', 'vòng mông']] : [])].find(([k]) => !d[k]);
+    say.push(missing ? `Cần thêm hoặc sửa ${missing[1]} để tính % mỡ bằng thước dây.` : d.waist <= d.neck ? 'Vòng eo cần lớn hơn vòng cổ để tính % mỡ bằng thước dây.' : 'Các số đo chưa phù hợp để tính % mỡ bằng thước dây, hãy kiểm tra lại.');
+  }
+  if (b < 23 && i >= 4) say.push('BMI bình thường nhưng % mỡ ước tính cao, có thể thuộc kiểu “gầy béo”. Nên kiểm tra thêm số đo.');
+  else if (b >= 25 && i <= 2) say.push('BMI cao nhưng % mỡ ước tính thấp, có thể do khối cơ nhiều. Nên kiểm tra thêm số đo.');
   if (whtr >= 0.5) say.push(`Eo ${P.M.real.waist ? '' : '~'}${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc nửa chiều cao: ưu tiên giảm mỡ bụng.`);
-  say.push(`Chỉ số cơ FFMI ${n1(ffmi)}, mức ${fc[mi][1]}${mi <= 1 ? ': tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
-  say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ trong khoảng ${P.weeks} tuần.`
-    : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg cơ, lên ${n1(g.kg)} kg trong khoảng ${P.weeks} tuần.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
+  say.push(`Chỉ số khối nạc (FFMI) ${n1(ffmi)}, mức ${fc[mi][1]}${mi <= 1 ? ': tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
+  say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.`
+    : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg khối nạc, lên ${n1(g.kg)} kg${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
   const ul = el('ul', 'bd-say'); say.forEach((t) => ul.append(el('li', '', t)));
 
   const bmiS = stat('BMI chuẩn châu Á', n1(b), bc); bmiS.append(scale(b, 15, [[18.5, 'Thiếu', Z.lo], [23, 'Ổn', Z.ok], [25, 'Thừa', Z.mid], [32, 'Béo phì', Z.hi]]));
@@ -122,7 +125,7 @@ function body(d) {
     ul,
     grid(bmiS, stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước'),
       stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn'),
-      stat('Cân nặng mục tiêu', `${n1(g.kg)} kg`, `khoảng ${P.weeks} tuần`)),
+      stat('Cân nặng mục tiêu', `${n1(g.kg)} kg`, P.weeks === null ? 'Chưa ước tính được số tuần' : `khoảng ${P.weeks} tuần`)),
     el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),
     note('Hình và số đo có dấu ~ là ước tính, không phải ảnh chụp.'),
   ];

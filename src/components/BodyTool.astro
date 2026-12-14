@@ -6,25 +6,27 @@ import Icon from './Icon.astro';
 ---
 <form id="calc" data-tool="body" class="calc card" novalidate>
   <h2 class="calc-h"><span>1</span>Thông tin cơ bản</h2>
-  <BodyFields />
+  <BodyFields minAge={18} />
   <h2 class="calc-h"><span>2</span>Vận động và mục tiêu</h2>
   <label class="num"><span>Mức vận động</span><select name="act"><option value="1.2">Ngồi văn phòng, gần như không tập</option><option value="1.375" selected>Tập nhẹ 1–3 buổi/tuần</option><option value="1.55">Tập vừa 3–5 buổi/tuần</option><option value="1.725">Tập nặng 6–7 buổi/tuần</option><option value="1.9">Lao động nặng hoặc tập 2 lần/ngày</option></select></label>
-  <p class="ga-hint">Mục tiêu</p>
-  <div class="opt-row"><label class="opt"><input type="radio" name="goal" value="giam" checked><span><b>Giảm mỡ</b></span></label><label class="opt"><input type="radio" name="goal" value="giu"><span><b>Giữ dáng</b></span></label><label class="opt"><input type="radio" name="goal" value="tang"><span><b>Tăng cơ</b></span></label><label class="opt"><input type="radio" name="goal" value="recomp"><span><b>Giảm mỡ + tăng cơ</b></span></label></div>
-  <div class="only-giam"><p class="ga-hint">Tốc độ giảm mỡ</p>
-  <div class="opt-row"><label class="opt"><input type="radio" name="pace" value="nhe"><span><b>Nhẹ</b></span></label><label class="opt"><input type="radio" name="pace" value="vua" checked><span><b>Vừa</b></span></label><label class="opt"><input type="radio" name="pace" value="nhanh"><span><b>Nhanh</b></span></label></div></div>
-  <h2 class="calc-h" id="so-do"><span>3</span>Số đo thước dây <small>Không bắt buộc</small></h2>
+  <p class="ga-hint" id="goal-label">Mục tiêu</p>
+  <div class="opt-row" role="radiogroup" aria-labelledby="goal-label"><label class="opt"><input type="radio" name="goal" value="giam" checked><span><b>Giảm mỡ</b></span></label><label class="opt"><input type="radio" name="goal" value="giu"><span><b>Giữ dáng</b></span></label><label class="opt"><input type="radio" name="goal" value="tang"><span><b>Tăng cơ</b></span></label><label class="opt"><input type="radio" name="goal" value="recomp"><span><b>Giảm mỡ + tăng cơ</b></span></label></div>
+  <div class="only-giam"><p class="ga-hint" id="pace-label">Tốc độ giảm mỡ</p>
+  <div class="opt-row" role="radiogroup" aria-labelledby="pace-label"><label class="opt"><input type="radio" name="pace" value="nhe"><span><b>Nhẹ</b></span></label><label class="opt"><input type="radio" name="pace" value="vua" checked><span><b>Vừa</b></span></label><label class="opt"><input type="radio" name="pace" value="nhanh"><span><b>Nhanh</b></span></label></div></div>
+  <h2 class="calc-h" id="so-do"><span>3</span>Biết % mỡ hoặc có thước dây? <small>Không bắt buộc</small></h2>
+  <label class="num bd-bf"><span>% mỡ cơ thể</span><span class="fld"><input name="bf" type="number" inputmode="decimal" step="0.1" min="4" max="60" placeholder="Đo InBody, cân điện tử… vd 22" aria-label="% mỡ cơ thể nếu đã đo (không bắt buộc)"><em aria-hidden="true">%</em></span></label>
+  <p class="ga-hint bd-or">Hoặc đo bằng thước dây</p>
   <div class="num-row bd-tape">
-    <label class="num"><span>Vòng eo</span><span class="fld"><input name="waist" type="number" inputmode="decimal" step="0.5" min="50" max="170" placeholder="84" aria-label="Vòng eo ngang rốn (cm, không bắt buộc)"><em aria-hidden="true">cm</em></span></label>
+    <label class="num"><span>Vòng eo</span><span class="fld"><input name="waist" type="number" inputmode="decimal" step="0.5" min="50" max="170" placeholder="84" aria-label="Vòng eo (cm, không bắt buộc)"><em aria-hidden="true">cm</em></span></label>
     <label class="num"><span>Vòng cổ</span><span class="fld"><input name="neck" type="number" inputmode="decimal" step="0.5" min="25" max="60" placeholder="37" aria-label="Vòng cổ (cm, không bắt buộc)"><em aria-hidden="true">cm</em></span></label>
     <label class="num"><span>Vòng mông</span><span class="fld"><input name="hip" type="number" inputmode="decimal" step="0.5" min="60" max="170" placeholder="96" aria-label="Vòng mông (cm, không bắt buộc)"><em aria-hidden="true">cm</em></span></label>
-    <label class="num"><span>% mỡ (InBody)</span><span class="fld"><input name="bf" type="number" inputmode="decimal" step="0.1" min="4" max="60" placeholder="22" aria-label="% mỡ nếu đã đo bằng máy (không bắt buộc)"><em aria-hidden="true">%</em></span></label>
   </div>
-  <p class="calc-tip">Có eo và cổ<span class="only-nu"> (nữ thêm mông)</span> là tính % mỡ bằng thước dây, hình người cũng sát dáng bạn hơn. Đo eo ngang rốn, cổ ngay dưới yết hầu, mông chỗ to nhất; thở ra nhẹ, thước sát da, không siết.</p>
+  <p class="calc-tip">Nhập % mỡ thì dùng luôn số đó. Không có thì eo và cổ<span class="only-nu"> (nữ thêm mông)</span> cũng tính được % mỡ, hình người sát dáng bạn hơn. Nam đo eo ngang rốn, nữ đo chỗ eo nhỏ nhất; cổ ngay dưới yết hầu, mông chỗ to nhất; thở ra nhẹ, thước sát da, không siết.</p>
 </form>
 <section class="bf-card card" aria-labelledby="bfTitle">
   <div class="bf-hd"><h2 id="bfTitle">Dáng của bạn</h2><p id="bfSrc" class="bf-src"></p></div>
-  <div class="bf-stage" id="bfFig"></div>
+  <div class="bf-stage"><div id="bfFig" class="bf-2d"></div><div id="bf3d" class="bf-3d" hidden></div></div>
+  <p class="bf-meas" id="bfMeas" hidden></p>
   <div class="bf-ctl">
     <button type="button" class="bf-play" id="bfPlay" aria-label="Xem quá trình từ hôm nay tới mục tiêu"><Icon name="play" size={18} /></button>
     <div class="bf-tl">
@@ -33,7 +35,8 @@ import Icon from './Icon.astro';
       <p class="bf-ends"><span>Hôm nay</span><span id="bfEnd">Mục tiêu</span></p>
     </div>
   </div>
-  <div class="bf-leg"><label class="bf-chk"><input type="checkbox" id="bfGhost" checked><span>Dáng mục tiêu (nét đứt)</span></label><span class="bf-key"><i class="k-fat"></i>Vùng mỡ tập trung</span></div>
+  <p class="bf-leg bf-hint3d" hidden><span>Kéo ngang để xoay 360°</span></p>
+  <div class="bf-leg bf-leg2d"><label class="bf-chk"><input type="checkbox" id="bfGhost" checked><span>Dáng mục tiêu (nét đứt)</span></label><span class="bf-key"><i class="k-fat"></i>Vùng mỡ (minh họa)</span></div>
 </section>
 <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>
 <script>

@@ -2,6 +2,7 @@
 import Icon from '../Icon.astro';
 import '../../styles/home/Tools.css';
 import { TOOLS as ALL } from '../../data/tools.js';
+
 // Trang chủ hiện 3 công cụ đầu, trang /cong-cu/ hiện tất cả (prop all)
 const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
 ---
@@ -12,7 +13,8 @@ const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
     {Astro.props.all && <h2 class="sr-only">Danh sách công cụ miễn phí</h2>}
     <div class:list={['tl-grid', { all: Astro.props.all }]}>
       {TOOLS.map((t, i) => (
-        <a class:list={['tool card glow tilt', { main: t.main }]} href={t.href} data-rv style={`--d:${i}`}>
+        <a class:list={['tool card glow tilt', { main: t.main, feat: t.feat }]} href={t.href} data-rv style={`--d:${i}`}>
+          {t.feat && <><span class="tool-new">Mới · 3D</span><div class="tool-fig" aria-hidden="true"><img src="/assets/3d/hom-nay.webp" alt="" width="691" height="1159" loading="lazy"><img src="/assets/3d/muc-tieu.webp" alt="" width="691" height="1159" loading="lazy"></div></>}
           <span class="tool-ic"><Icon name={t.icon} /></span>
           <h3>{t.name}</h3><p>{t.text}</p>
           <span class="tool-go">Dùng thử <Icon name="arrow-up-right" size={18} /></span>

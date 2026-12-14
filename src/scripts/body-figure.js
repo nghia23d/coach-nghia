@@ -21,7 +21,8 @@ export const estBf = ({ sex, cm, kg, age }) => clamp(1.2 * bmi(kg, cm) + 0.23 * 
 
 // Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck) ghi đè.
 export function measures({ sex, cm, kg, bf, waist, hip, neck }) {
-  const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100, FMI = fat / m2, FFMI = (kg - fat) / m2;
+  const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100;
+  const FMI = clamp(fat / m2, 1, 22), FFMI = clamp((kg - fat) / m2, 11, 27); // tổ hợp phi thực tế (vd 130 cm, 200 kg, 4% mỡ) không làm hình vỡ
   const h = (cm / (nu ? 160 : 172)) ** 0.6; // người cao hơn thì các vòng lớn hơn một chút ở cùng BMI
   const e = nu
     ? { waist: 40.4 + 3.34 * FMI + 0.69 * FFMI, hip: 60 + 3 * FMI + FFMI, chest: 50 + 2.6 * FMI + 1.6 * FFMI, arm: 9 + FMI + 0.8 * FFMI, thigh: 20 + 2.2 * FMI + 1.4 * FFMI, calf: 17 + 0.7 * FMI + 0.9 * FFMI, neck: 18 + 0.5 * FMI + 0.65 * FFMI }
@@ -45,6 +46,9 @@ export function goalBody(d, bf) {
     giu: { lean: lean + (nu ? 1 : 1.5), bf: Math.max(floor, bf - 2) },
   }[d.goal] || { lean, bf: Math.max(floor, Math.min(bf, fit)) };
   T.bf = Math.min(bf, T.bf); // đã ít mỡ sẵn thì không đặt mục tiêu mỡ cao hơn hiện tại
+  // Không đặt đích thiếu cân (BMI < 18,5): nâng cân mục tiêu, % mỡ tính lại theo khối nạc
+  const minKg = 18.5 * (d.cm / 100) ** 2;
+  if (T.lean / (1 - T.bf / 100) < minKg) T.bf = Math.min(bf, Math.max(0, (1 - T.lean / minKg) * 100));
   const kg = T.lean / (1 - T.bf / 100), fatLoss = Math.max(0, (d.kg * bf) / 100 - (kg * T.bf) / 100), leanGain = Math.max(0, T.lean - lean);
   return { kg: r2(kg), bf: r2(T.bf), fatLoss: r2(fatLoss), leanGain: r2(leanGain) };
 }
@@ -85,7 +89,20 @@ function front(M) {
     ? [[0, y(-0.007)], [hx * 0.75, y(0.003)], [hx + 1.1, y(0.04)], [hx + 1.6, y(0.1)], [hx + 2.2, y(0.168)], [hx + 0.2, y(0.172)], [hx - 0.5, y(0.11)], [hx - 0.9, y(0.05)], [hx * 0.35, y(0.022)]]
     : [[0, y(-0.005)], [hx * 0.8, y(0.006)], [hx + 0.35, y(0.04)], [hx + 0.1, y(0.062)], [hx - 0.7, y(0.05)], [hx * 0.4, y(0.024)]];
   const hair = spline([...hairR, [0, y(M.nu ? 0.017 : 0.021)], ...mirror(hairR).reverse()]);
-  return { body, arms: [spline(arm), spline(mirror(arm))], head, hair, marks: { chest: [C, y(0.27)], waist: [W, y(0.39)], hip: [H, y(0.5)], thigh: [legC + tR, y(0.58)] }, top };
+  // Đường cơ: hiện dần khi ít mỡ (nam dưới ~19%, nữ dưới ~26%), đậm hơn khi nhiều cơ. Rốn luôn có; ngấn bụng khi nhiều mỡ.
+  const lean = M.nu ? clamp((26 - M.bf) / 8, 0, 1) : clamp((19 - M.bf) / 8, 0, 1), mf = clamp((M.FFMI - (M.nu ? 14 : 17)) / 4, 0.35, 1);
+  const aw = clamp(W * 0.5, 5.5, 9), q = (x1, y1, cx, cy, x2, y2) => `M${x1.toFixed(2)} ${y1.toFixed(2)}Q${cx.toFixed(2)} ${cy.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  const both = (f) => f(1) + f(-1), abO = lean * mf * (M.nu ? 0.55 : 0.9), pecO = M.nu ? 0.4 : clamp(lean * 0.6 + (M.FFMI - 18) / 6, 0.12, 0.8);
+  const lines = [
+    [pecO, both((k) => M.nu ? q(k * C * 0.88, y(0.245), k * C * 0.55, y(0.322), k * 1.2, y(0.29)) : q(k * C * 0.86, y(0.255), k * C * 0.42, y(0.312), 0, y(0.292)))],
+    [abO, `M0 ${y(0.305).toFixed(2)}L0 ${y(0.47).toFixed(2)}` + [0.338, 0.373, 0.408].map((f, i) => q(-aw * (0.92 - i * 0.04), y(f), 0, y(f) + 0.9, aw * (0.92 - i * 0.04), y(f))).join('')],
+    [abO * 0.8, both((k) => q(k * aw, y(0.305), k * aw * 1.12, y(0.39), k * aw * 0.7, y(0.475)))],
+    [lean * 0.7, both((k) => q(k * W * 0.86, y(0.44), k * W * 0.45, y(0.49), k * 1.3, y(0.518)))],
+    [lean * mf * 0.6, both((k) => q(k * (legC - tR * 0.15), y(0.6), k * (legC - tR * 0.75), y(0.665), k * (legC - tR * 0.3), y(0.705)) + q(k * (legC + tR * 0.6), y(0.565), k * (legC + tR * 0.78), y(0.635), k * (legC + tR * 0.35), y(0.7)))],
+    [clamp((M.FMI - (M.nu ? 10 : 7.5)) / 5, 0, 0.6), q(-W * 0.82, y(0.452), 0, y(0.478), W * 0.82, y(0.452))],
+  ].filter(([o]) => o > 0.03).map(([o, d]) => [o.toFixed(2), d]);
+  const navel = [0, y(0.418)];
+  return { body, arms: [spline(arm), spline(mirror(arm))], head, hair, lines, navel, marks: { chest: [C, y(0.27)], waist: [W, y(0.39)], hip: [H, y(0.5)], thigh: [legC + tR, y(0.58)] }, top };
 }
 
 // Nhìn nghiêng (mặt quay sang phải): thân + chân, tay, đầu có mũi
@@ -113,7 +130,7 @@ const fmt = (n) => String(Math.round(n));
 const LAB = { chest: 'Ngực', waist: 'Eo', hip: 'Mông', thigh: 'Đùi' };
 // SVG đầy đủ: hình hiện tại (có thể đang chuyển dần sang mục tiêu), đường mục tiêu nét đứt, số đo vòng.
 // id: tiền tố cho gradient/clipPath (mỗi trang chỉ có 1 hình nên mặc định 'bf').
-export function bodySVG(M, G, { ghost = true, label = true, id = 'bf' } = {}) {
+export function bodySVG(M, G, { ghost = true, label = true, bare = false, id = 'bf' } = {}) {
   const F = front(M), Sd = side(M), off = 92, gf = G && ghost ? front(G) : null, gs = G && ghost ? side(G) : null;
   const top = Math.min(F.top, G ? FEET - G.cm : F.top) - 10, fatA = clamp((M.FMI - (M.nu ? 6 : 3.5)) / 12, 0, 0.55).toFixed(2);
   const frontShapes = [F.body, ...F.arms, F.head], sideShapes = [Sd.body, Sd.head];
@@ -132,15 +149,17 @@ export function bodySVG(M, G, { ghost = true, label = true, id = 'bf' } = {}) {
 </defs>
 <g class="bf-floor"><ellipse cx="0" cy="${FEET + 0.8}" rx="${(M.sh + 6).toFixed(1)}" ry="2.4"/><ellipse cx="${off}" cy="${FEET + 0.8}" rx="20" ry="2.2"/></g>
 <g class="bf-glow" filter="url(#${id}Glow)">${shapes([F.body, F.head])}<g transform="translate(${off} 0)">${shapes(sideShapes)}</g></g>
-<g class="bf-fig">${shapes(F.arms)}<path d="${F.body}"/><path d="${F.head}"/><path class="bf-hair" d="${F.hair}"/>
+<g class="bf-fig">${shapes(F.arms)}<path d="${F.body}"/><path d="${F.head}"/><path class="bf-hair" d="${F.hair}"/></g>
+<g class="bf-def">${F.lines.map(([o, d]) => `<path d="${d}" style="opacity:${o}"/>`).join('')}<ellipse cx="0" cy="${F.navel[1].toFixed(2)}" rx=".55" ry=".8"/></g>
+<g class="bf-fig">
 <g transform="translate(${off} 0)"><path d="${Sd.body}"/><path d="${Sd.head}"/><path class="bf-hair" d="${Sd.hair}"/><path class="bf-arm" d="${Sd.arm}"/></g></g>
 <g clip-path="url(#${id}Clip)">
 <path d="${F.body}" fill="url(#${id}Fat)"/><path d="${Sd.body}" fill="url(#${id}Fat)" transform="translate(${off} 0)"/>
 <rect class="bf-sweep" x="-46" y="${(F.top - 22).toFixed(1)}" width="196" height="22" fill="url(#${id}Sw)"/></g>
 ${gf ? `<g class="bf-ghost"><path d="${gf.body}"/><path d="${gs.body}" transform="translate(${off} 0)"/></g>` : ''}
 ${lab}
-<text class="bf-cap" x="0" y="${FEET + 9}">NHÌN TRƯỚC</text><text class="bf-cap" x="${off}" y="${FEET + 9}">NHÌN NGHIÊNG</text>
-<g class="bf-h"><path d="M-40 ${F.top.toFixed(1)}h6M-37 ${F.top.toFixed(1)}V${FEET}M-40 ${FEET}h6"/><text x="-35" y="${(F.top + M.cm / 2).toFixed(1)}" transform="rotate(-90 -35 ${(F.top + M.cm / 2).toFixed(1)})">${fmt(M.cm)} cm</text></g>
+${bare ? '' : `<text class="bf-cap" x="0" y="${FEET + 9}">NHÌN TRƯỚC</text><text class="bf-cap" x="${off}" y="${FEET + 9}">NHÌN NGHIÊNG</text>
+<g class="bf-h"><path d="M-40 ${F.top.toFixed(1)}h6M-37 ${F.top.toFixed(1)}V${FEET}M-40 ${FEET}h6"/><text x="-35" y="${(F.top + M.cm / 2).toFixed(1)}" transform="rotate(-90 -35 ${(F.top + M.cm / 2).toFixed(1)})">${fmt(M.cm)} cm</text></g>`}
 </svg>`;
 }
 
@@ -154,11 +173,15 @@ export function plan(d) {
   // Có số đo thật: dáng mục tiêu giữ đúng tỉ lệ riêng của người đó (vd. eo thật nhỏ hơn ước tính)
   const E = measures({ sex: d.sex, cm: d.cm, kg: d.kg, bf });
   for (const k of ['waist', 'hip', 'neck']) if (M.real[k]) G[k] *= M[k] / E[k];
-  const e = energy({ ...d, bf: src === 'bmi' ? 0 : bf });
-  const def = d.goal === 'recomp' ? e.td * 0.05 : e.td - e.kcal;
-  const fatW = g.fatLoss > 0.3 && def > 50 ? (g.fatLoss * 7700) / (def * 7) : 0;
+  // Đã ít mỡ mà chọn giảm mỡ: ăn duy trì, không khuyên thâm hụt khi dáng mục tiêu không đổi
+  const goal = d.goal === 'giam' && g.fatLoss <= 0.3 ? 'giu' : d.goal;
+  const e = energy({ ...d, goal, bf: src === 'bmi' ? 0 : bf });
+  const def = goal === 'recomp' ? e.td * 0.05 : e.td - e.kcal;
+  const fatW = g.fatLoss > 0.3 ? (def > 50 ? (g.fatLoss * 7700) / (def * 7) : Infinity) : 0;
   const leanW = g.leanGain / (d.sex === 'nu' ? 0.12 : 0.22); // người mới: nam ~1 kg cơ/tháng, nữ ~0,5 kg
-  return { bf, src, M, G, g, e, weeks: Math.max(4, Math.round(Math.max(fatW, leanW))) };
+  const w = Math.max(fatW, leanW);
+  // Không có thâm hụt đủ lớn, hoặc mục tiêu không đổi: không đưa ra số tuần
+  return { bf, src, M, G, g, e, goal, weeks: isFinite(w) && w > 0.5 ? Math.max(4, Math.round(w)) : null };
 }
 
 // Tự kiểm tra nhanh: node src/scripts/body-figure.js
@@ -172,5 +195,13 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.j
   const that = plan({ sex: 'nam', age: 30, cm: 172, kg: 70, waist: 76, neck: 37, act: 1.375, goal: 'giam' });
   ok(that.src === 'navy' && that.M.waist === 76 && that.G.waist <= 76.01, 'số đo thật dùng cho hình và mục tiêu');
   ok(bodySVG(nam.M, nam.G).includes('<svg'), 'vẽ được SVG');
+  const thieu = plan({ sex: 'nu', age: 30, cm: 160, kg: 70, bf: 60, act: 1.2, goal: 'giam' });
+  ok(thieu.g.kg >= 18.5 * 1.6 ** 2 - 0.1, 'mục tiêu không dưới BMI 18,5');
+  const it = plan({ sex: 'nam', age: 30, cm: 170, kg: 70, bf: 10, act: 1.375, goal: 'giam' });
+  ok(it.goal === 'giu' && Math.abs(it.e.kcal - it.e.td) < 1, 'đã ít mỡ thì ăn duy trì');
+  const lech = plan({ sex: 'nu', age: 80, cm: 130, kg: 35, act: 1.2, goal: 'giam' });
+  ok(lech.weeks === null || lech.e.kcal < lech.e.td, 'không bịa số tuần khi không thâm hụt');
+  const cuc = measures({ sex: 'nam', cm: 130, kg: 200, bf: 4 });
+  ok(cuc.sh < 40, 'tổ hợp cực đoan không làm vai vượt khung');
   console.log('body-figure: ok');
 }

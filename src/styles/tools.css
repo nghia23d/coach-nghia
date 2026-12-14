@@ -218,18 +218,22 @@ html:has(.bt-dlg[open]){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){.bt-dlg[open]{animation:btIn .22s ease-out}.bt-dlg[open]::backdrop{animation:btFade .22s}}
 @keyframes btIn{from{opacity:0;transform:translateY(14px) scale(.98)}}@keyframes btFade{from{opacity:0}}
 /* Phân tích cơ thể: hình người kiểu máy quét, thanh kéo Hôm nay → Mục tiêu */
-.calc .bd-tape{grid-template-columns:1fr 1fr}
+.calc .bd-tape{grid-template-columns:repeat(3,1fr)}.bd-bf{margin-bottom:14px}.bd-bf input::placeholder{font-size:15px;font-weight:500}.bd-or{margin:4px 0 10px}
 .bf-card{position:relative;overflow:hidden;padding:22px 22px 18px;background:radial-gradient(90% 70% at 30% 38%,rgba(63,135,229,.16),transparent 70%),var(--surface)}
 .bf-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(238,241,245,.045) 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,rgba(238,241,245,.045) 1px,transparent 1px) 0 0/20px 100%;-webkit-mask:radial-gradient(75% 65% at 50% 45%,#000,transparent);mask:radial-gradient(75% 65% at 50% 45%,#000,transparent)}
 .bf-card>*{position:relative}
 .bf-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
 .bf-hd h2{font:italic 800 24px/1.1 var(--display);text-transform:uppercase;margin:0}
 .bf-src{margin:0;font-size:13px;color:var(--muted)}
-.bf-stage{aspect-ratio:196/206;margin:8px 0 4px}
+.bf-stage{position:relative;aspect-ratio:196/206;margin:8px 0 4px}.bf-2d,.bf-3d{position:absolute;inset:0}
+.bf-3d{background:radial-gradient(40% 6% at 50% 95%,rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.bf-cv:active{cursor:grabbing}
+.bf-meas{margin:0 0 12px;text-align:center;font:700 14px var(--body);color:var(--text);font-variant-numeric:tabular-nums}
+.bf-card.is-3d .bf-leg2d{display:none}.bf-card.is-3d .bf-hint3d{display:flex}.bf-hint3d{justify-content:center}
 .bf-svg{width:100%;height:100%;display:block;overflow:visible}
 .bf-fig path{fill:url(#bfF);stroke:var(--accent);stroke-width:.55;stroke-linejoin:round}
 .bf-fig .bf-hair{fill:rgba(10,14,22,.88);stroke:var(--accent);stroke-width:.45}.bf-fig .bf-arm{stroke-width:.6;fill:rgba(20,40,70,.55)}
 .bf-glow path{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.55}
+.bf-def path{fill:none;stroke:var(--accent-ink);stroke-width:.42;stroke-linecap:round}.bf-def ellipse{fill:rgba(5,10,20,.55)}
 .bf-ghost path{fill:none;stroke:var(--gold);stroke-width:.6;stroke-dasharray:1.8 1.2}
 .bf-floor ellipse{fill:rgba(0,0,0,.42)}
 .bf-lab path{stroke:var(--muted);stroke-width:.22;stroke-dasharray:.7 .7;fill:none}.bf-lab circle{fill:#fff}

@@ -66,9 +66,17 @@ export async function mount3D(box) {
       const name = `measure-${k}-circ-${want > c0 ? 'incr' : 'decr'}`, c1 = ring(P, r, name, 1) * s * 10;
       if (Math.abs(c1 - c0) > 0.01) add(P, name, clamp((want - c0) / (c1 - c0), 0, 2));
     }
+    // Cân nặng phải luôn thấy được ở cùng chiều cao và % mỡ: so thể tích lưới với thể tích thật (kg / tỉ trọng) rồi nới bề ngang thân cho khớp
+    let vol = 0; const I = D.idx;
+    for (let t = 0; t < I.length; t += 3) { if (I[t] >= nb) continue; const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
+      vol += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) + P[a + 1] * (P[b + 2] * P[c] - P[b] * P[c + 2]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
+    vol = (Math.abs(vol) / 6) * s ** 3; // lít (dm³)
+    const want = M.kg * (M.bf / 90 + (100 - M.bf) / 110); // mỡ 0,9 kg/l, nạc 1,1 kg/l
+    const gw = clamp(Math.sqrt(want / vol), 0.92, 1.3) - 1; // chặn để số nhập phi thực tế không làm hình vỡ
     let cx = 0, cz = 0; y0 = Infinity; for (let v = 0; v < nb * 3; v += 3) { cx += P[v]; cz += P[v + 2]; y0 = Math.min(y0, P[v + 1]); }
     cx /= nb; cz /= nb;
-    for (let v = 0; v < P.length; v += 3) { P[v] = (P[v] - cx) * s * 10; P[v + 1] = (P[v + 1] - y0) * s * 10; P[v + 2] = (P[v + 2] - cz) * s * 10; }
+    for (let v = 0; v < P.length; v += 3) { const h = (P[v + 1] - y0) / (y1 - y0), f = 1 + gw * (1 - clamp((h - 0.84) / 0.05, 0, 1)); // đầu giữ nguyên, từ cổ trở xuống mới nới
+      P[v] = (P[v] - cx) * s * 10 * f; P[v + 1] = (P[v + 1] - y0) * s * 10; P[v + 2] = (P[v + 2] - cz) * s * 10 * f; }
     return P;
   }
 

@@ -126,7 +126,6 @@ export function bodySVG(M, G, { ghost = true, label = true, id = 'bf' } = {}) {
 <defs>
 <linearGradient id="${id}F" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".42"/><stop offset=".55" stop-color="var(--accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".08"/></linearGradient>
 <radialGradient id="${id}Fat" cx=".5" cy="${M.nu ? '.5' : '.43'}" r="${M.nu ? '.36' : '.3'}"><stop offset="0" stop-color="var(--warn)" stop-opacity="${fatA}"/><stop offset="1" stop-color="var(--warn)" stop-opacity="0"/></radialGradient>
-<pattern id="${id}Scan" width="6" height="1.6" patternUnits="userSpaceOnUse"><rect width="6" height=".32" fill="var(--accent)" opacity=".35"/></pattern>
 <linearGradient id="${id}Sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".85" stop-color="var(--accent)" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
 <filter id="${id}Glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>
 <clipPath id="${id}Clip">${shapes(frontShapes)}<g transform="translate(${off} 0)">${shapes(sideShapes)}<path d="${Sd.arm}"/></g></clipPath>
@@ -135,7 +134,7 @@ export function bodySVG(M, G, { ghost = true, label = true, id = 'bf' } = {}) {
 <g class="bf-glow" filter="url(#${id}Glow)">${shapes([F.body, F.head])}<g transform="translate(${off} 0)">${shapes(sideShapes)}</g></g>
 <g class="bf-fig">${shapes(F.arms)}<path d="${F.body}"/><path d="${F.head}"/><path class="bf-hair" d="${F.hair}"/>
 <g transform="translate(${off} 0)"><path d="${Sd.body}"/><path d="${Sd.head}"/><path class="bf-hair" d="${Sd.hair}"/><path class="bf-arm" d="${Sd.arm}"/></g></g>
-<g clip-path="url(#${id}Clip)"><rect x="-46" y="${top.toFixed(1)}" width="196" height="${(FEET - top).toFixed(1)}" fill="url(#${id}Scan)"/>
+<g clip-path="url(#${id}Clip)">
 <path d="${F.body}" fill="url(#${id}Fat)"/><path d="${Sd.body}" fill="url(#${id}Fat)" transform="translate(${off} 0)"/>
 <rect class="bf-sweep" x="-46" y="${(F.top - 22).toFixed(1)}" width="196" height="22" fill="url(#${id}Sw)"/></g>
 ${gf ? `<g class="bf-ghost"><path d="${gf.body}"/><path d="${gs.body}" transform="translate(${off} 0)"/></g>` : ''}

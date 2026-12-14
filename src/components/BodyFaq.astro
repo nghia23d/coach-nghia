@@ -1,0 +1,25 @@
+---
+// Hỏi đáp + dữ liệu có cấu trúc (WebApplication, FAQPage) cho công cụ phân tích cơ thể. Đặt dưới công cụ (slot "after" của ToolPage).
+import { SITE } from '../config.mjs';
+import '../styles/home/Faq.css';
+const FAQ = [
+  { q: 'Hình người trong công cụ có giống mình thật không?', a: 'Hình vẽ theo tỉ lệ ước tính từ chiều cao, cân nặng, % mỡ và số đo thước dây bạn nhập. Đủ để thấy mỡ dồn ở bụng hay hông, đùi và dáng thay đổi ra sao khi giảm mỡ hoặc tăng cơ. Hình không thay được ảnh chụp hay máy quét 3D.' },
+  { q: '% mỡ cơ thể được tính thế nào?', a: 'Có vòng eo và vòng cổ (nữ thêm vòng mông): dùng công thức Hải quân Mỹ, sai số khoảng 3–4%. Chỉ có chiều cao, cân nặng: ước tính từ BMI và tuổi theo Deurenberg, sai số lớn hơn. Đã đo bằng máy InBody thì nhập thẳng % mỡ.' },
+  { q: 'Vì sao BMI chuẩn châu Á khác chuẩn quốc tế?', a: 'Ở cùng một BMI, người châu Á thường nhiều mỡ hơn người châu Âu. Vì vậy WHO đề xuất ngưỡng thấp hơn cho người châu Á: từ 23 là thừa cân, từ 25 là béo phì, thay vì 25 và 30.' },
+  { q: 'Số liệu của tôi có bị gửi đi đâu không?', a: 'Không. Mọi phép tính chạy ngay trên máy bạn. Giới tính, tuổi, chiều cao, cân nặng chỉ lưu trong trình duyệt để lần sau khỏi nhập lại.' },
+];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Phân tích cơ thể: hình dáng, % mỡ, BMI, calo và macro', url, applicationCategory: 'HealthApplication', operatingSystem: 'Web', inLanguage: 'vi', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND' },
+    featureList: ['Hình người 2D nhìn trước và nhìn nghiêng theo chỉ số', 'Xem dáng mục tiêu theo từng tuần', '% mỡ cơ thể bằng thước dây (công thức Hải quân Mỹ)', 'BMI chuẩn châu Á, tỉ lệ eo trên chiều cao', 'Chỉ số cơ FFMI', 'TDEE, calo mục tiêu, đạm, béo, tinh bột'],
+    author: { '@type': 'Person', '@id': new URL('/gioi-thieu/#nghia', Astro.site).href, name: `Lê Trọng Nghĩa (${SITE.name})` } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<section class="sec faq bd-faq">
+  <div class="wrap faq-grid">
+    <div><p class="eyebrow">Hỏi đáp</p><h2 class="h2">Hỏi nhanh về <span class="hl">công cụ</span></h2></div>
+    <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
+  </div>
+</section>
+{ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}

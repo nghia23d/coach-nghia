@@ -107,25 +107,24 @@ function body(d) {
   const T = tdee({ ...d, bf: P.src === 'bmi' ? '' : bf, target: '' });
   const srcT = { nhap: 'theo số bạn nhập', navy: 'đo bằng thước dây (công thức Hải quân Mỹ, sai số ±3–4%)', bmi: 'ước tính từ BMI và tuổi, sai số lớn: đo thêm vòng eo, cổ để chính xác hơn' }[P.src];
 
-  const say = [`Bạn nặng ${n1(d.kg)} kg: khoảng ${n1(fat)} kg mỡ và ${n1(lean)} kg phần nạc (cơ, xương, nước, nội tạng).`];
-  if (b < 23 && i >= 4) say.push('BMI đẹp nhưng % mỡ cao: kiểu “gầy béo” rất hay gặp ở dân văn phòng. Ăn kiêng thêm sẽ mất cả cơ, tập tạ và ăn đủ đạm mới đổi được dáng.');
-  else if (b >= 25 && i <= 2) say.push('BMI xếp vào béo phì nhưng % mỡ thấp: phần lớn cân nặng là cơ. Với bạn, BMI không phản ánh đúng sức khỏe.');
-  if (whtr >= 0.5) say.push(`Vòng eo ${P.M.real.waist ? '' : 'ước tính '}khoảng ${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc một nửa chiều cao. Mỡ bụng gắn với nguy cơ tim mạch, tiểu đường nhiều nhất, nên ưu tiên giảm vòng eo hơn con số trên cân.`);
-  say.push(mi === 0 ? `Chỉ số cơ FFMI ${n1(ffmi)}, mức thấp: cơ thể đang thiếu cơ. Tập tạ 3 buổi mỗi tuần sẽ đổi dáng ở vai, lưng, mông trước khi cân thay đổi nhiều.` : mi === 1 ? `Chỉ số cơ FFMI ${n1(ffmi)}, mức trung bình: thêm vài kg cơ sẽ giúp dáng săn hơn và đốt nhiều calo hơn cả lúc nghỉ. Tập tạ đều là đủ, không cần ăn kiêng khắt khe.` : `Chỉ số cơ FFMI ${n1(ffmi)}, mức ${fc[mi][1]}: nền cơ tốt, giữ lịch tập tạ để không mất cơ khi giảm mỡ.`);
-  say.push(g.fatLoss > 0.3 ? `Mục tiêu tham khảo: ${n1(g.kg)} kg ở ${n1(g.bf)}% mỡ, tức bớt khoảng ${n1(g.fatLoss)} kg mỡ${g.leanGain > 0.3 ? ` và thêm ${n1(g.leanGain)} kg cơ` : ', giữ nguyên cơ'}. Ăn ${fmt(T.kcal)} kcal mỗi ngày thì mất khoảng ${P.weeks} tuần.`
-    : g.leanGain > 0.3 ? `Mục tiêu tham khảo: thêm khoảng ${n1(g.leanGain)} kg cơ, lên ${n1(g.kg)} kg. Tập tạ đều và ăn ${fmt(T.kcal)} kcal mỗi ngày thì mất khoảng ${P.weeks} tuần.`
-    : 'Bạn đã ở mức mỡ tốt. Giữ cân, tập đều để duy trì.');
+  const say = [];
+  if (b < 23 && i >= 4) say.push('BMI đẹp nhưng nhiều mỡ, kiểu “gầy béo”. Tập tạ và ăn đủ đạm, đừng ăn kiêng thêm.');
+  else if (b >= 25 && i <= 2) say.push('BMI cao nhưng ít mỡ: phần lớn là cơ, BMI không nói đúng về bạn.');
+  if (whtr >= 0.5) say.push(`Eo ${P.M.real.waist ? '' : '~'}${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc nửa chiều cao: ưu tiên giảm mỡ bụng.`);
+  say.push(`Chỉ số cơ FFMI ${n1(ffmi)}, mức ${fc[mi][1]}${mi <= 1 ? ': tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
+  say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ trong khoảng ${P.weeks} tuần.`
+    : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg cơ, lên ${n1(g.kg)} kg trong khoảng ${P.weeks} tuần.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
   const ul = el('ul', 'bd-say'); say.forEach((t) => ul.append(el('li', '', t)));
 
   const bmiS = stat('BMI chuẩn châu Á', n1(b), bc); bmiS.append(scale(b, 15, [[18.5, 'Thiếu', Z.lo], [23, 'Ổn', Z.ok], [25, 'Thừa', Z.mid], [32, 'Béo phì', Z.hi]]));
   const nodes = [
     hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} theo bảng ACE cho ${nu ? 'nữ' : 'nam'}, ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
-    el('h3', 'go-sub', 'Nhận xét'), ul,
-    grid(bmiS, stat('Khối mỡ', `${n1(fat)} kg`, 'mỡ dự trữ và mỡ thiết yếu'), stat('Khối nạc', `${n1(lean)} kg`, 'cơ, xương, nước'), stat('Chỉ số cơ FFMI', n1(ffmi), `mức ${fc[mi][1]}`),
+    ul,
+    grid(bmiS, stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước'),
       stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn'),
-      stat('Cân nặng mục tiêu', `${n1(g.kg)} kg`, `${n1(g.bf)}% mỡ · khoảng ${P.weeks} tuần`)),
-    el('h3', 'go-sub', 'Ăn bao nhiêu mỗi ngày'), ...T.nodes,
-    note('Hình người và số đo vòng có dấu ~ là ước tính tỉ lệ từ chiều cao, cân nặng, % mỡ, không phải ảnh chụp. Mốc thời gian giả định tập đều và ăn đúng calo, cơ thể thật thường chậm dần về cuối.'),
+      stat('Cân nặng mục tiêu', `${n1(g.kg)} kg`, `khoảng ${P.weeks} tuần`)),
+    el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),
+    note('Hình và số đo có dấu ~ là ước tính, không phải ảnh chụp.'),
   ];
   return { nodes, summary: `Chào Nghĩa, mình vừa phân tích cơ thể: ${nu ? 'Nữ' : 'Nam'} ${d.age} tuổi, ${d.cm} cm, ${d.kg} kg, mỡ khoảng ${n1(bf)}%, BMI ${n1(b)}, eo ${Math.round(P.M.waist)} cm. Mục tiêu tham khảo ${n1(g.kg)} kg, ăn ${fmt(T.kcal)} kcal, đạm ${T.pg} g mỗi ngày. Mình muốn được tư vấn thêm.` };
 }

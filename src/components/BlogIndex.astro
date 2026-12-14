@@ -20,9 +20,9 @@ const catName = Object.fromEntries(CATS.map((c) => [c.id, c.name]));
 const index = JSON.stringify(posts.map((p) => [p.data.title, p.id, p.data.description, catName[p.data.category] || '', terms(p.body)]));
 const suffix = page > 1 ? ` (trang ${page})` : '';
 ---
-<Base page="blog" title={`Blog tập gym, dinh dưỡng cho dân văn phòng${suffix}`} description={`${posts.length} bài về lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và dùng AI để tập. Có nguồn, có số liệu, làm theo được ngay${suffix}.`} crumbs={[{ name: 'Blog', url: '/blog/' }, ...(page > 1 ? [{ name: `Trang ${page}`, url: pageUrl(page) }] : [])]} prev={page > 1 ? pageUrl(page - 1) : undefined} next={page < pages ? pageUrl(page + 1) : undefined}>
+<Base page="blog" title={`Blog tập gym, dinh dưỡng cho dân văn phòng${suffix}`} description={`Bài viết về lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và dùng AI để tập. Có nguồn, có số liệu, làm theo được ngay${suffix}.`} crumbs={[{ name: 'Blog', url: '/blog/' }, ...(page > 1 ? [{ name: `Trang ${page}`, url: pageUrl(page) }] : [])]} prev={page > 1 ? pageUrl(page - 1) : undefined} next={page < pages ? pageUrl(page + 1) : undefined}>
   <div class="lp"><section class="page-hd page-ph wrap">
-    <p class="eyebrow">Blog{page > 1 && ` · Trang ${page}/${pages}`}</p>
+    <p class="eyebrow">Blog{page > 1 && ` · Trang ${page}`}</p>
     <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc 5 phút,<br><span class="hl">dùng được ngay</span></>}</h1>
     
   </section>

@@ -188,10 +188,12 @@ export async function mount3D(box) {
         // Đồ tập: quần short; nữ thêm áo bra có cổ võng, dây vai và đai dưới
         float aa = max(fwidth(vB.y), .001);
         float torso = 1.0 - smoothstep(1.35, 1.52, ax);
-        float topEdge = .778 - .05 * smoothstep(.85, 1.4, ax); // mép trên thẳng, hạ dần về nách
-        float braBody = smoothstep(.638-aa, .638+aa, vB.y) * (1.0-smoothstep(topEdge-aa, topEdge+aa, vB.y)) * torso;
-        float strapCenter = mix(.72, .62, smoothstep(.75, .84, vB.y));
-        float strap = (1.0-smoothstep(.085, .12, abs(ax-strapCenter))) * smoothstep(.755, .785, vB.y) * (1.0-smoothstep(.835, .855, vB.y));
+        // Áo crop tank: thân áo lên tới vai, khoét cổ và khoét nách
+        float ne = ax / (vB.z > 0.0 ? .62 : .7) + max(.832 - vB.y, 0.0) / (vB.z > 0.0 ? .06 : .028) // cổ chữ V phía trước (hõm cổ ở .83), phía sau khoét nông
+         , ar = length(vec2((ax - 1.62) / .44, (vB.y - .81) / .085));
+        float ew = .025;
+        float braBody = smoothstep(.638-aa, .638+aa, vB.y) * (1.0-smoothstep(-.005, .005, vB.y - .838)) * torso * smoothstep(1.0-ew, 1.0+ew, ne) * smoothstep(1.0-ew, 1.0+ew, ar);
+        float strap = 0.0;
         float shorts = band(vB.y, .375, .556) * (1.0-smoothstep(2.6, 2.8, ax)); // hông rộng nhất 1,96 dm, tay không xuống tới độ cao này
         float garment = skin ? max(shorts, uBra * max(braBody, strap)) : 0.0;
         float seam = shorts * (1.0-smoothstep(.004,.012,abs(vB.y-.386))) + braBody * (1.0-smoothstep(.003,.009,abs(vB.y-.655)));

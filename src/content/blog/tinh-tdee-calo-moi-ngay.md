@@ -3,7 +3,7 @@ title: "Cách tính TDEE và calo mỗi ngày: ví dụ từng bước"
 description: "Tính TDEE bằng công thức Mifflin-St Jeor, có ví dụ số cụ thể cho dân văn phòng, rồi chia calo và macro để giảm mỡ hoặc tăng cơ mà không đoán mò."
 category: dinh-duong
 date: 2026-11-12
-updated: 2026-12-13
+updated: 2026-12-14
 cover: /assets/blog/tinh-tdee-calo-moi-ngay/cover.webp
 coverAlt: "Cân thực phẩm, điện thoại và hộp cơm trên bàn bếp"
 featured: false
@@ -70,6 +70,39 @@ Hai người này cho thấy vì sao con số 1.200 hay 2.000 trên mạng khôn
 Bạn không muốn bấm máy tính thì dùng [công cụ tính TDEE](/cong-cu/tdee/) trên trang này, nhập cân nặng, chiều cao, tuổi và mức vận động là có kết quả.
 
 ![Ảnh minh họa: Hai người chuẩn bị bữa ăn cân đối trong bếp](/assets/blog/tinh-tdee-calo-moi-ngay/vi-du-tdee.webp)
+
+## Dân văn phòng cần bao nhiêu calo?
+
+Người ngồi bàn nên chọn hệ số theo cả ngày vận động, không chỉ số buổi tập. Các phép tính sau là điểm xuất phát, cần kiểm tra lại bằng cân nặng thực tế.
+
+Hai ví dụ dưới đây là phép tính minh họa, không phải khuyến nghị cho bất kỳ ai.
+
+**Ví dụ 1, nữ 30 tuổi, 55 kg, cao 160 cm:**
+BMR = 10×55 + 6,25×160 − 5×30 − 161 = 550 + 1000 − 150 − 161 = **1.239 kcal**.
+- Ngồi bàn, không tập (×1,2): khoảng **1.490 kcal**.
+- Tập nhẹ 2 đến 3 buổi mỗi tuần (×1,375): khoảng **1.700 kcal**.
+
+**Ví dụ 2, nam 30 tuổi, 70 kg, cao 170 cm:**
+BMR = 700 + 1062,5 − 150 + 5 = **1.617 kcal**.
+- Ngồi bàn, không tập (×1,2): khoảng **1.940 kcal**.
+- Tập nhẹ 2 đến 3 buổi mỗi tuần (×1,375): khoảng **2.220 kcal**.
+
+Hai người cùng cân nặng, tuổi, chiều cao vẫn có thể chênh nhau vài trăm kcal mỗi ngày do khối cơ, di truyền, hormone và giấc ngủ.
+
+### Ngày ăn mẫu khi đi làm
+
+Ví dụ tham khảo, khoảng 1.700 đến 1.800 kcal. Calo món Việt chỉ là ước lượng, phụ thuộc phần ăn và cách nấu.
+
+| Bữa | Ví dụ | Ước lượng kcal |
+|---|---|---|
+| Sáng | Bánh mì trứng ốp la, thêm dưa leo, một ly sữa không đường | 400 đến 450 |
+| Trưa | Cơm thịt kho trứng với rau luộc, canh rau | 600 đến 700 |
+| Xế | Một quả chuối hoặc ly sữa chua, vài hạt | 150 đến 200 |
+| Tối | Cơm vừa, cá kho, đậu hũ sốt cà, rau xào | 500 đến 600 |
+
+Một số tham chiếu ước lượng để bạn hình dung: cơm tấm sườn khoảng 600 đến 750 kcal tùy phần, phở bò một tô khoảng 400 đến 500 kcal, trà sữa size vừa có đường thường khoảng 300 đến 450 kcal. Các con số này lệch nhiều theo quán, nên đừng lấy làm chuẩn tuyệt đối.
+
+Nếu bạn đang mang thai, cho con bú, có tiểu đường, bệnh thận, bệnh tim, rối loạn ăn uống, hoặc đang dùng thuốc, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi điều chỉnh khẩu phần. Bài viết này không thay thế tư vấn y tế.
 
 ## Bước 3: Chọn mục tiêu và trừ hoặc cộng calo
 
@@ -138,6 +171,14 @@ Không nhất thiết. Nhiều người đếm khoảng 2–4 tuần để hiể
 
 Với đa số người, ăn đều mỗi ngày là đủ và dễ theo hơn. Bạn chỉ cần chú ý tổng calo của cả tuần. Nếu muốn, có thể ăn nhỉnh hơn một chút ở ngày tập nặng.
 
+### Ngồi bàn mà tập gym nên chọn hệ số nào?
+
+Nếu tập vài buổi nhưng phần lớn ngày ngồi, có thể bắt đầu gần mức vận động nhẹ, rồi theo dõi cân nặng và điều chỉnh. Hệ số chỉ là ước tính.
+
+### Dân văn phòng nên ăn tối thiểu bao nhiêu calo?
+
+Không có một mức tối thiểu phù hợp cho tất cả. Tránh cắt quá mạnh; nếu có bệnh nền hoặc nhu cầu đặc biệt, hỏi chuyên gia dinh dưỡng hoặc bác sĩ.
+
 ## Nguồn tham khảo
 
 - Mifflin MD và cộng sự, "A new predictive equation for resting energy expenditure in healthy individuals", American Journal of Clinical Nutrition, 1990. [PubMed](https://pubmed.ncbi.nlm.nih.gov/2305711/)
@@ -146,3 +187,4 @@ Với đa số người, ăn đều mỗi ngày là đủ và dễ theo hơn. B�
 - Institute of Medicine, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2005. [NAP](https://nap.nationalacademies.org/catalog/10490/)
 
 Bài viết không thay thế tư vấn y tế. Nếu bạn có bệnh nền, đang mang thai hoặc cho con bú, hãy hỏi bác sĩ trước khi thay đổi lượng ăn. Muốn mình tính giúp và xem khẩu phần thực tế của bạn, cứ nhắn Zalo.
+- Jäger R và cộng sự, International Society of Sports Nutrition Position Stand: protein and exercise (JISSN, 2017). https://pubmed.ncbi.nlm.nih.gov/28642676/

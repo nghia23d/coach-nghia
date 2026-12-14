@@ -56,7 +56,7 @@ Mẹo cho dân văn phòng: đặt chai 500 ml ngay trên bàn, uống hết 3 �
 
 ## Cà phê, trà, nước ngọt có tính vào không
 
-Có, ở mức vừa phải. Caffeine lợi tiểu nhẹ nhưng tổng thể đồ uống đó vẫn góp nước. Vấn đề là đường: một ly trà sữa lên hàng trăm kcal tùy cỡ và độ ngọt (ước tính, xem nhãn quán), và chẳng giúp gì cho mục tiêu giảm mỡ. Muốn giảm cân thì chọn nước lọc, trà không đường. Bài [dân văn phòng cần bao nhiêu calo](/blog/dan-van-phong-can-bao-nhieu-calo/) cho bạn thấy đồ uống chiếm bao nhiêu trong ngày.
+Có, ở mức vừa phải. Caffeine lợi tiểu nhẹ nhưng tổng thể đồ uống đó vẫn góp nước. Vấn đề là đường: một ly trà sữa lên hàng trăm kcal tùy cỡ và độ ngọt (ước tính, xem nhãn quán), và chẳng giúp gì cho mục tiêu giảm mỡ. Muốn giảm cân thì chọn nước lọc, trà không đường. Bài [dân văn phòng cần bao nhiêu calo](/blog/tinh-tdee-calo-moi-ngay/) cho bạn thấy đồ uống chiếm bao nhiêu trong ngày.
 
 ## Khi tập luyện cần uống thế nào
 

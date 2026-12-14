@@ -1,6 +1,6 @@
 ---
 title: "Ngồi nhiều nguy hiểm như hút thuốc: thật hay giật tít?"
-description: "Ngồi nhiều nguy hiểm như hút thuốc không? Xem bằng chứng, giới hạn so sánh và cách vận động thực tế khi bạn phải làm việc tại bàn."
+description: "Ngồi nhiều nguy hiểm như hút thuốc không? Xem vì sao so sánh này gây hiểu lầm, bằng chứng về từng nguy cơ và giới hạn của nghiên cứu."
 category: dan-van-phong
 date: 2026-12-13T11:00:00+07:00
 cover: /assets/blog/ngoi-nhieu-nguy-hiem-nhu-hut-thuoc/cover.webp
@@ -9,7 +9,9 @@ pose: ban-lam-viec
 featured: true
 ---
 
-“Ngồi nhiều nguy hiểm như hút thuốc” là câu giật tít gây hiểu lầm: không có cơ sở để coi hai hành vi tương đương về mức nguy hiểm. Ngồi lâu có liên quan đến sức khỏe kém hơn trong nghiên cứu quan sát, còn tác hại do hút thuốc đã được xác lập rất rõ và có thể ảnh hưởng cả người hít khói thụ động.
+“Ngồi nhiều nguy hiểm như hút thuốc” là câu gây hiểu lầm: không có cơ sở coi hai hành vi tương đương về mức nguy hiểm. Nghiên cứu liên hệ ngồi lâu với sức khỏe kém hơn, còn tác hại của hút thuốc đã được xác lập rõ.
+
+Để sắp xếp giờ nghỉ, xem [bao lâu nên đứng dậy một lần](/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/).
 
 > **Tóm nhanh:**
 > - Ngồi lâu đáng quan tâm, nhưng không thể quy thành số điếu thuốc.

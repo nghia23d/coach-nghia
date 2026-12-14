@@ -89,7 +89,7 @@ Mình không cấm bạn ăn gì. Người ăn kiêng quá khắt khe thường 
 
 ## Đi bộ và cardio nhẹ: có ích, không phải bắt buộc
 
-WHO (2020) khuyến nghị người lớn 150–300 phút hoạt động vừa mỗi tuần, cộng tập cơ 2 ngày trở lên. Đi bộ nhanh, đạp xe, bơi đều tính. Cardio giúp tăng năng lượng tiêu hao và sức khỏe tim mạch. Nhưng nó không thay được tập tạ nếu bạn muốn đường nét. Xem [cardio hay tạ cho nữ giảm cân](/blog/cardio-hay-ta-cho-nu-giam-can/).
+WHO (2020) khuyến nghị người lớn 150–300 phút hoạt động vừa mỗi tuần, cộng tập cơ 2 ngày trở lên. Đi bộ nhanh, đạp xe, bơi đều tính. Cardio giúp tăng năng lượng tiêu hao và sức khỏe tim mạch. Nhưng nó không thay được tập tạ nếu bạn muốn đường nét. Xem [cardio hay tạ cho nữ giảm cân](/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/).
 
 ## Khi nào nên đi khám
 

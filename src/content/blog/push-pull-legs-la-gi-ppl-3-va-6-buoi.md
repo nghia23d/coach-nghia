@@ -3,7 +3,7 @@ title: "Push Pull Legs là gì? Lịch PPL 3 buổi và 6 buổi"
 description: "Giải thích Push Pull Legs (PPL) là gì, ai hợp, kèm hai lịch cụ thể 3 buổi và 6 buổi mỗi tuần có số hiệp, thời gian nghỉ và cách tăng tạ."
 category: lich-tap
 date: 2026-11-18
-updated: 2026-12-13
+updated: 2026-12-14
 cover: /assets/blog/push-pull-legs-la-gi-ppl-3-va-6-buoi/cover.webp
 coverAlt: "Người tập gym kéo xô cáp trong phòng tập tối"
 featured: true
@@ -85,6 +85,43 @@ Mỗi nhóm cơ lớn có khoảng 10–15 hiệp mỗi tuần. Cách chia "nặ
 
 ![Đẩy ngực tạ đơn: tư thế bắt đầu và kết thúc](/assets/blog/push-pull-legs-la-gi-ppl-3-va-6-buoi/dumbbell-bench.webp)
 
+## Ai nên và không nên theo PPL 6 ngày?
+
+- Đã tập đều ít nhất 6–12 tháng, kỹ thuật các bài chính đã ổn.
+- Lịch làm việc cho phép tập 6 ngày mà không phải lo hoãn.
+- Ngủ trung bình 7 tiếng trở lên và ăn đủ calo, đủ đạm.
+- Muốn nhiều khối lượng và có nhiều bài đa dạng hơn cho mỗi cơ.
+
+### Ai nên tránh?
+
+- **Người mới:** mỗi buổi 60 phút, 6 ngày liên tục là quá sức cho người chưa quen. Hãy bắt đầu với [4 tuần đầu](/blog/lich-tap-gym-nguoi-moi-4-tuan-dau/) hoặc [full body 3 buổi](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/).
+- **Người hay làm thêm giờ, đi công tác:** 6 buổi mà lỡ 2 buổi là tuần đó mất 1/3 khối lượng.
+- **Người đang giảm calo mạnh:** phục hồi kém đi khi ăn thiếu; hãy chọn 3–4 buổi.
+- **Người đang đau khớp, đau lưng kéo dài:** hỏi bác sĩ hoặc kỹ thuật viên trước.
+- **Người ngủ thường dưới 6 tiếng:** thêm buổi tập không bù được thiếu ngủ.
+
+Nếu cần lịch khác, xem [Upper/Lower hay PPL](/blog/upper-lower-hay-ppl-chon-kieu-chia/).
+
+### Theo dõi và giảm tải
+
+Các dấu hiệu sau, nếu kéo dài hơn một vài ngày, là lý do để giảm tải. Đây là dấu hiệu thường được huấn luyện viên và nhà khoa học thể thao nhắc tới, không phải một bài kiểm tra có ngưỡng chính xác:
+
+- Tạ hoặc số lần giảm ở nhiều bài trong nhiều buổi liền.
+- Ngủ kém dù mệt, hoặc thức giấc sớm.
+- Đau khớp dai dẳng (khuỷu, vai, gối), không giảm sau ngày nghỉ.
+- Mất hứng tập, dễ cáu, ăn không ngon.
+- Hay ốm vặt hơn bình thường.
+
+Đau ngực, khó thở bất thường, chóng mặt hoặc ngất khi tập là dấu hiệu cần đi khám ngay, không thuộc nhóm "quá sức bình thường".
+
+Không cần "chuyển tông" hoàn toàn. Chọn một trong ba:
+
+- Bỏ buổi B của ngày Push và Pull, giữ cả hai ngày chân, thành 4 buổi.
+- Giữ 6 ngày nhưng mỗi bài giảm 1 hiệp.
+- Chuyển sang [Upper/Lower 4 ngày](/blog/lich-tap-gym-4-ngay-upper-lower/).
+
+Bạn cũng có thể thử xếp lịch trong [công cụ lên lịch tập](/cong-cu/giao-an/), và ước lượng calo cần ăn bằng [công cụ TDEE](/cong-cu/tdee/): 6 buổi mà ăn thiếu thường là công thức của sự mệt mỏi.
+
 ## Khởi động
 
 Khởi động 8–10 phút theo ngày: ngày Push thì xoay vai, đẩy tường hoặc chống đẩy chậm, 1–2 hiệp nhẹ của bài đầu. Ngày Pull thì treo xà hoặc kéo dây thun, rồi 1–2 hiệp nhẹ. Ngày Legs thì squat không tạ, cầu mông, lunge nhẹ. Luôn có 3–4 phút cardio nhẹ trước để làm ấm cơ thể.
@@ -100,7 +137,7 @@ Về thời gian nghỉ: nghiên cứu của Schoenfeld và cộng sự (Journal
 - Người mới tập hoàn toàn: full body 3 buổi dễ giữ tần suất hơn. Xem [lịch full body 3 buổi cho người đi làm](/blog/lich-tap-gym-3-buoi-tuan-nguoi-di-lam/).
 - Người thường xuyên lỡ buổi: PPL 3 buổi mà lỡ một buổi thì cả nhóm cơ đó nghỉ hẳn một tuần. Hồi còn ngồi code, mình hay lỡ buổi vì họp đột xuất, nên chuyện này rất thật.
 - Người chỉ có 4 buổi: [Upper/Lower](/blog/upper-lower-hay-ppl-chon-kieu-chia/) thường gọn hơn, xem bài [Upper/Lower hay PPL](/blog/upper-lower-hay-ppl-chon-kieu-chia/).
-- Người đang ngủ thiếu và ăn thiếu: 6 buổi chỉ làm bạn mệt thêm. Xem thêm [6 buổi PPL: ai nên, ai không](/blog/lich-tap-6-ngay-ppl-ai-nen-ai-khong/).
+- Người đang ngủ thiếu và ăn thiếu: 6 buổi chỉ làm bạn mệt thêm. Xem phần chọn lịch 6 ngày ở trên.
 
 Nếu bạn muốn một lịch thử trên giấy theo số buổi mình có, dùng [công cụ lên lịch tập](/cong-cu/giao-an/). Về ăn uống, [tính TDEE](/cong-cu/tdee/) để có mức calo tham khảo.
 
@@ -119,6 +156,14 @@ Có thể, nếu mỗi nhóm cơ đủ khối lượng và bạn tăng tạ dầ
 Đi bộ, giãn cơ nhẹ, ngủ đủ. Không cần tập thêm bụng hay cardio nặng chỉ vì "ngày nghỉ rảnh". Mục đích của ngày nghỉ là để các buổi sau nâng được nhiều hơn.
 
 Bài viết mang tính tham khảo, không thay thế tư vấn y tế. Nếu bạn có bệnh tim, huyết áp, đau khớp hoặc chấn thương, hãy hỏi bác sĩ trước khi tập. Nếu muốn mình xem tư thế hoặc xếp lịch PPL riêng theo giờ làm của bạn, nhắn Zalo cho mình.
+
+### Tập 6 ngày có tăng cơ nhanh hơn 4 ngày không?
+
+Không chắc. Schoenfeld và cộng sự (2019) thấy khi tổng số hiệp bằng nhau, tần suất không tạo khác biệt đáng kể về tăng cơ. Chọn số buổi bạn phục hồi và duy trì được.
+
+### Lỡ một buổi PPL thì làm sao?
+
+Tiếp tục với buổi kế tiếp, không cần dồn hai buổi vào một ngày. Một buổi lỡ không phá hỏng kế hoạch.
 
 ## Nguồn tham khảo
 

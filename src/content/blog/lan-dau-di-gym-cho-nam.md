@@ -69,7 +69,7 @@ Sau tập, đặt tạ về chỗ cũ và lau thiết bị theo nội quy. Nếu
 
 Không cần nhịn ăn để đi tập hay mua ngay một bình whey. Ăn bữa quen thuộc đủ thời gian để bụng dễ chịu; nếu tan làm đói, một bữa phụ phù hợp có thể giúp bạn tập thoải mái hơn. Sau tập, quay về bữa chính với cơm hoặc bún, nguồn đạm và rau. Uống nước theo nhu cầu và điều kiện tập, nhất là khi phòng nóng hoặc bạn ra nhiều mồ hôi.
 
-Đau cơ xuất hiện sau một buổi mới không chứng minh buổi tập có hiệu quả hơn. Xem [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/) để phân biệt cảm giác mỏi thường gặp với dấu hiệu cần chú ý. Nếu bạn muốn có người hướng dẫn trực tiếp cách chỉnh máy và chọn tải, xem thông tin [PT tại Phú Nhuận](/pt-phu-nhuan/).
+Đau cơ xuất hiện sau một buổi mới không chứng minh buổi tập có hiệu quả hơn. Xem [đau cơ sau tập có nên tập tiếp](/blog/doms-dau-co-tre-la-gi/) để phân biệt cảm giác mỏi thường gặp với dấu hiệu cần chú ý. Nếu bạn muốn có người hướng dẫn trực tiếp cách chỉnh máy và chọn tải, xem thông tin [PT tại Phú Nhuận](/pt-phu-nhuan/).
 
 ## Câu hỏi thường gặp
 

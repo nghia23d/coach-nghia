@@ -56,7 +56,7 @@ Tránh bữa quá nhiều béo, chiên, hoặc bữa to ngay sát giờ tập v�
 
 ### Sau khi tập
 
-Có bữa tối đủ đạm và tinh bột, rau. ISSN (Jäger và cộng sự, 2017) cho rằng 1,4 đến 2,0 g đạm mỗi kg mỗi ngày là đủ cho đa số người tập, nên ví dụ người 65 kg có thể nhắm khoảng 90 đến 130 g mỗi ngày chia vào các bữa. Không cần lo "cửa sổ 30 phút" quá mức, điều quan trọng là tổng lượng cả ngày. Xem thêm [dân văn phòng cần bao nhiêu calo](/blog/dan-van-phong-can-bao-nhieu-calo/) để ước lượng tổng năng lượng.
+Có bữa tối đủ đạm và tinh bột, rau. ISSN (Jäger và cộng sự, 2017) cho rằng 1,4 đến 2,0 g đạm mỗi kg mỗi ngày là đủ cho đa số người tập, nên ví dụ người 65 kg có thể nhắm khoảng 90 đến 130 g mỗi ngày chia vào các bữa. Không cần lo "cửa sổ 30 phút" quá mức, điều quan trọng là tổng lượng cả ngày. Xem thêm [dân văn phòng cần bao nhiêu calo](/blog/tinh-tdee-calo-moi-ngay/) để ước lượng tổng năng lượng.
 
 ### Nước và muối
 

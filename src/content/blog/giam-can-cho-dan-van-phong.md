@@ -31,7 +31,7 @@ Biết điểm yếu thì tấn công đúng chỗ, thay vì cắt hết tinh b�
 
 ## Bước 1: Biết mình đang ăn bao nhiêu
 
-Hãy tính mức duy trì bằng công thức Mifflin-St Jeor qua [máy tính TDEE](/cong-cu/tdee/), hoặc xem phần tính tay trong bài [dân văn phòng cần bao nhiêu calo](/blog/dan-van-phong-can-bao-nhieu-calo/). Sau đó:
+Hãy tính mức duy trì bằng công thức Mifflin-St Jeor qua [máy tính TDEE](/cong-cu/tdee/), hoặc xem phần tính tay trong bài [dân văn phòng cần bao nhiêu calo](/blog/tinh-tdee-calo-moi-ngay/). Sau đó:
 
 - Muốn giảm mỡ, ăn thấp hơn mức duy trì khoảng 300 đến 500 kcal mỗi ngày.
 - Đừng ăn dưới mức BMR trong thời gian dài mà không có chuyên gia giám sát.

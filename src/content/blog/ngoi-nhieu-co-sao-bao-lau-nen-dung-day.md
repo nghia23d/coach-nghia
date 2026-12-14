@@ -1,6 +1,6 @@
 ---
-title: "Ngồi nhiều có sao không? Bao lâu nên đứng dậy một lần"
-description: "Ngồi cả ngày ảnh hưởng gì đến sức khỏe theo WHO và nghiên cứu lớn, bao lâu nên đứng dậy, lịch nghỉ mẫu và cách bù lại nếu ngày nào cũng ngồi bàn 8 tiếng."
+title: "Bao lâu nên đứng dậy một lần khi làm việc?"
+description: "Bao lâu nên đứng dậy một lần khi ngồi làm việc? Thử lịch nghỉ giữa giờ 30–45 phút, cách vận động ngắn và điều chỉnh theo công việc."
 category: dan-van-phong
 date: 2026-11-25
 cover: /assets/blog/ngoi-nhieu-co-sao-bao-lau-nen-dung-day/cover.webp
@@ -8,7 +8,9 @@ coverAlt: "Người đứng gọi điện cạnh cửa sổ văn phòng, bàn l�
 featured: false
 ---
 
-Bạn ngồi từ 8 giờ sáng đến 5 giờ chiều, thêm đoạn ngồi xe, rồi tối ngồi xem điện thoại. Cộng lại có khi 10 tiếng chưa đi bộ một vòng, và hồi còn ngồi code, mình cũng thế. Ngồi nhiều có hại, nhưng hại ở mức nào và có gỡ được không? Theo bằng chứng hiện có, ngồi nhiều liên quan tới nguy cơ sức khỏe cao hơn, nhưng **vận động đều đặn trong ngày làm giảm đáng kể phần nguy cơ đó**, và đứng dậy khoảng mỗi 30 đến 45 phút là một thói quen hợp lý, dù con số chính xác chưa được nghiên cứu nào chốt.
+Khi ngồi làm việc, bạn có thể bắt đầu bằng cách đứng dậy và đi lại 1–3 phút sau mỗi 30–45 phút. Đây là mốc thực hành linh hoạt, không phải ngưỡng chính xác đã được nghiên cứu chốt.
+
+Nếu bạn đang đau lưng, xem thêm [5 việc làm giữa giờ để giảm khó chịu](/blog/ngoi-nhieu-dau-lung-5-viec-lam-giua-gio/).
 
 > **Tóm nhanh:**
 > - WHO (2020) khuyến cáo người lớn vận động vừa phải 150 đến 300 phút mỗi tuần và hạn chế thời gian ngồi, thay bằng bất kỳ mức vận động nào.

@@ -1,6 +1,6 @@
 ---
-title: "Cardio vùng 2 và nhịp tim tối đa: tính sao cho đúng"
-description: "Nhịp tim tối đa tính bằng 220 trừ tuổi hay 208 trừ 0,7 tuổi, vùng 2 là gì, talk test, 150–300 phút mỗi tuần theo WHO và vì sao vùng 2 không phải phép màu."
+title: "Cardio vùng 2 là gì? Cách xác định và tập"
+description: "Cardio vùng 2 là gì và xác định thế nào? Tìm hiểu ngưỡng thông khí, phép thử nói chuyện, giới hạn nhịp tim ước tính và cách lên lịch tập."
 category: kien-thuc
 date: 2026-12-03
 cover: /assets/blog/cardio-vung-2-nhip-tim-toi-da-la-gi/cover.webp
@@ -8,9 +8,9 @@ coverAlt: "Người đi bộ nhanh ngoài công viên buổi sáng, nhìn đồn
 featured: false
 ---
 
-Cardio vùng 2 là mức cường độ nhẹ đến vừa, nằm ngay dưới ngưỡng lactate hoặc thông khí thứ nhất, khi bạn vẫn nói chuyện được.
+Cardio vùng 2 là vận động liên tục ở cường độ gần dưới ngưỡng lactate hoặc thông khí thứ nhất. Bạn có thể dùng khả năng nói chuyện và nhịp tim để ước lượng, nhưng không có một tỷ lệ cố định chính xác cho mọi người.
 
-Đồng hồ thông minh nhấp nháy vùng 2, vùng 3, vùng 4. Podcast bảo vùng 2 là chìa khóa sức khỏe, người khác bảo là trào lưu. Bạn ngồi bàn cả ngày, chỉ cần biết đi bộ nhanh bao lâu và tim đập bao nhiêu nhịp thì đủ. Nhịp tim tối đa (HRmax) là số nhịp cao nhất tim bạn đạt khi gắng sức hết mức, và công thức 220 trừ tuổi chỉ là ước lượng thô. Vùng 2 hữu ích, nhưng không phải cường độ duy nhất đáng tập.
+Để đánh giá cường độ trong nhiều kiểu tập, xem [nhịp tim khi tập bao nhiêu là đủ hoặc quá](/blog/nhip-tim-khi-tap-bao-nhieu-la-du/).
 
 > **Tóm nhanh:**
 > - HRmax ước lượng: 220 trừ tuổi (phổ biến, sai số lớn) hoặc 208 trừ 0,7 × tuổi (Tanaka 2001, từ 18.712 người).

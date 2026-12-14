@@ -30,7 +30,7 @@ Khi cân giảm, phần giảm không nhất thiết chỉ là mỡ. Nước, gl
 
 Cả hai có thể góp phần vào kế hoạch vận động. Chạy là hoạt động hiếu khí, có ích cho thể lực tim phổi. Tập sức mạnh tạo kích thích cho cơ và cải thiện khả năng dùng lực. Không cần biến câu hỏi thành cuộc thi giữa hai môn. CDC khuyến nghị người lớn có ít nhất 150 phút hoạt động hiếu khí cường độ vừa mỗi tuần và hoạt động tăng sức mạnh cơ ít nhất 2 ngày; hoạt động mạnh có thể tính theo cách khác.
 
-Người mới không cần lập tức đạt đủ mức đó. Đi bộ nhanh, chạy xen kẽ đi bộ hoặc tập tạ nhẹ đều là điểm xuất phát. Tăng dần theo khả năng, đặc biệt nếu trước đây ít vận động. Có thể tham khảo [cardio hay tạ cho nữ](/blog/cardio-hay-ta-cho-nu-giam-can/) để chọn lịch phù hợp mục tiêu và sở thích.
+Người mới không cần lập tức đạt đủ mức đó. Đi bộ nhanh, chạy xen kẽ đi bộ hoặc tập tạ nhẹ đều là điểm xuất phát. Tăng dần theo khả năng, đặc biệt nếu trước đây ít vận động. Có thể tham khảo [cardio hay tạ cho nữ](/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/) để chọn lịch phù hợp mục tiêu và sở thích.
 
 Tập sức mạnh không nhất thiết là nâng thanh đòn nặng. Ngồi xuống đứng lên khỏi ghế, đẩy tường, kéo dây hoặc dùng máy là những cách tập có thể điều chỉnh độ khó. Khi đã quen, tăng thử thách từ từ bằng tải, số lần hoặc biến thể. Một bài phù hợp là bài bạn làm được có kiểm soát và sẵn sàng quay lại.
 

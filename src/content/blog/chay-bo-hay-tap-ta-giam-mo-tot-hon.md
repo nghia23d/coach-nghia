@@ -3,7 +3,7 @@ title: "Chạy bộ hay tập tạ giảm mỡ tốt hơn? Nên chọn gì"
 description: "Chạy bộ đốt nhiều calo hơn mỗi buổi, tập tạ giữ cơ khi giảm cân. Xem phân tích gộp 36 nghiên cứu, ví dụ calo thực tế và cách kết hợp cho người đi làm."
 category: hoi-dap
 date: 2026-12-03
-updated: 2026-12-13
+updated: 2026-12-14
 cover: /assets/blog/chay-bo-hay-tap-ta-giam-mo-tot-hon/cover.webp
 coverAlt: "Một nửa ảnh là giày chạy bộ trên đường, nửa kia là tạ đơn trong phòng tập"
 featured: false
@@ -78,6 +78,50 @@ Một lưu ý nữa: các thử nghiệm thường có người hướng dẫn v
 
 **Ghét tạ:** làm ít nhất các bài cơ bản bằng trọng lượng cơ thể 2 lần mỗi tuần, ví dụ [tập tại nhà 20 phút không dụng cụ](/blog/tap-tai-nha-20-phut-khong-dung-cu/).
 
+## Cardio hay tập tạ cho nữ muốn giảm mỡ?
+
+Với nữ, nguyên tắc vẫn là chọn mức ăn phù hợp và kết hợp vận động tim mạch với tập sức mạnh. Cardio hỗ trợ tiêu hao, còn tập tạ giúp giữ cơ; chọn lịch bạn duy trì được.
+
+Hướng dẫn WHO 2020 nêu mức 150–300 phút hoạt động cường độ vừa mỗi tuần, hoặc 75–150 phút cường độ mạnh, và tập cơ ít nhất 2 ngày. Bạn xếp như sau.
+
+| Ngày | Nội dung |
+|---|---|
+| Thứ Hai | Tạ toàn thân (45–55 phút) |
+| Thứ Ba | Đi bộ nhanh 30 phút |
+| Thứ Tư | Nghỉ hoặc đi bộ nhẹ |
+| Thứ Năm | Tạ toàn thân (45–55 phút) |
+| Thứ Sáu | Đi bộ nhanh hoặc đạp xe 30–40 phút |
+| Thứ Bảy | Tạ (tùy chọn) hoặc hoạt động vui, đi bộ dài |
+| Chủ nhật | Nghỉ |
+
+### Buổi tạ toàn thân mẫu
+
+| Bài | Hiệp × rep | Nghỉ |
+|---|---|---|
+| Goblet squat | 3 × 8–12 | 90–120 giây |
+| Hip thrust hoặc cầu mông | 3 × 8–12 | 90 giây |
+| Đẩy tạ tay (hoặc hít đất nghiêng) | 3 × 8–12 | 90 giây |
+| Kéo xô cáp hoặc kéo cáp ngồi | 3 × 8–12 | 90 giây |
+| Plank | 2 × 20–40 giây | 45 giây |
+
+Tăng tạ khi làm đủ số rep cao nhất của cả 3 hiệp với kỹ thuật sạch, như hướng dẫn ở [lịch tập gym cho nữ mới bắt đầu](/blog/lich-tap-gym-cho-nu-moi-bat-dau/).
+
+### Cardio nào cũng được, miễn bạn duy trì
+
+- Đi bộ nhanh: đơn giản, ít chấn thương, hợp nhiều người. Cường độ vừa là bạn nói chuyện được nhưng hơi hụt hơi.
+- Đạp xe, bơi, máy elip: dễ cho khớp.
+- Chạy bộ: tốt nếu bạn thích; tăng dần, đầu gối đau thì giảm.
+- Cardio cường độ cao ngắn (HIIT): tiết kiệm thời gian, nhưng mệt hơn và dễ chấn thương nếu kỹ thuật kém. Xem [HIIT có đáng tập không](/blog/hiit-la-gi-co-dang-tap-khong/).
+
+Nếu bạn ghét cardio, chọn thứ bạn chịu được. Mình thấy nhiều bạn bỏ cuộc không phải vì chương trình sai, mà vì chương trình khổ.
+
+1. Ăn quá ít, tập quá nhiều: mệt, rụng tóc, rối loạn kinh nguyệt. Đây là dấu hiệu cơ thể thiếu năng lượng; hãy nghỉ, ăn đủ, và hỏi bác sĩ nếu mất kinh nhiều tháng.
+2. Bỏ tạ: dễ mất cơ, dáng mềm, tụt sức.
+3. Bù ăn sau cardio: cảm giác "mình vừa đốt nhiều" khiến ăn thêm; thực ra lượng đốt thường nhỏ hơn bạn nghĩ.
+4. Chỉ nhìn cân: cơ tăng, nước giữ lại làm cân đứng dù bạn đang đổi dáng. Dùng thêm vòng đo, ảnh, sức mạnh.
+
+Bạn có bệnh tim, huyết áp cao, tiểu đường, bệnh khớp, đang mang thai hoặc mới sinh: hỏi bác sĩ về cường độ cardio và tạ trước khi bắt đầu. Đau ngực, khó thở bất thường, chóng mặt khi tập: dừng và đi khám.
+
 ## Hướng dẫn chung của WHO
 
 WHO 2020 cho người trưởng thành: 150 đến 300 phút mỗi tuần vận động aerobic cường độ vừa (hoặc 75 đến 150 phút cường độ mạnh), cộng tập tăng cường cơ bắp ít nhất 2 ngày mỗi tuần cho các nhóm cơ chính. Đó là mức nền cho sức khỏe, không phải ngưỡng để giảm mỡ. Muốn đổi thân hình thì bạn phải kiểm soát cả ăn uống.
@@ -108,8 +152,15 @@ Không có con số kỳ diệu. Người mới có thể bắt đầu 90 đến
 
 Bài viết không thay thế tư vấn y tế. Có bệnh tim, huyết áp hoặc đau khớp thì hỏi bác sĩ trước khi tăng cường độ. Cần xếp lịch chạy và tạ cho vừa giờ làm, nhắn Zalo cho mình.
 
+### Không thích chạy bộ thì chọn cardio nào?
+
+Đi bộ nhanh, đạp xe, bơi hoặc máy elip đều là lựa chọn. Chọn hình thức phù hợp với sức khỏe và bạn có thể duy trì.
+
 ## Nguồn tham khảo
 
 - Lafontant K và cộng sự. Comparison of concurrent, resistance, or aerobic training on body fat loss: a systematic review and meta-analysis. J Int Soc Sports Nutr, 2025: [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC12107660/)
 - Compendium of Physical Activities (hệ số MET): [pacompendium.com](https://pacompendium.com/)
 - Bull FC và cộng sự. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. Br J Sports Med, 2020: [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/33239350/)
+- Willis LH, et al. [Effects of aerobic and/or resistance training on body mass and fat mass in overweight or obese adults](https://pubmed.ncbi.nlm.nih.gov/23019316/). J Appl Physiol, 2012.
+- Bull FC, et al. [World Health Organization 2020 guidelines on physical activity and sedentary behaviour](https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/). Br J Sports Med, 2020.
+- Morton RW, et al. [Protein supplementation and resistance training](https://pubmed.ncbi.nlm.nih.gov/28698222/). Br J Sports Med, 2018.

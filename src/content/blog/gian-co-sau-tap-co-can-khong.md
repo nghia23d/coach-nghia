@@ -59,7 +59,7 @@ Không có quy tắc bắt buộc mọi người phải giãn sau mỗi buổi. 
 
 Điều đáng theo dõi là tổng mức tập có phù hợp không. Một buổi quá sức sau nhiều tuần ít vận động có thể khiến bạn mỏi nhiều và khó quay lại. Tăng dần khối lượng, chọn bài vừa sức và sắp lịch nghỉ hợp lý là những việc thiết thực. Thực phẩm bình thường như cơm, cá, trứng và rau có thể tạo thành bữa sau tập; không cần coi một món hay một động tác là bí quyết phục hồi duy nhất.
 
-Ngủ và ăn đủ cũng đáng được ưu tiên trong lịch bận, dù không có công thức nào bảo đảm bạn hết đau ngay. Nếu cơ còn đau, xem [có nên tập tiếp khi đau cơ](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/) để điều chỉnh buổi tới. Dùng [công cụ giáo án](/cong-cu/giao-an/) như điểm khởi đầu, sau đó thay đổi theo khả năng và lịch thực tế.
+Ngủ và ăn đủ cũng đáng được ưu tiên trong lịch bận, dù không có công thức nào bảo đảm bạn hết đau ngay. Nếu cơ còn đau, xem [có nên tập tiếp khi đau cơ](/blog/doms-dau-co-tre-la-gi/) để điều chỉnh buổi tới. Dùng [công cụ giáo án](/cong-cu/giao-an/) như điểm khởi đầu, sau đó thay đổi theo khả năng và lịch thực tế.
 
 ## Khi nào đau sau tập cần đi khám?
 

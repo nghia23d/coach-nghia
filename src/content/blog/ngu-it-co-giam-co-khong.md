@@ -46,7 +46,7 @@ Tóm lại: các nghiên cứu đều ngắn, mẫu nhỏ, người trẻ khỏe
 
 1. **Tập yếu hơn.** Kém tập trung, tạ nhẹ đi, ít hiệp hơn.
 2. **Thèm ăn nhiều hơn.** Bạn dễ ăn đồ ngọt, nhiều calo. Xem [ăn khuya có béo không](/blog/an-khuya-co-beo-khong/).
-3. **Phục hồi chậm.** Đau cơ kéo dài, dễ chấn thương. Xem [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
+3. **Phục hồi chậm.** Đau cơ kéo dài, dễ chấn thương. Xem [đau cơ sau tập có nên tập tiếp](/blog/doms-dau-co-tre-la-gi/).
 4. **Giảm mỡ kém hiệu quả hơn**, như thử nghiệm Nedeltcheva cho thấy.
 5. **Mệt, dễ cáu.** Bạn nản và bỏ buổi tập.
 

@@ -38,7 +38,7 @@ Bạn có quyền thích hình thể nào cũng được. Nếu muốn khỏe h�
 
 Không. Đau cơ sau tập có thể xảy ra khi động tác hoặc khối lượng còn mới, nhưng thiếu đau không chứng minh bạn tập vô ích. Bạn có thể ghi mức tạ, số lần và cảm giác để xem mình dần kiểm soát bài tốt hơn. Mục tiêu là có thể trở lại buổi tiếp theo, không phải nằm bẹp vì đau.
 
-Phân biệt cảm giác đau cơ lan tỏa xuất hiện sau vận động với đau nhói tại khớp, sưng lớn hoặc đau ngay khi xảy ra chấn thương. Nếu đau dữ dội, yếu bất thường, nước tiểu sẫm màu hoặc triệu chứng đáng lo, ngừng tập và tìm chăm sóc y tế. Đọc thêm về [đau cơ sau tập](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
+Phân biệt cảm giác đau cơ lan tỏa xuất hiện sau vận động với đau nhói tại khớp, sưng lớn hoặc đau ngay khi xảy ra chấn thương. Nếu đau dữ dội, yếu bất thường, nước tiểu sẫm màu hoặc triệu chứng đáng lo, ngừng tập và tìm chăm sóc y tế. Đọc thêm về [đau cơ sau tập](/blog/doms-dau-co-tre-la-gi/).
 
 Khi mới bắt đầu, bạn hãy chọn động tác cơ bản mà mình điều khiển được. Giữ lại chút sức ở cuối hiệp, nghỉ đủ và tăng dần khi buổi tập hiện tại đã quen. Không cần bắt chước mức tạ của người bên cạnh. Hồi còn ngồi code nhiều, mình hiểu cảm giác bước vào phòng gym và nghĩ mọi người đang nhìn; phần lớn mọi người đang lo bài tập của chính họ.
 

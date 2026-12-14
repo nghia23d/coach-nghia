@@ -3,15 +3,13 @@ title: "DOMS là gì? Đau cơ sau tập và cách xử lý có bằng chứng"
 description: "DOMS là đau cơ khởi phát muộn sau tập. Vì sao xảy ra, massage và các cách phục hồi nào giảm đau theo phân tích gộp 99 nghiên cứu, khi nào đau là dấu hiệu cần đi khám."
 category: kien-thuc
 date: 2026-12-06
-updated: 2026-12-13
+updated: 2026-12-14
 cover: /assets/blog/doms-dau-co-tre-la-gi/cover.webp
 coverAlt: "Người ngồi xuống ghế văn phòng, một tay ôm đùi sau buổi tập chân"
 featured: false
 ---
 
-DOMS (delayed onset muscle soreness) là cơn đau và cứng cơ xuất hiện muộn, sau buổi tập vài giờ đến vài ngày.
-
-Bài này giải thích DOMS và cách xử lý; để quyết định buổi tới, xem [đau cơ sau tập có nên tập tiếp](/blog/dau-co-sau-khi-tap-co-nen-tap-tiep/).
+DOMS là đau và cứng cơ xuất hiện muộn sau tập. Đau cơ sau tập nhẹ có thể tập tiếp hoặc đổi nhóm cơ; đau nhiều thì nghỉ nhóm đó, còn đau nhói, sưng hoặc nước tiểu sẫm cần dừng tập và đi khám.
 
 Sáng thứ Ba bạn không bước nổi xuống cầu thang, vì thứ Hai mới tập chân sau cả tháng nghỉ. Đồng nghiệp bảo "do axit lactic", người khác bảo "đau là cơ đang lên". Cả hai câu đều đáng nghi. DOMS hay đến khi bạn tập bài lạ, tập sau thời gian nghỉ dài, hoặc tập nhiều động tác hạ tạ (eccentric). Đau không chứng minh bạn tập hiệu quả, và axit lactic chỉ là một giả thuyết cũ, không phải lời giải thích đủ.
 
@@ -36,6 +34,23 @@ Quan điểm "axit lactic gây đau cơ hôm sau" rất phổ biến. Cheung 200
 Không. Cheung 2003 gắn DOMS với bài lạ, eccentric và việc quay lại sau nghỉ, tức là với độ lạ của kích thích, không với lượng cơ xây được. Người tập lâu năm tập rất nặng vẫn ít đau, người nghỉ lâu tập nhẹ vẫn đau nhiều. Bài [phì đại cơ](/blog/phi-dai-co-hypertrophy-la-gi-tap-the-nao/) cho thấy tăng cơ liên quan đến khối lượng, tần suất và độ khó đúng mức, không đo bằng độ đau. Đừng cố ý tập quá sức chỉ để đau.
 
 DOMS cũng có thể làm giảm tầm vận động khớp và lực cơ tối đa, thay đổi cách cơ được huy động. Cheung 2003 cảnh báo những thay đổi này có thể tăng nguy cơ chấn thương nếu quay lại tập quá sớm.
+
+## Đau cơ sau tập có nên tập tiếp không?
+
+Tùy mức đau. Dùng bảng này:
+
+| Mức đau | Biểu hiện | Nên làm |
+|---|---|---|
+| Ê nhẹ | chỉ thấy khi ấn hoặc căng cơ, vận động vẫn bình thường | tập bình thường hoặc giảm 10 đến 20% tạ |
+| Đau vừa | khó chịu khi đi cầu thang, cúi, nhưng vận động được | tập nhóm cơ khác, hoặc tập nhẹ chính nhóm đó |
+| Đau nhiều | không duỗi hết khớp, đi khập khiễng | nghỉ nhóm cơ đó, đi bộ nhẹ, theo dõi |
+| Đau nhói, sưng, đỏ, tê | đau điểm một chỗ, khác kiểu "ê" | dừng tập, đi khám |
+
+Bảng trên là quy tắc kinh nghiệm của mình, không phải ngưỡng từ nghiên cứu. Hướng chung khớp với tổng quan Cheung: người phải tập hằng ngày nên giảm cường độ và thời lượng 1 đến 2 ngày sau buổi gây DOMS, hoặc tập các phần cơ thể ít đau hơn để nhóm đau được hồi phục.
+
+Ê nhẹ thì hôm sau tập lại, ưu tiên nhóm cơ khác. Lịch chia theo nhóm cơ như [upper lower](/blog/upper-lower-hay-ppl-chon-kieu-chia/) hay PPL tự cho một nhóm nghỉ trong lúc nhóm khác làm việc.
+
+Khởi động kỹ. Cơ đang ê nặng thì 5 đến 10 phút đầu rất khó chịu, rồi cơ ấm lên và cảm giác dịu đi. Nếu cơn đau không giảm hoặc tăng lên khi khởi động, dừng.
 
 ## Cách xử lý nào có bằng chứng
 
@@ -94,6 +109,10 @@ Thay đổi theo người và mức độ tập. Thường giảm sau vài ngày
 Không nên làm theo thói quen. Thuốc chống viêm không steroid có tác dụng phụ thuộc liều và thời điểm dùng, và có thể ảnh hưởng dạ dày, thận. Hỏi bác sĩ hoặc dược sĩ trước. Bài viết này không thay thế tư vấn y tế.
 
 Nếu bạn muốn mình xem kế hoạch quay lại tập sau kỳ nghỉ, nhắn Zalo cho mình.
+
+### Tập cùng nhóm cơ đang đau có làm cơ yếu đi không?
+
+Ê nhẹ thì có thể tập nhẹ. Đau nhiều có thể làm giảm lực và tầm vận động, khiến kỹ thuật kém đi; đợi cơ bớt đau trước khi tập nặng.
 
 ## Nguồn tham khảo
 

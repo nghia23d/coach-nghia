@@ -46,7 +46,7 @@ Một ly không tự quyết định cân nặng. Năng lượng nạp vào so v
 
 Hồi còn ngồi code, mình hiểu kiểu đặt đồ uống theo cả nhóm: đang họp, ứng dụng hiện khuyến mãi, ly tới bàn trước khi kịp nghĩ xem mình có thực sự muốn uống không. Hãy tách hai câu hỏi: mình thích ly này không, và mình muốn uống thường xuyên đến mức nào? Nếu câu trả lời đầu là có, bạn có thể giữ nó như một món thưởng thức chứ không cần biến nó thành bài kiểm tra ý chí.
 
-Công cụ [ước tính TDEE](/cong-cu/tdee/) cho điểm xuất phát về nhu cầu năng lượng, không phải máy đo tiêu hao thực tế. Đọc thêm [dân văn phòng cần bao nhiêu calo](/blog/dan-van-phong-can-bao-nhieu-calo/) và [calo là gì](/blog/calo-la-gi-1-kcal-la-bao-nhieu/) để hiểu vì sao con số của từng người khác nhau.
+Công cụ [ước tính TDEE](/cong-cu/tdee/) cho điểm xuất phát về nhu cầu năng lượng, không phải máy đo tiêu hao thực tế. Đọc thêm [dân văn phòng cần bao nhiêu calo](/blog/tinh-tdee-calo-moi-ngay/) và [calo là gì](/blog/calo-la-gi-1-kcal-la-bao-nhieu/) để hiểu vì sao con số của từng người khác nhau.
 
 ## Chọn trà sữa thế nào khi vẫn muốn giảm mỡ?
 

@@ -60,10 +60,19 @@ const prefixBase = {
   },
 };
 
+// Bài đã gộp vào bài khác (tránh hai bài tranh một từ khóa): link cũ tự chuyển sang bài mới, không vào sitemap
+const MERGED = {
+  'dau-co-sau-khi-tap-co-nen-tap-tiep': 'doms-dau-co-tre-la-gi',
+  'cardio-hay-ta-cho-nu-giam-can': 'chay-bo-hay-tap-ta-giam-mo-tot-hon',
+  'lich-tap-6-ngay-ppl-ai-nen-ai-khong': 'push-pull-legs-la-gi-ppl-3-va-6-buoi',
+  'dan-van-phong-can-bao-nhieu-calo': 'tinh-tdee-calo-moi-ngay',
+};
+
 export default defineConfig({
+  redirects: Object.fromEntries(Object.entries(MERGED).map(([a, b]) => [`/blog/${a}`, `${base.replace(/\/$/, '')}/blog/${b}/`])), // đích phải có base: Astro không tự gắn vào thẻ refresh
   site: process.env.SITE_URL || SITE.url,
   base,
   // Tải trước HTML các link đang hiện trên màn hình (Safari/iPhone cũng chạy); Chrome còn dựng sẵn trang qua speculationrules ở Base.astro
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin'), serialize: (item) => { const d = blogDates[item.url.match(/\/blog\/([^/]+)\/$/)?.[1]]; if (d) item.lastmod = new Date(d).toISOString(); return item; } }), prefixBase],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin') && !Object.keys(MERGED).some((s) => page.includes(`/blog/${s}/`)), serialize: (item) => { const d = blogDates[item.url.match(/\/blog\/([^/]+)\/$/)?.[1]]; if (d) item.lastmod = new Date(d).toISOString(); return item; } }), prefixBase],
 });

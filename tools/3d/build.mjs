@@ -1,10 +1,12 @@
 // Dựng mô hình người 3D cho công cụ phân tích cơ thể: node tools/3d/build.mjs
 // Nguồn: MakeHuman (mô hình gốc + target, CC0 1.0, xem tools/3d/LICENSE-MakeHuman.txt). Tự tải vào tools/3d/.cache.
 // Ra: public/assets/3d/body.bin.gz (nén gzip, trình duyệt giải bằng DecompressionStream) + public/assets/3d/body.json (mô tả).
-// Chỉ giữ nhóm "body" (bỏ răng, mắt, khớp, lưới phụ). Vị trí và target là số nguyên 16 bit (1/1000 dm), target dạng thưa (chỉ số đỉnh + độ lệch);
+// Giữ da và nhãn cầu (bỏ răng, khớp, lưới phụ); thêm tóc, lông mày, lông mi dạng lưới bám theo da và ảnh da thật (gói CC0 của MakeHuman). Vị trí và target là số nguyên 16 bit (1/1000 dm), target dạng thưa (chỉ số đỉnh + độ lệch);
 // mỗi mảng tách byte thấp/byte cao để gzip nén tốt hơn, trình duyệt ghép lại khi đọc.
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import { execSync } from 'node:child_process';
+import sharp from 'sharp';
 
 const SRC = 'https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman';
 const CACHE = 'tools/3d/.cache', OUT = 'public/assets/3d', Q = 1000; // 1/1000 dm = 0,1 mm
@@ -13,7 +15,14 @@ const TARGETS = [
   ...['female', 'male'].flatMap((g) => ['min', 'average', 'max'].flatMap((m) => ['min', 'average', 'max'].map((w) => `macrodetails/universal-${g}-young-${m}muscle-${w}weight`))),
   ...['waist', 'hips', 'bust', 'neck', 'upperarm', 'thigh', 'calf'].flatMap((k) => ['decr', 'incr'].map((x) => `measure/measure-${k}-circ-${x}`)),
   'stomach/stomach-pregnant-decr', 'stomach/stomach-pregnant-incr',
+  // mỡ ở mặt và cổ (nọng cằm, má), mông
+  'neck/neck-double-incr', 'head/head-fat-incr', 'cheek/l-cheek-volume-incr', 'cheek/r-cheek-volume-incr', 'buttocks/buttocks-volume-incr',
+  // khối cơ từng vùng (ngực, lưng xô, vai, bắp tay, đùi, dáng chữ V): để dáng mục tiêu tăng cơ đổi rõ
+  'torso/torso-muscle-pectoral-incr', 'torso/torso-muscle-dorsi-incr', 'torso/torso-vshape-incr',
+  ...['l', 'r'].flatMap((c) => ['upperarm-shoulder-muscle', 'upperarm-muscle', 'upperleg-muscle'].map((k) => `armslegs/${c}-${k}-incr`)),
 ];
+// Nhóm lưới giữ lại: 0 da, 1 nhãn cầu (lưới phụ của MakeHuman, cũng biến dạng theo target)
+const GROUPS = { body: 0, 'helper-l-eye': 1, 'helper-r-eye': 1 };
 mkdirSync(CACHE, { recursive: true }); mkdirSync(OUT, { recursive: true });
 const get = async (path) => {
   const f = `${CACHE}/${path.replace(/\//g, '__')}`;
@@ -21,43 +30,93 @@ const get = async (path) => {
   return readFileSync(f, 'utf8');
 };
 
-// Lưới gốc: giữ mặt thuộc nhóm body, đánh lại chỉ số đỉnh
+// Gói tài nguyên CC0 (ảnh da, tóc, lông mày, lông mi): tải 1 lần ~280 MB, chỉ giải nén phần cần rồi xoá file zip
+const PACK = `${CACHE}/pack`, PACK_URL = 'http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip';
+const PROXIES = { 'toc-nam': 'hair/short04/short04', 'toc-nu': 'hair/ponytail01/ponytail01', may: 'eyebrows/eyebrow001/eyebrow001', mi: 'eyelashes/eyelashes01/eyelashes01' };
+if (!existsSync(`${PACK}/skins/young_asian_male`)) {
+  mkdirSync(PACK, { recursive: true });
+  execSync(`curl -sL -o a.zip ${PACK_URL} && unzip -qo a.zip 'skins/young_asian_*' ${Object.values(PROXIES).map((p) => `'${p.split('/').slice(0, 2).join('/')}/*'`).join(' ')} && rm a.zip`, { cwd: PACK, stdio: 'inherit' });
+}
+
+// Lưới gốc: giữ các nhóm trong GROUPS. Đỉnh nằm trên đường nối UV được tách theo cặp (đỉnh, uv);
+// canon[i] = đỉnh đầu tiên cùng vị trí (để tính pháp tuyến liền mạch). Thứ tự: da [0,nb), mắt [nb,nm), đỉnh "ma" [nm,n) chỉ để neo tóc.
 const obj = await get('data/3dobjs/base.obj');
-const V = [], tris = []; let group = '';
+const V = [], VT = [], byG = [[], []]; let group = '';
 for (const line of obj.split('\n')) {
   if (line.startsWith('v ')) V.push(line.slice(2).trim().split(/\s+/).map(Number));
+  else if (line.startsWith('vt ')) VT.push(line.slice(3).trim().split(/\s+/).map(Number));
   else if (line.startsWith('g ')) group = line.slice(2).trim();
-  else if (line.startsWith('f ') && group === 'body') {
-    const f = line.slice(2).trim().split(/\s+/).map((t) => +t.split('/')[0] - 1);
-    for (let i = 1; i < f.length - 1; i++) tris.push(f[0], f[i], f[i + 1]);
+  else if (line.startsWith('f ') && group in GROUPS) {
+    const f = line.slice(2).trim().split(/\s+/).map((t) => t.split('/').slice(0, 2).map((x) => +x - 1).join('/'));
+    for (let i = 1; i < f.length - 1; i++) byG[GROUPS[group]].push(f[0], f[i], f[i + 1]);
   }
 }
-const map = new Map(), keep = [];
-for (const i of tris) if (!map.has(i)) { map.set(i, keep.length); keep.push(i); }
+const key = new Map(), keep = [], uvOf = [], all = new Map(); // all: đỉnh gốc → mọi đỉnh mới
+const put = (o, t) => { const i = keep.length; keep.push(o); uvOf.push(t); if (!all.has(o)) all.set(o, []); all.get(o).push(i); return i; };
+const idx = [];
+byG.forEach((t) => { for (const k of t) { if (!key.has(k)) { const [o, vt] = k.split('/').map(Number); key.set(k, put(o, vt)); } idx.push(key.get(k)); } if (t === byG[0]) byG.nb = keep.length; });
+const nb = byG.nb, nm = keep.length;
+
+// Lưới bám da (.mhclo): mỗi đỉnh = tổ hợp 3 đỉnh gốc + độ lệch, độ lệch co giãn theo kích thước đầu (x/y/z_scale)
+const W = 20000, proxies = [];
+for (const [name, path] of Object.entries(PROXIES)) {
+  const clo = readFileSync(`${PACK}/${path}.mhclo`, 'utf8').split('\n'), o = readFileSync(`${PACK}/${path}.obj`, 'utf8').split('\n');
+  const sc = {}; for (const l of clo) { const m = l.match(/^([xyz])_scale\s+(\d+)\s+(\d+)\s+([\d.]+)/); if (m) sc[m[1]] = [+m[2], +m[3], +m[4]]; }
+  const rows = clo.slice(clo.findIndex((l) => l.startsWith('verts')) + 1).map((l) => l.trim().split(/\s+/).map(Number)).filter((r) => (r.length === 9 || r.length === 1) && r.every(Number.isFinite)).map((r) => (r.length === 1 ? [r[0], r[0], r[0], 1, 0, 0, 0, 0, 0] : r));
+  const pv = [], pt = [], pf = [], pk = new Map(), pidx = [];
+  for (const l of o) {
+    if (l.startsWith('v ')) pv.push(1); else if (l.startsWith('vt ')) pt.push(l.slice(3).trim().split(/\s+/).map(Number));
+    else if (l.startsWith('f ')) { const f = l.slice(2).trim().split(/\s+/).map((t) => t.split('/').slice(0, 2).map((x) => +x - 1).join('/')); for (let i = 1; i < f.length - 1; i++) pidx.push(f[0], f[i], f[i + 1]); }
+  }
+  if (rows.length < pv.length) throw new Error(`${name}: ${rows.length} dòng mhclo, ${pv.length} đỉnh`); // sau phần đỉnh còn mục delete_verts, bỏ qua
+  for (const k of pidx) if (!pk.has(k)) { pk.set(k, pf.length); pf.push(k.split('/').map(Number)); }
+  proxies.push({ name, sc, rows: pf.map(([v]) => rows[v]), uv: pf.map(([, t]) => pt[t]), idx: pidx.map((k) => pk.get(k)) });
+}
+// Đỉnh gốc mà tóc/lông mày bám vào nhưng không thuộc da hay mắt: giữ vị trí và target, không có tam giác
+const need = new Set(proxies.flatMap((p) => [...p.rows.flatMap((r) => r.slice(0, 3)), ...Object.values(p.sc).flatMap((s) => s.slice(0, 2))]));
+for (const o of need) if (!all.has(o)) put(o, -1);
 const n = keep.length; if (n > 65535) throw new Error('quá nhiều đỉnh cho Uint16');
+const one = (o) => all.get(o)[0];
 const pos = new Int16Array(n * 3); keep.forEach((o, i) => V[o].forEach((c, a) => (pos[i * 3 + a] = Math.round(c * Q))));
-const idx = Uint16Array.from(tris, (i) => map.get(i));
+const uv = new Uint16Array(nm * 2); for (let i = 0; i < nm; i++) { const t = VT[uvOf[i]] || [0, 0]; uv[i * 2] = Math.round(t[0] * 65535); uv[i * 2 + 1] = Math.round(t[1] * 65535); }
+const canon = Uint16Array.from({ length: nm }, (_, i) => one(keep[i]));
 
 // Vòng đo (chu vi) từ plugin đo của MakeHuman: dùng để chỉnh target vòng eo, mông… theo số đo cm
 const py = await get('plugins/0_modeling_a_measurement.py');
 const rings = {};
 for (const m of py.matchAll(/Measures\['measure\/measure-([a-z]+)-circ-decr\|incr'\]\s*=\s*\[([\d,\s]+)\]/g)) {
-  const r = m[2].split(',').map((s) => map.get(+s.trim()));
+  const r = m[2].split(',').map((s) => all.get(+s.trim())?.[0]);
   if (r.every((x) => x !== undefined)) rings[m[1]] = r;
 }
 
-// Target: "chỉ_số dx dy dz", bỏ dòng chú thích
-const parts = [pos.buffer, idx.buffer], meta = { n, tris: idx.length / 3, q: Q, targets: [], rings, license: 'MakeHuman assets, CC0 1.0' };
-let off = pos.byteLength + idx.byteLength;
+const parts = [], meta = { n, nb, nm, tris: idx.length / 3, q: Q, w: W, targets: [], proxies: [], rings, license: 'MakeHuman assets, CC0 1.0' };
+let off = 0; const push = (arr) => { const o = off; parts.push(arr.buffer); off += arr.byteLength; return o; };
+push(pos); push(Uint16Array.from(idx)); meta.uv = push(uv); meta.canon = push(canon);
+// Target: "chỉ_số dx dy dz", bỏ dòng chú thích; đỉnh tách đôi nhận cùng độ lệch
 for (const t of TARGETS) {
-  const rows = (await get(`data/targets/${t}.target`)).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/).map(Number)).filter((r) => map.has(r[0]) && Math.hypot(r[1], r[2], r[3]) > 0.001); // bỏ lệch < 0,1 mm
-  const ti = Uint16Array.from(rows, (r) => map.get(r[0])), td = new Int16Array(rows.length * 3);
+  const rows = (await get(`data/targets/${t}.target`)).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/).map(Number)).filter((r) => all.has(r[0]) && Math.hypot(r[1], r[2], r[3]) > 0.001) // bỏ lệch < 0,1 mm
+    .flatMap((r) => all.get(r[0]).map((i) => [i, r[1], r[2], r[3]]));
+  const ti = Uint16Array.from(rows, (r) => r[0]), td = new Int16Array(rows.length * 3);
   rows.forEach((r, k) => { for (let a = 0; a < 3; a++) td[k * 3 + a] = Math.max(-32767, Math.min(32767, Math.round(r[a + 1] * Q))); });
-  meta.targets.push({ name: t.split('/')[1], k: rows.length, off });
-  parts.push(ti.buffer, td.buffer); off += ti.byteLength + td.byteLength;
+  meta.targets.push({ name: t.split('/')[1], k: rows.length, off: push(ti) }); push(td);
+}
+for (const p of proxies) {
+  const nv = p.rows.length, i16 = (f) => Int16Array.from(p.rows.flatMap(f), (x) => Math.max(-32767, Math.min(32767, Math.round(x * W))));
+  const m = { name: p.name, nv, tris: p.idx.length / 3, sc: Object.fromEntries(Object.entries(p.sc).map(([k, s]) => [k, [one(s[0]), one(s[1]), s[2]]])) };
+  m.off = push(Uint16Array.from(p.rows.flatMap((r) => r.slice(0, 3).map(one)))); push(i16((r) => r.slice(3, 6))); push(i16((r) => r.slice(6, 9)));
+  push(Uint16Array.from(p.uv.flat(), (x) => Math.round(Math.max(0, Math.min(1, x)) * 65535))); push(Uint16Array.from(p.idx));
+  meta.proxies.push(m);
 }
 const shuf = (ab) => { const b = new Uint8Array(ab), h = b.length / 2, o = new Uint8Array(b.length); for (let i = 0; i < h; i++) { o[i] = b[i * 2]; o[h + i] = b[i * 2 + 1]; } return o; };
 const bin = Buffer.concat(parts.map((b) => Buffer.from(shuf(b))));
 writeFileSync(`${OUT}/body.bin.gz`, gzipSync(bin, { level: 9 }));
 writeFileSync(`${OUT}/body.json`, JSON.stringify(meta));
-console.log(`${n} đỉnh, ${meta.tris} tam giác, ${meta.targets.length} target, vòng đo: ${Object.keys(rings).join(', ')}; ${(bin.length / 1024).toFixed(0)} KB → gzip ${(gzipSync(bin, { level: 9 }).length / 1024).toFixed(0)} KB`);
+
+// Ảnh: da 1024 px (webp), tóc/lông mày/lông mi giữ kênh trong suốt
+const img = (src, dst, size, q = 78) => sharp(`${PACK}/${src}`).resize(size, size).webp({ quality: q, alphaQuality: 80 }).toFile(`${OUT}/${dst}.webp`);
+await Promise.all([
+  img('skins/young_asian_male/young_lightskinned_male_diffuse3.png', 'da-nam', 1024, 90), img('skins/young_asian_female/young_lightskinned_female_diffuse3.png', 'da-nu', 1024, 90),
+  img('hair/short04/short04_diffuse.png', 'toc-nam', 1024, 70), img('hair/ponytail01/ponytail01_diffuse.png', 'toc-nu', 1024, 70),
+  img('eyebrows/eyebrow001/eyebrow001.png', 'may', 256), img('eyelashes/eyelashes01/eyelashes01.png', 'mi', 256),
+]);
+console.log(`${n} đỉnh (da ${nb}, mắt ${nm - nb}, neo ${n - nm}), ${meta.tris} tam giác, ${meta.targets.length} target, lưới bám: ${proxies.map((p) => `${p.name} ${p.rows.length}`).join(', ')}; ${(bin.length / 1024).toFixed(0)} KB → gzip ${(gzipSync(bin, { level: 9 }).length / 1024).toFixed(0)} KB`);

@@ -1,0 +1,5 @@
+[
+  {"file":"cover.webp","type":"cover","pose":"flex","prompt":"Asian person looking at arm after dumbbell curls in a moody gym, no text"},
+  {"file":"pump-va-tien-bo.webp","type":"table","title":"Pump và tiến bộ dài hạn","head":["Dấu hiệu","Ý nghĩa"],"rows":[["Căng sau hiệp","Thay đổi tạm thời"],["Tập tiến bộ","Theo dõi nhiều buổi"],["Không thấy pump","Vẫn có thể tập tốt"]]},
+  {"file":"lam-thu.webp","type":"steps","title":"Thử cuốn tạ có kiểm soát","items":["Chọn tạ còn dư 3 rep","2 hiệp, 10–12 rep","Nghỉ khoảng 1–2 phút","Ghi tạ và số rep"],"note":"Ví dụ thực hành"}
+]

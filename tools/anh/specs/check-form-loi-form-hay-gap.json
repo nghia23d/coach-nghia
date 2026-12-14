@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"squat","prompt":"Asian person reviewing a squat video on a phone in a moody gym, no text"},
+ {"file":"bay-diem.webp","type":"steps","title":"7 điểm cần xem khi tập","items":["Tạ có kiểm soát","Biên độ ổn định","Bàn chân vững","Thân người chủ động","Không dùng đà quá mức","Chỉnh dụng cụ phù hợp","Dừng khi đau bất thường"]},
+ {"file":"check-squat.webp","type":"steps","title":"Tự check squat với ghế","items":["Khởi động, đặt ghế chắc","2 hiệp, mỗi hiệp 8 rep","Quay góc chéo toàn thân","Chọn một điểm để sửa"],"note":"Ví dụ thực hành"}
+]

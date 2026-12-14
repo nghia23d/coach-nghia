@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"ta-don","prompt":"Asian office worker selecting dumbbells beside a cable machine, dark moody gym, no text"},
+ {"file":"phan-biet.webp","type":"table","title":"Drop set và superset","head":["","Drop set","Superset"],"rows":[["Bài tập","Một bài","Hai bài"],["Tiếp theo","Giảm tạ, tập tiếp","Chuyển bài thứ hai"],["Nghỉ","Ít khi đổi tạ","Sau cặp bài nếu cần"]]},
+ {"file":"lam-thu.webp","type":"steps","title":"Thử trong buổi tập","items":["Kéo cáp: 8–10 rep","Đẩy ngực: 8–10 rep","Nghỉ rồi lặp: 2 vòng","Drop set tay: tùy chọn"]}
+]

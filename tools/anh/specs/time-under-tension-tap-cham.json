@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"ta-don","prompt":"Asian person lowering a dumbbell with control in a moody gym, no text"},
+ {"file":"tinh-thoi-gian.webp","type":"table","title":"Ví dụ tính thời gian hiệp","head":["Thành phần","Thời gian"],"rows":[["Nâng tạ","Khoảng 1 giây"],["Hạ tạ","Khoảng 2 giây"],["10 rep liên tục","Khoảng 30 giây"]],"note":"Phép tính minh họa"},
+ {"file":"thu-nhip.webp","type":"steps","title":"Thử nhịp cuốn tạ","items":["Chọn tạ còn dư 2–3 rep","2 hiệp, 8–12 rep","Nâng 1 giây, hạ 2 giây","Nghỉ khoảng 1–2 phút"],"note":"Ví dụ thực hành"}
+]

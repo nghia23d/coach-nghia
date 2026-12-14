@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"squat","prompt":"Asian office worker selecting a light dumbbell in a dark moody gym, no text"},
+ {"file":"squat.webp","type":"exercise","id":"Barbell_Squat","label":"Squat với thanh đòn","cues":["Chọn mức tạ dễ kiểm soát","Giữ kỹ thuật quen thuộc"]},
+ {"file":"keo-cap.webp","type":"exercise","id":"Seated_Cable_Rows","label":"Kéo cáp ngồi","cues":["Kéo có kiểm soát","Chừa sức sau mỗi hiệp"]}
+]

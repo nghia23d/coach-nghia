@@ -1,0 +1,5 @@
+[
+ {"file":"cover.webp","type":"cover","pose":"an-uong","prompt":"Asian office worker preparing a Vietnamese rice meal with protein and vegetables, moody natural light, no text"},
+ {"file":"so-sanh.webp","type":"table","title":"Bulk và cut khác gì?","head":["Cách ăn","Hướng năng lượng"],"rows":[["Bulk có kiểm soát","Dư theo theo dõi"],["Dirty bulk","Cố ăn dư nhiều"],["Cut","Thiếu năng lượng"],["Duy trì","Gần mức tiêu hao"]]},
+ {"file":"bat-dau.webp","type":"steps","title":"Bắt đầu khi muốn tăng cân","items":["Ăn đủ bữa, có đạm","Tập toàn thân 2 buổi/tuần","Ghi cân, eo và sức tập","Chỉnh khẩu phần theo dõi"],"note":"Ví dụ thực hành"}
+]

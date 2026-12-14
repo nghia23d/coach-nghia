@@ -47,7 +47,7 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.split .w>span{transform:none;animation:none}.js .h2[data-rv]{clip-path:none}#scrollBar{display:none}}
 /* Đầu trang con có ảnh nền phòng tập (thêm class .page-ph vào .page-hd) */
 .page-ph{position:relative;isolation:isolate}
-.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(23,25,28,.55),var(--bg) 92%),linear-gradient(90deg,var(--bg) 10%,rgba(23,25,28,.3)),url(/assets/anh/phong-tap.webp) center/cover}
+.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(15,23,43,.55),var(--bg) 92%),linear-gradient(90deg,var(--bg) 10%,rgba(15,23,43,.3)),url(/assets/anh/phong-tap.webp) center/cover}
 /* Đầu trang con (dùng chung mọi trang) */
 .page-hd{padding:150px 0 40px}
 .page-hd h1{font-size:clamp(48px,7vw,92px)}
@@ -85,3 +85,5 @@ html{scroll-padding-top:88px}
 /* Chữ chỉ cho trình đọc màn hình và Google (giữ thứ tự tiêu đề), không hiện ra */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .form-note{color:var(--muted);font-size:13.5px;line-height:1.5;margin:8px 0 0}.form-note a{color:var(--accent-ink);text-decoration:underline;display:inline-block;padding:6px 0;margin:-6px 0}
+/* Ảnh nhân vật có sẵn nền tối (không trong suốt): hòa "lighten" để nền ảnh lẫn vào nền navy của web */
+img[src*="/nhan-vat/"]:not([src*="/truoc."]):not([src*="/sau."]){mix-blend-mode:lighten}

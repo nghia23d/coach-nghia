@@ -20,7 +20,7 @@
 .hud b{font:italic 800 24px var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;transition:color .3s}
 .hud b.bad{color:#FF5C7A}.hud b.good{color:var(--accent)}
 /* Log kiểu terminal: chỉ hiện 5 dòng mới nhất */
-.scan-log{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#0B0D10;border:1px solid var(--line);font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;height:calc(5 * 1.6em + 24px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.scan-log{list-style:none;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#0B0D11;border:1px solid var(--line);font:500 13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;height:calc(5 * 1.6em + 24px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .scan-log li{flex:none;display:none;color:#C9CCD1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scan-log li.in{display:block;animation:scLog .35s steps(8)}
 .scan-log i{font-style:normal;font-weight:800;margin-right:8px}

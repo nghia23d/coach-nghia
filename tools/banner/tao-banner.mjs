@@ -18,11 +18,11 @@ const CSS = `
 @font-face{font-family:K;font-style:italic;font-weight:800;src:${f('@fontsource/kanit/files/kanit-latin-800-italic.woff2')};${LA}}
 ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-${w}-normal.woff2`)};${VN}}@font-face{font-family:V;font-weight:${w};src:${f(`@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-${w}-normal.woff2`)};${LA}}`).join('')}
 *{box-sizing:border-box;margin:0}
-#c{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 85% 30%,#20232A,#14171C 65%);color:#EEF1F5;font-family:V}
+#c{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 85% 30%,#1F232C,#13171E 65%);color:#EEF1F5;font-family:V}
 #c::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(238,241,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(238,241,245,.05) 1px,transparent 1px);background-size:60px 60px}
 .h{font:italic 800 1em/1.12 K;text-transform:uppercase}.h b{color:#3F87E5;font-weight:800}
 .brand{display:flex;align-items:center;gap:.5em;font:italic 800 1em K}.brand svg{width:1.6em;height:1.6em}.brand i{color:#3F87E5;font-style:normal}
-.btn{display:inline-flex;align-items:center;gap:.4em;padding:.55em 1.1em;border-radius:99px;background:#3F87E5;color:#101215;font:700 1em V}
+.btn{display:inline-flex;align-items:center;gap:.4em;padding:.55em 1.1em;border-radius:99px;background:#3F87E5;color:#0F1115;font:700 1em V}
 .muted{color:#9EA3A9}.pill{display:inline-block;padding:.35em .9em;border-radius:99px;border:2px solid #3F87E5;color:#3F87E5;font:700 1em V}
 .ab{position:absolute}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -30,7 +30,7 @@ ${[400, 700].map((w) => `@font-face{font-family:V;font-weight:${w};src:${f(`@fon
 .shade.l{background:linear-gradient(270deg,rgba(10,11,12,.0) 0%,rgba(10,11,12,.55) 45%,rgba(10,11,12,.92) 70%)}
 .big{font:700 1em/1.04 O;text-transform:uppercase;letter-spacing:.005em}.big b{color:#3F87E5;font-weight:700}
 .feats{display:flex;gap:1.6em}.feats svg{width:1.6em;height:1.6em;flex:none}.feats div{display:flex;align-items:center;gap:.55em;font:700 .8em/1.15 O;text-transform:uppercase}
-.cta{display:inline-block;padding:.5em 1.4em;background:#3F87E5;color:#101215;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
+.cta{display:inline-block;padding:.5em 1.4em;background:#3F87E5;color:#0F1115;font:700 1em O;text-transform:uppercase;transform:skewX(-8deg)}`;
 const BRAND = `<div class="brand">${logo}<span>NGHĨA PT<i>.</i></span></div>`;
 // Bộ xương tư thế (cùng toạ độ với mục Quét tư thế trên web)
 const POSE = {

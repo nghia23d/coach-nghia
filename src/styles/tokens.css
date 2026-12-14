@@ -1,6 +1,6 @@
 :root{
-  --bg:#14171C; --bg-2:#191C22; --surface:#20232A; --surface-2:#282C33; --line:rgba(238,241,245,.1); --line-2:rgba(238,241,245,.2);
-  --text:#EEF1F5; --muted:#A7ABB2; --accent:#3F87E5; --accent-d:#1E70DC; --on-accent:#101215; --logo-ink:#0B0D10; --gold:#9EC8FF; --ok:#3F87E5; --accent-ink:#8DBBF8; --warn:#F5B547; --bad:#FF8A8A;
+  --bg:#13171E; --bg-2:#181C24; --surface:#1F232C; --surface-2:#272C35; --line:rgba(238,241,245,.1); --line-2:rgba(238,241,245,.2);
+  --text:#EEF1F5; --muted:#A6ABB4; --accent:#3F87E5; --accent-d:#1E70DC; --on-accent:#0F1115; --logo-ink:#0B0D11; --gold:#9EC8FF; --ok:#3F87E5; --accent-ink:#8DBBF8; --warn:#F5B547; --bad:#FF8A8A;
   --display:'Kanit','Be Vietnam Pro',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
   --r:16px; --r-lg:24px; --wrap:1200px; --ease:cubic-bezier(.2,.7,.2,1);
 }

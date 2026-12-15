@@ -117,10 +117,10 @@ export async function mount3D(box) {
   const texture = (name, use) => { if (tex[name]) return use(tex[name]); loader.load(`${B}/assets/3d/${name}.webp`, (t) => { t.anisotropy = 4; tex[name] = t; use(t); kick(); }); };
   const LIGHT = `vec3 K = normalize(vec3(.55,.75,.6)), Fl = normalize(vec3(-.6,.1,.8));`;
   const mat = new ShaderMaterial({ side: DoubleSide,
-    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uPaint: { value: 1 }, uHide: { value: 0 }, uDef: { value: 0.3 } },
+    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uPaint: { value: 1 }, uHide: { value: 0 }, uDef: { value: 0.3 }, uAge: { value: 0 } },
     vertexShader: `attribute vec3 aB; attribute float aG; attribute float aZ; varying float vPy; varying float vZ; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying vec2 vUv;
       void main(){ vB = aB; vG = aG; vZ = aZ; vUv = uv; vPy = position.y; vTx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vTy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0)); vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uRim; uniform sampler2D uSkin; uniform vec3 uTint; uniform float uBra; uniform float uPaint; uniform float uHide; uniform float uDef; varying float vPy; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying float vZ; varying vec2 vUv;
+    fragmentShader: `uniform vec3 uRim; uniform sampler2D uSkin; uniform vec3 uTint; uniform float uBra; uniform float uPaint; uniform float uHide; uniform float uAge; uniform float uDef; varying float vPy; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying float vZ; varying vec2 vUv;
       // Cơ bụng dạng địa hình (dm trên lưới gốc cao 14,94 dm), theo đề xuất của Codex: khối bầu dục chồng mép, hẹp dần về dưới, mép ngoài cong chữ S, cơ liên sườn mềm.
       // Trả về (độ cao, vùng cơ). Đạo hàm của độ cao dùng để nghiêng pháp tuyến (bump), nên múi có khối và đổ bóng thật khi xoay.
       vec2 H(vec2 p) {
@@ -194,6 +194,12 @@ export async function mount3D(box) {
         float sp = pow(max(dot(N, normalize(K + V)), 0.0), 16.0 + uDef * 14.0) * (.05 + uDef * .08);
         float hy = -8.1676 + vB.y * 16.659, ax = abs(vB.x);
         vec3 alb = texture2D(uSkin, vUv).rgb * uTint;
+        // Tuổi (0 = dưới 40, 1 = từ 72): da bớt hồng, thêm nếp trán, ngấn cổ. Tính theo tọa độ lưới gốc nên nếp bám đúng chỗ khi đổi dáng
+        if (uAge > .01 && skin) { alb = mix(alb, vec3(dot(alb, vec3(.3, .59, .11))) * vec3(1.03, .97, .92), uAge * .3);
+          if (hy > 5.8 && vZ > .2) { // nếp trán (chỉ mặt trước) và ngấn cổ; rãnh mũi má, chân chim đã thử nhưng lệch chỗ trên lưới này nên bỏ
+            float w = smoothstep(7.58, 7.66, hy) * (1.0 - smoothstep(7.86, 7.94, hy)) * (1.0 - smoothstep(.3, .5, ax)) * smoothstep(.95, 1.1, vZ) * pow(.5 + .5 * sin(hy * 52.0), 6.0)
+              + smoothstep(5.85, 5.95, hy) * (1.0 - smoothstep(6.3, 6.4, hy)) * pow(.5 + .5 * sin(hy * 40.0), 8.0) * .7;
+            alb *= 1.0 - uAge * clamp(w, 0.0, 1.0) * .26; } }
         // Da đầu dưới tóc tối lại để tóc trông dày (chân tóc cao ở trán, thấp dần ra sau gáy, chừa tai)
         if (skin && vB.y > .87) { vec2 hp = vec2(vB.x, vZ - .55); float cf = hp.y / max(length(hp), .001);
           float hl = cf > 0.0 ? mix(7.38, 7.95, pow(cf, 1.6)) : mix(7.38, 6.85, -cf);
@@ -239,16 +245,16 @@ export async function mount3D(box) {
     const X = D.X[name], g = new BufferGeometry(), p = new BufferAttribute(new Float32Array(X.nv * 3), 3);
     g.setAttribute('position', p); g.setAttribute('uv', new BufferAttribute(X.uv, 2)); g.setIndex(new BufferAttribute(X.idx, 1));
     const m = new ShaderMaterial({ side: DoubleSide, transparent: !!o.flat, depthWrite: !o.flat, alphaToCoverage: !o.flat, polygonOffset: !!(o.flat || o.cloth), polygonOffsetFactor: -2, polygonOffsetUnits: o.cloth ? -60 : -2, // vải luôn thắng da nằm sát bên dưới: mép lưng và gấu quần không bị da lòi hay răng cưa
-      uniforms: { uMap: { value: null }, uTint: { value: new Color(...o.tint) }, uFlat: { value: o.flat || 0 }, uCloth: { value: o.cloth || 0 }, uMid: { value: 100 }, uLo: { value: 0 }, uTop: { value: 1 } },
+      uniforms: { uMap: { value: null }, uTint: { value: new Color(...o.tint) }, uFlat: { value: o.flat || 0 }, uCloth: { value: o.cloth || 0 }, uMid: { value: 100 }, uLo: { value: 0 }, uTop: { value: 1 }, uGrey: { value: 0 } },
       vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uFlat; uniform float uCloth; uniform float uMid; uniform float uLo; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY;
+      fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uFlat; uniform float uCloth; uniform float uMid; uniform float uLo; uniform float uTop; uniform float uGrey; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY;
         void main(){ vec4 t = texture2D(uMap, vUv); if (uCloth < .5 && t.a < .1) discard; vec3 N = normalize(vN), V = normalize(vV); if (!gl_FrontFacing) N = -N; ${LIGHT}
           // Đồ tập: áo crop xanh xám, quần xám than; ảnh chỉ góp bóng nếp vải
           if (uCloth > .5) { if (vY < uLo || (uTop < .5 && vY > uMid)) discard; vec3 base = vY > uMid ? vec3(.25, .34, .47) : vec3(.15, .16, .2); float lc = clamp((dot(N, K) + .35) / 1.35, 0.0, 1.0) * .9 + max(dot(N, Fl), 0.0) * .25 + .14;
             base *= 1.0 - .28 * (1.0 - smoothstep(0.0, 1.4, abs(vY - uLo - 1.1))); // đường may gấu quần
             gl_FragColor = vec4(base * (.55 + .45 * t.r) * lc + vec3(pow(max(dot(N, normalize(K + V)), 0.0), 28.0)) * .025, 1.0); return; }
           float l = clamp((dot(N, K) + .4) / 1.4, 0.0, 1.0) * .85 + max(dot(N, Fl), 0.0) * .3 + .12;
-          vec3 c = t.rgb * uTint * mix(l, .8, uFlat) + vec3(pow(max(dot(N, normalize(K + V)), 0.0), 10.0)) * .07 * (1.0 - uFlat);
+          vec3 c = mix(t.rgb * uTint, vec3(.62 + .5 * t.g), uGrey) * mix(l, .8, uFlat) + vec3(pow(max(dot(N, normalize(K + V)), 0.0), 10.0)) * .07 * (1.0 - uFlat);
           gl_FragColor = vec4(c, uFlat > .5 ? t.a : smoothstep(.1, .55, t.a)); }`,
     });
     fur[name] = { X, p, g, m, mesh: new Mesh(g, m) }; fur[name].mesh.visible = false; mesh.add(fur[name].mesh);
@@ -317,7 +323,8 @@ export async function mount3D(box) {
 
   return {
     // Đặt dáng hiện tại M và mục tiêu G; tween từ hình đang hiện sang hình mới
-    set(M, G) {
+    set(M, G, age = 30) {
+      const old = clamp((age - 40) / 32, 0, 1); mat.uniforms.uAge.value = old; for (const k in fur) if (k !== 'do-nu') fur[k].m.uniforms.uGrey.value = k === 'mi' ? 0 : old * old * (k === 'may' ? 0.6 : 0.9); // tuổi: da, nếp nhăn, tóc bạc
       const prev = cur, sex = M.nu ? 'nu' : 'nam'; real = M.real || {}; mat.uniforms.uBra.value = M.nu ? 1 : 0;
       mat.uniforms.uTint.value.setRGB(1, M.nu ? 0.985 : 1, M.nu ? 0.9 : 1); // nữ: da ngả vàng hơn một chút
       texture(`da-${sex}`, (t) => (mat.uniforms.uSkin.value = t));

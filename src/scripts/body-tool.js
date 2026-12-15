@@ -50,7 +50,7 @@ export function initBodyFig() {
     P = plan(read());
     end.textContent = P.weeks ? `Mục tiêu · ~${P.weeks} tuần` : 'Mục tiêu';
     src.textContent = { nhap: 'Theo % mỡ bạn nhập', navy: 'Theo số đo thước dây', bmi: 'Ước tính từ BMI, đo vòng eo, cổ để chính xác hơn' }[P.src];
-    if (v3) v3.set(P.M, P.G);
+    if (v3) v3.set(P.M, P.G, read().age);
     at(true);
   };
 
@@ -73,7 +73,7 @@ export function initBodyFig() {
     card.classList.add('is-load'); // khung chờ thay cho hình 2D, tránh cảnh hiện 2D rồi giật sang 3D
     import('./body-3d.js').then((m) => m.mount3D(d3)).then((api) => {
       v3 = api; card.classList.remove('is-load'); cancelAnimationFrame(raf); box.hidden = true; d3.hidden = false; meas.hidden = false; card.querySelector('.bf-hint3d').hidden = false; card.classList.add('is-3d');
-      v3.set(P.M, P.G); at(false);
+      v3.set(P.M, P.G, read().age); at(false);
     }).catch(() => card.classList.remove('is-load'));
   }
 }

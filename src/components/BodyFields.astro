@@ -1,6 +1,6 @@
 ---
 // Ô nhập giới tính, tuổi, chiều cao, cân nặng: dùng ở BMI, TDEE và giáo án. Đơn vị hiện ở cuối ô (.fld em).
-const { sex = true, age = true, minAge = 15 } = Astro.props;
+const { sex = true, age = true, minAge = 16 } = Astro.props;
 ---
 {sex && <div class="opt-row" role="radiogroup" aria-label="Giới tính">
   <label class="opt"><input type="radio" name="sex" value="nam" required checked><span>Nam</span></label>

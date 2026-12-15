@@ -66,7 +66,7 @@ export function initBodyFig() {
     tl.value = 0; anim = requestAnimationFrame(step);
   });
   update();
-  addEventListener('pageshow', update); // F5: trình duyệt điền lại form sau khi script chạy, phải tính lại theo số đã điền
+  addEventListener('pageshow', () => { const m = f.querySelector('.bd-more'); if (m && [...m.querySelectorAll('input')].some((x) => x.value)) m.open = true; update(); }); // F5: trình duyệt điền lại form sau khi script chạy, phải tính lại theo số đã điền
   // 3D khi máy chạy được (WebGL2, giải nén gzip, không bật tiết kiệm dữ liệu); không thì giữ hình 2D
   const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   if (gl && 'DecompressionStream' in window && !navigator.connection?.saveData) {

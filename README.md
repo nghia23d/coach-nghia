@@ -92,6 +92,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 
 ## Khóa web bằng mật khẩu (tạm thời)
 - Có file `.mat-khau` (1 dòng, đã gitignore, KHÔNG commit vì repo public) thì `npm run deploy` / `npm run deploy:cf` mã hóa mọi trang HTML (ChaCha20, khóa sinh từ mật khẩu bằng PBKDF2; giải mã đồng bộ ngay trong `<head>` rồi `document.write` vào luồng đọc, nên trang mở bằng khóa đã nhớ hiện y như trang thường, không nháy, không mất CSS) qua `tools/khoa-web.mjs`. Người xem nhập đúng 1 lần, các trang khác tự mở. Trang khóa có `noindex`.
+- **Hiện đang mở, không khóa** (từ 15/12/2026): mật khẩu cất ở `.mat-khau.tat` (đã gitignore). Muốn khóa lại: đổi tên file thành `.mat-khau` rồi deploy.
 - Gỡ khóa: xóa `.mat-khau` rồi deploy lại. Đổi mật khẩu: sửa file rồi deploy (máy nào cũng phải nhập lại).
 - Ảnh trong `/assets/` không bị khóa (ai có đúng đường dẫn vẫn mở được). Mã nguồn trên GitHub vẫn đọc được chừng nào repo còn public.
 

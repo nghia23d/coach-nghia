@@ -2,7 +2,7 @@
 // Lưới và target từ MakeHuman (CC0), dựng bằng tools/3d/build.mjs. Dáng tính ngay trên máy:
 // 1) pha dáng châu Á nam/nữ, 2) độ cơ theo khối nạc (FFMI) và độ mỡ theo khối mỡ (FMI),
 // 3) chỉnh từng vòng (mông, eo, ngực, cổ, bắp tay, đùi, bắp chân) cho khớp số đo cm, 4) phóng theo chiều cao.
-import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, Color, DoubleSide, TextureLoader, DataTexture, Vector3, BoxGeometry, MeshBasicMaterial, Group } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, Color, DoubleSide, TextureLoader, DataTexture, Vector3 } from 'three';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
@@ -266,13 +266,8 @@ export async function mount3D(box) {
   const def = (M) => { const lean = clamp(((M.nu ? 26 : 22) - M.bf) / (M.nu ? 12 : 14), 0, 1); return lean * lean * clamp((M.FFMI - (M.nu ? 13 : 16)) / 5 + 0.5, 0.4, 1) * (M.nu ? 0.45 : 1); };
   let dA = 0.3, dB = 0.3, A, Bp, t = 0, cur = null, from = null, tw = 0, tws = 0, H = 170;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Kính gọng đen của người mẫu nam (cho giống Nghĩa): dựng theo đơn vị nửa khoảng cách hai mắt, mỗi lần đổi dáng đặt lại theo vị trí mắt
-  const kinh = new Group(), gong = new MeshBasicMaterial({ color: 0x15171c }), bar = (w, h, d, x, y, z, ry = 0) => { const b = new Mesh(new BoxGeometry(w, h, d), gong); b.position.set(x, y, z); b.rotation.y = ry; kinh.add(b); };
-  for (const c of [-1, 1]) { bar(1.66, 0.11, 0.08, c, 0.52, 0); bar(1.66, 0.11, 0.08, c, -0.52, 0); bar(0.11, 1.15, 0.08, c * 0.22, 0, 0); bar(0.11, 1.15, 0.08, c * 1.78, 0, 0); bar(0.1, 0.11, 3.8, c * 2.12, 0.34, -1.85, c * 0.17); }
-  bar(0.5, 0.14, 0.1, 0, 0.28, 0); kinh.visible = false; mesh.add(kinh);
   const show = (P) => {
     pos.array.set(P); pos.needsUpdate = true; normals(P);
-    if (kinh.visible) { const e = [0, 0, 0, 0]; for (let v = nb; v < nb + 160; v++) { e[0] += Math.abs(P[v * 3]); e[1] += P[v * 3 + 1]; e[2] += P[v * 3 + 2]; } const h = e[0] / 160; kinh.position.set(0, e[1] / 160, e[2] / 160 + 0.95 * h); kinh.scale.setScalar(h); }
     for (const k in fur) if (fur[k].mesh.visible) place(fur[k], P);
     let top = 0; for (let v = 1; v < nb * 3; v += 3) top = Math.max(top, P[v]); H = top * 1.02; // chừa chỗ cho tóc
     // Số liệu cho lớp thước: chiều cao và từng vòng đo ngay trên lưới đang hiện (cm)
@@ -323,7 +318,7 @@ export async function mount3D(box) {
   return {
     // Đặt dáng hiện tại M và mục tiêu G; tween từ hình đang hiện sang hình mới
     set(M, G) {
-      const prev = cur, sex = M.nu ? 'nu' : 'nam'; real = M.real || {}; mat.uniforms.uBra.value = M.nu ? 1 : 0; kinh.visible = !M.nu;
+      const prev = cur, sex = M.nu ? 'nu' : 'nam'; real = M.real || {}; mat.uniforms.uBra.value = M.nu ? 1 : 0;
       mat.uniforms.uTint.value.setRGB(1, M.nu ? 0.985 : 1, M.nu ? 0.9 : 1); // nữ: da ngả vàng hơn một chút
       texture(`da-${sex}`, (t) => (mat.uniforms.uSkin.value = t));
       hem = M.nu ? HEM.nu : HEM.nam; if (!fur['do-nu']?.m.uniforms.uMap.value) { geo.setIndex(idxAll); mat.uniforms.uPaint.value = 1; mat.uniforms.uHide.value = 0; }

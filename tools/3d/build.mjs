@@ -33,9 +33,9 @@ const get = async (path) => {
 // Gói tài nguyên CC0 (ảnh da, tóc, lông mày, lông mi): tải 1 lần ~280 MB, chỉ giải nén phần cần rồi xoá file zip
 const PACK = `${CACHE}/pack`, PACK_URL = 'http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip';
 const PROXIES = { 'toc-nam': 'hair/short04/short04', 'toc-nu': 'hair/ponytail01/ponytail01', may: 'eyebrows/eyebrow001/eyebrow001', mi: 'eyelashes/eyelashes01/eyelashes01', 'do-nu': 'clothes/female_sportsuit01/female_sportsuit01' };
-if (!existsSync(`${PACK}/skins/young_asian_male`)) {
+if (!existsSync(`${PACK}/skins/old_asian_male`)) {
   mkdirSync(PACK, { recursive: true });
-  execSync(`curl -sL -o a.zip ${PACK_URL} && unzip -qo a.zip 'skins/young_asian_*' ${Object.values(PROXIES).map((p) => `'${p.split('/').slice(0, 2).join('/')}/*'`).join(' ')} && rm a.zip`, { cwd: PACK, stdio: 'inherit' });
+  execSync(`curl -sL -o a.zip ${PACK_URL} && unzip -qo a.zip 'skins/young_asian_*' 'skins/old_asian_*' ${Object.values(PROXIES).map((p) => `'${p.split('/').slice(0, 2).join('/')}/*'`).join(' ')} && rm a.zip`, { cwd: PACK, stdio: 'inherit' });
 }
 
 // Lưới gốc: giữ các nhóm trong GROUPS. Đỉnh nằm trên đường nối UV được tách theo cặp (đỉnh, uv);
@@ -96,12 +96,17 @@ const parts = [], meta = { n, nb, nm, tris: idx.length / 3, q: Q, w: W, targets:
 let off = 0; const push = (arr) => { const o = off; parts.push(arr.buffer); off += arr.byteLength; return o; };
 push(pos); push(Uint16Array.from(idx)); meta.uv = push(uv); meta.canon = push(canon);
 // Target: "chỉ_số dx dy dz", bỏ dòng chú thích; đỉnh tách đôi nhận cùng độ lệch
-for (const t of TARGETS) {
-  const rows = (await get(`data/targets/${t}.target`)).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/).map(Number)).filter((r) => all.has(r[0]) && Math.hypot(r[1], r[2], r[3]) > 0.001) // bỏ lệch < 0,1 mm
+// Target tuổi (tuoi-male, tuoi-female) = (asian-old − asian-young) + (universal-old − universal-young, cơ và mỡ trung bình): cộng thêm theo tuổi lên dáng trẻ
+const raw = async (t) => (await get(`data/targets/${t}.target`)).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.trim().split(/\s+/).map(Number));
+const AGE = ['male', 'female'].map((g) => ({ name: `tuoi-${g}`, sum: [[1, `macrodetails/asian-${g}-old`], [-1, `macrodetails/asian-${g}-young`], [1, `macrodetails/universal-${g}-old-averagemuscle-averageweight`], [-1, `macrodetails/universal-${g}-young-averagemuscle-averageweight`]] }));
+for (const t of [...TARGETS, ...AGE]) {
+  let src; // thân chỉ già một nửa, đầu và cổ đủ (chuyển mềm quanh chân cổ, y ≈ 5,5–6,3 dm); nọng và cổ (y ≈ 5,85–6,75) giảm thêm tới 28% (nam) / 18% (nữ) để không dồn khối
+  if (t.sum) { const m = new Map(); for (const [k, path] of t.sum) for (const r of await raw(path)) { const d = m.get(r[0]) || [r[0], 0, 0, 0]; d[1] += k * r[1]; d[2] += k * r[2]; d[3] += k * r[3]; m.set(r[0], d); } src = [...m.values()].map((d) => { const y = V[d[0]][1], k = (0.5 + 0.5 * Math.min(1, Math.max(0, (y - 5.5) / 0.8))) * (1 - (t.name === 'tuoi-male' ? 0.28 : 0.18) * Math.max(0, 1 - Math.abs(y - 6.3) / 0.45)); return [d[0], d[1] * k, d[2] * k, d[3] * k]; }); } else src = await raw(t);
+  const rows = src.filter((r) => all.has(r[0]) && Math.hypot(r[1], r[2], r[3]) > 0.001) // bỏ lệch < 0,1 mm
     .flatMap((r) => all.get(r[0]).map((i) => [i, r[1], r[2], r[3]]));
   const ti = Uint16Array.from(rows, (r) => r[0]), td = new Int16Array(rows.length * 3);
   rows.forEach((r, k) => { for (let a = 0; a < 3; a++) td[k * 3 + a] = Math.max(-32767, Math.min(32767, Math.round(r[a + 1] * Q))); });
-  meta.targets.push({ name: t.split('/')[1], k: rows.length, off: push(ti) }); push(td);
+  meta.targets.push({ name: t.name || t.split('/')[1], k: rows.length, off: push(ti) }); push(td);
 }
 for (const p of proxies) {
   const nv = p.rows.length, i16 = (f) => Int16Array.from(p.rows.flatMap(f), (x) => Math.max(-32767, Math.min(32767, Math.round(x * W))));
@@ -124,4 +129,9 @@ await Promise.all([
   img('eyebrows/eyebrow001/eyebrow001.png', 'may', 256), img('eyelashes/eyelashes01/eyelashes01.png', 'mi', 256),
   sharp(`${PACK}/clothes/female_sportsuit01/female_sportsuit01_ao.png`).resize(1024, 1024).webp({ quality: 80 }).toFile(`${OUT}/do-nu.webp`), // chỉ lấy bóng nếp vải, màu đặt trong shader
 ]);
+// Da người lớn tuổi (chỉ tải khi tuổi > 30): cân màu về tông da trẻ cùng giới (ảnh gốc ngả cam), giữ nguyên nếp da
+for (const [g, old, young] of [['nam', 'skins/old_asian_male/old_lightskinned_male_diffuse2.png', 'skins/young_asian_male/young_lightskinned_male_diffuse3.png'], ['nu', 'skins/old_asian_female/old_lightskinned_female_diffuse2.png', 'skins/young_asian_female/young_lightskinned_female_diffuse3.png']]) {
+  const mean = async (f) => (await sharp(`${PACK}/${f}`).resize(256, 256).removeAlpha().stats()).channels.map((c) => c.mean), [o, y] = [await mean(old), await mean(young)];
+  await sharp(`${PACK}/${old}`).resize(1024, 1024).removeAlpha().linear(o.map((v, k) => 1 + 0.9 * (y[k] / v - 1)), [0, 0, 0]).modulate({ saturation: 0.92 }).webp({ quality: 88 }).toFile(`${OUT}/da-${g}-gia.webp`);
+}
 console.log(`${n} đỉnh (da ${nb}, mắt ${nm - nb}, neo ${n - nm}), ${meta.tris} tam giác, ${meta.targets.length} target, lưới bám: ${proxies.map((p) => `${p.name} ${p.rows.length}`).join(', ')}; ${(bin.length / 1024).toFixed(0)} KB → gzip ${(gzipSync(bin, { level: 9 }).length / 1024).toFixed(0)} KB`);

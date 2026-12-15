@@ -28,3 +28,12 @@
 .mq-track span{font:700 22px/1 var(--display);color:var(--muted);white-space:nowrap;padding-right:28px}
 .mq-track i{color:var(--accent);font-style:normal;margin:0 18px}
 @keyframes mq{to{transform:translateX(-50%)}}
+
+/* tạ đĩa 3D cỡ lớn ló ra ở góc phải, nhân vật to hơn, hai thẻ dạt sang trái để không che người */
+.hero-ta{position:absolute;z-index:1;right:-270px;bottom:-200px;width:min(560px,92%);max-width:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));pointer-events:none}
+.hero-vis{min-height:620px}
+.hero-peep{width:min(540px,98%);right:-10px}
+.sit{left:-36px;top:0}
+.code{left:-36px;bottom:40px}
+@media (max-width:1100px){ .hero-ta{right:-120px;bottom:-90px;width:340px} .sit,.code{left:-20px} }
+@media (max-width:900px){ .hero-ta{display:none} .hero-vis{min-height:0} .sit,.code{left:0} }

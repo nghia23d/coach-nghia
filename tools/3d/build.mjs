@@ -124,4 +124,5 @@ await Promise.all([
   img('eyebrows/eyebrow001/eyebrow001.png', 'may', 256), img('eyelashes/eyelashes01/eyelashes01.png', 'mi', 256),
   sharp(`${PACK}/clothes/female_sportsuit01/female_sportsuit01_ao.png`).resize(1024, 1024).webp({ quality: 80 }).toFile(`${OUT}/do-nu.webp`), // chỉ lấy bóng nếp vải, màu đặt trong shader
 ]);
+await sharp(`${OUT}/da-nam.webp`).toFile('tools/3d/da-nam-goc.webp'); await import('./xam.mjs'); // da nam: in hình xăm, đồng hồ, dây chuyền của Nghĩa
 console.log(`${n} đỉnh (da ${nb}, mắt ${nm - nb}, neo ${n - nm}), ${meta.tris} tam giác, ${meta.targets.length} target, lưới bám: ${proxies.map((p) => `${p.name} ${p.rows.length}`).join(', ')}; ${(bin.length / 1024).toFixed(0)} KB → gzip ${(gzipSync(bin, { level: 9 }).length / 1024).toFixed(0)} KB`);

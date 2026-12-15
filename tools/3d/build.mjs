@@ -32,7 +32,7 @@ const get = async (path) => {
 
 // Gói tài nguyên CC0 (ảnh da, tóc, lông mày, lông mi): tải 1 lần ~280 MB, chỉ giải nén phần cần rồi xoá file zip
 const PACK = `${CACHE}/pack`, PACK_URL = 'http://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip';
-const PROXIES = { 'toc-nam': 'hair/short04/short04', 'toc-nu': 'hair/ponytail01/ponytail01', may: 'eyebrows/eyebrow001/eyebrow001', mi: 'eyelashes/eyelashes01/eyelashes01' };
+const PROXIES = { 'toc-nam': 'hair/short04/short04', 'toc-nu': 'hair/ponytail01/ponytail01', may: 'eyebrows/eyebrow001/eyebrow001', mi: 'eyelashes/eyelashes01/eyelashes01', 'do-nu': 'clothes/female_sportsuit01/female_sportsuit01' };
 if (!existsSync(`${PACK}/skins/young_asian_male`)) {
   mkdirSync(PACK, { recursive: true });
   execSync(`curl -sL -o a.zip ${PACK_URL} && unzip -qo a.zip 'skins/young_asian_*' ${Object.values(PROXIES).map((p) => `'${p.split('/').slice(0, 2).join('/')}/*'`).join(' ')} && rm a.zip`, { cwd: PACK, stdio: 'inherit' });
@@ -70,7 +70,10 @@ for (const [name, path] of Object.entries(PROXIES)) {
   }
   if (rows.length < pv.length) throw new Error(`${name}: ${rows.length} dòng mhclo, ${pv.length} đỉnh`); // sau phần đỉnh còn mục delete_verts, bỏ qua
   for (const k of pidx) if (!pk.has(k)) { pk.set(k, pf.length); pf.push(k.split('/').map(Number)); }
-  proxies.push({ name, sc, rows: pf.map(([v]) => rows[v]), uv: pf.map(([, t]) => pt[t]), idx: pidx.map((k) => pk.get(k)) });
+  // delete_verts: đỉnh da nằm dưới quần áo, ẩn đi để da không lòi qua vải ("a - b" là khoảng)
+  const del = []; const dv = clo.findIndex((l) => l.startsWith('delete_verts'));
+  if (dv >= 0) { const tk = clo.slice(dv + 1).join(' ').trim().split(/\s+/); for (let i = 0; i < tk.length; i++) { if (tk[i + 1] === '-') { for (let v = +tk[i]; v <= +tk[i + 2]; v++) del.push(v); i += 2; } else if (tk[i] !== '') del.push(+tk[i]); } }
+  proxies.push({ name, sc, del, rows: pf.map(([v]) => rows[v]), uv: pf.map(([, t]) => pt[t]), idx: pidx.map((k) => pk.get(k)) });
 }
 // Đỉnh gốc mà tóc/lông mày bám vào nhưng không thuộc da hay mắt: giữ vị trí và target, không có tam giác
 const need = new Set(proxies.flatMap((p) => [...p.rows.flatMap((r) => r.slice(0, 3)), ...Object.values(p.sc).flatMap((s) => s.slice(0, 2))]));
@@ -103,6 +106,7 @@ for (const t of TARGETS) {
 for (const p of proxies) {
   const nv = p.rows.length, i16 = (f) => Int16Array.from(p.rows.flatMap(f), (x) => Math.max(-32767, Math.min(32767, Math.round(x * W))));
   const m = { name: p.name, nv, tris: p.idx.length / 3, sc: Object.fromEntries(Object.entries(p.sc).map(([k, s]) => [k, [one(s[0]), one(s[1]), s[2]]])) };
+  if (p.del.length) m.del = p.del.flatMap((o) => all.get(o) || []);
   m.off = push(Uint16Array.from(p.rows.flatMap((r) => r.slice(0, 3).map(one)))); push(i16((r) => r.slice(3, 6))); push(i16((r) => r.slice(6, 9)));
   push(Uint16Array.from(p.uv.flat(), (x) => Math.round(Math.max(0, Math.min(1, x)) * 65535))); push(Uint16Array.from(p.idx));
   meta.proxies.push(m);
@@ -118,5 +122,6 @@ await Promise.all([
   img('skins/young_asian_male/young_lightskinned_male_diffuse3.png', 'da-nam', 1024, 90), img('skins/young_asian_female/young_lightskinned_female_diffuse3.png', 'da-nu', 1024, 90),
   img('hair/short04/short04_diffuse.png', 'toc-nam', 1024, 70), img('hair/ponytail01/ponytail01_diffuse.png', 'toc-nu', 1024, 70),
   img('eyebrows/eyebrow001/eyebrow001.png', 'may', 256), img('eyelashes/eyelashes01/eyelashes01.png', 'mi', 256),
+  sharp(`${PACK}/clothes/female_sportsuit01/female_sportsuit01_ao.png`).resize(1024, 1024).webp({ quality: 80 }).toFile(`${OUT}/do-nu.webp`), // chỉ lấy bóng nếp vải, màu đặt trong shader
 ]);
 console.log(`${n} đỉnh (da ${nb}, mắt ${nm - nb}, neo ${n - nm}), ${meta.tris} tam giác, ${meta.targets.length} target, lưới bám: ${proxies.map((p) => `${p.name} ${p.rows.length}`).join(', ')}; ${(bin.length / 1024).toFixed(0)} KB → gzip ${(gzipSync(bin, { level: 9 }).length / 1024).toFixed(0)} KB`);

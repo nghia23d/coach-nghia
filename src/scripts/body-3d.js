@@ -19,7 +19,7 @@ async function load() {
   // Lưới bám da (tóc, lông mày, lông mi): 3 đỉnh neo + trọng số + độ lệch + uv + tam giác
   const X = {};
   for (const p of meta.proxies) { let o = p.off; const nx = (len, A) => { const a = i16(o, len, A); o += len * 2; return a; };
-    X[p.name] = { nv: p.nv, sc: p.sc, ref: nx(p.nv * 3, Uint16Array), w: f32(nx(p.nv * 3), meta.w), d: f32(nx(p.nv * 3), meta.w), uv: f32(nx(p.nv * 2, Uint16Array), 65535), idx: nx(p.tris * 3, Uint16Array) }; }
+    X[p.name] = { nv: p.nv, sc: p.sc, del: p.del, ref: nx(p.nv * 3, Uint16Array), w: f32(nx(p.nv * 3), meta.w), d: f32(nx(p.nv * 3), meta.w), uv: f32(nx(p.nv * 2, Uint16Array), 65535), idx: nx(p.tris * 3, Uint16Array) }; }
   return { n, nb: meta.nb, nm: meta.nm, q, base: f32(pos, q), idx, T, X, rings: meta.rings, uv: f32(i16(meta.uv, meta.nm * 2, Uint16Array), 65535), canon: i16(meta.canon, meta.nm, Uint16Array) };
 }
 
@@ -117,10 +117,10 @@ export async function mount3D(box) {
   const texture = (name, use) => { if (tex[name]) return use(tex[name]); loader.load(`${B}/assets/3d/${name}.webp`, (t) => { t.anisotropy = 4; tex[name] = t; use(t); kick(); }); };
   const LIGHT = `vec3 K = normalize(vec3(.55,.75,.6)), Fl = normalize(vec3(-.6,.1,.8));`;
   const mat = new ShaderMaterial({ side: DoubleSide,
-    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uDef: { value: 0.3 } },
-    vertexShader: `attribute vec3 aB; attribute float aG; attribute float aZ; varying float vZ; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying vec2 vUv;
-      void main(){ vB = aB; vG = aG; vZ = aZ; vUv = uv; vTx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vTy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0)); vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uRim; uniform sampler2D uSkin; uniform vec3 uTint; uniform float uBra; uniform float uDef; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying float vZ; varying vec2 vUv;
+    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uPaint: { value: 1 }, uHide: { value: 0 }, uDef: { value: 0.3 } },
+    vertexShader: `attribute vec3 aB; attribute float aG; attribute float aZ; varying float vPy; varying float vZ; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying vec2 vUv;
+      void main(){ vB = aB; vG = aG; vZ = aZ; vUv = uv; vPy = position.y; vTx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vTy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0)); vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uRim; uniform sampler2D uSkin; uniform vec3 uTint; uniform float uBra; uniform float uPaint; uniform float uHide; uniform float uDef; varying float vPy; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying float vZ; varying vec2 vUv;
       // Cơ bụng dạng địa hình (dm trên lưới gốc cao 14,94 dm), theo đề xuất của Codex: khối bầu dục chồng mép, hẹp dần về dưới, mép ngoài cong chữ S, cơ liên sườn mềm.
       // Trả về (độ cao, vùng cơ). Đạo hàm của độ cao dùng để nghiêng pháp tuyến (bump), nên múi có khối và đổ bóng thật khi xoay.
       vec2 H(vec2 p) {
@@ -209,6 +209,8 @@ export async function mount3D(box) {
         float braBody = smoothstep(.662-aa, .662+aa, vB.y) * (1.0-smoothstep(-.004, .004, vB.y - .778)) * torso * smoothstep(1.0-ew, 1.0+ew, ar); // áo quây: mép trên ngang ngay trên ngực, không dây, không cổ
         float strap = 0.0;
         float shorts = band(vB.y, .375, .556) * (1.0-smoothstep(2.6, 2.8, ax)); // hông rộng nhất 1,96 dm, tay không xuống tới độ cao này
+        if (uHide > .5 && skin && vPy > uHide && vB.y < .56 && ax < 2.8) discard; // nam: da dưới quần đùi lưới thì bỏ, khỏi lòi qua vải
+        shorts *= uPaint; braBody *= uPaint; // có đồ lưới thật thì bỏ đồ vẽ trên da
         float garment = skin ? max(shorts, uBra * max(braBody, strap)) : 0.0;
         float seam = shorts * (1.0-smoothstep(.004,.012,abs(vB.y-.386))) + braBody * (1.0-smoothstep(.003,.009,abs(vB.y-.679)));
         vec3 cloth = vec3(.035,.041,.052) + vec3(.075,.08,.095)*l + vec3(.03)*pow(max(dot(N,normalize(K+V)),0.0), 24.0);
@@ -225,15 +227,26 @@ export async function mount3D(box) {
   });
   const mesh = new Mesh(geo, mat), scene = new Scene(); scene.add(mesh);
   // Tóc (nam: ngắn, nữ: đuôi ngựa), lông mày, lông mi: ảnh có kênh trong suốt; tóc nữ nhuộm tối lại thành đen nâu
+  // Da nằm dưới quần áo thì bỏ tam giác đi để không lòi qua vải (nam chỉ bỏ vùng quần đùi)
+  const idxAll = new BufferAttribute(D.idx, 1), under = (lo, hi) => { const d = D.X['do-nu']?.del; if (!d) return idxAll; let y0 = Infinity, y1 = -Infinity; for (let k = 1; k < nb * 3; k += 3) { y0 = Math.min(y0, D.base[k]); y1 = Math.max(y1, D.base[k]); }
+    const s = new Set(d.filter((k) => { const h = (D.base[k * 3 + 1] - y0) / (y1 - y0); return h > lo && h < hi; })), I = D.idx, o = []; for (let t = 0; t < I.length; t += 3) if (!(s.has(I[t]) || s.has(I[t + 1]) || s.has(I[t + 2]))) o.push(I[t], I[t + 1], I[t + 2]); return new BufferAttribute(Uint16Array.from(o), 1); };
+  // Đồ tập dùng chung một lưới: phần quần cắt ngang đùi thành quần đùi cho cả nam lẫn nữ, nữ thêm áo crop
+  const HEM = { nu: 0.4, nam: 0.4 }; let hem = 0; // cả hai mặc quần đùi: quần dài che mất dáng chân (Codex chấm)
+  const idxNu = under(0.6, 2); // nữ: chỉ bỏ da dưới áo; vùng quần đùi do shader da tự bỏ theo đúng đường gấu
   const fur = {};
-  for (const [name, o] of Object.entries({ 'toc-nam': { tint: [1.15, 1.1, 1.05] }, 'toc-nu': { tint: [.3, .25, .22] }, may: { tint: [.5, .42, .38], flat: 1 }, mi: { tint: [.25, .2, .18], flat: 1 } })) {
+  for (const [name, o] of Object.entries({ 'toc-nam': { tint: [1.15, 1.1, 1.05] }, 'toc-nu': { tint: [.3, .25, .22] }, may: { tint: [.5, .42, .38], flat: 1 }, mi: { tint: [.25, .2, .18], flat: 1 }, 'do-nu': { tint: [1, 1, 1], cloth: 1 } })) {
+    if (!D.X[name]) continue;
     const X = D.X[name], g = new BufferGeometry(), p = new BufferAttribute(new Float32Array(X.nv * 3), 3);
     g.setAttribute('position', p); g.setAttribute('uv', new BufferAttribute(X.uv, 2)); g.setIndex(new BufferAttribute(X.idx, 1));
     const m = new ShaderMaterial({ side: DoubleSide, transparent: !!o.flat, depthWrite: !o.flat, alphaToCoverage: !o.flat, polygonOffset: !!o.flat, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
-      uniforms: { uMap: { value: null }, uTint: { value: new Color(...o.tint) }, uFlat: { value: o.flat || 0 } },
-      vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uFlat; varying vec3 vN; varying vec3 vV; varying vec2 vUv;
-        void main(){ vec4 t = texture2D(uMap, vUv); if (t.a < .1) discard; vec3 N = normalize(vN), V = normalize(vV); if (!gl_FrontFacing) N = -N; ${LIGHT}
+      uniforms: { uMap: { value: null }, uTint: { value: new Color(...o.tint) }, uFlat: { value: o.flat || 0 }, uCloth: { value: o.cloth || 0 }, uMid: { value: 100 }, uLo: { value: 0 }, uTop: { value: 1 } },
+      vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uFlat; uniform float uCloth; uniform float uMid; uniform float uLo; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY;
+        void main(){ vec4 t = texture2D(uMap, vUv); if (uCloth < .5 && t.a < .1) discard; vec3 N = normalize(vN), V = normalize(vV); if (!gl_FrontFacing) N = -N; ${LIGHT}
+          // Đồ tập: áo crop xanh xám, quần xám than; ảnh chỉ góp bóng nếp vải
+          if (uCloth > .5) { if (vY < uLo || (uTop < .5 && vY > uMid)) discard; vec3 base = vY > uMid ? vec3(.25, .34, .47) : vec3(.15, .16, .2); float lc = clamp((dot(N, K) + .35) / 1.35, 0.0, 1.0) * .9 + max(dot(N, Fl), 0.0) * .25 + .14;
+            base *= 1.0 - .28 * (1.0 - smoothstep(0.0, 1.4, abs(vY - uLo - 1.1))); // đường may gấu quần
+            gl_FragColor = vec4(base * (.55 + .45 * t.r) * lc + vec3(pow(max(dot(N, normalize(K + V)), 0.0), 28.0)) * .025, 1.0); return; }
           float l = clamp((dot(N, K) + .4) / 1.4, 0.0, 1.0) * .85 + max(dot(N, Fl), 0.0) * .3 + .12;
           vec3 c = t.rgb * uTint * mix(l, .8, uFlat) + vec3(pow(max(dot(N, normalize(K + V)), 0.0), 10.0)) * .07 * (1.0 - uFlat);
           gl_FragColor = vec4(c, uFlat > .5 ? t.a : smoothstep(.1, .55, t.a)); }`,
@@ -258,6 +271,7 @@ export async function mount3D(box) {
     for (const k in fur) if (fur[k].mesh.visible) place(fur[k], P);
     let top = 0; for (let v = 1; v < nb * 3; v += 3) top = Math.max(top, P[v]); H = top * 1.02; // chừa chỗ cho tóc
     // Số liệu cho lớp thước: chiều cao và từng vòng đo ngay trên lưới đang hiện (cm)
+    if (fur['do-nu']) { const u = fur['do-nu'].m.uniforms; u.uMid.value = top * 0.62; u.uLo.value = top * hem; if (mat.uniforms.uHide.value) mat.uniforms.uHide.value = top * hem + 0.15; }
     tall = top; marks = LAB.map(([k, name, m]) => { const r = rings[k]; return { name, pts: r.map((v) => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]), cm: ring(P, r), est: !(t === 0 && real[m]) }; });
     drawn = '';
   };
@@ -307,7 +321,8 @@ export async function mount3D(box) {
       const prev = cur, sex = M.nu ? 'nu' : 'nam'; real = M.real || {}; mat.uniforms.uBra.value = M.nu ? 1 : 0;
       mat.uniforms.uTint.value.setRGB(1, M.nu ? 0.985 : 1, M.nu ? 0.9 : 1); // nữ: da ngả vàng hơn một chút
       texture(`da-${sex}`, (t) => (mat.uniforms.uSkin.value = t));
-      for (const k in fur) { const on = k === 'may' || k === 'mi' || k === `toc-${sex}`; if (on) texture(k, (t) => { fur[k].m.uniforms.uMap.value = t; fur[k].mesh.visible = true; if (cur) place(fur[k], pos.array); }); else fur[k].mesh.visible = false; } dA = def(M); dB = G ? def(G) : dA; mat.uniforms.uDef.value = dA + (dB - dA) * t; A = shape(M); Bp = G ? shape(G) : A;
+      hem = M.nu ? HEM.nu : HEM.nam; if (!fur['do-nu']?.m.uniforms.uMap.value) { geo.setIndex(idxAll); mat.uniforms.uPaint.value = 1; mat.uniforms.uHide.value = 0; }
+      for (const k in fur) { const on = k === 'may' || k === 'mi' || k === `toc-${sex}` || k === 'do-nu'; if (on) texture(k, (t) => { const nu = !!mat.uniforms.uBra.value; fur[k].m.uniforms.uMap.value = t; fur[k].mesh.visible = true; if (k === 'do-nu') { fur[k].m.uniforms.uTop.value = nu ? 1 : 0; geo.setIndex(nu ? idxNu : idxAll); mat.uniforms.uPaint.value = 0; mat.uniforms.uHide.value = 1; if (cur) show(cur); } if (cur) place(fur[k], pos.array); }); else fur[k].mesh.visible = false; } dA = def(M); dB = G ? def(G) : dA; mat.uniforms.uDef.value = dA + (dB - dA) * t; A = shape(M); Bp = G ? shape(G) : A;
       cur = mixP(A, Bp, t);
       if (prev && !reduce) { from = prev; tws = performance.now(); } else show(cur);
       kick();

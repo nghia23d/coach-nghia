@@ -29,11 +29,10 @@
 .mq-track i{color:var(--accent);font-style:normal;margin:0 18px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-/* tạ đĩa 3D cỡ lớn ló ra ở góc phải, nhân vật to hơn, hai thẻ dạt sang trái để không che người */
-.hero-ta{position:absolute;z-index:1;right:-270px;bottom:-200px;width:min(560px,92%);max-width:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6));pointer-events:none}
-.hero-vis{min-height:620px}
-.hero-peep{width:min(540px,98%);right:-10px}
-.sit{left:-36px;top:0}
-.code{left:-36px;bottom:40px}
-@media (max-width:1100px){ .hero-ta{right:-120px;bottom:-90px;width:340px} .sit,.code{left:-20px} }
-@media (max-width:900px){ .hero-ta{display:none} .hero-vis{min-height:0} .sit,.code{left:0} }
+/* hero: nhân vật đứng trước tạ đĩa lớn (một hình liền khối, cắt nền), mờ dần ở chân; hai thẻ nằm mép trái, không che người */
+.hero-grid{gap:40px}
+.hero-vis{min-height:680px}
+.hero-peep{width:min(600px,120%);max-width:none;right:-80px;bottom:-30px;filter:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+.sit{left:-30px;top:36px;width:220px}
+.code{left:-30px;bottom:70px;min-width:250px;min-height:170px;font-size:13px}
+@media (max-width:1024px){ .hero-peep{-webkit-mask-image:none;mask-image:none} }

@@ -204,14 +204,14 @@ export async function mount3D(box) {
         float aa = max(fwidth(vB.y), .001);
         float torso = 1.0 - smoothstep(1.35, 1.52, ax);
         // Áo crop tank: thân áo lên tới vai, khoét cổ và khoét nách
-        float ne = ax / (vB.z > 0.0 ? .62 : .7) + max(.832 - vB.y, 0.0) / (vB.z > 0.0 ? .06 : .028) // cổ chữ V phía trước (hõm cổ ở .83), phía sau khoét nông
+        float ne = length(vec2(ax / (vB.z > 0.0 ? .85 : .85), max(.84 - vB.y, 0.0) / (vB.z > 0.0 ? .078 : .04))) // cổ tròn khoét vừa phía trước (hõm cổ ở .83), phía sau khoét nông
          , ar = length(vec2((ax - 1.62) / .44, (vB.y - .81) / .085));
         float ew = .025;
-        float braBody = smoothstep(.638-aa, .638+aa, vB.y) * (1.0-smoothstep(-.005, .005, vB.y - .838)) * torso * smoothstep(1.0-ew, 1.0+ew, ne) * smoothstep(1.0-ew, 1.0+ew, ar);
+        float braBody = smoothstep(.662-aa, .662+aa, vB.y) * (1.0-smoothstep(-.005, .005, vB.y - .838)) * torso * smoothstep(1.0-ew, 1.0+ew, ne) * smoothstep(1.0-ew, 1.0+ew, ar);
         float strap = 0.0;
         float shorts = band(vB.y, .375, .556) * (1.0-smoothstep(2.6, 2.8, ax)); // hông rộng nhất 1,96 dm, tay không xuống tới độ cao này
         float garment = skin ? max(shorts, uBra * max(braBody, strap)) : 0.0;
-        float seam = shorts * (1.0-smoothstep(.004,.012,abs(vB.y-.386))) + braBody * (1.0-smoothstep(.003,.009,abs(vB.y-.655)));
+        float seam = shorts * (1.0-smoothstep(.004,.012,abs(vB.y-.386))) + braBody * (1.0-smoothstep(.003,.009,abs(vB.y-.679)));
         vec3 cloth = vec3(.035,.041,.052) + vec3(.075,.08,.095)*l + vec3(.03)*pow(max(dot(N,normalize(K+V)),0.0), 24.0);
         c = mix(c, cloth * (1.0-.22*clamp(seam,0.0,1.0)), garment);
         // Mắt: tròng nâu, đồng tử, điểm sáng nhỏ và bóng mi trên (nhãn cầu bán kính 0,15 dm, tâm x ±0,31, y 7,28)

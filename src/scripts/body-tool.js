@@ -66,12 +66,14 @@ export function initBodyFig() {
     tl.value = 0; anim = requestAnimationFrame(step);
   });
   update();
+  addEventListener('pageshow', update); // F5: trình duyệt điền lại form sau khi script chạy, phải tính lại theo số đã điền
   // 3D khi máy chạy được (WebGL2, giải nén gzip, không bật tiết kiệm dữ liệu); không thì giữ hình 2D
   const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   if (gl && 'DecompressionStream' in window && !navigator.connection?.saveData) {
+    card.classList.add('is-load'); // khung chờ thay cho hình 2D, tránh cảnh hiện 2D rồi giật sang 3D
     import('./body-3d.js').then((m) => m.mount3D(d3)).then((api) => {
-      v3 = api; cancelAnimationFrame(raf); box.hidden = true; d3.hidden = false; meas.hidden = false; card.querySelector('.bf-hint3d').hidden = false; card.classList.add('is-3d');
+      v3 = api; card.classList.remove('is-load'); cancelAnimationFrame(raf); box.hidden = true; d3.hidden = false; meas.hidden = false; card.querySelector('.bf-hint3d').hidden = false; card.classList.add('is-3d');
       v3.set(P.M, P.G); at(false);
-    }).catch(() => {});
+    }).catch(() => card.classList.remove('is-load'));
   }
 }

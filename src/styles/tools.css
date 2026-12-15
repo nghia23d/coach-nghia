@@ -13,6 +13,12 @@
   .tool-main:has(>.calc){max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:28px;align-items:start}
   .tool-main>.calc{grid-row:1/span 3}
   .tool-main>.calc-out,.tool-main>.calc-cta,.tool-main>.bf-card{grid-column:2;margin-top:0;max-width:none}
+  /* Công cụ cơ thể: form và hình đứng cạnh nhau, kết quả trải hết bề ngang bên dưới (không để cột trái trống) */
+  .tool-main:has(>.bf-card)>.calc{grid-row:1}
+  .tool-main:has(>.bf-card)>.bf-card{align-self:stretch;display:flex;flex-direction:column} /* khung hình cao bằng form, hình 3D lớn lên lấp chỗ trống */
+  .tool-main:has(>.bf-card)>.bf-card .bf-stage{flex:1;aspect-ratio:auto;min-height:520px}
+  .tool-main:has(>.bf-card)>.calc-out,.tool-main:has(>.bf-card)>.calc-cta{grid-column:1/-1}
+  .tool-main:has(>.bf-card)>.calc-out .go-stats{grid-template-columns:repeat(4,1fr)}
 }
 /* Nhóm ô nhập theo bước có số */
 .calc-h{display:flex;align-items:center;gap:12px;font:700 17px/1.3 var(--body);text-transform:none;margin:26px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
@@ -226,7 +232,14 @@ html:has(.bt-dlg[open]){overflow:hidden}
 .bf-hd h2{font:italic 800 24px/1.1 var(--display);text-transform:uppercase;margin:0}
 .bf-src{margin:0;font-size:13px;color:var(--muted)}
 .bf-stage{position:relative;aspect-ratio:196/206;margin:8px 0 4px}.bf-2d,.bf-3d{position:absolute;inset:0}
-.bf-3d{background:radial-gradient(40% 6% at 50% 95%,rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.bf-3d{background:radial-gradient(40% 30px at 50% var(--fy,95%),rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+/* Khung chờ lúc tải hình 3D: bóng người nhấp nháy nhẹ */
+.bf-card.is-load .bf-2d,.bf-card.is-load .bf-leg2d{visibility:hidden}
+.bf-card.is-load .bf-stage::before{content:"";position:absolute;inset:6% 0 8%;background:linear-gradient(100deg,rgba(255,255,255,.06) 35%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.06) 65%) 0 0/300% 100%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220'%3E%3Ccircle cx='50' cy='20' r='13'/%3E%3Crect x='44' y='30' width='12' height='12'/%3E%3Crect x='28' y='40' width='44' height='70' rx='14'/%3E%3Crect x='10' y='44' width='13' height='68' rx='6.5' transform='rotate(14 16 46)'/%3E%3Crect x='77' y='44' width='13' height='68' rx='6.5' transform='rotate(-14 84 46)'/%3E%3Crect x='30' y='100' width='18' height='112' rx='9'/%3E%3Crect x='52' y='100' width='18' height='112' rx='9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220'%3E%3Ccircle cx='50' cy='20' r='13'/%3E%3Crect x='44' y='30' width='12' height='12'/%3E%3Crect x='28' y='40' width='44' height='70' rx='14'/%3E%3Crect x='10' y='44' width='13' height='68' rx='6.5' transform='rotate(14 16 46)'/%3E%3Crect x='77' y='44' width='13' height='68' rx='6.5' transform='rotate(-14 84 46)'/%3E%3Crect x='30' y='100' width='18' height='112' rx='9'/%3E%3Crect x='52' y='100' width='18' height='112' rx='9'/%3E%3C/svg%3E") center/contain no-repeat;animation:bfSkel 1.4s linear infinite}
+.bf-card.is-load .bf-stage::after{content:"Đang dựng hình 3D…";position:absolute;inset:auto 0 0;text-align:center;font:600 13px var(--body);color:var(--muted)}
+@keyframes bfSkel{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.bf-card.is-load .bf-stage::before{animation:none}}
+.bf-3d canvas{animation:btFade .35s ease both}
 .bf-rule{position:absolute;inset:0;pointer-events:none}.bf-rule svg{display:block}
 .bf-rule path{fill:none;stroke:var(--muted);stroke-width:1}.bf-rule .ax{stroke:var(--accent)}.bf-rule .tk{opacity:.7}.bf-rule .ld{stroke-dasharray:2 3;opacity:.6}.bf-rule circle{fill:var(--accent)}
 .bf-rule text{font:600 11px var(--body);fill:var(--muted);font-variant-numeric:tabular-nums}.bf-rule .n{font-size:10px}.bf-rule .top{font-weight:800;fill:var(--accent)}.bf-rule .v{font-weight:800;font-size:13px;fill:var(--text)}.bf-cv:active{cursor:grabbing}

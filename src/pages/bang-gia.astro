@@ -62,6 +62,11 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang}</span>)}</div>
         </div>
+        {/* Máy tính: danh sách nằm ở cột trái cho hai cột cân nhau. Điện thoại: để trong khung giá, kéo thanh trượt vẫn thấy giá ngay bên dưới */}
+        <div class="bg-in-gom">
+          <p class="bg-gom-t">Gói nào cũng có</p>
+          <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+        </div>
       </div>
       <div class="bg-out card" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
@@ -73,8 +78,8 @@ const ld = {
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
         <p class="bg-ck bg-bh"><Icon name="life-buoy" size={18} /><span>Bảo hành 1 tháng sau khi hết gói</span></p>
-        <p class="bg-gom-t">Gói nào cũng có</p>
-        <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+        <p class="bg-gom-t bg-out-gom">Gói nào cũng có</p>
+        <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
         <p class="bg-le">Chỉ cần check form? Buổi lẻ: <b>{vnd(K.buoiLe)}</b></p>
       </div>
@@ -140,7 +145,7 @@ const ld = {
         <ol class="bg-week">{O.moiTuan.map((w) => <li><span class="bg-week-ic"><Icon name={w.icon} size={20} /></span><div><b>{w.ten}</b><p>{w.noiDung}</p></div></li>)}</ol>
       </div>
       <div class="bg-on-side">
-        <figure class="bg-plan-img bg-on-img"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"><figcaption>Ảnh minh họa</figcaption></figure>
+        <Khung class="bg-plan-img bg-on-img" caption="Ảnh minh họa"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"></Khung>
         <div class="bg-chat" aria-label="Tin nhắn mẫu, minh họa">
           <p class="bg-chat-t"><Icon name="message-circle" size={16} />Tin nhắn sửa form mẫu <span>Minh họa</span></p>
           {O.tinMau.map((m) => <p class:list={['bg-chat-m', { me: m.ai !== 'Nghĩa' }]}><b>{m.ai}</b>{m.noiDung}</p>)}

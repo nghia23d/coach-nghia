@@ -204,10 +204,9 @@ export async function mount3D(box) {
         float aa = max(fwidth(vB.y), .001);
         float torso = 1.0 - smoothstep(1.35, 1.52, ax);
         // Áo crop tank: thân áo lên tới vai, khoét cổ và khoét nách
-        float ne = length(vec2(ax / (vB.z > 0.0 ? .85 : .85), max(.84 - vB.y, 0.0) / (vB.z > 0.0 ? .078 : .04))) // cổ tròn khoét vừa phía trước (hõm cổ ở .83), phía sau khoét nông
-         , ar = length(vec2((ax - 1.62) / .44, (vB.y - .81) / .085));
+        float ar = length(vec2((ax - 1.62) / .44, (vB.y - .81) / .085));
         float ew = .025;
-        float braBody = smoothstep(.662-aa, .662+aa, vB.y) * (1.0-smoothstep(-.005, .005, vB.y - .838)) * torso * smoothstep(1.0-ew, 1.0+ew, ne) * smoothstep(1.0-ew, 1.0+ew, ar);
+        float braBody = smoothstep(.662-aa, .662+aa, vB.y) * (1.0-smoothstep(-.004, .004, vB.y - .778)) * torso * smoothstep(1.0-ew, 1.0+ew, ar); // áo quây: mép trên ngang ngay trên ngực, không dây, không cổ
         float strap = 0.0;
         float shorts = band(vB.y, .375, .556) * (1.0-smoothstep(2.6, 2.8, ax)); // hông rộng nhất 1,96 dm, tay không xuống tới độ cao này
         float garment = skin ? max(shorts, uBra * max(braBody, strap)) : 0.0;
@@ -275,6 +274,7 @@ export async function mount3D(box) {
     for (let c = 50; c < tall - 8; c += 50) o += `<text class="n" x="${X + 11}" y="${f(px(0, c)[1] + 3.5)}">${c}</text>`;
     o += `<text class="top" x="${X + 9}" y="${f(yT + 4)}">${Math.round(tall)} cm</text>`;
     for (const m of marks) { let x = -1, y = 0; for (const q of m.pts) { const a = px(q[0], q[1], q[2]); if (a[0] > x) [x, y] = a; } const xe = w - 78; o += `<path class="ld" d="M${f(Math.min(x + 3, xe))} ${f(y)}H${xe}"/><circle cx="${f(Math.min(x + 3, xe))}" cy="${f(y)}" r="1.6"/><text x="${w - 6}" y="${f(y + 4)}" text-anchor="end"><tspan class="k">${m.name} </tspan><tspan class="v">${m.est ? '~' : ''}${Math.round(m.cm)}</tspan></text>`; }
+    box.style.setProperty('--fy', `${f(y0)}px`); // bóng dưới chân bám theo vị trí bàn chân
     rule.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${o}</svg>`;
   };
   const mixP = (X, Y, k) => { const o = new Float32Array(X.length); for (let i = 0; i < X.length; i++) o[i] = X[i] + (Y[i] - X[i]) * k; return o; };
@@ -282,7 +282,7 @@ export async function mount3D(box) {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     ren.setSize(w, h, false); cam.aspect = w / h;
     const need = (H * 1.12) / (2 * Math.tan((cam.fov * Math.PI) / 360));
-    cam.position.set(0, H * 0.52, Math.max(need, need / cam.aspect * 0.55)); cam.lookAt(0, H * 0.5, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); ruler(w, h);
+    cam.position.set(0, H * 0.52, Math.max(need, need / cam.aspect * 0.74)); cam.lookAt(0, H * 0.5, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); ruler(w, h);
   };
   new ResizeObserver(fit).observe(box);
 

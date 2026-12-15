@@ -62,11 +62,6 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang}</span>)}</div>
         </div>
-        {/* Máy tính: danh sách nằm ở cột trái cho hai cột cân nhau. Điện thoại: để trong khung giá, kéo thanh trượt vẫn thấy giá ngay bên dưới */}
-        <div class="bg-in-gom">
-          <p class="bg-gom-t">Gói nào cũng có</p>
-          <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-        </div>
       </div>
       <div class="bg-out card" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
@@ -82,6 +77,11 @@ const ld = {
         <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
         <p class="bg-le">Chỉ cần check form? Buổi lẻ: <b>{vnd(K.buoiLe)}</b></p>
+      </div>
+      {/* Máy tính: danh sách thành dải riêng dưới hai khung cho hai cột cao bằng nhau. Điện thoại: nằm trong khung giá, kéo thanh trượt vẫn thấy giá ngay bên dưới */}
+      <div class="bg-in-gom card">
+        <p class="bg-gom-t">Gói nào cũng có</p>
+        <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
       </div>
     </div>
 

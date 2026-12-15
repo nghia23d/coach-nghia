@@ -1,5 +1,5 @@
 ---
-// Khung chung cho trang công cụ: tiêu đề, form, kết quả, nút chép kết quả + Zalo, công cụ khác, nguồn
+// Khung chung cho trang công cụ: tiêu đề, form, kết quả, các kênh liên hệ, công cụ khác, nguồn
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { SITE } from '../config.mjs';
@@ -17,10 +17,12 @@ const { title, seoTitle, h1, lead, description, src, id, image, page = 'cong-cu'
     <div class="tool-main">
     <slot />
     <div class="calc-cta card" id="calcCta" hidden>
-      <div><b>Muốn Nghĩa chỉnh theo cơ thể bạn?</b><p>Chép kết quả, dán vào Zalo. Mình xem và trả lời trong ngày.</p></div>
+      <div><b>Muốn Nghĩa chỉnh theo cơ thể bạn?</b><p>Nhắn mình qua kênh bạn hay dùng, kèm ảnh chụp kết quả. Mình xem và trả lời trong ngày.</p></div>
       <div class="calc-cta-btns">
-        <button class="btn btn-ghost" type="button" id="copyRes"><Icon name="copy" size={18} /><span>Chép kết quả</span></button>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a>
+        {SITE.facebook && <a class="btn btn-ghost" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
+        {SITE.instagram && <a class="btn btn-ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram</a>}
+        <a class="btn btn-ghost" href={`tel:${SITE.phone}`}><Icon name="phone" size={18} />Gọi {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>
       </div>
     </div>
     </div>

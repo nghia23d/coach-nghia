@@ -209,7 +209,7 @@ export async function mount3D(box) {
         float braBody = smoothstep(.662-aa, .662+aa, vB.y) * (1.0-smoothstep(-.004, .004, vB.y - .778)) * torso * smoothstep(1.0-ew, 1.0+ew, ar); // áo quây: mép trên ngang ngay trên ngực, không dây, không cổ
         float strap = 0.0;
         float shorts = band(vB.y, .375, .556) * (1.0-smoothstep(2.6, 2.8, ax)); // hông rộng nhất 1,96 dm, tay không xuống tới độ cao này
-        if (uHide > .5 && skin && vPy > uHide && vB.y < .56 && ax < 2.8) discard; // nam: da dưới quần đùi lưới thì bỏ, khỏi lòi qua vải
+        if (uHide > .5 && skin && vPy > uHide && vB.y < .53 && ax < 2.8) discard; // nam: da dưới quần đùi lưới thì bỏ, khỏi lòi qua vải
         shorts *= uPaint; braBody *= uPaint; // có đồ lưới thật thì bỏ đồ vẽ trên da
         float garment = skin ? max(shorts, uBra * max(braBody, strap)) : 0.0;
         float seam = shorts * (1.0-smoothstep(.004,.012,abs(vB.y-.386))) + braBody * (1.0-smoothstep(.003,.009,abs(vB.y-.679)));
@@ -238,7 +238,7 @@ export async function mount3D(box) {
     if (!D.X[name]) continue;
     const X = D.X[name], g = new BufferGeometry(), p = new BufferAttribute(new Float32Array(X.nv * 3), 3);
     g.setAttribute('position', p); g.setAttribute('uv', new BufferAttribute(X.uv, 2)); g.setIndex(new BufferAttribute(X.idx, 1));
-    const m = new ShaderMaterial({ side: DoubleSide, transparent: !!o.flat, depthWrite: !o.flat, alphaToCoverage: !o.flat, polygonOffset: !!o.flat, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    const m = new ShaderMaterial({ side: DoubleSide, transparent: !!o.flat, depthWrite: !o.flat, alphaToCoverage: !o.flat, polygonOffset: !!(o.flat || o.cloth), polygonOffsetFactor: -2, polygonOffsetUnits: o.cloth ? -60 : -2, // vải luôn thắng da nằm sát bên dưới: mép lưng và gấu quần không bị da lòi hay răng cưa
       uniforms: { uMap: { value: null }, uTint: { value: new Color(...o.tint) }, uFlat: { value: o.flat || 0 }, uCloth: { value: o.cloth || 0 }, uMid: { value: 100 }, uLo: { value: 0 }, uTop: { value: 1 } },
       vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY; void main(){ vUv = uv; vY = position.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
       fragmentShader: `uniform sampler2D uMap; uniform vec3 uTint; uniform float uFlat; uniform float uCloth; uniform float uMid; uniform float uLo; uniform float uTop; varying vec3 vN; varying vec3 vV; varying vec2 vUv; varying float vY;
@@ -271,7 +271,7 @@ export async function mount3D(box) {
     for (const k in fur) if (fur[k].mesh.visible) place(fur[k], P);
     let top = 0; for (let v = 1; v < nb * 3; v += 3) top = Math.max(top, P[v]); H = top * 1.02; // chừa chỗ cho tóc
     // Số liệu cho lớp thước: chiều cao và từng vòng đo ngay trên lưới đang hiện (cm)
-    if (fur['do-nu']) { const u = fur['do-nu'].m.uniforms; u.uMid.value = top * 0.62; u.uLo.value = top * hem; if (mat.uniforms.uHide.value) mat.uniforms.uHide.value = top * hem + 0.15; }
+    if (fur['do-nu']) { const u = fur['do-nu'].m.uniforms; u.uMid.value = top * 0.62; u.uLo.value = top * hem; if (mat.uniforms.uHide.value) mat.uniforms.uHide.value = top * hem + 1.2; }
     tall = top; marks = LAB.map(([k, name, m]) => { const r = rings[k]; return { name, pts: r.map((v) => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]), cm: ring(P, r), est: !(t === 0 && real[m]) }; });
     drawn = '';
   };

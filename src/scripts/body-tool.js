@@ -43,12 +43,12 @@ export function initBodyFig() {
     const t = +tl.value / 100, M = { ...mix(P.M, P.G, t), real: t ? {} : P.M.real, nu: P.M.nu }, w = Math.round(t * P.weeks);
     if (v3 && !tween) v3.at(t); // kéo thanh: đổi ngay; nhập số: set() đã chuyển mượt
     go(M, tween);
-    now.textContent = `${t === 0 ? 'Hôm nay' : t === 1 ? `Mục tiêu · tuần ${P.weeks}` : `Tuần ${w}`} · ${n1(M.kg)} kg · ${n1(M.bf)}% mỡ`;
+    now.textContent = `${t === 0 ? 'Hôm nay' : t === 1 ? `Mục tiêu${P.weeks ? ` · tuần ${P.weeks}` : ''}` : `Tuần ${w}`} · ${n1(M.kg)} kg · ${n1(M.bf)}% mỡ`;
     tl.setAttribute('aria-valuetext', now.textContent);
   };
   const update = () => {
     P = plan(read());
-    end.textContent = `Mục tiêu · ~${P.weeks} tuần`;
+    end.textContent = P.weeks ? `Mục tiêu · ~${P.weeks} tuần` : 'Mục tiêu';
     src.textContent = { nhap: 'Theo % mỡ bạn nhập', navy: 'Theo số đo thước dây', bmi: 'Ước tính từ BMI, đo vòng eo, cổ để chính xác hơn' }[P.src];
     if (v3) v3.set(P.M, P.G);
     at(true);

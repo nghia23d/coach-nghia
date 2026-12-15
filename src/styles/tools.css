@@ -226,8 +226,11 @@ html:has(.bt-dlg[open]){overflow:hidden}
 .bf-hd h2{font:italic 800 24px/1.1 var(--display);text-transform:uppercase;margin:0}
 .bf-src{margin:0;font-size:13px;color:var(--muted)}
 .bf-stage{position:relative;aspect-ratio:196/206;margin:8px 0 4px}.bf-2d,.bf-3d{position:absolute;inset:0}
-.bf-3d{background:radial-gradient(40% 6% at 50% 95%,rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.bf-cv:active{cursor:grabbing}
-.bf-meas{margin:0 0 12px;text-align:center;font:700 14px var(--body);color:var(--text);font-variant-numeric:tabular-nums}
+.bf-3d{background:radial-gradient(40% 6% at 50% 95%,rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.bf-rule{position:absolute;inset:0;pointer-events:none}.bf-rule svg{display:block}
+.bf-rule path{fill:none;stroke:var(--muted);stroke-width:1}.bf-rule .ax{stroke:var(--accent)}.bf-rule .tk{opacity:.7}.bf-rule .ld{stroke-dasharray:2 3;opacity:.6}.bf-rule circle{fill:var(--accent)}
+.bf-rule text{font:600 11px var(--body);fill:var(--muted);font-variant-numeric:tabular-nums}.bf-rule .n{font-size:10px}.bf-rule .top{font-weight:800;fill:var(--accent)}.bf-rule .v{font-weight:800;font-size:13px;fill:var(--text)}.bf-cv:active{cursor:grabbing}
+.bf-card.is-3d .bf-meas{display:none}.bf-meas{margin:0 0 12px;text-align:center;font:700 14px var(--body);color:var(--text);font-variant-numeric:tabular-nums}
 .bf-card.is-3d .bf-leg2d{display:none}.bf-card.is-3d .bf-hint3d{display:flex}.bf-hint3d{justify-content:center}
 .bf-svg{width:100%;height:100%;display:block;overflow:visible}
 .bf-fig path{fill:url(#bfF);stroke:var(--accent);stroke-width:.55;stroke-linejoin:round}

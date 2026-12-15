@@ -2,7 +2,7 @@
 // Lưới và target từ MakeHuman (CC0), dựng bằng tools/3d/build.mjs. Dáng tính ngay trên máy:
 // 1) pha dáng châu Á nam/nữ, 2) độ cơ theo khối nạc (FFMI) và độ mỡ theo khối mỡ (FMI),
 // 3) chỉnh từng vòng (mông, eo, ngực, cổ, bắp tay, đùi, bắp chân) cho khớp số đo cm, 4) phóng theo chiều cao.
-import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, Color, DoubleSide, TextureLoader, DataTexture } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, ShaderMaterial, Color, DoubleSide, TextureLoader, DataTexture, Vector3 } from 'three';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
@@ -60,12 +60,15 @@ export async function mount3D(box) {
     if (M.nu) add(P, 'buttocks-volume-incr', clamp((M.FMI - 7) / 10, 0, 0.6));
     let y0 = Infinity, y1 = -Infinity; for (let v = 1; v < nb * 3; v += 3) { y0 = Math.min(y0, P[v]); y1 = Math.max(y1, P[v]); }
     const s = M.cm / ((y1 - y0) * 10); // dm → cm
-    for (const [k, want] of [['hips', M.hip], ['waist', M.waist], ['bust', M.chest], ['neck', M.neck], ['upperarm', M.arm], ['thigh', M.thigh], ['calf', M.calf]]) {
-      const r = rings[k]; if (!r || !want) continue;
-      const c0 = ring(P, r) * s * 10; if (Math.abs(want - c0) < 0.4) continue;
+    // Chỉnh từng vòng về đúng số đo cm. Các vòng ảnh hưởng lẫn nhau và target không tuyến tính hẳn, nên lặp vài lượt.
+    const RING = [['hips', 'hip'], ['waist', 'waist'], ['bust', 'chest'], ['neck', 'neck'], ['upperarm', 'arm'], ['thigh', 'thigh'], ['calf', 'calf']];
+    const fitRings = (only, div) => { for (const [k, m] of RING) {
+      const r = rings[k]; if (!r || !M[m] || (only && !M.real[m])) continue;
+      const want = M[m] / div(r), c0 = ring(P, r) * s * 10; if (Math.abs(want - c0) < 0.2) continue;
       const name = `measure-${k}-circ-${want > c0 ? 'incr' : 'decr'}`, c1 = ring(P, r, name, 1) * s * 10;
-      if (Math.abs(c1 - c0) > 0.01) add(P, name, clamp((want - c0) / (c1 - c0), 0, 2));
-    }
+      if (Math.abs(c1 - c0) > 0.01) add(P, name, clamp((want - c0) / (c1 - c0), 0, 1.5));
+    } };
+    fitRings(false, () => 1); fitRings(false, () => 1);
     // Cân nặng phải luôn thấy được ở cùng chiều cao và % mỡ: so thể tích lưới với thể tích thật (kg / tỉ trọng) rồi nới bề ngang thân cho khớp
     let vol = 0; const I = D.idx;
     for (let t = 0; t < I.length; t += 3) { if (I[t] >= nb) continue; const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3;
@@ -73,9 +76,13 @@ export async function mount3D(box) {
     vol = (Math.abs(vol) / 6) * s ** 3; // lít (dm³)
     const want = M.kg * (M.bf / 90 + (100 - M.bf) / 110); // mỡ 0,9 kg/l, nạc 1,1 kg/l
     const gw = clamp(Math.sqrt(want / vol), 0.92, 1.3) - 1; // chặn để số nhập phi thực tế không làm hình vỡ
+    // Số đo thước dây khách nhập là số thật: chỉnh lại các vòng đó sao cho sau khi nới bề ngang vẫn ra đúng số nhập
+    const girth = (y) => 1 + gw * (1 - clamp(((y - y0) / (y1 - y0) - 0.84) / 0.05, 0, 1));
+    const ringF = (r) => { let y = 0; for (const v of r) y += P[v * 3 + 1]; return girth(y / r.length); };
+    for (let i = 0; i < 3; i++) fitRings(true, ringF);
     let cx = 0, cz = 0; y0 = Infinity; for (let v = 0; v < nb * 3; v += 3) { cx += P[v]; cz += P[v + 2]; y0 = Math.min(y0, P[v + 1]); }
     cx /= nb; cz /= nb;
-    for (let v = 0; v < P.length; v += 3) { const h = (P[v + 1] - y0) / (y1 - y0), f = 1 + gw * (1 - clamp((h - 0.84) / 0.05, 0, 1)); // đầu giữ nguyên, từ cổ trở xuống mới nới
+    for (let v = 0; v < P.length; v += 3) { const f = girth(P[v + 1]); // đầu giữ nguyên, từ cổ trở xuống mới nới
       P[v] = (P[v] - cx) * s * 10 * f; P[v + 1] = (P[v + 1] - y0) * s * 10; P[v + 2] = (P[v + 2] - cz) * s * 10 * f; }
     return P;
   }
@@ -251,13 +258,31 @@ export async function mount3D(box) {
     pos.array.set(P); pos.needsUpdate = true; normals(P);
     for (const k in fur) if (fur[k].mesh.visible) place(fur[k], P);
     let top = 0; for (let v = 1; v < nb * 3; v += 3) top = Math.max(top, P[v]); H = top * 1.02; // chừa chỗ cho tóc
+    // Số liệu cho lớp thước: chiều cao và từng vòng đo ngay trên lưới đang hiện (cm)
+    tall = top; marks = LAB.map(([k, name, m]) => { const r = rings[k]; return { name, pts: r.map((v) => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]), cm: ring(P, r), est: !(t === 0 && real[m]) }; });
+    drawn = '';
+  };
+  // Lớp thước (SVG phủ lên canvas): thước chiều cao bên trái, số đo các vòng bên phải. Camera không xoay nên chỉ vẽ lại khi dáng hoặc khung đổi.
+  const LAB = [['neck', 'Cổ', 'neck'], ['bust', 'Ngực', 'chest'], ['waist', 'Eo', 'waist'], ['hips', 'Mông', 'hip'], ['thigh', 'Đùi', 'thigh'], ['calf', 'Bắp chân', 'calf']].filter(([k]) => rings[k]);
+  const rule = document.createElement('div'); rule.className = 'bf-rule'; rule.setAttribute('aria-hidden', 'true'); box.append(rule);
+  const v3 = new Vector3(); let tall = 170, marks = [], drawn = '', real = {};
+  const ruler = (w, h) => {
+    const key = `${w}|${h}|${rot.toFixed(2)}|${tall.toFixed(1)}|${marks.map((m) => m.cm.toFixed(1) + m.est).join()}`; if (key === drawn) return; drawn = key;
+    const cs = Math.cos(rot), sn = Math.sin(rot), px = (x, y, z = 0) => { v3.set(x * cs + z * sn, y, z * cs - x * sn).project(cam); return [((v3.x + 1) / 2) * w, ((1 - v3.y) / 2) * h]; }, f = (n) => n.toFixed(1);
+    const X = 16, y0 = px(0, 0)[1], yT = px(0, tall)[1]; let o = `<path class="ax" d="M${X} ${f(y0)}V${f(yT)}M${X - 5} ${f(yT)}h10M${X - 5} ${f(y0)}h10"/><path class="tk" d="`;
+    for (let c = 10; c < tall - 2; c += 10) o += `M${X} ${f(px(0, c)[1])}h${c % 50 ? 4 : 8}`;
+    o += '"/>';
+    for (let c = 50; c < tall - 8; c += 50) o += `<text class="n" x="${X + 11}" y="${f(px(0, c)[1] + 3.5)}">${c}</text>`;
+    o += `<text class="top" x="${X + 9}" y="${f(yT + 4)}">${Math.round(tall)} cm</text>`;
+    for (const m of marks) { let x = -1, y = 0; for (const q of m.pts) { const a = px(q[0], q[1], q[2]); if (a[0] > x) [x, y] = a; } const xe = w - 78; o += `<path class="ld" d="M${f(Math.min(x + 3, xe))} ${f(y)}H${xe}"/><circle cx="${f(Math.min(x + 3, xe))}" cy="${f(y)}" r="1.6"/><text x="${w - 6}" y="${f(y + 4)}" text-anchor="end"><tspan class="k">${m.name} </tspan><tspan class="v">${m.est ? '~' : ''}${Math.round(m.cm)}</tspan></text>`; }
+    rule.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${o}</svg>`;
   };
   const mixP = (X, Y, k) => { const o = new Float32Array(X.length); for (let i = 0; i < X.length; i++) o[i] = X[i] + (Y[i] - X[i]) * k; return o; };
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     ren.setSize(w, h, false); cam.aspect = w / h;
     const need = (H * 1.12) / (2 * Math.tan((cam.fov * Math.PI) / 360));
-    cam.position.set(0, H * 0.52, Math.max(need, need / cam.aspect * 0.55)); cam.lookAt(0, H * 0.5, 0); cam.updateProjectionMatrix();
+    cam.position.set(0, H * 0.52, Math.max(need, need / cam.aspect * 0.55)); cam.lookAt(0, H * 0.5, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); ruler(w, h);
   };
   new ResizeObserver(fit).observe(box);
 
@@ -279,7 +304,7 @@ export async function mount3D(box) {
   return {
     // Đặt dáng hiện tại M và mục tiêu G; tween từ hình đang hiện sang hình mới
     set(M, G) {
-      const prev = cur, sex = M.nu ? 'nu' : 'nam'; mat.uniforms.uBra.value = M.nu ? 1 : 0;
+      const prev = cur, sex = M.nu ? 'nu' : 'nam'; real = M.real || {}; mat.uniforms.uBra.value = M.nu ? 1 : 0;
       mat.uniforms.uTint.value.setRGB(1, M.nu ? 0.985 : 1, M.nu ? 0.9 : 1); // nữ: da ngả vàng hơn một chút
       texture(`da-${sex}`, (t) => (mat.uniforms.uSkin.value = t));
       for (const k in fur) { const on = k === 'may' || k === 'mi' || k === `toc-${sex}`; if (on) texture(k, (t) => { fur[k].m.uniforms.uMap.value = t; fur[k].mesh.visible = true; if (cur) place(fur[k], pos.array); }); else fur[k].mesh.visible = false; } dA = def(M); dB = G ? def(G) : dA; mat.uniforms.uDef.value = dA + (dB - dA) * t; A = shape(M); Bp = G ? shape(G) : A;

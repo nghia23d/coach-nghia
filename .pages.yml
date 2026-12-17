@@ -40,7 +40,7 @@ content:
     path: src/data/story.json
     format: json
     fields:
-      - { name: giayMoiAnh, label: Số giây mỗi ảnh, type: number, default: 3 }
+      - { name: giayMoiAnh, label: Số giây mỗi ảnh (2–6), type: number, default: 3, options: { min: 2, max: 6 } }
       - name: hocVien
         label: Học viên (mỗi người một vòng tròn story)
         type: object
@@ -57,7 +57,7 @@ content:
             list: true
             fields:
               - { name: anh, label: Ảnh (dọc 9:16 là đẹp nhất), type: image, required: true }
-              - { name: caption, label: "Caption nhỏ (vd: Tuần 1 · 82 kg)", type: string }
+              - { name: caption, label: "Caption nhỏ, nên dưới 45 ký tự (vd: Tuần 1 · 82 kg)", type: string, options: { maxlength: 70 } }
   - name: ket-qua
     label: Kết quả & chứng chỉ
     type: file

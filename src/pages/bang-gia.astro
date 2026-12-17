@@ -18,6 +18,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 // Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
 const NHAN = ['Phổ biến', 'Thay đổi rõ nhất', 'Học cho đúng'];
+const MAU = ['#3F87E5', '#7C6BFF', '#2BB3A3']; // màu nhấn riêng từng gói
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
@@ -38,7 +39,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <p class="eyebrow">Bảng giá</p>
-    <h1>Biết trước giá.<br><span class="hl">Biết rõ mình được gì.</span></h1>
+    <h1>Biết trước giá.<br><span class="hl">Biết rõ mình được&nbsp;gì.</span></h1>
     <p class="lead">Không phí ẩn, không ép gói. Từ 3 tháng có cam kết kết quả, hết gói còn bảo hành 1 tháng.</p>
   </section>
 
@@ -46,14 +47,16 @@ const ld = {
   <section class="wrap pr" aria-label="Ba gói kèm 1-1">
     <div class="pr-grid">
       {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
-        <article class:list={['pr-card', { 'pr-hot blue': hot }]} data-rv style={`--d:${i}`}>
+        <article class:list={['pr-card', { 'pr-hot blue': hot }]} data-rv style={`--d:${i};--c:${MAU[i]}`}>
+          <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" loading="lazy" /><span>Minh họa</span></div>
           <div class="pr-hd"><span class="pr-ic"><Icon name={g.icon} size={22} /></span>{NHAN[i] && <span class="pr-badge">{NHAN[i]}</span>}</div>
           <h2 class="pr-name">{g.ten}</h2>
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
           <p class="pr-sub">≈ {vnd(r.giaBuoi)}/buổi · {g.buoi} buổi/tuần · {g.thang} tháng</p>
+          {r.tietKiem > 0 && <p class="pr-save"><Icon name="gift" size={16} />Rẻ hơn đóng lẻ {gon(r.tietKiem)}</p>}
           <ul class="pr-list">
-            <li><Icon name="check" size={16} strokeWidth={3} /><span>Tổng {gon(r.tong)}{r.tietKiem > 0 && <>, rẻ hơn đóng lẻ <b>{gon(r.tietKiem)}</b></>}</span></li>
+            <li><Icon name="check" size={16} strokeWidth={3} /><span>Tổng {gon(r.tong)} cho {g.thang} tháng</span></li>
             {g.thang >= 3 && <li><Icon name="check" size={16} strokeWidth={3} />Cam kết kết quả sau 3 tháng</li>}
             <li><Icon name="check" size={16} strokeWidth={3} />Giáo án và thực đơn món Việt riêng</li>
             <li><Icon name="check" size={16} strokeWidth={3} />Bảo hành 1 tháng sau khi hết gói</li>

@@ -16,7 +16,9 @@ export function initReel() {
     aR.addEventListener('click', () => row.scrollBy({ left: row.clientWidth * 0.8, behavior: 'smooth' }));
     row.addEventListener('scroll', arr, { passive: true }); addEventListener('resize', arr); arr();
     // Nhạc: mặc định bật, nhớ lựa chọn tắt/bật; đổi bản khi sang người khác
-    let co = localStorage.getItem('reel-nhac') !== '0';
+    // Người bật giảm chuyển động: mặc định tắt nhạc, không tự chuyển ảnh (hiện gợi ý chạm)
+    let co = still ? localStorage.getItem('reel-nhac') === '1' : localStorage.getItem('reel-nhac') !== '0';
+    if (still) root.querySelector('.reel-tap').hidden = false;
     const snds = [...root.querySelectorAll('.reel-snd')];
     const veSnd = () => snds.forEach((b) => { b.setAttribute('aria-pressed', co); b.setAttribute('aria-label', co ? 'Tắt nhạc' : 'Bật nhạc'); });
     const doiBai = () => { if (!co) return; let n; do n = Math.floor(Math.random() * TRACKS.length); while (n === bai && TRACKS.length > 1); bai = nhacBat(n); };
@@ -32,7 +34,7 @@ export function initReel() {
       users.forEach((el, n) => { el.hidden = n !== u; });
       slides(u).forEach((sl, n) => { sl.hidden = n !== k; });
       const img = slides(u)[k].querySelector('img'); img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
-      bars(u).forEach((b, n) => { b.style.transform = n < k ? 'none' : 'scaleX(0)'; });
+      bars(u).forEach((b, n) => { b.style.transform = n < k || (still && n === k) ? 'none' : 'scaleX(0)'; });
       if (doiNguoi) { dlg.dataset.on = '1'; doiBai(); bubs[u].classList.add('seen'); row.scrollTo({ left: bubs[u].parentElement.offsetLeft - row.clientWidth / 2 + bubs[u].offsetWidth / 2 }); }
       // Tải trước ảnh kế tiếp cho khỏi chớp trắng
       const nx = slides(u)[k + 1] || users[u + 1]?.querySelector('.reel-slide'); nx?.querySelector('img') && (nx.querySelector('img').loading = 'eager');

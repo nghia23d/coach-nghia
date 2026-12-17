@@ -15,10 +15,11 @@ const items = S.hocVien.filter((h) => h.hien && h.slides?.length);
       <ul class="reel-row" role="list">
         {items.map((s, i) => (
           <li>
-            <button type="button" class="reel-bub" data-i={i} aria-label={`Xem story của ${s.ten}${s.minhHoa ? ' (minh họa)' : ''}`}>
+            <button type="button" class="reel-bub" data-i={i} aria-label={`Xem story của ${s.ten}${s.moTa ? `, ${s.moTa}` : ''}${s.minhHoa ? ' (minh họa)' : ''}`}>
               <span class="reel-ring"><img src={s.anh || s.slides.at(-1).anh} alt="" width="168" height="168" loading="lazy" /></span>
               <b>{s.ten}</b>
               {s.moTa && <small>{s.moTa}</small>}
+              {s.minhHoa && <span class="reel-mhc">Minh họa</span>}
             </button>
           </li>
         ))}
@@ -42,6 +43,7 @@ const items = S.hocVien.filter((h) => h.hien && h.slides?.length);
             ))}
           </article>
         ))}
+        <p class="reel-tap" hidden>Chạm bên phải để xem ảnh kế</p>
         <button type="button" class="reel-nav reel-prev" aria-label="Ảnh trước"><Icon name="chevron-left" size={26} /></button>
         <button type="button" class="reel-nav reel-next" aria-label="Ảnh kế tiếp"><Icon name="chevron-right" size={26} /></button>
       </div>

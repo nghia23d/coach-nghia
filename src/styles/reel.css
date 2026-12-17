@@ -73,3 +73,29 @@
 .reel-arr-l{left:-18px}.reel-arr-r{right:-18px}
 @media (max-width:900px){.reel-wrap{--n:4;--gap:16px}}
 @media (max-width:640px){.reel-wrap{--n:3.3;--gap:12px}.reel-arr{display:none}.reel-bub b{font-size:14px}.reel-ring img,.reel-ava{width:100%;height:100%}}
+/* Caption hiện từng chữ khi lật sang "Sau"; nút nhạc; các dòng số đo phần "Sau" hiện lần lượt */
+.reel-tools{display:flex;gap:6px}
+.reel-snd{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(0,0,0,.3);color:#fff;cursor:pointer}
+.reel-snd .i-off,.reel-snd[aria-pressed=false] .i-on{display:none}.reel-snd[aria-pressed=false] .i-off{display:block}
+.reel-cap{margin:12px 0 0;font:700 17px/1.45 var(--display);color:#fff;text-wrap:balance}
+.reel-cap span{display:inline-block;white-space:pre;opacity:0;transform:translateY(8px)}
+.reel-card.go .reel-cap span{animation:capIn .45s var(--ease) forwards;animation-delay:calc(var(--dur) * .5 + var(--k) * 70ms)}
+@keyframes capIn{to{opacity:1;transform:none}}
+.reel-pane-a .reel-big li{opacity:0;transform:translateX(18px)}
+.reel-card.go .reel-pane-a .reel-big li{animation:capIn .5s var(--ease) forwards}
+.reel-card.go .reel-pane-a .reel-big li:nth-child(1){animation-delay:calc(var(--dur) * .42 + .5s)}
+.reel-card.go .reel-pane-a .reel-big li:nth-child(2){animation-delay:calc(var(--dur) * .42 + .7s)}
+.reel-card.go .reel-pane-a .reel-big li:nth-child(3){animation-delay:calc(var(--dur) * .42 + .9s)}
+.reel-pane-a .reel-big b{text-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.reel-cap span,.reel-pane-a .reel-big li{opacity:1;transform:none}}
+/* Số đo chính to giữa thẻ */
+.reel-pane{padding-bottom:190px}
+.reel-q{margin:0}
+.reel-hero{margin:auto 0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.reel-hero span{font-size:14px;color:#C9D1DD;font-weight:600}
+.reel-hero b{font:800 clamp(52px,8vh,76px)/1 var(--display);letter-spacing:-.04em}
+.reel-hero s{font-size:14px;color:#8B94A3}
+.reel-pane-a .reel-hero b{color:color-mix(in srgb,var(--c) 30%,#fff);text-shadow:0 0 34px color-mix(in srgb,var(--c) 80%,transparent)}
+.reel-card.go .reel-pane-a .reel-hero{animation:heroIn .6s var(--ease) both;animation-delay:calc(var(--dur) * .42 + .3s)}
+@keyframes heroIn{from{opacity:0;transform:scale(.85)}}
+.reel-big{margin-top:0}

@@ -1,4 +1,5 @@
 // Story kết quả (components/StoryReel.astro): mở dialog, mỗi người DUR ms, chạm trái/phải để lùi/tới, giữ để dừng, vuốt xuống hoặc Esc để đóng.
+import { nhacBat, nhacDung, nhacTam, TRACKS } from './reel-nhac.js';
 const DUR = 6500;
 export function initReel() {
   document.querySelectorAll('[data-reel]').forEach((root) => {
@@ -6,7 +7,14 @@ export function initReel() {
     const cards = [...root.querySelectorAll('.reel-card')], bars = [...root.querySelectorAll('.reel-bars i')], bubs = [...root.querySelectorAll('.reel-bub')];
     const who = root.querySelector('.reel-who');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let i = 0, t0 = 0, left = DUR, raf = 0, paused = false, opener = null;
+    let i = 0, t0 = 0, left = DUR, raf = 0, paused = false, opener = null, bai = -1;
+    // Nhạc: mặc định bật, nhớ lựa chọn tắt/bật; mỗi người một bản ngẫu nhiên khác bản trước
+    const snd = root.querySelector('.reel-snd');
+    let co = localStorage.getItem('reel-nhac') !== '0';
+    const veSnd = () => { snd.setAttribute('aria-pressed', co); snd.setAttribute('aria-label', co ? 'Tắt nhạc' : 'Bật nhạc'); };
+    const doiBai = () => { if (!co) return; let n; do n = Math.floor(Math.random() * TRACKS.length); while (n === bai && TRACKS.length > 1); bai = nhacBat(n); };
+    snd.addEventListener('click', () => { co = !co; localStorage.setItem('reel-nhac', co ? '1' : '0'); veSnd(); co ? doiBai() : nhacDung(); });
+    veSnd();
     stage.style.setProperty('--dur', DUR + 'ms');
     // Mũi tên hàng bong bóng: chỉ hiện khi còn người ở phía đó
     const row = root.querySelector('.reel-row'), aL = root.querySelector('.reel-arr-l'), aR = root.querySelector('.reel-arr-r');
@@ -21,7 +29,7 @@ export function initReel() {
       cards.forEach((c, k) => { c.hidden = k !== i; c.classList.remove('go'); });
       void cards[i].offsetWidth; cards[i].classList.add('go');
       bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.firstChild.style.transform = k < i ? 'none' : 'scaleX(0)'; });
-      bubs[i].classList.add('seen'); bubs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      doiBai(); bubs[i].classList.add('seen'); row.scrollTo({ left: bubs[i].parentElement.offsetLeft - row.clientWidth / 2 + bubs[i].offsetWidth / 2 });
       who.textContent = `${i + 1}/${cards.length}`;
       cards[i + 1]?.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; });
       t0 = performance.now(); cancelAnimationFrame(raf); if (!still) raf = requestAnimationFrame(tick);
@@ -34,10 +42,10 @@ export function initReel() {
       if (still || on === paused) return;
       const now = performance.now();
       if (on) left -= now - t0; else t0 = now;
-      paused = on; stage.classList.toggle('reel-paused', on);
+      paused = on; stage.classList.toggle('reel-paused', on); if (co) nhacTam(on);
     };
     const close = () => { cancelAnimationFrame(raf); if (dlg.open) dlg.close(); };
-    dlg.addEventListener('close', () => { cancelAnimationFrame(raf); document.documentElement.style.overflow = ''; opener?.focus(); });
+    dlg.addEventListener('close', () => { cancelAnimationFrame(raf); nhacDung(); document.documentElement.style.overflow = ''; opener?.focus(); });
     bubs.forEach((b) => b.addEventListener('click', () => { opener = b; cards.forEach((c) => c.querySelectorAll('img').forEach((im) => { if (c.dataset.i == b.dataset.i) im.loading = 'eager'; })); dlg.showModal(); document.documentElement.style.overflow = 'hidden'; show(+b.dataset.i); }));
     root.querySelector('.reel-x').addEventListener('click', close);
     root.querySelector('.reel-prev').addEventListener('click', () => show(i - 1));

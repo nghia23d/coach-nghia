@@ -35,6 +35,11 @@ export function initBangGia() {
     rT.value = m.thang;
     ve();
   }));
+  // Nút "Chọn gói này" ở ba thẻ đầu trang: chọn sẵn gói trong máy tính giá rồi cuộn xuống
+  document.querySelectorAll('[data-chon]').forEach((a) => a.addEventListener('click', () => {
+    const r = box.querySelector(`input[name=muc][value="${a.dataset.chon}"]`);
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
+  }));
   rB.addEventListener('input', ve);
   rT.addEventListener('input', ve);
   // Trình duyệt (nhất là Safari) có thể trả lại vị trí thanh kéo cũ sau khi script đã vẽ (F5, quay lại trang): vẽ lại theo giá trị thật

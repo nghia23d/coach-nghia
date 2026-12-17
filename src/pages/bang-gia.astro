@@ -17,6 +17,7 @@ const chen = (t) => t.replace('{caoNhat}', vnd(Math.max(...BUOI))).replace('{tha
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.hoiDap.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 // Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
+const NHAN = ['Phổ biến', 'Thay đổi rõ nhất', 'Học cho đúng'];
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
@@ -37,14 +38,40 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <p class="eyebrow">Bảng giá</p>
-    <h1>Biết trước giá. <span class="hl">Biết rõ mình được gì</span>.</h1>
-    <p class="lead">Chọn gói, kéo số buổi và số tháng, giá hiện ra ngay. Không phí ẩn, không ép gói. Đăng ký từ 3 tháng thì mỗi buổi rẻ hơn tới {Math.round((1 - Math.min(...BUOI) / Math.max(...BUOI)) * 100)}% và có cam kết kết quả. Hết gói còn được bảo hành 1 tháng.</p>
+    <h1>Biết trước giá.<br><span class="hl">Biết rõ mình được gì.</span></h1>
+    <p class="lead">Không phí ẩn, không ép gói. Từ 3 tháng có cam kết kết quả, hết gói còn bảo hành 1 tháng.</p>
+  </section>
+
+
+  <section class="wrap pr" aria-label="Ba gói kèm 1-1">
+    <div class="pr-grid">
+      {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
+        <article class:list={['pr-card', { 'pr-hot blue': hot }]} data-rv style={`--d:${i}`}>
+          <div class="pr-hd"><span class="pr-ic"><Icon name={g.icon} size={22} /></span>{NHAN[i] && <span class="pr-badge">{NHAN[i]}</span>}</div>
+          <h2 class="pr-name">{g.ten}</h2>
+          <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
+          <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
+          <p class="pr-sub">≈ {vnd(r.giaBuoi)}/buổi · {g.buoi} buổi/tuần · {g.thang} tháng</p>
+          <ul class="pr-list">
+            <li><Icon name="check" size={16} strokeWidth={3} /><span>Tổng {gon(r.tong)}{r.tietKiem > 0 && <>, rẻ hơn đóng lẻ <b>{gon(r.tietKiem)}</b></>}</span></li>
+            {g.thang >= 3 && <li><Icon name="check" size={16} strokeWidth={3} />Cam kết kết quả sau 3 tháng</li>}
+            <li><Icon name="check" size={16} strokeWidth={3} />Giáo án và thực đơn món Việt riêng</li>
+            <li><Icon name="check" size={16} strokeWidth={3} />Bảo hành 1 tháng sau khi hết gói</li>
+          </ul>
+          <a class:list={['btn', hot ? 'btn-pop' : 'btn-main']} href="#kem-1-1" data-chon={i}>Chọn gói này<Icon name="arrow-right" size={18} /></a>
+        </article>
+      ); })}
+    </div>
+    <div class="pr-strip">
+      <p><Icon name="scan-search" size={20} /><span>Chỉ cần check form? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
+      <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online từ {gon(Math.min(...O.goi.map((x) => x.gia / x.thang)))}/tháng</a></span></p>
+    </div>
   </section>
 
   <section class="wrap bg-sec" id="kem-1-1">
     <div class="bg-hd">
       <span class="bg-ic"><Icon name="dumbbell" /></span>
-      <div><h2>{K.ten}</h2><p>{K.moTa}</p></div>
+      <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay. Mỗi buổi 60–75 phút ở phòng gym gần nhà hoặc chỗ làm.</p></div>
     </div>
     <div class="bg-calc" id="bgCalc">
       <div class="bg-in card">

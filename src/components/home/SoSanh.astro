@@ -14,11 +14,15 @@ const ROWS = [
   <div class="wrap">
     <p class="eyebrow" data-rv>Tự tập hay có PT</p>
     <h2 class="h2" data-rv style="--d:1">Tự tập vẫn được.<br>Có PT thì <span class="hl">đúng hướng nhanh hơn</span>.</h2>
-    <div class="ss-table" data-rv style="--d:2" role="table" aria-label="So sánh tự tập và tập cùng PT">
-      <div class="ss-row ss-head" role="row"><span role="columnheader"></span><span role="columnheader">Tự tập một mình</span><span role="columnheader"><b>Tập cùng Nghĩa PT</b></span></div>
-      {ROWS.map(([k, a, b]) => (
-        <div class="ss-row" role="row"><span role="rowheader">{k}</span><span role="cell"><Icon name="x" size={16} strokeWidth={3} />{a}</span><span role="cell" class="pt"><Icon name="check" size={16} strokeWidth={3} />{b}</span></div>
-      ))}
+    <div class="ss-duo" data-rv style="--d:2">
+      <div class="ss-card ss-self">
+        <p class="ss-t"><Icon name="user-round" size={20} />Tự tập một mình</p>
+        <ul>{ROWS.map(([k, a]) => <li><Icon name="x" size={16} strokeWidth={3} /><span><b>{k}</b>{a}</span></li>)}</ul>
+      </div>
+      <div class="ss-card ss-pt blue">
+        <p class="ss-t"><Icon name="dumbbell" size={20} />Tập cùng Nghĩa PT</p>
+        <ul>{ROWS.map(([k, , b]) => <li><Icon name="check" size={16} strokeWidth={3} /><span><b>{k}</b>{b}</span></li>)}</ul>
+      </div>
     </div>
     <p class="ss-note" data-rv>Có người hướng dẫn thường tiến bộ sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.51224/srxiv.18" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
     <div class="hero-cta" data-rv><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch tập 1-1</a><a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tự tập trước với giáo án free</a></div>

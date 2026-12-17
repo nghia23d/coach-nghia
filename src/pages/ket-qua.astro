@@ -3,12 +3,17 @@ import Khung from '../components/Khung.astro';
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import StoryCard from '../components/StoryCard.astro';
+import StoryReel from '../components/StoryReel.astro';
+import MAU from '../data/story-mau.json';
 import Icon from '../components/Icon.astro';
 import KQ from '../data/ket-qua.json';
 import '../styles/pages.css';
 // Dữ liệu ở src/data/ket-qua.json (sửa trong Pages CMS). Chưa có dữ liệu thật thì hiện mẫu ghi "Minh họa".
 const me = KQ.banThan;
 const real = KQ.hocVien.filter((h) => h.dongY); // chỉ đăng khi học viên đã đồng ý
+// Story: học viên thật (đã đồng ý, đủ ảnh) trước; chưa có ai thì hiện câu chuyện mẫu ghi "Minh họa"
+const that = real.filter((h) => h.truoc && h.sau).map((h) => ({ ten: h.ten, moTa: [h.tuoi && `${h.tuoi} tuổi`, h.nghe].filter(Boolean).join(' · '), thoiGian: h.thoiGian, truoc: h.truoc, sau: h.sau, chiSo: h.chiSo, vanDe: h.vanDe }));
+const reel = that.length ? that : MAU.mau.map((m) => ({ ...m, minhHoa: true }));
 // Chưa có học viên thật: không hiện thẻ mẫu "—", thay bằng cách đo kết quả (trang có nội dung thật, không trông như đang làm dở)
 const DO = [
   { icon: 'scale', t: 'Cân nặng trung bình tuần', s: 'Cân mỗi sáng, lấy trung bình 7 ngày. Một lần cân lệch vì nước không làm bạn nản.' },
@@ -23,7 +28,8 @@ const DO = [
   <section class="page-hd wrap">
     <p class="eyebrow">Kết quả</p>
     <h1>Trước. Sau.<br><span class="hl">Số đo nói thay</span>.</h1>
-    <p class="lead">Chỉ đăng ảnh và số đo thật, khi học viên đồng ý. Ảnh nào là minh họa đều ghi rõ.</p>
+    <p class="lead">Bấm vào từng người để xem hành trình.</p>
+    <StoryReel items={reel} id="reelKq" />
   </section>
 
   <section class="wrap kq">

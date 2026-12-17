@@ -4,6 +4,6 @@
 .goal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(16,18,22,.75) 55%,rgba(16,18,22,.96));z-index:0}
 .goal:hover img{transform:scale(1.07)}
 .goal-t{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;display:grid;gap:2px}
-.goal-t b{font:italic 800 28px/1.1 var(--display);text-transform:uppercase}.goal-t small{color:#E1E4E8;font-size:15px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.goal-t b{font:800 28px/1.1 var(--display);letter-spacing:-.02em;}.goal-t small{color:#E1E4E8;font-size:15px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .goal-go{position:absolute;top:16px;right:16px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);transform:scale(.8);opacity:.85;transition:.3s var(--ease)}
 .goal:hover .goal-go{transform:scale(1);opacity:1}

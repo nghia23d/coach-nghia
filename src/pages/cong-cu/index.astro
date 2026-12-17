@@ -1,14 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Tools from '../../components/home/Tools.astro';
+import Icon from '../../components/Icon.astro';
 import '../../styles/blog.css';
 import '../../styles/tools.css';
 ---
 <Base page="cong-cu" title="Công cụ miễn phí: giáo án, TDEE, BMI" description="Tạo giáo án tập 3, 6, 9 tháng kèm thực đơn, tính TDEE và macro, đo BMI chuẩn châu Á. Miễn phí, không cần đăng ký.">
-  <section class="page-hd page-ph wrap tool-hd">
-    <p class="eyebrow">Công cụ</p>
-    <h1>Miễn phí.<br><span class="hl">Dùng ngay</span>.</h1>
-    <p class="lead">Không cần đăng ký, không lưu dữ liệu của bạn. Tính xong là có kết quả.</p>
+  <section class="page-hd page-ph wrap tool-hd cc-hd">
+    <p class="cc-free"><Icon name="gift" size={18} />100% miễn phí</p>
+    <h1>Công cụ tập luyện<br><span class="hl">dùng ngay, không tốn đồng nào.</span></h1>
+    <ul class="cc-chips">
+      <li><Icon name="check" size={15} strokeWidth={3} />Không cần đăng ký</li>
+      <li><Icon name="check" size={15} strokeWidth={3} />Không lưu dữ liệu của bạn</li>
+      <li><Icon name="check" size={15} strokeWidth={3} />Có hình người 3D</li>
+    </ul>
   </section>
   <Tools all />
 </Base>

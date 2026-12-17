@@ -1,11 +1,24 @@
 ---
-// Danh sách bài + thanh chọn danh mục, dùng cho /blog/ và /blog/<danh-muc>/
-import PostCard from './PostCard.astro';
+// Danh sách bài + thanh chọn danh mục, dùng cho /blog/ và /blog/<danh-muc>/.
+// Dạng hàng (ảnh nhỏ + danh mục, ngày, phút đọc, tiêu đề, mô tả) cho dễ lướt, thay cho lưới ảnh bìa giống nhau.
+import CoverArt from './CoverArt.astro';
 import CATS from '../data/categories.json';
 const { posts, current = '' } = Astro.props;
+const catName = Object.fromEntries(CATS.map((c) => [c.id, c.name]));
+const phut = (p) => Math.max(3, Math.round((p.body || '').split(/\s+/).length / 220));
+const ngay = (d) => d ? new Date(d).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' }) : '';
 ---
 <nav class="chips" aria-label="Danh mục">
   <a href="/blog/" aria-current={!current ? 'page' : undefined}>Tất cả</a>
   {CATS.map((c) => <a href={`/blog/${c.id}/`} aria-current={current === c.id ? 'page' : undefined}>{c.name}</a>)}
 </nav>
-<div class="pgrid">{posts.map((p) => <PostCard post={p} />)}</div>
+<div class="prows">{posts.map((p) => (
+  <a class="prow" href={`/blog/${p.id}/`}>
+    <span class="prow-img"><CoverArt post={p} title={false} /></span>
+    <span class="prow-tx">
+      <span class="prow-meta">{catName[p.data.category] && <b>{catName[p.data.category]}</b>}<span>{ngay(p.data.updated || p.data.date)}</span><span>{phut(p)} phút đọc</span></span>
+      <span class="prow-t">{p.data.title}</span>
+      {p.data.description && <span class="prow-x">{p.data.description}</span>}
+    </span>
+  </a>
+))}</div>

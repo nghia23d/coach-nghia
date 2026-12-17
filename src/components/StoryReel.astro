@@ -1,0 +1,59 @@
+---
+// Story kết quả: hàng avatar tròn, bấm vào xem từng người ~6,5 giây ("Lúc bắt đầu" → "Sau N tuần"), tự chuyển người kế.
+// items: [{ ten, moTa, thoiGian, truoc, sau, vanDe, daLam, chiSo:[{ten,truoc,sau}], mau, minhHoa }].
+// Có ảnh truoc/sau thì lật ảnh; không có ảnh thì lật thẻ chữ (dùng cho câu chuyện mẫu). Logic ở scripts/reel.js, style ở styles/reel.css.
+import Icon from './Icon.astro';
+import '../styles/reel.css';
+const { items = [], id = 'reel' } = Astro.props;
+const chu = (t) => t.replace(/^(Anh|Chị|Cô|Chú|Em)\s+/i, '').trim().charAt(0).toUpperCase();
+---
+{items.length > 0 && (
+  <div class="reel" data-reel id={id}>
+    <ul class="reel-row" role="list">
+      {items.map((s, i) => (
+        <li>
+          <button type="button" class="reel-bub" data-i={i} aria-label={`Xem câu chuyện của ${s.ten}${s.minhHoa ? ' (minh họa)' : ''}`} style={s.mau && `--c:${s.mau}`}>
+            <span class="reel-ring">{s.sau ? <img src={s.sau} alt="" width="88" height="88" loading="lazy" /> : <span class="reel-ava">{chu(s.ten)}</span>}</span>
+            <b>{s.ten}</b>
+            <small>{s.thoiGian}</small>
+          </button>
+        </li>
+      ))}
+    </ul>
+    {items.some((s) => s.minhHoa) && <p class="reel-hint">Câu chuyện minh họa cách mình theo dõi kết quả. Học viên thật sẽ hiện ở đây khi đồng ý đăng.</p>}
+    <dialog class="reel-dlg" aria-label="Câu chuyện kết quả">
+      <div class="reel-stage">
+        <div class="reel-bars" aria-hidden="true">{items.map(() => <i><b></b></i>)}</div>
+        <div class="reel-top"><span class="reel-who"></span><button type="button" class="reel-x" aria-label="Đóng"><Icon name="x" size={22} /></button></div>
+        {items.map((s, i) => (
+          <article class:list={['reel-card', { 'reel-txt': !s.sau }]} data-i={i} hidden style={s.mau && `--c:${s.mau}`}>
+            {s.sau ? <>
+              <img class="reel-b" src={s.truoc} alt={`${s.ten} trước khi tập`} loading="lazy" />
+              <img class="reel-a" src={s.sau} alt={`${s.ten} sau ${s.thoiGian || 'khi tập'}`} loading="lazy" />
+            </> : <>
+              <div class="reel-b reel-pane">
+                <p class="reel-ph">Lúc bắt đầu</p>
+                <p class="reel-q">“{s.vanDe}”</p>
+                <ul class="reel-big">{s.chiSo.map((c) => <li><span>{c.ten}</span><b>{c.truoc}</b></li>)}</ul>
+              </div>
+              <div class="reel-a reel-pane reel-pane-a">
+                <p class="reel-ph">Sau {s.thoiGian}</p>
+                <p class="reel-q">{s.daLam}</p>
+                <ul class="reel-big">{s.chiSo.map((c) => <li><span>{c.ten}</span><b><s>{c.truoc}</s>{c.sau}</b></li>)}</ul>
+              </div>
+            </>}
+            <span class="reel-lbl reel-lbl-b">Trước</span><span class="reel-lbl reel-lbl-a">Sau</span>
+            <div class="reel-info">
+              <p class="reel-name">{!s.sau && <span class="reel-ava sm">{chu(s.ten)}</span>}<b>{s.ten}</b><span>{s.moTa || s.thoiGian}</span></p>
+              {s.sau && s.vanDe && <p class="reel-note">{s.vanDe}</p>}
+              {s.sau && s.chiSo?.length > 0 && <ul class="reel-nums">{s.chiSo.slice(0, 3).map((c) => <li><span>{c.ten}</span><b>{c.truoc} → {c.sau}</b></li>)}</ul>}
+              {s.minhHoa && <p class="reel-mh">Minh họa</p>}
+            </div>
+          </article>
+        ))}
+        <button type="button" class="reel-nav reel-prev" aria-label="Người trước"><Icon name="chevron-left" size={26} /></button>
+        <button type="button" class="reel-nav reel-next" aria-label="Người kế tiếp"><Icon name="chevron-right" size={26} /></button>
+      </div>
+    </dialog>
+  </div>
+)}

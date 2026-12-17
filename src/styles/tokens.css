@@ -1,6 +1,10 @@
 :root{
   --bg:#13171E; --bg-2:#181C24; --surface:#1F232C; --surface-2:#272C35; --line:rgba(238,241,245,.1); --line-2:rgba(238,241,245,.2);
   --text:#EEF1F5; --muted:#A6ABB4; --accent:#3F87E5; --accent-d:#1E70DC; --on-accent:#0F1115; --logo-ink:#0B0D11; --gold:#9EC8FF; --ok:#3F87E5; --accent-ink:#8DBBF8; --warn:#F5B547; --bad:#FF8A8A;
-  --display:'Kanit','Be Vietnam Pro',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+  --pop:#9EC8FF; --on-pop:#0F1115; --ink:#0F1115; --tint:color-mix(in srgb,var(--accent) 12%,transparent); --shadow:none;
+  --display:'Be Vietnam Pro',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
   --r:16px; --r-lg:24px; --wrap:1200px; --ease:cubic-bezier(.2,.7,.2,1);
 }
+/* Khối nổi bật (đầu trang chủ, thẻ gói giữa, thẻ công cụ 3D): nền tối có quầng xanh như bản cũ */
+.ink{background:var(--bg-2)}
+.blue{background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--accent) 30%,transparent),transparent 55%),var(--surface)}

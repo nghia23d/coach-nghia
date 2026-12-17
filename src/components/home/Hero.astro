@@ -1,44 +1,33 @@
 ---
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
-import { getCollection } from 'astro:content';
-const nPosts = (await getCollection('blog')).length;
 import '../../styles/home/Hero.css';
 ---
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-txt">
-      <p class="eyebrow" data-rv>PT dân văn phòng · Phú Nhuận, TP.HCM & Online</p>
+      <p class="hero-chip" data-rv><span class="dot" aria-hidden="true"></span>PT cho dân văn phòng · Phú Nhuận & online</p>
       <h1 class="hero-h">Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
-      <p class="lead" data-rv style="--d:2">10 năm code AI, 8 tiếng dính ghế mỗi ngày. Giờ mình là PT cho đúng những người như vậy.</p>
+      <p class="lead" data-rv style="--d:2">10 năm code AI, giờ là PT. Mình giúp người ngồi nhiều bớt đau lưng, giảm mỡ và khỏe lên, theo lịch đi làm của bạn.</p>
       <div class="hero-cta" data-rv style="--d:3">
-        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo, hẹn buổi đầu</a>
-        <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
+        <a class="btn btn-main btn-lg" href="/cong-cu/giao-an/">Nhận giáo án miễn phí<span class="btn-go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span></a>
+        <a class="btn btn-ghost btn-line" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
       </div>
-      <ul class="hero-facts" data-rv style="--d:4">
-        <li><b>10+ năm</b><span>ngồi bàn code AI</span></li>
-        <li><b>3–4 buổi</b><span>mỗi tuần là đủ bắt đầu</span></li>
-        <li><b>1-1</b><span>Phú Nhuận & online</span></li>
-        <li><b>Trong ngày</b><span>trả lời tin nhắn Zalo</span></li>
+      <ul class="hero-checks" data-rv style="--d:4">
+        <li><Icon name="check" size={15} strokeWidth={3} />Kèm 1-1 tại Phú Nhuận</li>
+        <li><Icon name="check" size={15} strokeWidth={3} />Coaching online</li>
+        <li><Icon name="check" size={15} strokeWidth={3} />Trả lời Zalo trong ngày</li>
       </ul>
     </div>
     <div class="hero-vis">
-      <img data-rv="img" class="hero-peep" src="/assets/nhan-vat/hero-ta.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay, cười tươi, đứng trước một chiếc tạ đĩa lớn viền xanh" width="1000" height="1282" fetchpriority="high">
+      <img data-rv="img" class="hero-peep" src="/assets/nhan-vat/hero-ta.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay, cười tươi, đứng trước một chiếc tạ đĩa lớn" width="1000" height="1282" fetchpriority="high">
       <div class="sit card" aria-live="off">
         <p class="sit-k">Hôm nay bạn đã ngồi khoảng</p>
         <p class="sit-v" id="sitClock">--:--:--</p>
         <div class="sit-bar"><i id="sitBar"></i></div>
         <p class="sit-n" id="sitNote">Tính từ 8:30 sáng, giờ vào làm quen thuộc.</p>
       </div>
-      <pre class="code card" id="term" aria-label="Kết quả quét: ngồi lâu, cổ chúi, lưng dưới chịu tải, đề xuất 3 buổi mỗi tuần" data-lines={JSON.stringify([
-        ['k', '$ nghia scan --tu-the ban'],
-        ['ok', '✓ đã ngồi hôm nay: {sit}'],
-        ['tip', '→ cổ: kéo thẳng lại'],
-        ['tip', '→ lưng dưới: thêm sức cho core, mông'],
-        ['tip', '→ năng lượng chiều: vận động 10 phút giữa giờ'],
-        ['go', '→ đề xuất: 3 buổi/tuần · 60 phút'],
-      ])}><code id="termOut"></code><i class="caret"></i></pre>
     </div>
   </div>
 </section>

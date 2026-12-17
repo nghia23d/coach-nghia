@@ -5,11 +5,10 @@ import { SITE } from '../config.mjs';
 // Chỉ gói latin + tiếng Việt: gói latin-ext trùng chữ "đ" nên trình duyệt tải thừa ~13KB mỗi cỡ chữ
 // Font theo weight (có unicode-range cho từng bộ chữ): trình duyệt chỉ tải bộ cần dùng, chữ Việt giữ kerning.
 // Đừng import file latin-*/vietnamese-* riêng lẻ: không có unicode-range, "NGÀY" bị giãn thành "NGA Y".
-import '@fontsource/kanit/700-italic.css';
-import '@fontsource/kanit/800-italic.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
 import '../styles/global.css';
 
 // title/description: mỗi trang tự truyền. image: ảnh chia sẻ (mặc định ảnh bìa web).

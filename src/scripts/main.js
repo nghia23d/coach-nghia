@@ -27,3 +27,5 @@ import { initBlogSearch } from './blog-search.js';
 initBlogSearch();
 import { initBangGia } from './bang-gia.js';
 initBangGia();
+import { initReel } from './reel.js';
+initReel();

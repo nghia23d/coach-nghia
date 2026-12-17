@@ -1,6 +1,6 @@
 ---
 // Story kết quả: hàng avatar tròn, bấm vào xem từng người ~6,5 giây ("Lúc bắt đầu" → "Sau N tuần"), tự chuyển người kế.
-// items: [{ ten, moTa, thoiGian, truoc, sau, vanDe, daLam, chiSo:[{ten,truoc,sau}], mau, minhHoa }].
+// items: [{ anh (ảnh xem trước trên bong bóng, không có thì dùng ảnh sau, không nữa thì chữ cái đầu), ten, moTa, thoiGian, truoc, sau, vanDe, daLam, chiSo:[{ten,truoc,sau}], mau, minhHoa }].
 // Có ảnh truoc/sau thì lật ảnh; không có ảnh thì lật thẻ chữ (dùng cho câu chuyện mẫu). Logic ở scripts/reel.js, style ở styles/reel.css.
 import Icon from './Icon.astro';
 import '../styles/reel.css';
@@ -9,17 +9,21 @@ const chu = (t) => t.replace(/^(Anh|Chị|Cô|Chú|Em)\s+/i, '').trim().charAt(0
 ---
 {items.length > 0 && (
   <div class="reel" data-reel id={id}>
+    <div class="reel-wrap">
+    <button type="button" class="reel-arr reel-arr-l" aria-label="Xem người trước" hidden><Icon name="chevron-left" size={22} /></button>
     <ul class="reel-row" role="list">
       {items.map((s, i) => (
         <li>
           <button type="button" class="reel-bub" data-i={i} aria-label={`Xem câu chuyện của ${s.ten}${s.minhHoa ? ' (minh họa)' : ''}`} style={s.mau && `--c:${s.mau}`}>
-            <span class="reel-ring">{s.sau ? <img src={s.sau} alt="" width="88" height="88" loading="lazy" /> : <span class="reel-ava">{chu(s.ten)}</span>}</span>
+            <span class="reel-ring">{(s.anh || s.sau) ? <img src={s.anh || s.sau} alt="" width="160" height="160" loading="lazy" /> : <span class="reel-ava">{chu(s.ten)}</span>}</span>
             <b>{s.ten}</b>
             <small>{s.thoiGian}</small>
           </button>
         </li>
       ))}
     </ul>
+    <button type="button" class="reel-arr reel-arr-r" aria-label="Xem thêm người" hidden><Icon name="chevron-right" size={22} /></button>
+    </div>
     {items.some((s) => s.minhHoa) && <p class="reel-hint">Câu chuyện minh họa cách mình theo dõi kết quả. Học viên thật sẽ hiện ở đây khi đồng ý đăng.</p>}
     <dialog class="reel-dlg" aria-label="Câu chuyện kết quả">
       <div class="reel-stage">

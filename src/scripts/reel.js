@@ -8,6 +8,12 @@ export function initReel() {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let i = 0, t0 = 0, left = DUR, raf = 0, paused = false, opener = null;
     stage.style.setProperty('--dur', DUR + 'ms');
+    // Mũi tên hàng bong bóng: chỉ hiện khi còn người ở phía đó
+    const row = root.querySelector('.reel-row'), aL = root.querySelector('.reel-arr-l'), aR = root.querySelector('.reel-arr-r');
+    const arr = () => { aL.hidden = row.scrollLeft < 8; aR.hidden = row.scrollLeft + row.clientWidth > row.scrollWidth - 8; };
+    aL.addEventListener('click', () => row.scrollBy({ left: -row.clientWidth * 0.8, behavior: 'smooth' }));
+    aR.addEventListener('click', () => row.scrollBy({ left: row.clientWidth * 0.8, behavior: 'smooth' }));
+    row.addEventListener('scroll', arr, { passive: true }); addEventListener('resize', arr); arr();
     const show = (n) => {
       if (n < 0) n = 0;
       if (n >= cards.length) return close();
@@ -15,7 +21,7 @@ export function initReel() {
       cards.forEach((c, k) => { c.hidden = k !== i; c.classList.remove('go'); });
       void cards[i].offsetWidth; cards[i].classList.add('go');
       bars.forEach((b, k) => { b.classList.toggle('done', k < i); b.firstChild.style.transform = k < i ? 'none' : 'scaleX(0)'; });
-      bubs[i].classList.add('seen');
+      bubs[i].classList.add('seen'); bubs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
       who.textContent = `${i + 1}/${cards.length}`;
       cards[i + 1]?.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; });
       t0 = performance.now(); cancelAnimationFrame(raf); if (!still) raf = requestAnimationFrame(tick);

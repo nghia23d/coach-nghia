@@ -1,0 +1,30 @@
+{
+  "_note": "Story học viên (trang chủ + /ket-qua/). Mỗi người là một chuỗi ảnh, mỗi ảnh có caption nhỏ (vd 'Tuần 1'). Chỉ hiện người có 'hien' được tích. Ảnh mẫu thì tích 'minhHoa' để web ghi 'Minh họa'. Sửa trong Pages CMS.",
+  "giayMoiAnh": 3,
+  "hocVien": [
+    { "hien": true, "minhHoa": true, "ten": "Anh Tuấn", "moTa": "34 tuổi · lập trình viên", "anh": "/assets/nhan-vat/sau.webp", "slides": [
+      { "anh": "/assets/nhan-vat/truoc.webp", "caption": "Tuần 1 · 82 kg, eo 94 cm" },
+      { "anh": "/assets/anh/tich-tu-3.webp", "caption": "Tuần 2 · ngồi 10 tiếng, chiều nào lưng cũng nhức" },
+      { "anh": "/assets/anh/tich-tu-4.webp", "caption": "Tuần 3 · đứng dậy 5 phút mỗi giờ" },
+      { "anh": "/assets/anh/tich-tu-5.webp", "caption": "Tuần 6 · squat đúng form, hết đau lưng" },
+      { "anh": "/assets/anh/tich-tu-6.webp", "caption": "Tuần 10 · bắt đầu thấy thay đổi" },
+      { "anh": "/assets/nhan-vat/sau.webp", "caption": "Tuần 16 · 74 kg, eo 84 cm" }
+    ] },
+    { "hien": true, "minhHoa": true, "ten": "Chị Vy", "moTa": "27 tuổi · kiểm thử phần mềm", "anh": "/assets/nhan-vat/nu-tu-tin.webp", "slides": [
+      { "anh": "/assets/nhan-vat/nu-uong-nuoc.webp", "caption": "Tuần 1 · chỉ dám chạy bộ, sợ tập tạ" },
+      { "anh": "/assets/nhan-vat/nu-day-khang-luc.webp", "caption": "Tuần 2 · làm quen với dây kháng lực" },
+      { "anh": "/assets/nhan-vat/nu-ta-don.webp", "caption": "Tuần 5 · lên tạ đơn" },
+      { "anh": "/assets/nhan-vat/nu-hip-thrust.webp", "caption": "Tuần 10 · hip thrust 50 kg" },
+      { "anh": "/assets/nhan-vat/nu-do-eo.webp", "caption": "Tuần 16 · eo giảm 4 cm" },
+      { "anh": "/assets/nhan-vat/nu-tu-tin.webp", "caption": "Tuần 20 · gọn và khỏe hơn" }
+    ] },
+    { "hien": true, "minhHoa": true, "ten": "Anh Minh", "moTa": "41 tuổi · trưởng phòng", "anh": "/assets/nhan-vat/flex.webp", "slides": [
+      { "anh": "/assets/nhan-vat/can-nang.webp", "caption": "Tuần 1 · 84 kg, ngủ 5 tiếng" },
+      { "anh": "/assets/nhan-vat/an-uong.webp", "caption": "Tuần 2 · chỉnh lượng cơm, thêm đạm" },
+      { "anh": "/assets/nhan-vat/chay-bo.webp", "caption": "Tuần 4 · đi bộ sau bữa tối" },
+      { "anh": "/assets/nhan-vat/ta-don.webp", "caption": "Tuần 8 · 4 buổi tạ mỗi tuần" },
+      { "anh": "/assets/nhan-vat/do-eo.webp", "caption": "Tuần 14 · eo giảm 7 cm" },
+      { "anh": "/assets/nhan-vat/flex.webp", "caption": "Tuần 20 · 77 kg, ngủ đủ 7 tiếng" }
+    ] }
+  ]
+}

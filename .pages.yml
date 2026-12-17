@@ -34,6 +34,30 @@ content:
       - { name: coverAlt, label: Mô tả ảnh bìa riêng, type: string }
       - { name: featured, label: Nổi bật, type: boolean, default: false }
       - { name: body, label: Nội dung, type: rich-text }
+  - name: story
+    label: Story học viên (ảnh trước → sau)
+    type: file
+    path: src/data/story.json
+    format: json
+    fields:
+      - { name: giayMoiAnh, label: Số giây mỗi ảnh, type: number, default: 3 }
+      - name: hocVien
+        label: Học viên (mỗi người một vòng tròn story)
+        type: object
+        list: true
+        fields:
+          - { name: hien, label: Hiện trên web (chỉ tích khi học viên đã đồng ý đăng ảnh), type: boolean, default: false }
+          - { name: minhHoa, label: Đây là ảnh minh họa (web sẽ ghi chữ Minh họa), type: boolean, default: false }
+          - { name: ten, label: Tên hiển thị (vd Anh T.), type: string, required: true }
+          - { name: moTa, label: Tuổi · nghề (tùy chọn), type: string }
+          - { name: anh, label: Ảnh vòng tròn (để trống thì lấy ảnh cuối), type: image }
+          - name: slides
+            label: Các ảnh theo thứ tự (ảnh đầu = lúc bắt đầu, ảnh cuối = kết quả)
+            type: object
+            list: true
+            fields:
+              - { name: anh, label: Ảnh (dọc 9:16 là đẹp nhất), type: image, required: true }
+              - { name: caption, label: "Caption nhỏ (vd: Tuần 1 · 82 kg)", type: string }
   - name: ket-qua
     label: Kết quả & chứng chỉ
     type: file

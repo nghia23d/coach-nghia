@@ -2,21 +2,19 @@
 // Kết quả thật trên trang chủ: chỉ hiện khi có học viên đã đồng ý (dongY) hoặc có giải thưởng/chứng chỉ trong src/data/ket-qua.json (sửa bằng Pages CMS).
 // Chưa có dữ liệu thật thì không render gì: không dùng ảnh minh họa ở trang chủ.
 import StoryReel from '../StoryReel.astro';
-import MAU from '../../data/story-mau.json';
+import S from '../../data/story.json';
 import Icon from '../Icon.astro';
 import KQ from '../../data/ket-qua.json';
 import '../../styles/home/KetQua.css';
-const hv = KQ.hocVien.filter((h) => h.dongY && h.truoc && h.sau);
-// Chưa có học viên thật: hiện câu chuyện mẫu (ghi Minh họa) để khách thấy cách theo dõi kết quả
-const reel = hv.length ? hv.map((h) => ({ ten: h.ten, moTa: [h.tuoi && `${h.tuoi} tuổi`, h.nghe].filter(Boolean).join(' · '), thoiGian: h.thoiGian, truoc: h.truoc, sau: h.sau, chiSo: h.chiSo, vanDe: h.vanDe })) : MAU.mau.map((m) => ({ ...m, minhHoa: true }));
+const coStory = S.hocVien.some((h) => h.hien && h.slides?.length);
 const giay = [...KQ.giaiThuong, ...KQ.chungChi].filter((c) => c.ten).slice(0, 6);
 ---
-{(reel.length > 0 || giay.length > 0) && (
+{(coStory || giay.length > 0) && (
   <section class="sec kq-home" id="ket-qua">
     <div class="wrap">
       <p class="eyebrow" data-rv>Câu chuyện học viên</p>
       <h2 class="h2" data-rv style="--d:1">Mỗi người một hành trình. <span class="hl">Bấm để xem.</span></h2>
-      <StoryReel id="reelHome" items={reel} />
+      <StoryReel id="reelHome" />
       {giay.length > 0 && (
         <ul class="kqh-awards" data-rv>
           {giay.map((c) => <li>{c.anh ? <img src={c.anh} alt="" width="56" height="56" loading="lazy" /> : <Icon name="award" size={28} />}<span><b>{c.ten}</b>{[c.noiCap, c.nam].filter(Boolean).join(' · ')}</span></li>)}

@@ -79,7 +79,7 @@
 @media (max-width:900px){.b-top{grid-template-columns:1fr}}
 .b-results[hidden]{display:none}
 
-@media (max-width:899px){.chips{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+@media (min-width:0px){.chips{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}
 /* Thẻ nổi bật lấp đầy chiều cao cột phải (2 thẻ nhỏ), không chừa khoảng trống */
 .b-top .pcard.big .pcard-img{flex:1;aspect-ratio:auto}.b-top .pcard.big .cover-art{aspect-ratio:auto;height:100%}
 @media (max-width:900px){.b-top .pcard.big .pcard-img{aspect-ratio:16/9}

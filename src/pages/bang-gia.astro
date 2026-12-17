@@ -18,7 +18,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 // Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
 const NHAN = ['Phổ biến', 'Thay đổi rõ nhất', 'Học cho đúng'];
-const MAU = ['#3F87E5', '#7C6BFF', '#2BB3A3']; // màu nhấn riêng từng gói
+const MAU = ['#3F87E5', '#7C6BFF', '#F2B544']; // màu nhấn riêng từng gói
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');

@@ -45,4 +45,4 @@
   .reel-stage{height:100%;width:100%;margin:0;aspect-ratio:auto}.reel-user{border-radius:0}.reel-bars{top:calc(12px + env(safe-area-inset-top))}.reel-top{top:calc(24px + env(safe-area-inset-top))}.reel-nav{display:none}}
 @media (prefers-reduced-motion:reduce){.reel-slide img{animation:none}}
 
-.reel-tap{position:absolute;left:0;right:0;bottom:70px;z-index:2;text-align:center;font-size:12px;color:rgba(255,255,255,.7);margin:0}
+.reel-tap{position:absolute;left:50%;top:84px;translate:-50% 0;z-index:3;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;color:#fff;margin:0;white-space:nowrap}

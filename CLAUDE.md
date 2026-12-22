@@ -1,25 +1,41 @@
 # Ghi chú cho AI agent khi làm việc với repo này
 
-Đọc `README.md` trước: bảng mục lục (mục trên web → file code → dữ liệu), lệnh chạy, việc tiếp theo.
+Web PT "Nghĩa PT" (Astro 7, tĩnh). `README.md` có mục lục: trang nào → file nào → dữ liệu nào. Đọc file này xong là làm được; cần chi tiết mới mở tài liệu trong `docs/`.
 
-## Bối cảnh
-- Web PT "Nghĩa PT": Lê Trọng Nghĩa, hơn 10 năm lập trình viên AI, ngồi văn phòng 8 tiếng/ngày, giờ làm PT. Kèm 1-1 tại TP.HCM và coaching online. Zalo/ĐT 0907754718.
-- Người đọc: dân văn phòng Việt Nam. Toàn bộ tiếng Việt, xưng "mình – bạn".
-- Giọng: **dứt khoát, mạnh mẽ**, nói thẳng kết luận, câu ngắn. Không giọng giáo viên dỗ dành.
-- Tinh thần: **đồng hành, không áp lực**. Nói chuyện bằng kết quả (số đo, mức tạ, giấc ngủ), không ép KPI, không dọa, không chê.
-- Astro 7, web tĩnh, deploy GitHub Pages qua `npm run deploy` (nhánh gh-pages). Không có backend; form và thống kê qua Google Apps Script.
+## Ba điều dễ sai nhất
+1. Đẩy `main` không làm web đổi. Lên web bằng `npm run deploy` (nhánh gh-pages); CMS vừa sửa thì `git pull` trước.
+2. Nhân vật trên web là ảnh AI theo ảnh thật (`public/assets/nhan-vat/`). Không vẽ SVG tay, không thay bằng Open Peeps.
+3. Không bao giờ commit `.mat-khau`, `.mat-khau.tat`: repo public.
 
-## Quy tắc
-- Thông tin chung chỉ sửa ở `src/config.mjs`. Nội dung dạng danh sách ở `src/data/`. Bài viết ở `src/content/blog/*.md`, sửa được bằng Pages CMS (`.pages.yml`): giữ đúng tên trường.
-- Đường dẫn trong trang viết tuyệt đối (`/blog/`, `/assets/...`); plugin trong `astro.config.mjs` tự gắn base khi build.
-- Style section trang chủ ở `src/styles/home/<Tên>.css`, import trong component cùng tên. Mọi breakpoint ở `responsive.css` (riêng trang công cụ/blog có media query cuối file của nó). Màu, font ở `tokens.css`.
-- JS chia module trong `src/scripts/`, mỗi module tự thoát nếu trang không có phần tử của nó.
-- **Không bịa** kết quả, ảnh trước/sau, đánh giá, chứng chỉ, số liệu cá nhân của Nghĩa. Dữ liệu thật mới vào `ket-qua.json`. Phần minh họa phải ghi "Minh họa".
-- Số liệu sức khỏe, dinh dưỡng phải có nguồn đã kiểm (tên + năm + link mở được). Không hứa kết quả. Bài sức khỏe ghi rõ khi nào cần đi khám.
-- Bài blog mới: **bắt buộc theo chuẩn SEO trong `docs/viet-blog.md`** (từ khóa, slug, title, description, cấu trúc h2/h3, FAQ, link nội bộ, nguồn) và mẫu `docs/mau-bai-viet.md`. Chạy `npm run kiem-tra` và `npm run build && npm run seo`. Ảnh bìa: chọn `pose` (thư viện `src/data/nhan-vat.json`) hoặc ảnh riêng `brand/thumb/<slug>.webp`. Mục tiêu điểm ≥ 9/10, ghi điểm vào `docs/cham-diem/`.
-- Nhân vật: chỉ dùng Open Peeps qua `tools/nhan-vat/peep.cjs` (đeo kính, dáng thon `buff 0.88`, giữ đồng bộ). Không vẽ tay SVG nhân vật.
-- Hiệu ứng tôn trọng `prefers-reduced-motion`. Focus rõ, vùng chạm ≥ 44px trên mobile.
+## Việc hay làm → sửa ở đâu
 
-## Kiểm tra trước khi push
-- `npm run build` không lỗi, `npm run kiem-tra` và `npm run seo` đạt hết.
-- Chụp màn hình 1440px và 390px (Playwright): không tràn ngang, không lỗi console.
+| Việc | Sửa |
+|---|---|
+| SĐT, Zalo, mạng xã hội, menu | `src/config.mjs`; SĐT còn viết cứng ở `integrations/google-sheets/Code.gs` (`ZALO`) và `tools/banner/tao-banner.mjs` |
+| Giá | `src/data/bang-gia.json` + câu hỏi về giá trong `src/data/hoi-dap.json` |
+| Chữ trang chủ | `src/data/trang-chu.json`; đầu trang ở `src/components/home/Hero.astro` |
+| Thêm, bỏ, đổi thứ tự mục trang chủ | `src/pages/index.astro` + `src/components/home/<Tên>.astro` + `src/styles/home/<Tên>.css` |
+| Bài blog mới | `src/content/blog/<slug>.md` theo `docs/viet-blog.md` |
+| Học viên thật, chứng chỉ | `src/data/ket-qua.json` (lộ trình mẫu là `story.json`) |
+| Bài tập trong giáo án | `src/data/giao-an.js` (`EX`, `FIX`, độ khó `KHO`) + `src/data/bai-tap.json`, rồi `npm run bai-tap` |
+| Màu, font | `src/styles/tokens.css`; đọc `docs/thiet-ke.md` trước |
+| Menu điện thoại | `src/components/Header.astro`, `src/scripts/nav.js`, `src/styles/layout.css` |
+| Ảnh | `docs/anh.md` |
+
+## Nội dung
+- Nghĩa: hơn 10 năm lập trình viên AI, từng ngồi văn phòng 8 tiếng/ngày, giờ làm PT. Kèm 1-1 tại Phú Nhuận và quận lân cận, coaching online.
+- Người đọc: dân văn phòng Việt Nam. Xưng "mình – bạn". Giọng **dứt khoát**, nói thẳng kết luận, câu ngắn. Đồng hành, không áp lực: nói bằng số đo, không dọa, không chê, không ép.
+- Ít chữ. Chủ web hay chê chữ nhiều và chú thích thừa.
+- **Không bịa** kết quả, ảnh trước/sau, đánh giá, chứng chỉ, số liệu của Nghĩa. Phần minh họa phải ghi rõ là minh họa.
+- Số liệu sức khỏe, dinh dưỡng phải có nguồn mở được (tên + năm + link). Không hứa kết quả. Bài sức khỏe ghi khi nào cần đi khám.
+
+## Code
+- Nội dung dạng danh sách ở `src/data/`; file có trong `.pages.yml` thì giữ đúng tên trường, CMS đang dùng.
+- Đường dẫn viết tuyệt đối (`/blog/`, `/assets/...`); plugin trong `astro.config.mjs` tự gắn đường dẫn gốc khi build.
+- Breakpoint chung ở `responsive.css`; CSS của công cụ, blog và vài mục có media query riêng cuối file.
+- Hiệu ứng tôn trọng `prefers-reduced-motion`, mỗi trang tối đa một chuyển động tự chạy. Focus rõ, vùng chạm ≥ 44px trên điện thoại.
+
+## Kiểm tra trước khi deploy
+- `npm run build && npm run kiem-tra && npm run seo`: không lỗi.
+- Chụp 1440px và 390px (Playwright): không tràn ngang, không lỗi console.
+- Đổi giao diện lớn: tự soát rồi đưa người chấm độc lập theo `docs/cham-diem/web.md`.

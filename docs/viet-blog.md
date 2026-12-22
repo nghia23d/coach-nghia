@@ -1,33 +1,28 @@
 # Hướng dẫn viết bài blog (cho người và AI)
 
-## File
-- Bài: `src/content/blog/<slug>.md`. Slug không dấu, gạch nối, ngắn (vd `creatine-co-hai-than-khong`).
-- Ảnh: khai báo trong `tools/anh/specs/<slug>.json`, chạy `npm run anh` để tạo ra `public/assets/blog/<slug>/*.webp`. Không tự đặt file ảnh khác.
-- Kiểm tra: `npm run kiem-tra` (đếm từ, ảnh, spec, tên bài tập).
+Mẫu để copy: [mau-bai-viet.md](mau-bai-viet.md).
+
+## Các bước
+1. Chọn từ khóa (mục Chuẩn SEO, ý 1), xem `ls src/content/blog/` để không trùng bài đã có.
+2. Viết `src/content/blog/<slug>.md`.
+3. Khai báo 2–3 ảnh trong bài ở `tools/anh/specs/<slug>.json`, chạy `npm run anh`. File spec là bắt buộc, mọi ảnh trong bài phải có trong đó.
+4. `npm run kiem-tra <slug>`, rồi `npm run build && npm run seo`.
+5. Chấm theo bảng cuối file này, cần ≥ 9, ghi điểm vào `docs/cham-diem/<danh-muc>.md`.
+6. `npm run deploy`.
 
 ## Frontmatter
-```yaml
----
-title: "Creatine có hại thận không? Nghiên cứu nói gì"   # ≤ 65 ký tự
-description: "..."           # 140–160 ký tự, nói rõ bài trả lời gì
-category: thuc-pham-bo-sung  # dan-van-phong | lich-tap | dinh-duong | thuc-pham-bo-sung | ai-tap-luyen | the-hinh | suc-khoe
-date: 2026-12-11
-cover: /assets/blog/<slug>/cover.webp
-coverAlt: "mô tả ảnh bìa"
-featured: false              # true cho tối đa 1 bài mỗi danh mục
----
-```
 
-## Thân bài
-- **≥ 1300 từ** (đếm theo khoảng trắng, không tính frontmatter). Mục tiêu 1400–1800.
-- Mở bài 2–4 câu bằng một tình huống thật của dân văn phòng, rồi trả lời ngay câu hỏi chính (người đọc biết đáp án trong 30 giây đầu).
-- Ngay sau mở bài: khối tóm tắt `> **Tóm nhanh:** ...` 2–4 ý ngắn.
-- H2 (`##`) cho từng phần, H3 khi cần. Có ít nhất 1 bảng markdown khi hợp nội dung.
-- Có phần làm được ngay: các bước, lịch, ví dụ số cụ thể (người 65 kg ăn bao nhiêu đạm…).
-- Cuối bài: `## Câu hỏi thường gặp` 3 câu (`### Câu hỏi?` + trả lời 2–4 câu), rồi `## Nguồn tham khảo` liệt kê nguồn có link.
-- 2–3 ảnh trong thân bài (ngoài ảnh bìa): `![alt mô tả rõ](/assets/blog/<slug>/<ten>.webp)` đặt ở nơi ảnh giúp hiểu nhất.
-- Link nội bộ khi hợp: công cụ `/cong-cu/tdee/`, `/cong-cu/bmi/`, `/cong-cu/giao-an/`, bài khác `/blog/<slug>/`. Không link tới bài chưa có trong danh sách.
-- Câu kết mời nhẹ nhàng (nhắn Zalo nếu muốn được xem tư thế/lên lịch riêng), một câu thôi.
+| Trường | Bắt buộc | Quy định |
+|---|---|---|
+| `title` | có | ≤ 60 ký tự là đẹp, tối đa 65 |
+| `description` | có | 120–160 ký tự, trần 170 |
+| `category` | có | một `id` trong `src/data/categories.json` |
+| `date` | có | `YYYY-MM-DD` |
+| `pose` | không | dáng nhân vật trên bìa, `id` trong `src/data/nhan-vat.json`; để trống thì web tự chọn |
+| `cover`, `coverAlt` | không | chỉ khi muốn file bìa in sẵn chữ, xem [anh.md](anh.md) |
+| `seoTitle` | không | tiêu đề trên Google khi tiêu đề bài dài |
+| `updated` | không | chỉ ghi khi sửa nội dung đáng kể |
+| `featured` | không | `true` cho tối đa một bài mỗi danh mục |
 
 ## Giọng văn
 - Nghĩa PT: từng làm lập trình viên AI hơn 10 năm, ngồi bàn 8 tiếng/ngày, đau lưng mỏi cổ, rồi chuyển sang làm PT. Xưng **mình**, gọi người đọc **bạn**. Giọng **dứt khoát, mạnh mẽ**: nói thẳng kết luận, câu ngắn, động từ mạnh, khuyên rõ "làm cái này, bỏ cái kia". Không giọng giáo viên dỗ dành, không rào đón dài dòng. Tinh thần **đồng hành, không áp lực**: nói chuyện bằng số đo và kết quả, không dọa, không chê, không ép. Vẫn tôn trọng người đọc và trung thực về giới hạn bằng chứng.
@@ -42,10 +37,9 @@ featured: false              # true cho tối đa 1 bài mỗi danh mục
 - Không chắc thì không viết số.
 
 ## Spec ảnh `tools/anh/specs/<slug>.json`
-Mảng các ảnh. `file` phải khớp đường dẫn trong bài. Luôn có `cover.webp`.
+Mảng các ảnh; `file` khớp tên ảnh trong bài. Loại: `table`, `bars`, `steps`, `exercise`, `photo` (ảnh có sẵn, lệnh không vẽ đè), `cover` (tùy chọn).
 ```json
 [
-  { "file": "cover.webp", "type": "cover", "prompt": "English photo prompt, Asian person, dark moody gym or office, no text" },
   { "file": "bang-lieu.webp", "type": "table", "title": "Liều creatine theo nghiên cứu", "head": ["Cách dùng", "Liều", "Ghi chú"], "rows": [["Duy trì", "3–5 g/ngày", "đơn giản nhất"]], "note": "Nguồn: ISSN 2017" },
   { "file": "dam.webp", "type": "bars", "title": "Đạm trong 100 g", "unit": "g", "items": [{ "label": "Ức gà", "value": 31 }], "note": "Nguồn: USDA" },
   { "file": "cac-buoc.webp", "type": "steps", "title": "5 việc làm giữa giờ", "items": ["Đứng dậy mỗi 45 phút", "..."] },
@@ -53,7 +47,7 @@ Mảng các ảnh. `file` phải khớp đường dẫn trong bài. Luôn có `c
 ]
 ```
 - `exercise.id` phải có trong `tools/anh/exercise-names.txt` (cột đầu). Ảnh ghép tư thế bắt đầu và kết thúc.
-- Bài lịch tập: ít nhất 2 ảnh `exercise`. Bài khác: ưu tiên infographic (`table`, `bars`, `steps`) đúng số liệu trong bài.
+- Ngoài bài lịch tập thì ưu tiên infographic (`table`, `bars`, `steps`) đúng số liệu trong bài.
 - Chữ trong infographic ngắn: tiêu đề ≤ 48 ký tự, mỗi ô ≤ 28 ký tự, tối đa 7 dòng.
 
 ## Chuẩn SEO (bắt buộc, kiểm bằng `npm run kiem-tra` và `npm run build && npm run seo`)
@@ -65,23 +59,24 @@ Mảng các ảnh. `file` phải khớp đường dẫn trong bài. Luôn có `c
 
 **2. Slug (tên file)**: không dấu, gạch nối, 3–7 từ, chứa từ khóa chính. Vd `creatine-co-hai-than-khong`. Đặt rồi không đổi (đổi là mất thứ hạng).
 
-**3. Title** (≤ 60 ký tự, tối đa 65): từ khóa chính ở đầu, cụ thể, có lợi ích hoặc câu hỏi. Không giật tít, không hứa kết quả.
+**3. Title**: từ khóa chính ở đầu, cụ thể, có lợi ích hoặc câu hỏi. Không giật tít, không hứa kết quả.
 - Mẫu: "[Từ khóa]: [điều người đọc nhận được]" · "[Câu hỏi đúng như người tìm gõ]?" · "[Từ khóa] cho [đối tượng]: [cách làm]".
 
-**4. Description** (120–160 ký tự): trả lời ngắn câu hỏi chính + 1 lý do bấm vào. Có từ khóa chính.
+**4. Description**: trả lời ngắn câu hỏi chính + 1 lý do bấm vào. Có từ khóa chính.
 
 **5. Cấu trúc thân bài**
 - Không viết `#` (h1): tiêu đề bài đã là h1. Dùng `##` cho phần chính, `###` cho phần con, không nhảy cấp.
-- Đoạn mở đầu: trả lời thẳng câu hỏi trong 2–3 câu (Google hay lấy đoạn này làm đoạn trích nổi bật), từ khóa chính xuất hiện trong 100 từ đầu.
+- Đoạn mở đầu: một tình huống thật của dân văn phòng, rồi trả lời thẳng câu hỏi trong 2–3 câu (Google hay lấy đoạn này làm đoạn trích nổi bật), từ khóa chính xuất hiện trong 100 từ đầu.
 - Ngay sau: khối `> **Tóm nhanh:**` 2–4 ý.
 - 4–7 mục `##`, tên mục chứa từ khóa phụ tự nhiên. Có ít nhất 1 bảng hoặc danh sách bước khi hợp.
-- Cuối: `## Câu hỏi thường gặp` gồm 3–5 `### Câu hỏi?` + trả lời 2–4 câu (web tự tạo dữ liệu FAQ cho Google). Rồi `## Nguồn tham khảo`.
+- Có phần làm được ngay: các bước, lịch, ví dụ số cụ thể (người 65 kg ăn bao nhiêu đạm).
+- Cuối: `## Câu hỏi thường gặp` gồm 3–5 `### Câu hỏi?` + trả lời 2–4 câu (web tự tạo dữ liệu FAQ cho Google). Rồi `## Nguồn tham khảo` có link. Trước đó một câu mời nhắn Zalo, một câu thôi.
 
 **6. Liên kết nội bộ**: 2–4 link tới bài liên quan (`/blog/<slug>/`) và 1 link công cụ hợp chủ đề (`/cong-cu/giao-an/`, `/cong-cu/tdee/`, `/cong-cu/bmi/`, `/cong-cu/mo-co-the/`, `/cong-cu/1rm/`). Chữ gắn link mô tả đích đến, không viết "bấm vào đây". Bài về khu vực thì link `/pt-phu-nhuan/`.
 
-**7. Hình ảnh**: 2–3 ảnh trong bài, alt mô tả nội dung ảnh (có từ khóa nếu tự nhiên). Ảnh bìa: chọn `pose` hoặc để trống (web tự ghép); muốn ảnh riêng thì thêm `brand/thumb/<slug>.webp` rồi `npm run anh`.
+**7. Hình ảnh**: 2–3 ảnh trong bài, alt mô tả nội dung ảnh (có từ khóa nếu tự nhiên). Bài lịch tập có ít nhất 2 ảnh `exercise`. Đường dẫn `/assets/blog/<slug>/<tên>.webp`.
 
-**8. Độ dài và độ sâu**: ≥ 1300 từ nhưng không độn chữ. Mỗi mục phải có thông tin mới: số liệu có nguồn, ví dụ món Việt, bước làm được ngay.
+**8. Độ dài và độ sâu**: ≥ 1300 từ (nên 1400–1800) nhưng không độn chữ. Mỗi mục phải có thông tin mới: số liệu có nguồn, ví dụ món Việt, bước làm được ngay.
 
 **9. Tin cậy (E-E-A-T)**: số liệu ghi tên nguồn + năm + link mở được; chủ đề sức khỏe ghi khi nào cần đi khám và câu "không thay thế tư vấn y tế"; giọng của Nghĩa PT (từng ngồi văn phòng), không bịa trải nghiệm.
 

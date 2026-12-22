@@ -72,7 +72,7 @@ export default defineConfig({
   redirects: Object.fromEntries(Object.entries(MERGED).map(([a, b]) => [`/blog/${a}`, `${base.replace(/\/$/, '')}/blog/${b}/`])), // đích phải có base: Astro không tự gắn vào thẻ refresh
   site: process.env.SITE_URL || SITE.url,
   base,
-  // Tải trước HTML các link đang hiện trên màn hình (Safari/iPhone cũng chạy); Chrome còn dựng sẵn trang qua speculationrules ở Base.astro
+  // Tải trước HTML các link đang hiện trên màn hình (Safari/iPhone cũng chạy)
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') && !page.includes('/admin') && !Object.keys(MERGED).some((s) => page.includes(`/blog/${s}/`)), serialize: (item) => { const d = blogDates[item.url.match(/\/blog\/([^/]+)\/$/)?.[1]]; if (d) item.lastmod = new Date(d).toISOString(); return item; } }), prefixBase],
 });

@@ -1,0 +1,32 @@
+# Ảnh: loại nào, nằm đâu, làm sao tạo
+
+Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì chạy `npx playwright-core install chromium`, hoặc đặt `CHROME=<đường dẫn Chrome>`.
+
+| Ảnh | Nằm ở | Nguồn, lệnh |
+|---|---|---|
+| Nhân vật Nghĩa PT (ảnh AI theo ảnh thật, nền trong suốt) | `public/assets/nhan-vat/` | gốc `brand/nhan-vat-ai/`, đã tách nền ở `brand/nhan-vat-cat/`; `npm run nap-anh` |
+| Cảnh "10 năm tích tụ" (7 khung) | `public/assets/anh/tich-tu-0..6.webp` | gốc `brand/tich-tu/f0..f6.png`; `npm run nap-anh` |
+| Ảnh bìa bài blog | web tự ghép lúc build | `components/CoverArt.astro` + `pose` trong bài + `src/data/nhan-vat.json` |
+| Ảnh trong bài blog (bảng, cột, các bước, động tác) | `public/assets/blog/<slug>/` | `tools/anh/specs/<slug>.json`; `npm run anh` |
+| Ảnh chụp minh họa trong bài (ảnh AI) | như trên | `node tools/anh/gan-anh-that.mjs <thư mục PNG> <manifest.jsonl>`; trong spec ghi `type: "photo"` để `npm run anh` không vẽ đè |
+| Ảnh và clip động tác | `public/assets/bai-tap/` | `npm run bai-tap` (cần ffmpeg); nguồn free-exercise-db (Unlicense) hoặc video CC0 trong bảng `VIDEO`, `CUT` của `tools/anh/bai-tap.mjs` |
+| Banner mạng xã hội | `brand/banner/` | chữ ở mảng `BANNERS` trong `tools/banner/tao-banner.mjs`; `npm run banner`. Ảnh `public/assets/banner/web-*.webp` là bản cũ, web không dùng |
+| Ảnh chia sẻ chung `og.jpg`, `og-co-the.jpg` | `public/assets/` | `node tools/anh/og.mjs`, `node tools/anh/og-co-the.mjs` |
+
+## Thêm dáng nhân vật mới
+1. Tạo ảnh bằng AI theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`, lưu `brand/nhan-vat-ai/nv-<tên>.webp`.
+2. `npm run nap-anh`. Lệnh này không ghi đè ảnh đã có trong `public/`; muốn nạp lại thì xóa file cũ trước.
+3. Cần nền trong suốt: tách bằng `tools/nhan-vat/cat-nen.m` (macOS Vision), làm sạch viền bằng `tools/nhan-vat/khu-vien.py`.
+4. Thêm một dòng vào `src/data/nhan-vat.json` (web, CMS và ảnh bìa dùng chung danh sách này).
+
+Ảnh nhân vật đặt lên nền nào cũng được; cần ô nền xanh thì thêm class `.nv-o`. Ánh đèn trong ảnh cảnh chỉnh bằng `tools/anh/doi-neon.py` (giữ cây và đồ ăn đúng màu).
+
+## Ảnh bìa bài blog
+- Mặc định: để trống `cover`. Web tự ghép nhân vật + tiêu đề + logo. Chọn dáng bằng `pose`.
+- Có ảnh nền riêng: đặt ảnh chụp không chữ ở `public/assets/blog/<slug>/nen.webp`.
+- Có file bìa in sẵn chữ (hiện khi chia sẻ Facebook, Zalo): thêm mục `cover` vào spec, `npm run anh`, rồi điền `cover: /assets/blog/<slug>/cover.webp`.
+
+## Đổi màu nhấn
+Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ.
+
+Open Peeps (`tools/nhan-vat/peep.cjs`) chỉ còn dùng cho ảnh in từ spec. Đừng dùng nó làm nhân vật trên trang.

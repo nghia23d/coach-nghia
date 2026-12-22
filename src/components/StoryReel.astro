@@ -15,7 +15,7 @@ const items = S.hocVien.filter((h) => h.hien && h.slides?.length);
       <ul class="reel-row" role="list">
         {items.map((s, i) => (
           <li>
-            <button type="button" class="reel-bub" data-i={i} aria-label={`Xem ${s.minhHoa ? 'lộ trình' : 'story của'} ${s.ten}${s.moTa ? `, ${s.moTa}` : ''}${s.minhHoa ? ' (minh họa)' : ''}`}>
+            <button type="button" class="reel-bub" data-i={i}>
               <span class="reel-ring"><img src={s.anh || s.slides.at(-1).anh} alt="" width="168" height="168" loading="lazy" /></span>
               <b>{s.ten}</b>
               {s.moTa && <small>{s.moTa}</small>}

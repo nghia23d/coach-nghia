@@ -49,6 +49,24 @@ Mỗi vòng hai người chấm độc lập, chưa từng thấy web, không bi
 
 Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viết đúng cách form đang chạy, nguồn Fisher đổi sang bản đã bình duyệt, giá online thống nhất, nhãn lỗi ở mục cuộn biến mất dần, giãn khoảng cách trang giá.
 
+### Trang công cụ 3D: bản mới so với bản cũ (23/12/2026)
+
+Chấm mù: mỗi người nhận ảnh máy tính và điện thoại của hai bản, đặt tên A và B, không biết bản nào mới. Bản mới: nhân vật hoạt hình có tóc, quần áo, số đo theo ANSUR II; nền xanh đêm, chữ Inter và Noto Serif Display.
+
+| Người chấm | Bản mới | Bản cũ |
+|---|---|---|
+| 1 | 8 | 6 |
+| 2 | 7,5 | 6 |
+| 3, sau khi sửa bố cục | 7,5 | 6 |
+| 4, sau khi sửa bố cục | 7 | 5 |
+
+Đã sửa sau lượt cuối, chưa chấm lại: nhãn số đo trên điện thoại xếp sát chỗ đo, dòng "Ăn … kcal/ngày" khi giữ dáng, số mặc định trong form sáng hơn.
+
+Còn bị chê:
+- Người nam 176 cm, 78 kg, 11% mỡ trông mảnh. Vòng đo đã khớp nhóm người có cơ trong ANSUR II (lệch dưới 1 cm); thử cho đầu nhỏ lại 5% thì không khác rõ nên giữ nguyên.
+- Mọi dáng dùng chung một khuôn mặt. Người béo phì có bụng căng tròn, cổ và cổ chân nhỏ.
+- Ảnh đội hình ở trang Công cụ chưa ghi tên từng dáng.
+
 ### Còn thiếu để lên 9 trở lên (chỉ chủ web bổ sung được)
 - Ảnh chụp thật của Nghĩa, chứng chỉ, làm PT từ khi nào, tên phòng gym hay tập.
 - Số đo trước/sau thật của Nghĩa hoặc một học viên đồng ý đăng.

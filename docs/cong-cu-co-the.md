@@ -1,23 +1,31 @@
 # Công cụ Phân tích cơ thể (`/cong-cu/co-the/`)
 
-Vẽ dáng người theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và dáng mục tiêu. Các trang `/cong-cu/tdee/`, `/cong-cu/bmi/`, `/cong-cu/mo-co-the/` dùng chung công cụ này, chỉ khác tiêu đề cho SEO; viết bài mới thì link trang nào cũng được.
+Vẽ dáng người 3D theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và dáng mục tiêu. Các trang `/cong-cu/tdee/`, `/cong-cu/bmi/`, `/cong-cu/mo-co-the/` dùng chung công cụ này, chỉ khác tiêu đề cho SEO; viết bài mới thì link trang nào cũng được.
 
-| Phần | File |
+| Muốn sửa | File |
 |---|---|
-| Khung trang, ô nhập, hỏi đáp | `src/components/BodyTool.astro`, `BodyFields.astro`, `BodyFaq.astro` |
-| Công thức | `src/scripts/calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, hệ số khác nhau nên sửa cả hai nếu đổi công thức chung |
-| Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và thẻ `<select name="act">` trong `BodyTool.astro` |
-| Phân tích, hiện kết quả | `src/scripts/tools.js` |
-| Hình 2D, số đo, mục tiêu | `src/scripts/body-figure.js` (tự kiểm tra: `node src/scripts/body-figure.js`) |
-| Thanh kéo, đổi 2D/3D | `src/scripts/body-tool.js` |
-| Người 3D (three.js) | `src/scripts/body-3d.js`; chỉ tải khi máy có WebGL2, không thì giữ hình 2D |
+| Form, thanh kéo, sân khấu, thanh thời gian | `src/components/BodyTool.astro` + `src/styles/co-the.css` |
+| Hỏi đáp dưới công cụ | `src/components/BodyFaq.astro` |
+| Dáng mẫu (Gầy, Skinny fat, V-shape, Đô con…) | bảng `MAU` ở `src/scripts/body-tool.js`: BMI, % mỡ, tỉ lệ chỉnh thêm từng vòng |
+| Công thức vòng đo ước tính | bảng `VONG` ở `src/scripts/body-figure.js` (tự kiểm tra: `node src/scripts/body-figure.js`) |
+| Dáng mục tiêu, số tuần | `goalBody()`, `plan()` cùng file |
+| Ánh sáng, tư thế, chỉ số quanh người, thước dây | `src/scripts/body-3d.js` (three.js) |
+| Kết quả chữ và bảng ở dưới | `src/scripts/tools.js`, công thức ở `calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, đổi công thức chung thì sửa cả hai |
+| Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và `<select name="act">` trong `BodyTool.astro` |
+| Mặt, tóc, quần áo của nhân vật | `tools/3d/README.md` |
+| Trang danh sách `/cong-cu/` | `src/pages/cong-cu/index.astro`, `src/components/ToolCard.astro`, `src/styles/cong-cu.css` |
 
-## Tạo lại mô hình 3D
-1. `node tools/3d/build.mjs`: dựng từ MakeHuman (CC0) ra `public/assets/3d/`. Lần đầu tải khoảng 280 MB vào `tools/3d/.cache` (không lên git).
-2. Chạy web ở cổng 4329, rồi `CHROME=<đường dẫn Chrome> node tools/3d/snap.cjs` chụp ảnh cho thẻ.
-3. `node tools/anh/og-co-the.mjs` tạo ảnh chia sẻ.
+## Hình chạy thế nào
+1. `body-tool.js` đọc form, gọi `plan()` ra hai bộ số: hôm nay `M` và mục tiêu `G`.
+2. `body-shape.js` nắn lưới người cho từng vòng (cổ, ngực, eo, mông, bắp tay, cẳng tay, đùi, bắp chân, bề ngang vai) bằng đúng số trong `M`, `G`.
+3. `body-3d.js` vẽ; kéo thanh "Hôm nay → Mục tiêu" chỉ là pha hai dáng trên GPU nên mượt cả máy yếu.
+4. Máy không có WebGL2 hoặc bật tiết kiệm dữ liệu thì giữ hình 2D (`bodySVG`), số liệu y như nhau.
 
-## Hình 3D già theo tuổi
-- Dáng: target `tuoi-male`, `tuoi-female` (old − young của MakeHuman; thân giảm một nửa, nam giảm thêm ở cằm, má, quanh miệng).
-- Da: ba lớp trẻ → trung niên (`da-*-trung`) → lớn tuổi (`da-*-gia`, đã cân màu). Nét mặt theo tuổi và tóc bạc từ thái dương vẽ trong shader.
-- Đường cong theo tuổi nằm trong `set()` của `src/scripts/body-3d.js`.
+## Số đo lấy từ đâu
+- Có thước dây thì dùng đúng số nhập. Chưa có thì ước tính bằng bảng `VONG`, hiện dấu `~`.
+- `VONG` là hồi quy trên dữ liệu đo thật của 4.082 nam, 1.986 nữ (ANSUR II, quân đội Mỹ, 2012, công khai): https://www.openlab.psu.edu/ansur2/. Lệch trung bình dưới 0,5 cm ở mọi nhóm gầy tới béo, từng người lệch cỡ 1,5–3 cm. Mẫu là người Mỹ, chưa có bộ số đo công khai tương đương của người Việt.
+- Bắp tay, cẳng tay là số đo lúc thả lỏng.
+- Eo suy ngược từ công thức Hải quân Mỹ, nên đo đúng số đó sẽ ra lại đúng % mỡ.
+
+## Kiểm tra sau khi sửa
+`npm run kiem-tra` dựng 140 dáng nam nữ từ rất gầy tới béo phì, báo lỗi khi vòng nào lệch số quá 0,5 cm hoặc thể tích lệch xa cân nặng. Rồi mở trang ở 1440px và 390px, bấm hết dáng mẫu, bấm từng chỉ số để thước dây quấn vào.

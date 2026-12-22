@@ -42,7 +42,7 @@ npm run deploy       # build + đẩy lên nhánh gh-pages, web cập nhật sau
 | SĐT, Zalo, Facebook, Instagram, khu vực, menu, link Google Sheet | `src/config.mjs`; SĐT còn hai chỗ viết cứng, xem `CLAUDE.md` |
 | Head, SEO, font, CSP | `src/layouts/Base.astro` (thêm script ngoài thì thêm tên miền vào thẻ Content-Security-Policy) |
 | Menu, chân trang | `src/components/Header.astro`, `Footer.astro`; menu điện thoại: `src/scripts/nav.js` |
-| Màu, font, bo góc | `src/styles/tokens.css` |
+| Màu, bo góc | `src/styles/tokens.css`; font: `src/styles/fonts.css`; nền sao: `public/assets/sao.svg` |
 | CSS | `src/styles/`: `base`, `layout`, `pages`, `blog`, `tools`, `home/<Section>`; breakpoint chung ở `responsive.css` |
 | JS | `src/scripts/main.js` gọi từng module; module tự thoát nếu trang không có phần tử của nó |
 | Icon | `src/components/Icon.astro` |
@@ -62,7 +62,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 | Hỏi đáp | `Faq` | `hoi-dap.json` |
 | Lời mời cuối trang, form | `Cta` | |
 
-`Story`, `Method` trong cùng thư mục thuộc trang `/gioi-thieu/`; `Tools` thuộc `/cong-cu/`.
+`Story`, `Method` trong cùng thư mục thuộc trang `/gioi-thieu/`.
 
 ### Các trang khác
 

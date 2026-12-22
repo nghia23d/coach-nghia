@@ -5,14 +5,15 @@ import Icon from './Icon.astro';
 import { SITE } from '../config.mjs';
 import { TOOLS } from '../data/tools.js';
 import '../styles/tools.css';
+// Không truyền h1 thì công cụ tự lo tiêu đề (BodyTool đặt tiêu đề ngay trên form, cạnh hình)
 const { title, seoTitle, h1, lead, description, src, id, image, page = 'cong-cu' } = Astro.props;
 ---
 <Base page={page} title={title} seoTitle={seoTitle} image={image} description={description} crumbs={[{ name: 'Công cụ', url: '/cong-cu/' }, { name: title, url: Astro.url.pathname }]}>
-  <section class="page-hd page-ph wrap tool-hd">
+  {h1 && <section class="page-hd page-ph wrap tool-hd">
     <p class="eyebrow"><a href="/cong-cu/">Công cụ</a></p>
     <h1 set:html={h1} />
     <p class="lead">{lead}</p>
-  </section>
+  </section>}
   <section class="wrap tool-body">
     <div class="tool-main">
     <slot />

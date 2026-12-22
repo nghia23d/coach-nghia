@@ -1,0 +1,16 @@
+---
+// Thẻ công cụ: hình nhỏ cho thấy công cụ làm gì, tên, một câu. Dữ liệu ở data/tools.js, kiểu ở styles/cong-cu.css.
+import Icon from './Icon.astro';
+const { t } = Astro.props;
+const TUAN = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], TAP = [0, 2, 4, 5]; // lịch minh họa: tuần bốn buổi
+const DIA = [[92, 22, 116], [120, 18, 92], [143, 13, 62]]; // đĩa tạ: cách tâm, dày, cao
+---
+<a class="tc" href={t.href}>
+  <span class={`tc-v is-${t.id}`} aria-hidden="true">
+    {t.id === 'giao-an' && TUAN.map((d, i) => <span class:list={['d', { on: TAP.includes(i) }]}>{d}</span>)}
+    {t.id === 'bai-tap' && ['Pullups', 'Barbell_Bench_Press_-_Medium_Grip', 'Dumbbell_Lunges'].map((f) => <span class="k"><img src={`/assets/bai-tap/${f}.webp`} alt="" width="360" height="240" loading="lazy"></span>)}
+    {t.id === '1rm' && <svg viewBox="-190 -66 380 132"><rect x="-184" y="-4" width="368" height="8" rx="4" class="b"/>{[-1, 1].map((s) => DIA.map(([x, w, h], i) => <rect x={s * x - w / 2} y={-h / 2} width={w} height={h} rx="5" class={`p${i}`}/>))}{[-1, 1].map((s) => <rect x={s * 76 - 5} y="-11" width="10" height="22" rx="3" class="b"/>)}</svg>}
+  </span>
+  <h3>{t.name}</h3><p>{t.text}</p>
+  <span class="tc-go">Dùng thử <Icon name="arrow-up-right" size={18} /></span>
+</a>

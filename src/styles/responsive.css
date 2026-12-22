@@ -4,7 +4,7 @@
 @media (max-width:1180px){
   .burger{display:grid;margin-left:0}.hd-zalo{display:inline-flex;margin-left:auto}
   /* blur nền header khi cuộn rất nặng trên điện thoại (giật, lắc): dùng nền đặc */
-  .hd,.hd.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  .hd,.hd.solid{backdrop-filter:none;-webkit-backdrop-filter:none}
   #menu{position:fixed;inset:76px 0 auto;flex-direction:column;gap:2px;padding:14px 20px 24px;background:var(--bg);box-shadow:0 30px 60px rgba(0,0,0,.5);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
   #menu.open{transform:none;opacity:1;visibility:visible}
   #menu a{min-height:50px;font-size:17px;padding:0 14px}
@@ -25,9 +25,9 @@
   .btn{width:100%}
 }
 /* Trang chủ: thêm "html" để thắng CSS của từng section (nạp sau file này) */
-@media (max-width:1024px){html .method-grid,html .faq-grid{grid-template-columns:1fr;gap:40px}html .method-side{display:contents}html .never{order:3;margin:0}html .tl-grid{grid-template-columns:1fr 1fr}
+@media (max-width:1024px){html .method-grid,html .faq-grid{grid-template-columns:1fr;gap:40px}html .method-side{display:contents}html .never{order:3;margin:0}
 }
-@media (max-width:560px){html .tl-grid{grid-template-columns:1fr}html .story-nav{display:none}html .pcard{flex-basis:82%}html .step{padding:18px 0}html .faq-list summary{font-size:18px}
+@media (max-width:560px){html .story-nav{display:none}html .pcard{flex-basis:82%}html .step{padding:18px 0}html .faq-list summary{font-size:18px}
 }
 @media (max-width:900px){
   html .scan{height:360vh}
@@ -46,7 +46,7 @@
 }
 @media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}}
 @media (max-width:560px){html .page-hd{padding-top:110px}html .page-hd h1{font-size:clamp(36px,10vw,48px)}}
-@media (max-width:1024px){html .tl-grid.all{grid-template-columns:1fr 1fr}}@media (max-width:560px){html .tl-grid.all{grid-template-columns:1fr}html .tl-grid.all .tool.main{grid-row:auto}}
+
 /* Thư viện bài tập: 2 cột trên điện thoại */
 @media (max-width:560px){html .bt-grid{grid-template-columns:1fr 1fr;gap:10px}html .bt-body{padding:10px 10px 12px}html .bt-body h3{font-size:14.5px}html .bt-vi{font-size:13px}html .bt-cue{display:none}html .bt-tags span{font-size:13px;padding:2px 8px}html .sao{font-size:13px}html .sao small{display:none}}
 /* Trang liên hệ: form lên sớm hơn */
@@ -59,9 +59,7 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:560px){html .bg-2{grid-template-columns:1fr}html .bg-in,html .bg-out{padding-inline:18px}html .bg-out .bg-price b{font-size:46px}html .bg-card{padding:22px 20px}html .bg-cta .btn{width:100%;padding:0 16px;font-size:15px}html .bg-promise{padding:24px 20px}html .bg-flow{grid-template-columns:1fr}html .bg-h3{margin-top:36px}}
 @media (max-width:900px){html .bg-promises,html .bg-faq{grid-template-columns:1fr}}
 @media (max-width:760px){html .bt-dlg{width:100%;max-height:92dvh;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0}html .bt-dlg[open]{grid-template-columns:1fr}html .bt-dlg-media{display:block}html .bt-dlg-body{padding:18px 18px 28px}html .bt-dlg-body h3{font-size:21px}html .bt-dlg .bt-cue{display:flex}html .bt-dlg .bt-vi{font-size:14.5px}html .bt-dlg .sao{font-size:14px}html .bt-dlg .sao small{display:inline}html .bt-dlg .bt-tags span{font-size:13px;padding:3px 10px}html .bt-count{text-align:left;margin-bottom:18px}}
-@media (max-width:560px){html .bf-card{padding:16px 12px 14px}html .bf-stage{margin-inline:-4px}html .bf-lab text{font-size:4.2px}html .bf-lab .v{font-size:6px}html .bf-cap{font-size:3.8px}html .bf-h text{font-size:4px}html .bf-ctl{padding:12px}html .bf-now{font-size:14.5px}html .calc .bd-tape{grid-template-columns:1fr 1fr 1fr;gap:8px}}
-@media (max-width:560px){html .tool.feat,html .tl-grid.all .tool.feat{padding:26px 46% 26px 22px;min-height:250px}html .tl-grid.all .tool.feat h3{font-size:24px}html .tl-grid.all .tool.feat h3{font-size:26px}html .tl-grid.all .tool.feat p{font-size:15.5px}html .tool-fig,html .tl-grid.all .tool-fig{width:46%;right:1%;top:14%;bottom:0}html .tool-new{top:16px;right:16px}}
-@media (max-width:560px){html .bd-more .bd-tape{grid-template-columns:1fr 1fr}}
+
 /* Thanh trên: máy nhỏ thu khoảng cách để nút menu không bị đẩy ra ngoài; dưới 350px nút Zalo chỉ còn icon */
 @media (max-width:420px){.hd .wrap{gap:10px}.logo{gap:8px;font-size:17px}.hd-zalo{padding:0 12px}}
 @media (max-width:350px){html .hud{gap:8px 10px}html .hud span{font-size:12px}.hd-zalo{padding:0 13px;gap:0;font-size:0}.hero-act .hero-cta{flex-wrap:wrap}.hero-act .btn,.hero-act .btn-main{flex:1 1 100%}}

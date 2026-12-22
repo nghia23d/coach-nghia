@@ -1,6 +1,5 @@
 // Hình người 2D (nhìn trước + nhìn nghiêng) vẽ bằng SVG từ chỉ số cơ thể, đơn vị cm thật.
-// Các vòng (eo, mông, ngực, tay, đùi…) ước tính từ chỉ số khối mỡ FMI và khối nạc FFMI (kg/m²);
-// hệ số chọn cho khớp số đo trung bình người trưởng thành (nam 172 cm, nữ 160 cm). Có số đo thước dây thì dùng số thật.
+// Các vòng (eo, mông, ngực, tay, đùi…) ước tính bằng bảng VONG bên dưới. Có số đo thước dây thì dùng số thật.
 // shortcut: hình minh họa tỉ lệ, không phải quét 3D; muốn sát người thật hơn thì cần ảnh hoặc máy đo.
 import { bmi, energy } from './calc.js';
 
@@ -19,19 +18,24 @@ export function navyBf({ sex, cm, waist, neck, hip }) {
 }
 export const estBf = ({ sex, cm, kg, age }) => clamp(1.2 * bmi(kg, cm) + 0.23 * age - (sex === 'nu' ? 0 : 10.8) - 5.4, 4, 55);
 
-// Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck) ghi đè.
-export function measures({ sex, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf }) {
+// Vòng (cm) = e^(a + b·ln(cao, m) + c·ln(nặng, kg) + d·tỉ lệ mỡ): hồi quy trên 6.068 người đo thước thật (ANSUR II, 2012, dữ liệu công khai của quân đội Mỹ),
+// lệch trung bình dưới 0,5 cm ở mọi nhóm từ gầy tới béo, từng người lệch cỡ 1,5–3 cm. Bắp tay, cẳng tay đổi từ lúc gồng sang thả lỏng (nam bớt 2,2 và 1 cm, nữ 1,1 và 0,7 cm). vai: bề ngang hai vai.
+const VONG = {
+  nam: { hip: [2.9369, -0.1205, 0.3867, 0.1739], chest: [2.8251, -0.3895, 0.4561, 0.1389], arm: [0.4982, -1.2266, 0.8719, -0.7642], thigh: [1.8458, -0.5702, 0.5897, -0.0436], calf: [1.6897, -0.5342, 0.5281, -0.2989], neck: [1.9296, -0.6632, 0.4982, -0.3929], cangTay: [1.158, -0.6611, 0.6203, -0.6392], vai: [2.3074, -0.3067, 0.4111, -0.1267] },
+  nu: { hip: [3.5532, 0.2801, 0.1731, 0.6348], chest: [2.8896, -0.3587, 0.4174, 0.2383], arm: [0.6326, -1.0731, 0.8023, -0.3219], thigh: [2.3205, -0.2495, 0.432, 0.3136], calf: [1.357, -0.7524, 0.669, -0.5715], neck: [1.8521, -0.6078, 0.4933, -0.4161], cangTay: [1.0997, -0.6783, 0.6283, -0.511], vai: [2.3096, -0.2664, 0.389, -0.0297] },
+};
+// Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck…) ghi đè.
+export function measures({ sex, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf, vai }) {
   const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100;
   const FMI = clamp(fat / m2, 1, 22), FFMI = clamp((kg - fat) / m2, 11, 27); // tổ hợp phi thực tế (vd 130 cm, 200 kg, 4% mỡ) không làm hình vỡ
-  const h = (cm / (nu ? 160 : 172)) ** 0.6; // người cao hơn thì các vòng lớn hơn một chút ở cùng BMI
-  const e = nu
-    ? { waist: 40.4 + 3.34 * FMI + 0.69 * FFMI, hip: 60 + 3 * FMI + FFMI, chest: 50 + 2.6 * FMI + 1.6 * FFMI, arm: 9 + FMI + 0.8 * FFMI, thigh: 20 + 2.2 * FMI + 1.4 * FFMI, calf: 17 + 0.7 * FMI + 0.9 * FFMI, neck: 18 + 0.5 * FMI + 0.65 * FFMI }
-    : { waist: 43.7 + 3.69 * FMI + 1.09 * FFMI, hip: 62 + 2.2 * FMI + 1.3 * FFMI, chest: 48 + 1.8 * FMI + 2.2 * FFMI, arm: 10 + 0.9 * FMI + 0.9 * FFMI, thigh: 22 + 1.5 * FMI + 1.5 * FFMI, calf: 18 + 0.5 * FMI + 0.9 * FFMI, neck: 20 + 0.6 * FMI + 0.8 * FFMI };
-  for (const k in e) e[k] *= h;
-  const got = { waist, hip, neck, chest, arm, thigh, calf }, real = {};
+  const mo = FMI / (FMI + FFMI), e = {}, V = VONG[nu ? 'nu' : 'nam'];
+  for (const k in V) { const [a, b, c, d] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log((FMI + FFMI) * m2) + d * mo); }
+  // Eo suy ngược từ công thức Hải quân: đo đúng số này thì navyBf() ra lại đúng % mỡ
+  const q = 495 / (mo * 100 + 450), L = Math.log10(cm);
+  e.waist = nu ? 10 ** ((1.29579 + 0.221 * L - q) / 0.35004) + e.neck - e.hip : 10 ** ((1.0324 + 0.15456 * L - q) / 0.19077) + e.neck;
+  const got = { waist, hip, neck, chest, arm, thigh, calf, vai }, real = {}, tay = e.arm;
   for (const k in got) if ((real[k] = !!got[k])) e[k] = got[k];
-  // Nửa bề ngang vai (mỏm vai + cơ delta)
-  e.sh = nu ? cm * 0.115 + (FFMI - 15) * 0.55 + FMI * 0.15 : cm * 0.127 + (FFMI - 18) * 0.7 + FMI * 0.2;
+  e.sh = e.vai / 2; e.giuaDui = e.thigh * (0.9 - 0.04 * clamp((FMI + FFMI - 20) / 15, 0, 1)); e.cangTay *= (e.arm / tay) ** 0.6; // giữa đùi, cẳng tay: chỉ để dựng hình, theo vòng đùi và bắp tay
   return { ...e, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
 }
 
@@ -184,6 +188,13 @@ export function plan(d) {
   return { bf, src, M, G, g, e, goal, weeks: isFinite(w) && w > 0.5 ? Math.max(4, Math.round(w)) : null };
 }
 
+// Xếp nhãn theo hàng dọc: mỗi nhãn sát chỗ nó chỉ nhất có thể, cách nhau ít nhất `gap`, nằm gọn trong [lo, hi]
+export const xepNhan = (Y, gap, lo, hi) => {
+  const S = []; // các nhóm nhãn dính nhau: [tổng, số nhãn]
+  Y.forEach((y, i) => { S.push([y - i * gap, 1]); while (S.length > 1 && S.at(-2)[0] / S.at(-2)[1] > S.at(-1)[0] / S.at(-1)[1]) { const [s, n] = S.pop(); S.at(-1)[0] += s; S.at(-1)[1] += n; } });
+  return S.flatMap(([s, n]) => Array(n).fill(Math.max(lo, Math.min(s / n, hi - (Y.length - 1) * gap)))).map((v, i) => v + i * gap);
+};
+
 // Tự kiểm tra nhanh: node src/scripts/body-figure.js
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.js')) {
   const ok = (c, m) => { if (!c) throw new Error(m); };
@@ -203,5 +214,6 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.j
   ok(lech.weeks === null || lech.e.kcal < lech.e.td, 'không bịa số tuần khi không thâm hụt');
   const cuc = measures({ sex: 'nam', cm: 130, kg: 200, bf: 4 });
   ok(cuc.sh < 40, 'tổ hợp cực đoan không làm vai vượt khung');
+  ok(String(xepNhan([10, 100, 100, 200], 40, 0, 240)) === '10,80,120,200' && String(xepNhan([0, 0, 0], 40, 48, 200)) === '48,88,128', 'nhãn dồn đều hai phía, không vượt mép');
   console.log('body-figure: ok');
 }

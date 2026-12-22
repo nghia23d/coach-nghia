@@ -11,7 +11,8 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 | Ảnh chụp minh họa trong bài (ảnh AI) | như trên | `node tools/anh/gan-anh-that.mjs <thư mục PNG> <manifest.jsonl>`; trong spec ghi `type: "photo"` để `npm run anh` không vẽ đè |
 | Ảnh và clip động tác | `public/assets/bai-tap/` | `npm run bai-tap` (cần ffmpeg); nguồn free-exercise-db (Unlicense) hoặc video CC0 trong bảng `VIDEO`, `CUT` của `tools/anh/bai-tap.mjs` |
 | Banner mạng xã hội | `brand/banner/` | chữ ở mảng `BANNERS` trong `tools/banner/tao-banner.mjs`; `npm run banner`. Ảnh `public/assets/banner/web-*.webp` là bản cũ, web không dùng |
-| Ảnh chia sẻ chung `og.jpg`, `og-co-the.jpg` | `public/assets/` | `node tools/anh/og.mjs`, `node tools/anh/og-co-the.mjs` |
+| Ảnh chia sẻ `og.jpg`, `og-co-the.jpg` | `public/assets/` | `node tools/anh/og.mjs` |
+| Nhân vật 3D, ảnh đội hình trang `/cong-cu/` | `public/assets/3d/` | `tools/3d/README.md` |
 
 ## Thêm dáng nhân vật mới
 1. Tạo ảnh bằng AI theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`, lưu `brand/nhan-vat-ai/nv-<tên>.webp`.
@@ -34,8 +35,8 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 - Có file bìa in sẵn chữ (hiện khi chia sẻ Facebook, Zalo): thêm mục `cover` vào spec, `npm run anh`, rồi điền `cover: /assets/blog/<slug>/cover.webp`.
 
 ## Đổi màu nhấn
-Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ (màu lấy từ `tokens.css`). `<hue_cũ>` là giá trị `ACCENT_HUE` trước khi sửa, đang là 224.
+Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ (màu lấy từ `tokens.css`). `<hue_cũ>` là giá trị `ACCENT_HUE` trước khi sửa, đang là 222.
 
-`--tat-ca` ghi đè mọi ảnh trong `public/` và `brand/`: commit sạch trước khi chạy, chỉ chạy một lần. Màu còn viết cứng ở `tools/banner/tao-banner.mjs`, `tools/anh/og-co-the.mjs`, `tools/khoa-web.mjs`.
+`--tat-ca` ghi đè mọi ảnh trong `public/` và `brand/`: commit sạch trước khi chạy, chỉ chạy một lần. Màu còn viết cứng ở `tools/banner/tao-banner.mjs`, `tools/khoa-web.mjs`, `public/assets/sao.svg` và đèn, bục 3D trong `src/scripts/body-3d.js`.
 
 Open Peeps (`tools/nhan-vat/peep.cjs`) chỉ còn dùng cho ảnh in từ spec. Đừng dùng nó làm nhân vật trên trang.

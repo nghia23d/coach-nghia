@@ -1,13 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Tools from '../../components/home/Tools.astro';
-import '../../styles/blog.css';
+import Icon from '../../components/Icon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { TOOLS } from '../../data/tools.js';
 import '../../styles/tools.css';
+import '../../styles/cong-cu.css';
+
+const chinh = TOOLS.find((t) => t.feat);
 ---
 <Base page="cong-cu" title="Công cụ miễn phí: giáo án, TDEE, BMI" description="Tạo giáo án tập 3, 6, 9 tháng kèm thực đơn, tính TDEE và macro, đo BMI chuẩn châu Á. Miễn phí, không cần đăng ký.">
-  <section class="page-hd page-ph wrap tool-hd cc-hd">
-    <h1>Công cụ miễn phí,<br>dùng được ngay</h1>
+  <section class="page-hd wrap tool-hd cc-hd">
+    <h1>Công cụ miễn phí,<br>dùng được <span class="hl">ngay</span></h1>
     <p class="lead">Không cần đăng ký, không lưu dữ liệu của bạn.</p>
   </section>
-  <Tools all />
+  <section class="cc wrap">
+    <a class="cc-top" href={chinh.href}>
+      <picture>
+        <source media="(max-width:700px)" srcset="/assets/3d/doi-hinh-nho.webp" width="1250" height="990">
+        <img src="/assets/3d/doi-hinh.webp" alt="Các nhân vật 3D mặc đồ tập với đủ dáng người, từ gầy, săn chắc, đô con đến béo phì" width="2050" height="990" fetchpriority="high">
+      </picture>
+      <span class="cc-san" aria-hidden="true"></span>
+      <div class="cc-bar">
+        <div><h2>{chinh.name}</h2><p>{chinh.text}</p></div>
+        <span class="btn btn-main">Mở công cụ <Icon name="arrow-up-right" /></span>
+      </div>
+    </a>
+    <div class="tc-grid">{TOOLS.filter((t) => t !== chinh).map((t) => <ToolCard t={t} />)}</div>
+  </section>
 </Base>

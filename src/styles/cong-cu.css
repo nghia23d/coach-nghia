@@ -1,0 +1,36 @@
+/* Trang /cong-cu/: các dáng người đứng trên sân khấu, mặt trước sân khấu là thẻ của công cụ cơ thể */
+.cc{padding-bottom:110px}
+.cc-hd.tool-hd{padding-bottom:0}.cc-hd .lead{text-wrap:balance}
+@media (min-width:901px){.cc-hd.tool-hd{padding-top:104px}.cc-hd h1{margin-bottom:12px}}
+.cc-top{position:relative;display:block;text-decoration:none}
+.cc-top::before{content:"";position:absolute;inset:4% -4% 20%;background:radial-gradient(46% 60% at 50% 62%,rgba(47,107,246,.5),transparent 72%);pointer-events:none}
+.cc-top img{position:relative;z-index:2;display:block;width:min(88%,1010px,max(640px,(100svh - 470px)*2.07));height:auto;margin:0 auto -46px; /* co theo chiều cao màn để nút Mở công cụ nằm trong màn đầu */-webkit-user-drag:none}
+/* mặt sân khấu nhìn chếch: hẹp ở xa, rộng ở gần */
+.cc-san{position:relative;z-index:1;display:block;height:72px;margin-top:-28px;background:linear-gradient(#101A58,#24389E);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.cc-bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 32px;border-radius:0 0 24px 24px;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--hl)}
+.cc-bar h2{margin:0 0 4px;font-size:clamp(24px,2.4vw,31px)}.cc-bar p{margin:0;font-size:17px;color:var(--muted)}.cc-bar .btn{flex:none}
+.cc-top:hover .btn-main{background:var(--accent-d)}
+@media (max-width:700px){
+  .cc-top img{width:100%;margin:10px auto -20px}
+  .cc-san{height:34px;margin-top:-14px}
+  .cc-bar{flex-direction:column;align-items:stretch;gap:18px;padding:20px 18px 18px}
+}
+
+/* Thẻ ba công cụ còn lại (components/ToolCard.astro) */
+.tc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.tc{display:flex;flex-direction:column;padding:14px 14px 24px;border:1px solid var(--line);border-radius:24px;background:var(--surface);text-decoration:none;transition:transform .35s var(--ease),border-color .35s}
+.tc:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.tc h3{font-size:23px;margin:22px 12px 6px}.tc p{margin:0 12px 20px;font-size:15.5px;color:var(--muted)}
+.tc-go{margin:auto 12px 0;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink)}
+.tc-v{position:relative;display:flex;align-items:center;justify-content:center;height:196px;border-radius:14px;overflow:hidden;background:radial-gradient(90% 120% at 50% 110%,rgba(47,107,246,.42),transparent 70%),var(--bg-2)}
+/* Giáo án: bảy ngày, ngày tập sáng lên */
+.is-giao-an{gap:7px;padding:0 22px}
+.is-giao-an .d{flex:1;height:96px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;border-radius:10px;background:var(--surface-2);font:600 13px/1 var(--body);color:var(--muted)}
+.is-giao-an .on{height:132px;background:linear-gradient(#6E98FF,var(--accent));color:#fff}
+/* Thư viện: ảnh động tác phủ một màu xanh */
+.is-bai-tap .k{position:absolute;width:47%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#3A67E8;outline:3px solid var(--bg-2)}
+.is-bai-tap .k:nth-child(1){left:4%;top:9%;transform:rotate(-4deg)}.is-bai-tap .k:nth-child(3){right:4%;top:9%;transform:rotate(4deg)}.is-bai-tap .k:nth-child(2){z-index:1;left:26.5%;bottom:7%}
+.is-bai-tap img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:hard-light;opacity:.86}
+/* 1RM: thanh đòn và ba cặp đĩa */
+.is-1rm svg{width:88%;height:auto}.is-1rm .b{fill:#C9D6FF}.is-1rm .p0{fill:var(--accent)}.is-1rm .p1{fill:#6E98FF}.is-1rm .p2{fill:#A9C0FF}
+@media (max-width:900px){.tc-grid{grid-template-columns:1fr;gap:14px;margin-top:14px}.tc-v{height:176px}}

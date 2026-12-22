@@ -2,12 +2,6 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config.mjs';
-// Chỉ gói latin + tiếng Việt: gói latin-ext trùng chữ "đ" nên trình duyệt tải thừa ~13KB mỗi cỡ chữ
-// Font theo weight (có unicode-range cho từng bộ chữ): trình duyệt chỉ tải bộ cần dùng, chữ Việt giữ kerning.
-// Đừng import file latin-*/vietnamese-* riêng lẻ: không có unicode-range, "NGÀY" bị giãn thành "NGA Y".
-import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/600.css';
-import '@fontsource/be-vietnam-pro/700.css';
 import '../styles/global.css';
 
 // title/description: mỗi trang tự truyền. image: ảnh chia sẻ (mặc định ảnh bìa web).
@@ -53,7 +47,7 @@ const person = { '@context': 'https://schema.org', '@type': ['Person'], '@id': a
   <meta name="copyright" content={`© ${SITE.name}`}>
   <meta name="build" content={import.meta.env.PUBLIC_BUILD}>
   <!-- Chrome/Edge/Android: rê chuột hoặc chạm vào link là dựng sẵn trang đó, bấm vào hiện ngay -->
-  <meta name="theme-color" content="#12151B">
+  <meta name="theme-color" content="#060A1E">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content={type}>
   <meta property="og:locale" content="vi_VN">

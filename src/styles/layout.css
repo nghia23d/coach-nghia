@@ -1,6 +1,6 @@
 /* Header */
-.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent;background:var(--bg)}
-.hd.solid{border-color:var(--line)}
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent}
+.hd.solid{border-color:var(--line);background:var(--bg)}
 .hd .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .logo{min-height:44px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 19px/1 var(--display);letter-spacing:-.01em}
 .logo-mark{flex:none;border-radius:10px;transition:transform .4s var(--ease)}.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}

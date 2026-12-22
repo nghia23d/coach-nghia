@@ -1,11 +1,12 @@
-/* Than (nền) · xanh trầm (--accent nút, --block mảng lớn; chủ web chê xanh tươi là chói) · trắng sương (chữ) · đào (--warm: chỉ cho thứ đáng chú ý nhất mỗi trang, lấy từ màu da nhân vật) */
+/* Đêm xanh mực (nền, sao li ti ở base.css) · chàm (thẻ) · xanh điện (--accent: nút, thanh kéo) · xanh sáng (--hl: chữ nghiêng, số chính) · trắng (chữ).
+   Chủ web chọn theo một ảnh mẫu; cam/vàng chỉ còn ở thang cảnh báo (--warn, --bad). Nút phải là --accent (chữ trắng 4,6:1), --hl chỉ để làm chữ, nét. */
 :root{
-  --bg:#12151B; --bg-2:#171B22; --surface:#1C2129; --surface-2:#262C36; --line:rgba(236,241,250,.11); --line-2:rgba(236,241,250,.24);
-  --text:#F2F5FA; --muted:#AEB5C2; --accent:#4468CC; --accent-d:#5478DB; --block:#273F80; --on-accent:#FFFFFF; --logo-ink:#FFFFFF; --gold:#A9C1FF; --ok:#8FB1FF; --accent-ink:#A9C1FF; --warn:#FFB86B; --bad:#FF9A8F;
-  --warm:#FFB86B; --on-warm:#1B1206; --pop:#FFFFFF; --on-pop:#12151B; --ink:#12151B; --tint:color-mix(in srgb,var(--accent) 22%,transparent); --shadow:none;
-  --display:'Be Vietnam Pro',system-ui,sans-serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+  --bg:#060A1E; --bg-2:#0A0F2B; --surface:#11174A; --surface-2:#1A2162; --line:rgba(139,160,255,.17); --line-2:rgba(139,160,255,.36);
+  --text:#F5F7FF; --muted:#AAB3D9; --accent:#2F6BF6; --accent-d:#4A82FF; --hl:#5B8CFF; --block:#1A2A8A; --on-accent:#FFFFFF; --logo-ink:#FFFFFF; --gold:#A9BEFF; --ok:#8FB0FF; --accent-ink:#8FB0FF; --warn:#FFB86B; --bad:#FF9A8F;
+  --warm:#A9BEFF; --on-warm:#060A1E; --pop:#FFFFFF; --on-pop:#0A0F2B; --ink:#060A1E; --tint:color-mix(in srgb,var(--accent) 22%,transparent); --shadow:none;
+  --display:'Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --serif:'Noto Serif Display',Georgia,serif;
   --r:14px; --r-lg:22px; --wrap:1200px; --ease:cubic-bezier(.2,.7,.2,1);
 }
-.ink{background:var(--bg-2)}
+.ink{background:color-mix(in srgb,var(--bg-2) 82%,transparent)}
 /* Mảng xanh đặc: chỉ đầu trang chủ và khối cuối trang */
-.blue{background:var(--block);--muted:#E3E9F7;--line:rgba(255,255,255,.24);--line-2:rgba(255,255,255,.4);--accent-ink:#fff;--gold:#fff;--ok:#fff;--tint:rgba(255,255,255,.16)}
+.blue{background:var(--block);--muted:#DDE4FF;--line:rgba(255,255,255,.24);--line-2:rgba(255,255,255,.4);--accent-ink:#fff;--hl:#A9C4FF;--gold:#fff;--ok:#fff;--tint:rgba(255,255,255,.16)}

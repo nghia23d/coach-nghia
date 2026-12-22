@@ -1,13 +1,24 @@
 ---
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
+import { FIX } from '../../data/giao-an.js';
 import '../../styles/home/Pains.css';
+const B = import.meta.env.BASE_URL.replace(/\/$/, '');
+const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', co: 'Đau lan xuống tay hoặc tê: đi khám trước.' };
+// Bấm vấn đề nào thì hiện động tác sửa của vấn đề đó (bài đầu tiên trong FIX, cũng là bài sẽ vào phần khởi động của giáo án)
 ---
 <section class="sec pains" id="van-de">
   <div class="wrap pain-wrap">
     <div class="pain-hd">
       <h2 class="h2">Bạn đang gặp cái nào?</h2>
-      <p class="lead">Bấm chọn, giáo án sẽ ưu tiên chỗ đó.</p>
+      <p class="lead">Bấm chọn, xem luôn động tác nên thử.</p>
+      <div class="pain-fix" id="painFix">
+        {D.pains.map((p, i) => { const f = FIX[p.id][0]; return (
+          <figure data-id={p.id} hidden={i > 0}>
+            <span class="clip"><img src={`/assets/bai-tap/${f.img}.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${f.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+            <figcaption><span class="pf-t">{p.title}</span><b>{f.vi[0].toUpperCase() + f.vi.slice(1)}</b><span>{f.d}</span>{KHAM[p.id] && <small>{KHAM[p.id]}</small>}</figcaption>
+          </figure>); })}
+      </div>
       <div class="pain-out" id="painOut" hidden>
         <a class="btn btn-main" id="painGo" href="/cong-cu/giao-an/">Lên giáo án cho <b id="painN">0</b> vấn đề này</a>
       </div>

@@ -25,9 +25,9 @@
   .btn{width:100%}
 }
 /* Trang chủ: thêm "html" để thắng CSS của từng section (nạp sau file này) */
-@media (max-width:1024px){html .method-grid,html .faq-grid{grid-template-columns:1fr;gap:40px}html .method-side{display:contents}html .never{order:3;margin:0}html .tl-grid{grid-template-columns:1fr 1fr}html .tl{grid-template-columns:repeat(3,1fr);row-gap:28px}
+@media (max-width:1024px){html .method-grid,html .faq-grid{grid-template-columns:1fr;gap:40px}html .method-side{display:contents}html .never{order:3;margin:0}html .tl-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){html .tl-grid{grid-template-columns:1fr}html .story-nav{display:none}html .pcard{flex-basis:82%}html .tl{grid-template-columns:1fr;row-gap:0}html .tl::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}html .tl li{padding:0 0 22px 36px}html .tl li::before{top:6px}html .tl p{min-height:3.4em}html .seg{width:100%}html .seg button{flex:1}html .step{padding:18px 0}html .faq-list summary{font-size:18px}
+@media (max-width:560px){html .tl-grid{grid-template-columns:1fr}html .story-nav{display:none}html .pcard{flex-basis:82%}html .step{padding:18px 0}html .faq-list summary{font-size:18px}
 }
 @media (max-width:900px){
   html .scan{height:360vh}
@@ -47,7 +47,6 @@
 @media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}}
 @media (max-width:560px){html .page-hd{padding-top:110px}html .page-hd h1{font-size:clamp(36px,10vw,48px)}}
 @media (max-width:1024px){html .tl-grid.all{grid-template-columns:1fr 1fr}}@media (max-width:560px){html .tl-grid.all{grid-template-columns:1fr}html .tl-grid.all .tool.main{grid-row:auto}}
-@media (max-width:900px){html .bd-steps{grid-template-columns:1fr}}
 /* Thư viện bài tập: 2 cột trên điện thoại */
 @media (max-width:560px){html .bt-grid{grid-template-columns:1fr 1fr;gap:10px}html .bt-body{padding:10px 10px 12px}html .bt-body h3{font-size:14.5px}html .bt-vi{font-size:13px}html .bt-cue{display:none}html .bt-tags span{font-size:13px;padding:2px 8px}html .sao{font-size:13px}html .sao small{display:none}}
 /* Trang liên hệ: form lên sớm hơn */

@@ -1,6 +1,8 @@
 /* Bảng tự chấm triệu chứng: mỗi vấn đề một dòng, bấm để tích */
 .pain-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
-.pain-hd{position:sticky;top:120px}
+.pain-hd{position:sticky;top:104px}
+.pain-fix{margin-top:26px;max-width:400px}.pain-fix figure{margin:0}.pain-fix .clip{border-radius:var(--r);aspect-ratio:3/2;background:#fff}.pain-fix .clip img{width:100%;height:100%;object-fit:cover}
+.pain-fix figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-top:12px;font-size:16px;line-height:1.45;color:var(--muted)}.pain-fix b{color:var(--text)}.pf-t{flex-basis:100%;color:var(--accent-ink);font-weight:600}.pain-fix small{flex-basis:100%;font-size:14.5px}
 .pain-out{margin-top:24px;min-height:52px}.pain-out b{font-weight:inherit;margin:0 -.35em}
 .pain{width:100%;display:grid;grid-template-columns:1fr 34px;gap:2px 20px;align-items:center;text-align:left;padding:20px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}
 .pain:last-child{border-bottom:1px solid var(--line)}
@@ -9,4 +11,4 @@
 .pain:hover .pain-ck{border-color:var(--text)}
 .pain[aria-pressed=true] .pain-t{color:var(--warm)}
 .pain[aria-pressed=true] .pain-ck{background:var(--warm);border-color:var(--warm);color:var(--on-warm)}
-@media (max-width:900px){.pain-wrap{grid-template-columns:1fr;gap:28px}.pain-hd{display:contents}.pain-hd .lead{margin:-18px 0 0}.pain-out{order:3;margin:0}.pain-out .btn{width:100%}.pain{padding:16px 0}}
+@media (max-width:900px){.pain-wrap{grid-template-columns:1fr;gap:28px}.pain-hd{display:contents}.pain-hd .lead{margin:-18px 0 0}.pain-fix{margin:0 0 20px;max-width:none}.pf-t{display:none}.pain-fix:not(.mo){display:none}.pain-out{order:3;margin:0}.pain-out .btn{width:100%}.pain{padding:16px 0}}

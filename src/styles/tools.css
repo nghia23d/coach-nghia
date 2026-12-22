@@ -182,8 +182,6 @@
 #gaDone{white-space:nowrap}.ga-nav .btn{padding:0 20px}
 .calc-cta[hidden]{display:none}
 @media print{.go-day img,.go-fix img{width:70px!important;height:48px!important}.go-day li{grid-template-columns:28px 70px 1fr!important;padding:6px 10px!important}.go-ex em{margin:2px 0 4px}.go-sec{margin:18px 0}.calc-cta,.tool-more,.go-gloss{display:none!important}.go::before{content:"Giáo án Nghĩa PT · " attr(data-lien-he);display:block;font-weight:700;margin-bottom:8px}}
-.clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
-@media print{.clip video{display:none!important}}
 .bt-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.bt-nav button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .bt-count{color:var(--muted);font-size:14.5px;margin:4px 0 24px;text-align:center}
 .bt-sec{margin:0 0 44px;scroll-margin-top:96px;overflow-anchor:none}.bt-sec h2{font-size:clamp(24px,3vw,32px);margin:0 0 16px}.bt-sec h2 small{font-family:var(--body);font-style:normal;font-weight:500;font-size:15px;color:var(--muted);margin-left:8px;text-transform:none}

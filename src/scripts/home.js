@@ -1,6 +1,7 @@
-// Trang chủ: đồng hồ "đã ngồi", chọn vấn đề, chuyển phiên bản một ngày.
+// Trang chủ: đồng hồ "đã ngồi", chọn vấn đề.
+import { initClips } from './clip.js';
 export function initHome() {
-  sitClock(); pains(); day();
+  sitClock(); pains();
 }
 
 // Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
@@ -37,23 +38,18 @@ function sitClock() {
 function pains() {
   const grid = document.getElementById('painGrid'), out = document.getElementById('painOut');
   if (!grid) return;
-  const go = document.getElementById('painGo'), n = document.getElementById('painN');
+  const go = document.getElementById('painGo'), n = document.getElementById('painN'), fix = document.getElementById('painFix'), hd = fix.parentNode, nho = matchMedia('(max-width:900px)');
+  initClips(fix);
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('.pain'); if (!b) return;
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-    const ids = [...grid.querySelectorAll('[aria-pressed=true]')].map((x) => x.dataset.id);
+    const chon = [...grid.querySelectorAll('[aria-pressed=true]')], ids = chon.map((x) => x.dataset.id);
+    // Động tác của mục vừa bấm; bỏ chọn thì về mục còn lại. Điện thoại: hiện ngay dưới dòng vừa bấm
+    const xem = chon.includes(b) ? b : chon.at(-1) || grid.querySelector('.pain');
+    fix.querySelectorAll('figure').forEach((f) => { f.hidden = f.dataset.id !== xem.dataset.id; });
+    fix.classList.toggle('mo', ids.length > 0);
+    if (nho.matches) xem.after(fix); else if (fix.parentNode !== hd) hd.insertBefore(fix, out);
     out.hidden = !ids.length; n.textContent = ids.length;
     go.href = go.href.split('?')[0] + (ids.length ? `?van-de=${ids.join(',')}` : '');
-  });
-}
-
-function day() {
-  const tl = document.getElementById('dayTl'); if (!tl) return;
-  const seg = tl.closest('section').querySelector('.seg');
-  seg.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    seg.classList.toggle('r', b.dataset.v === 'new');
-    tl.dataset.v = b.dataset.v;
   });
 }

@@ -59,38 +59,6 @@
       "text": "Mình rời bàn phím, làm PT."
     }
   ],
-  "day": [
-    {
-      "time": "07:30",
-      "now": "Dậy sát giờ, cà phê thay bữa sáng.",
-      "new": "Ăn sáng có trứng hoặc sữa, đi bộ ra xe."
-    },
-    {
-      "time": "10:30",
-      "now": "Ngồi lì từ lúc vào ca, cổ bắt đầu cứng.",
-      "new": "Mỗi 45 phút đứng dậy, 2 phút giãn cổ vai."
-    },
-    {
-      "time": "12:00",
-      "now": "Cơm gọi về bàn, ăn vừa lướt điện thoại.",
-      "new": "Chọn món nhiều đạm, đi bộ 10 phút sau bữa."
-    },
-    {
-      "time": "15:00",
-      "now": "Trà sữa cứu cơn buồn ngủ.",
-      "new": "Nước lọc, trái cây hoặc sữa chua, đứng làm việc 15 phút."
-    },
-    {
-      "time": "18:30",
-      "now": "Về nhà nằm, hẹn mai tập.",
-      "new": "Buổi tập 60–75 phút, 3 đến 5 buổi mỗi tuần."
-    },
-    {
-      "time": "23:30",
-      "now": "Lướt TikTok tới 1 giờ sáng.",
-      "new": "Tắt màn hình sớm, ngủ đủ 7 tiếng."
-    }
-  ],
   "method": [
     {
       "title": "Đánh giá",

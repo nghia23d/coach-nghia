@@ -62,7 +62,7 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 
 /* Thanh trên: máy nhỏ thu khoảng cách để nút menu không bị đẩy ra ngoài; dưới 350px nút Zalo chỉ còn icon */
 @media (max-width:420px){.hd .wrap{gap:10px}.logo{gap:8px;font-size:17px}.hd-zalo{padding:0 12px}}
-@media (max-width:350px){html .hud{gap:8px 10px}html .hud span{font-size:12px}.hd-zalo{padding:0 13px;gap:0;font-size:0}.hero-act .hero-cta{flex-wrap:wrap}.hero-act .btn,.hero-act .btn-main{flex:1 1 100%}}
+@media (max-width:350px){html .hud{gap:8px 10px}html .hud span{font-size:12px}.hd-zalo{padding:0 13px;gap:0;font-size:0}}
 /* Footer: máy bảng đưa link xuống hàng dưới; điện thoại gom thành logo + icon, 3 cột link, một dòng cuối */
 @media (max-width:900px){.ft-top{grid-template-columns:1fr auto}.ft-tel{display:flex;align-items:center;min-height:44px}.ft-links{order:3;grid-column:1/-1;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:0;padding-top:20px;border-top:1px solid var(--line)}.ft-links a{min-height:44px}.ft-bot{margin-top:20px}}
 @media (max-width:560px){.ft{padding:32px 0 14px}.ft-top{grid-template-columns:minmax(0,1fr);gap:22px}.ft .logo{display:none}.ft-id p{font-size:21px;margin:0}.ft-links{grid-template-columns:repeat(3,auto);padding-top:12px}.ft-lh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.ft-tel{font-size:22px}.ft-lh p{order:3;width:100%;margin:0}.ft-contact{gap:6px}.ft-contact a:first-child{padding:0 16px}.ft-contact a:first-child .icon{display:none}.ft-bot{margin-top:12px;padding-top:6px;gap:0 18px;font-size:13px}.ft-yt{display:none}}

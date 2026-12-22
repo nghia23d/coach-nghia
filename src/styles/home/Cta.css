@@ -4,7 +4,9 @@
 .cta-tx{padding:88px 0}
 .cta-end h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:24px;max-width:11em}
 .cta-peep{align-self:end;width:min(430px,100%);justify-self:end;margin-top:40px}
-.cta-lead{margin:0 0 32px;font-size:18px;line-height:1.55;max-width:34em}
+.cta-steps{list-style:none;counter-reset:b;padding:0;margin:0 0 32px;display:grid;gap:10px;font-size:17px}
+.cta-steps li{counter-increment:b;display:flex;gap:12px;align-items:baseline}
+.cta-steps li::before{content:counter(b);font:700 17px/1 var(--display);width:.9em}
 .cta-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;max-width:640px}
 .cta-form .num{color:#fff}
 .cta-form .num input,.cta-form .num select{background:#fff;color:var(--ink);border-color:transparent}

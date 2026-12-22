@@ -16,6 +16,7 @@ if (duoiSan.length) throw new Error(`Bảng giá: có buổi dưới ${K.sanBuoi
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.hoiDap.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 // Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
 const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
+const NHAN = ['Vừa sức người đi làm', 'Thay đổi rõ nhất', 'Học cho đúng'];
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
@@ -36,7 +37,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <h1>Biết trước giá.<br>Biết rõ mình được&nbsp;gì.</h1>
-    <p class="lead">Không phí ẩn, không ép gói. Gói càng dài càng rẻ.</p>
+    <p class="lead">Không phí ẩn, không ép gói. Gói càng dài, giá mỗi tháng càng giảm.</p>
   </section>
 
 
@@ -45,15 +46,20 @@ const ld = {
       {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
           <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
-          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1')}</h2>{hot && <>{' '}<span class="pr-nhan"><i aria-hidden="true"></i>Thay đổi rõ nhất</span></>}</div>
-          <p class="pr-hook">{g.moDau}</p>
+          {!hot && <p class="pr-loai">{NHAN[i]}</p>}
+          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1')}</h2>{hot && <>{' '}<span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span></>}</div>
+          <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
-          <p class="pr-sub">Gói {g.thang} tháng, {g.buoi} buổi/tuần, tổng <b>{gon(r.tong)}</b></p>
+          <p class="pr-sub">Gói {g.thang} tháng, tổng <b>{gon(r.tong)}</b></p>
+          <ul class="pr-list">
+            <li><Icon name="check" size={16} strokeWidth={3} />{g.buoi} buổi/tuần, khoảng {vnd(r.giaBuoi)}/buổi</li>
+            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đăng ký từng tháng là {gon(r.giaThang + r.tietKiem / g.thang)}/tháng</li>}
+          </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Chọn gói này</a>
         </article>
       ); })}
     </div>
-    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: giáo án và thực đơn riêng, <a href="#cam-ket">cam kết sau 3 tháng</a>, bảo hành 1 tháng.</span></p>
+    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói.</span></p>
     <div class="pr-strip">
       <p><Icon name="scan-search" size={20} /><span>Chỉ cần check form? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
       <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {vnd(Math.min(...O.goi.map((x) => x.gia / x.thang)))} đến {vnd(Math.max(...O.goi.map((x) => x.gia / x.thang)))}/tháng</a></span></p>
@@ -62,7 +68,7 @@ const ld = {
 
   <section class="wrap bg-sec" id="kem-1-1">
     <div class="bg-hd">
-      <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay.</p></div>
+      <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay. Mỗi buổi 60–75 phút ở phòng gym gần nhà hoặc chỗ làm.</p></div>
     </div>
     <div class="bg-calc" id="bgCalc">
       <div class="bg-in card">
@@ -105,12 +111,18 @@ const ld = {
     <div class="bg-plans" id="bgPlans">
       {K.mucTieu.map((g, i) => (
         <article class="bg-plan card" data-i={i} hidden={i !== 0}>
-          <details class="bg-xem"><summary>{g.ten}: cách ăn, cách tập, từng giai đoạn<i aria-hidden="true"></i></summary><p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p><ol class="bg-ct">{g.chiTiet.map((x) => <li>{x}</li>)}</ol>{g.phase?.length > 0 && <ol class="bg-phases">{g.phase.map((x) => <li><span>{x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol>}</details>
+          <Khung class="bg-plan-img" caption="Ảnh minh họa"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100"></Khung>
+          <div class="bg-plan-tx">
+            <h3>{g.ten}</h3>
+            <p class="bg-plan-hook">{g.moDau}</p>
+            <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p>
+          </div>
+          <details class="bg-xem"><summary>Xem cách ăn, cách tập và từng giai đoạn<i aria-hidden="true"></i></summary><ol class="bg-ct">{g.chiTiet.map((x) => <li>{x}</li>)}</ol>{g.phase?.length > 0 && <ol class="bg-phases">{g.phase.map((x) => <li><span>{x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol>}</details>
         </article>
       ))}
     </div>
 
-    <h3 class="bg-h3">Một buổi 60–75 phút</h3>
+    <h3 class="bg-h3">Một buổi tập với mình</h3>
     <ol class="bg-flow vach">{K.motBuoi.map((b) => <li><span>{b.phut}</span><b>{b.ten}</b><p>{b.noiDung}</p></li>)}</ol>
     <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
   </section>
@@ -125,7 +137,8 @@ const ld = {
           <p>{K.camKet.noiDung}</p>
           <p class="bg-promise-k">Chỉ số theo dõi:</p>
           <ul>{K.camKet.chiSo.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
-          <p class="bg-promise-ap">{[K.camKet.cachDo, K.camKet.apDung].filter(Boolean).join(' ')}</p>
+          {K.camKet.cachDo && <p class="bg-promise-ap">{K.camKet.cachDo}</p>}
+          <p class="bg-promise-ap">{K.camKet.apDung}</p>
         </div>
       </div>
       {K.baoHanh && (
@@ -133,6 +146,7 @@ const ld = {
           <div>
             <h3>{K.baoHanh.tieuDe}</h3>
             <p>{K.baoHanh.noiDung}</p>
+            <p class="bg-promise-k">Trong tháng bảo hành:</p>
             <ul>{K.baoHanh.gom.map((x) => <li><Icon name="check" size={16} strokeWidth={3} />{x}</li>)}</ul>
             <p class="bg-promise-ap">{K.baoHanh.apDung}</p>
           </div>
@@ -163,7 +177,7 @@ const ld = {
             {g.nhan && <span class="bg-tag">{g.nhan}</span>}
             <h3>{g.ten}</h3>
             <p class="bg-price"><b>{gon(g.gia)}</b></p>
-            <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng</p>
+            <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
             <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Chọn gói {g.ten}</a>
           </article>
         ))}
@@ -190,7 +204,7 @@ const ld = {
   </section>
 
   <section class="wrap bg-cta">
-    <p>Chưa biết chọn gói nào? Nhắn mục tiêu và lịch làm, mình gợi ý gói vừa đủ.</p>
+    <p>Chưa biết chọn gói nào? Nhắn mục tiêu và lịch làm việc, mình gợi ý gói vừa đủ, không vẽ thêm.</p>
     <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
   </section>
 </Base>

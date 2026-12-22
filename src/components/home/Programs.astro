@@ -3,16 +3,16 @@ import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
 import { G, vnd, gon, tinh } from '../../data/gia.js';
 // Nêu đúng một gói cụ thể kèm điều kiện, không dùng "giá từ" của gói dài nhất
-const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1] = G.online.goi;
+const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1, o2] = G.online.goi;
 const GIA = {
-  offline: [gon(r1.giaThang), '/tháng', `Gói ${g1.thang} tháng, ${g1.buoi} buổi/tuần, tổng ${gon(r1.tong)}`],
-  online: [vnd(o1.gia / o1.thang), '/tháng', `Gói ${o1.thang} tháng, tổng ${gon(o1.gia)}`],
+  offline: [gon(r1.giaThang), '/tháng', `Gói ${g1.thang} tháng, ${g1.buoi} buổi mỗi tuần: tổng ${gon(r1.tong)}, khoảng ${vnd(r1.giaBuoi)} một buổi`],
+  online: [vnd(o1.gia / o1.thang), '/tháng', `Gói ${o1.thang} tháng: tổng ${gon(o1.gia)}. Gói ${o2.thang} tháng: tổng ${gon(o2.gia)}`],
 };
 import '../../styles/home/Programs.css';
 ---
 <section class="sec programs" id="goi-tap">
   <div class="wrap">
-    <h2 class="h2">Hai cách tập với mình</h2>
+    <h2 class="h2">Có mình đứng cạnh, hoặc có mình theo qua Zalo</h2>
     <div class="pg-grid">
       {D.programs.map((p, i) => (
         <article class:list={['pg', 'card', { 'noi': i === 0 }]}>
@@ -31,9 +31,9 @@ import '../../styles/home/Programs.css';
     </div>
     <div class="pg-free">
       <img src="/assets/anh/giao-an.webp" alt="" width="900" height="560" loading="lazy">
-      <div><h3>Chưa sẵn sàng? Lấy giáo án miễn phí.</h3><p>Trả lời 8 câu, không cần đăng ký.</p></div>
+      <div><h3>Chưa sẵn sàng? Lấy giáo án miễn phí trước.</h3><p>Trả lời 8 câu, có lịch tập từng buổi, calo và thực đơn mẫu. Không cần đăng ký.</p></div>
       <a class="btn btn-ghost" href="/cong-cu/giao-an/">Tạo giáo án</a>
     </div>
-    <p class="pg-ck"><b>Gói từ 3 tháng có cam kết.</b> Bạn làm đủ mà số đo không tiến bộ, mình kèm thêm 1 tháng miễn phí. <a href="/bang-gia/#cam-ket">Xem điều kiện</a></p>
+    <p class="pg-ck"><b>Gói từ 3 tháng có cam kết.</b> Bạn làm đủ phần mình mà số đo không tiến bộ, mình kèm thêm 1 tháng miễn phí. <a href="/bang-gia/#cam-ket">Xem điều kiện</a></p>
   </div>
 </section>

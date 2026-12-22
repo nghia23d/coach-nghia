@@ -62,19 +62,19 @@
   "method": [
     {
       "title": "Đánh giá",
-      "text": "Xem tư thế, vận động, giờ làm và cách bạn đang ăn."
+      "text": "Xem tư thế, vận động, giờ làm và cách bạn đang ăn, rồi mới tính đường đi."
     },
     {
       "title": "Giáo án vừa sức",
-      "text": "3 đến 5 buổi mỗi tuần, tăng tạ có kế hoạch, có bài riêng cho lưng, cổ, vai."
+      "text": "3 đến 5 buổi mỗi tuần, tăng tạ có kế hoạch, có bài sửa riêng cho lưng, cổ, vai."
     },
     {
       "title": "Ăn theo đời thật",
-      "text": "Đủ calo và đạm từ món bạn hay ăn, kể cả khi ăn ngoài."
+      "text": "Đủ calo và đạm từ món bạn hay ăn, có cách gọi món khi ăn ngoài."
     },
     {
       "title": "Theo dõi và chỉnh",
-      "text": "Check-in hằng tuần qua Zalo. Chưa đúng hướng thì mình đổi giáo án."
+      "text": "Check-in hằng tuần qua Zalo. Số đo không đi đúng hướng thì mình đổi giáo án, không đổ lỗi cho bạn."
     }
   ],
   "programs": [
@@ -82,11 +82,11 @@
       "id": "offline",
       "icon": "dumbbell",
       "name": "Kèm 1-1 tại phòng gym",
-      "where": "Phú Nhuận và quận lân cận, 60–75 phút",
+      "where": "Phú Nhuận và quận lân cận, 60–75 phút mỗi buổi",
       "items": [
-        "Đứng cạnh sửa tư thế từng rep",
-        "Giáo án xếp theo giờ làm",
-        "Thực đơn từ món bạn đang ăn"
+        "Đứng cạnh cả buổi, sửa tư thế từng rep tới khi bạn tự làm đúng",
+        "Giáo án xếp theo giờ làm, thực đơn từ chính món bạn đang ăn",
+        "Hỏi bài, hỏi món qua Zalo, đo lại mỗi tháng"
       ],
       "img": "kem-1-1"
     },
@@ -94,11 +94,11 @@
       "id": "online",
       "icon": "smartphone",
       "name": "Coaching online",
-      "where": "Tự tập ở gym hay ở nhà",
+      "where": "Tự tập ở gym hay ở nhà, mình theo sát qua Zalo",
       "items": [
-        "Giáo án 4 tuần, có video mẫu",
-        "Gửi video, mình sửa trong ngày",
-        "Chỉnh calo và bài mỗi tuần"
+        "Giáo án theo chu kỳ 4 tuần, có video mẫu từng bài",
+        "Quay hiệp nặng gửi Zalo, mình chỉ chỗ sai trong ngày",
+        "Báo cáo cuối tuần, mình chỉnh calo và bài cho tuần sau"
       ],
       "img": "online"
     }
@@ -111,7 +111,11 @@
       },
       {
         "q": "Tập 3 tuần mà cân không nhúc nhích.",
-        "a": "Xem thêm vòng eo với mức tạ. Đúng hướng thì đi tiếp."
+        "a": "Xem cân trung bình tuần, vòng eo, mức tạ. Đúng hướng thì đi tiếp."
+      },
+      {
+        "q": "Hết động lực, muốn bỏ.",
+        "a": "Hạ mục tiêu tuần xuống mức làm được. Không trách."
       },
       {
         "q": "Đau lưng tái lại.",

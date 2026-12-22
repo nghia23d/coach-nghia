@@ -1,0 +1,24 @@
+---
+// So sánh tự tập và tập cùng PT: trung thực, không chê tự tập, chỉ ra chỗ PT giúp nhanh hơn
+import { SITE } from '../../config.mjs';
+import '../../styles/home/SoSanh.css';
+const ROWS = [
+  ['Kỹ thuật', 'Xem video, tự đoán đúng sai', 'Có người sửa từng rep'],
+  ['Giáo án', 'Chép trên mạng, tập theo hứng', 'Xếp theo giờ làm, tăng tạ có kế hoạch'],
+  ['Ăn uống', 'Kiêng gắt vài tuần rồi bỏ', 'Chỉnh lượng trên món bạn vẫn ăn'],
+  ['Tuần bận', 'Nghỉ luôn, tháng sau tính', 'Có bản 20 phút để giữ nhịp'],
+];
+---
+<section class="sec sosanh">
+  <div class="wrap">
+    <h2 class="h2">Tự tập vẫn được. Có PT thì đỡ mò.</h2>
+    <table class="ss">
+      <thead><tr><td></td><th scope="col">Tự tập</th><th scope="col">Tập cùng mình</th></tr></thead>
+      <tbody>{ROWS.map(([k, a, b]) => <tr><th scope="row">{k}</th><td data-k="Tự tập">{a}</td><td data-k="Tập cùng mình">{b}</td></tr>)}</tbody>
+    </table>
+    <div class="ss-end">
+      <p>Tập có người hướng dẫn thường lên sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.47206/ijsc.v2i1.101" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener">Hỏi lịch tập 1-1</a>
+    </div>
+  </div>
+</section>

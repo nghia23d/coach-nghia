@@ -6,13 +6,13 @@ import Icon from '../Icon.astro';
 import '../../styles/home/Scan.css';
 // load: tải lên cột sống cổ theo góc cúi trong ảnh (Hansraj 2014)
 const STAGES = [
-  { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng. Lưng còn thẳng, chưa thấy gì.', load: 5 },
-  { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Chiều trà sữa, tối snack. Sáng dậy vẫn mệt.', load: 12 },
-  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Áo cũ chật dần, đi vài bước đã ngại.', load: 18 },
-  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Ngồi lâu, đứng dậy phải vịn lưng.', load: 22 },
-  { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần.', load: 5 },
-  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Tập đúng trước, tạ nặng tính sau.', load: 5 },
-  { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Mình đi cùng để bạn khỏi mất 10 năm như mình.', load: 5 },
+  { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng, ba giờ chiều gọi ly trà sữa cho tỉnh. Lưng còn thẳng, chưa thấy gì.', load: 5 },
+  { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Tối snack với mì gói, lướt TikTok tới khuya. Sáng dậy vẫn mệt.', load: 12 },
+  { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Đói hay không cũng ăn. Áo cũ chật dần, đi vài bước đã ngại.', load: 18 },
+  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Lưng mỏi, cổ cứng, bụng to. Ngồi lâu, đứng dậy phải vịn lưng.', load: 22 },
+  { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần. Bắt đầu từ buổi tập đầu tiên.', load: 5 },
+  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Trà sữa để dành cuối tuần, ăn vặt đổi sang trái cây. Tập đúng trước, tạ nặng tính sau.', load: 5 },
+  { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Con đường bạn đang đi, mình đi rồi. Giờ mình đi cùng để bạn khỏi mất 10 năm.', load: 5 },
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [

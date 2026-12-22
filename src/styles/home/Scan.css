@@ -45,4 +45,4 @@
 .scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}
 .scan.bad .scan-bar i{background:#FF5C7A}
 .hud-note a{color:inherit}.hud-note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
-@media (prefers-reduced-motion:reduce){.scan-stages li.on{animation:none}.scan-frame img{transition:none}.bug{transition:opacity .2s}}
+@media (prefers-reduced-motion:reduce){.scan-stages li.on{animation:none}.scan-frame img{transition:none}.bug{transition:opacity .2s}.scan-beam{display:none}}

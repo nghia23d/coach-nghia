@@ -33,18 +33,18 @@
   html .scan{height:360vh}
   html .scan-pin{padding-top:64px}
   html .scan-grid{grid-template-columns:minmax(0,1fr);gap:10px}
-  html .scan-vis{display:contents}
+  html :is(.scan-vis,.scan-txt){display:contents}
   html .scan-frame{order:-1;max-height:48vh;max-width:48vh}
-  html .scan-h{display:none}
-  html .scan-clock{font-size:38px;margin-bottom:6px}
+  html .scan-h{order:-2;margin:0;font-size:16px;text-align:center}
+  html .scan-clock{font-size:38px;margin:0}
   html .scan-stages b{font-size:18px}
   html .scan-stages span{font-size:14.5px;min-height:2.9em}
-  html .hud{margin-top:14px;gap:8px 22px}html .hud span{font-size:13px}
+  html .hud{margin-top:4px;gap:8px 22px}html .hud span{font-size:13px}
   html .hud b{font-size:20px}
   html .hud-note{order:1;margin:4px 0 0;text-align:left}
   html .bug{font-size:13px;gap:4px}html .bug b{padding:3px 6px}
 }
-@media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}}
+@media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}html .bug{font-size:11.5px}}
 @media (max-width:560px){html .page-hd{padding-top:110px}html .page-hd h1{font-size:clamp(36px,10vw,48px)}}
 
 /* Thư viện bài tập: 2 cột trên điện thoại */

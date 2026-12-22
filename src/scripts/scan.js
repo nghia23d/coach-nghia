@@ -22,10 +22,7 @@ export function initScan() {
   const draw = (k) => {
     // Mỗi ảnh đứng yên một lúc rồi mới chuyển: đoạn 0.25–0.8 của mỗi khoảng là chuyển cảnh
     const raw = k * N, i0 = Math.min(N - 1, Math.floor(raw)), t = ease(clamp((raw - i0 - 0.25) / 0.55)), f = i0 + t, s = Math.round(f);
-    imgs.forEach((im, i) => {
-      const o = String(i <= i0 ? 1 : i === i0 + 1 ? +t.toFixed(3) : 0);
-      if (im.style.opacity !== o) im.style.opacity = o;
-    });
+    imgs.forEach((im, i) => { const o = i <= s ? '1' : '0'; if (im.style.opacity !== o) im.style.opacity = o; }); // đổi hẳn ở mốc (CSS mờ nhanh .35s): dừng cuộn chỗ nào cũng chỉ thấy một người
     stages.forEach((li, i) => li.classList.toggle('on', i === s));
     const q = Math.min(f, 2.999), a = Math.floor(q), yrs = Math.round(NAM[a] + (NAM[a + 1] - NAM[a]) * (q - a));
     const nhan = s < 4 ? `Năm ${yrs}` : LABELS[s]; // năm chạy cùng số giờ, luôn khớp nhau
@@ -41,9 +38,7 @@ export function initScan() {
     const beam = clamp((raw - 3.8) / 0.55), beaming = beam > 0 && beam < 1;
     sec.classList.toggle('beaming', beaming); frame.style.setProperty('--beam', `${(beam * 105 - 3).toFixed(2)}%`);
     BUGS.forEach((b, j) => {
-      const el = tags[j], p0 = b.pos[i0], p1 = b.pos[Math.min(N, i0 + 1)], y = p0[1] + (p1[1] - p0[1]) * t;
-      const x = p0[0] + (p1[0] - p0[0]) * t;
-      const L = `${x.toFixed(2)}%`, T = `${y.toFixed(2)}%`;
+      const el = tags[j], [x, y] = b.pos[s], L = `${x}%`, T = `${y}%`;
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
       const on = f >= b.from - 0.45 + j * 0.05 && raw < 4.5 + j * 0.16, fixed = raw >= 4.35 || (beaming && beam * 105 - 3 > y);

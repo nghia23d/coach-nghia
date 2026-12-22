@@ -47,7 +47,7 @@ const ld = {
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
           <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
           {!hot && <p class="pr-loai">{NHAN[i]}</p>}
-          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1')}</h2>{hot && <>{' '}<span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span></>}</div>
+          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1').replace(' –', '\u00a0–')}</h2>{hot && <>{' '}<span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span></>}</div>
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
           <p class="pr-sub">Gói {g.thang} tháng, tổng <b>{gon(r.tong)}</b></p>

@@ -150,4 +150,5 @@
 .pr-strip p{display:flex;align-items:center;gap:10px;margin:0;font-size:16px}.pr-strip .icon{color:var(--accent-ink);flex:none}
 .pr-strip a{display:inline-block;padding:10px 0;color:var(--accent-ink);font-weight:700}
 @media (max-width:960px){.pr-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
-@media (max-width:560px){.pr-card{padding:0 20px 22px}.pr-img{margin-inline:-20px}.pr-strip{padding:16px 20px}.pr-strip p{align-items:flex-start}.pr-strip a{display:inline;padding:0}}
+/* điện thoại: ảnh thu thành ô nhỏ góc phải, chữ chảy quanh, để thấy hai giá trong một màn */
+@media (max-width:560px){.pr-card{display:block;padding:20px 20px 22px}.pr-img{float:right;width:92px;height:92px;margin:0 0 8px 16px;border-radius:14px;overflow:hidden}.pr-img .mh{inset:auto 0 0;padding:1px 0;border-radius:0;font-size:11.5px;text-align:center}.pr-strip{padding:16px 20px}.pr-strip p{align-items:flex-start}.pr-strip a{display:inline;padding:0}}

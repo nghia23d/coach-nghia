@@ -25,7 +25,7 @@
 /* Nhóm ô nhập theo bước có số */
 .calc-h{display:flex;align-items:center;gap:12px;font:700 17px/1.3 var(--body);text-transform:none;margin:26px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
 .calc-h:first-child{margin-top:0;padding-top:0;border:0}
-.calc-h>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--accent);color:var(--on-accent);font:800 15px var(--display)}
+.calc-h>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--accent);color:var(--on-accent);font:700 15px var(--display)}
 .calc-h small{margin-left:auto;font:500 13px var(--body);color:var(--muted)}
 .calc .num-row{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 .calc .num-row:last-child{margin-bottom:0}
@@ -55,7 +55,7 @@
 .ga-bar{flex:1;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}.ga-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
 .ga-step{border:0;padding:0;margin:0;animation:stepIn .45s var(--ease)}
 @keyframes stepIn{from{opacity:0;transform:translateX(24px)}}
-.ga-step legend{font:800 clamp(26px,3.4vw,36px)/1.2 var(--display);letter-spacing:-.02em;margin-bottom:18px;padding:0}
+.ga-step legend{font:700 clamp(26px,3.4vw,36px)/1.2 var(--display);letter-spacing:-.02em;margin-bottom:18px;padding:0}
 .ga-hint{color:var(--muted);font-size:14px;margin:-6px 0 12px;font-weight:600}
 .ga-nav{display:flex;gap:10px;justify-content:space-between;margin-top:28px}
 .ga-nav [hidden]{display:none}
@@ -66,7 +66,7 @@
 .go-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
 .go-stats>div{padding:20px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:4px}
 .go-stats span{font-size:13px;color:var(--muted);font-weight:600}
-.go-stats b{font:800 32px/1.1 var(--display)}
+.go-stats b{font:700 32px/1.1 var(--display)}
 .go-stats i{font-style:normal;font-size:13.5px;color:var(--muted)}
 .go-stats i.ok{color:var(--ok)}.go-stats i.warn{color:#F5B547}.go-stats i.bad{color:var(--accent-ink)}
 .go-sec{margin:44px 0}.go-sec h3,.go-sub{font-size:28px;margin-bottom:18px}.go-sub{margin-top:36px;font-size:22px}
@@ -109,7 +109,7 @@
 /* Thẻ kết quả chính */
 .res-main{display:grid;gap:6px;padding:28px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--surface)}
 .res-k{font-size:13px;font-weight:700;color:var(--accent-ink)}
-.res-v{font:800 clamp(48px,6vw,68px)/1.05 var(--display)}
+.res-v{font:700 clamp(48px,6vw,68px)/1.05 var(--display)}
 .res-sub{font-style:normal;color:var(--muted);font-size:15.5px}
 .res-main.warn .res-v{color:var(--warn)}.res-main.ok .res-v{color:var(--accent-ink)}
 .calc-out .go-stats{grid-template-columns:1fr 1fr;margin:14px 0 0}
@@ -164,7 +164,7 @@
 .go-day ol{list-style:none;margin:0;padding:0}
 .go-day li{display:grid;grid-template-columns:40px 180px 1fr;gap:20px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
 .go-day li:last-child{border:0}
-.go-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font:800 18px var(--display)}
+.go-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font:700 18px var(--display)}
 .go-day img{width:180px;height:120px;object-fit:cover;border-radius:12px;background:#fff}
 .go-ex b{display:block;font-size:19px;line-height:1.35}
 .go-ex em{display:block;font-style:normal;font-size:15px;color:var(--accent-ink);margin:4px 0 10px}
@@ -231,7 +231,7 @@ html:has(.bt-dlg[open]){overflow:hidden}
 .bf-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(238,241,245,.045) 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,rgba(238,241,245,.045) 1px,transparent 1px) 0 0/20px 100%;-webkit-mask:radial-gradient(75% 65% at 50% 45%,#000,transparent);mask:radial-gradient(75% 65% at 50% 45%,#000,transparent)}
 .bf-card>*{position:relative}
 .bf-hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
-.bf-hd h2{font:800 24px/1.1 var(--display);letter-spacing:-.02em;margin:0}
+.bf-hd h2{font:700 24px/1.1 var(--display);letter-spacing:-.02em;margin:0}
 .bf-src{margin:0;font-size:13.5px;color:var(--muted)}
 .bf-stage{position:relative;aspect-ratio:196/206;margin:8px 0 4px}.bf-2d,.bf-3d{position:absolute;inset:0}
 .bf-3d{background:radial-gradient(40% 30px at 50% var(--fy,95%),rgba(0,0,0,.45),transparent 70%)}.bf-cv{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
@@ -248,7 +248,7 @@ html:has(.bt-dlg[open]){overflow:hidden}
 .bf-3d canvas{animation:btFade .35s ease both}
 .bf-rule{position:absolute;inset:0;pointer-events:none}.bf-rule svg{display:block}
 .bf-rule path{fill:none;stroke:var(--muted);stroke-width:1}.bf-rule .ax{stroke:var(--accent)}.bf-rule .tk{opacity:.7}.bf-rule .ld{stroke-dasharray:2 3;opacity:.6}.bf-rule circle{fill:var(--accent)}
-.bf-rule text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;font:600 13px var(--body);fill:var(--muted);font-variant-numeric:tabular-nums}.bf-rule .n{font-size:13px}.bf-rule .top{font-weight:800;fill:var(--accent)}.bf-rule .v{font-weight:800;font-size:14.5px;fill:var(--text)}.bf-cv:active{cursor:grabbing}
+.bf-rule text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;font:600 13px var(--body);fill:var(--muted);font-variant-numeric:tabular-nums}.bf-rule .n{font-size:13px}.bf-rule .top{font-weight:700;fill:var(--accent)}.bf-rule .v{font-weight:700;font-size:14.5px;fill:var(--text)}.bf-cv:active{cursor:grabbing}
 .bf-card.is-3d .bf-meas{display:none}.bf-meas{margin:0 0 12px;text-align:center;font:700 14px var(--body);color:var(--text);font-variant-numeric:tabular-nums}
 .bf-card.is-3d .bf-leg2d{display:none}.bf-card.is-3d .bf-hint3d{display:flex}.bf-hint3d{justify-content:center}
 .bf-svg{width:100%;height:100%;display:block;overflow:visible}
@@ -259,7 +259,7 @@ html:has(.bt-dlg[open]){overflow:hidden}
 .bf-ghost path{fill:none;stroke:var(--gold);stroke-width:.6;stroke-dasharray:1.8 1.2}
 .bf-floor ellipse{fill:rgba(0,0,0,.42)}
 .bf-lab path{stroke:var(--muted);stroke-width:.22;stroke-dasharray:.7 .7;fill:none}.bf-lab circle{fill:#fff}
-.bf-lab text{font:600 3.3px var(--body);fill:var(--muted)}.bf-lab .v{font:800 4.6px var(--body);fill:var(--text)}.bf-lab tspan{font-size:2.8px;fill:var(--muted)}
+.bf-lab text{font:600 3.3px var(--body);fill:var(--muted)}.bf-lab .v{font:700 4.6px var(--body);fill:var(--text)}.bf-lab tspan{font-size:2.8px;fill:var(--muted)}
 .bf-cap{font:700 2.9px var(--body);letter-spacing:.3px;fill:var(--muted);text-anchor:middle}
 .bf-h path{stroke:var(--muted);stroke-width:.25;fill:none}.bf-h text{font:600 3.1px var(--body);fill:var(--muted);text-anchor:middle}
 .bf-sweep{opacity:0}

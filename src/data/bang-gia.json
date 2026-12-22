@@ -48,16 +48,15 @@
       }
     ],
     "gom": [
-      "Đứng cạnh sửa tư thế từng rep, tới khi bạn tự làm đúng mà không cần nhắc",
-      "Giáo án riêng xếp theo giờ làm, đổi bài ngay khi bạn đau mỏi hay bận đột xuất",
-      "Thực đơn từ món bạn đang ăn: cơm tấm, phở, bún vẫn ăn được, chỉ chỉnh lượng",
-      "Nhắn Zalo hỏi bài, hỏi món giữa các buổi, mình trả lời trong ngày",
-      "Sổ theo dõi tạ, số đo và ảnh mỗi tháng, nhìn lại là thấy mình đã đi được bao xa"
+      "Đứng cạnh sửa tư thế từng rep",
+      "Giáo án theo giờ làm, đổi bài khi đau mỏi hay bận",
+      "Thực đơn từ món bạn đang ăn",
+      "Hỏi bài, hỏi món qua Zalo, trả lời trong ngày",
+      "Sổ theo dõi tạ, số đo và ảnh mỗi tháng"
     ],
     "luuY": [
-      "Mình tới phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận (Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1). Xa hơn thì nhắn để hỏi.",
-      "Giá chưa gồm vé phòng gym, nếu tập ở gym.",
-      "Lịch tập, đổi buổi và cách thanh toán trao đổi qua Zalo."
+      "Phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Xa hơn thì nhắn hỏi.",
+      "Giá chưa gồm vé phòng gym."
     ],
     "mucTieu": [
       {
@@ -66,7 +65,7 @@
         "buoi": 3,
         "thang": 6,
         "anh": "/assets/anh/giam-mo.webp",
-        "moDau": "Muốn bớt mỡ bụng mà vẫn lên cơ, nhìn gọn và khỏe hơn. Gói chuẩn cho người đi làm: 3 buổi mỗi tuần, ăn theo đúng món Việt bạn đang ăn, không phải bỏ cơm.",
+        "moDau": "Bớt mỡ bụng mà vẫn lên cơ, vừa sức người đi làm.",
         "chiTiet": [
           "Ăn hơi dưới mức tiêu hao (TDEE) khoảng 300–500 kcal mỗi ngày, tính từ chính các món bạn đang ăn. Không cắt hẳn tinh bột, không bỏ bữa.",
           "Đạm 1,6–2g cho mỗi kg cân nặng để giữ và xây cơ trong lúc giảm mỡ. Mình gửi danh sách món dễ mua quanh văn phòng.",
@@ -102,7 +101,7 @@
         "buoi": 4,
         "thang": 9,
         "anh": "/assets/anh/tang-co.webp",
-        "moDau": "Cho người muốn thay đổi rõ nhất mà vẫn an toàn: 9 tháng tập dày, ăn được chỉnh sát, mình theo bạn gần như mỗi ngày. Đủ dài để vừa giảm mỡ vừa lên cơ thấy rõ.",
+        "moDau": "Tập dày, ăn chỉnh sát, mình theo bạn gần như mỗi ngày.",
         "chiTiet": [
           "Tập 4 buổi mỗi tuần (muốn nhanh hơn thì kéo lên 5), chia buổi theo nhóm cơ để mỗi nhóm được tập 2 lần một tuần với khối lượng cao hơn gói thường.",
           "Thực đơn chi tiết theo tuần từ món Việt bạn ăn được, chỉnh lại calo và đạm mỗi tuần theo số đo.",
@@ -144,7 +143,7 @@
         "buoi": 3,
         "thang": 3,
         "anh": "/assets/anh/kem-1-1.webp",
-        "moDau": "Bạn đã hoặc sắp tự tập, chỉ cần học cho đúng. Ba tháng thường là đủ để các bài chính vào tay và hết đau lưng vì tập sai, cần thì kéo dài thêm.",
+        "moDau": "Học cho đúng để tự tập một mình.",
         "chiTiet": [
           "Buổi đầu xem bạn đứng, ngồi, cúi và nhấc đồ, tìm chỗ yếu và chỗ đang bù sai rồi mới cho bài.",
           "Học đúng kỹ thuật tất cả bài fitness phổ biến: tạ đòn, tạ đơn, máy, cáp và bài với trọng lượng cơ thể.",
@@ -178,44 +177,36 @@
     "sanBuoi": 300000,
     "camKet": {
       "tieuDe": "Cam kết kết quả sau 3 tháng",
-      "moDau": "Bốn tuần đầu cơ thể học động tác và quen tạ. Vòng eo nhỏ lại, mức tạ tăng, lưng bớt mỏi thường rõ dần từ tuần thứ 8 tới 12 nếu tập đều. Vì vậy mình cam kết từ gói 3 tháng.",
-      "noiDung": "Bạn giữ phần của bạn, mình giữ phần của mình. Trong 3 tháng, bạn tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần. Nếu chỉ số của mục tiêu bạn chọn không tiến bộ, mình kèm thêm 1 tháng, không lấy thêm đồng nào.",
+      "moDau": "Thay đổi thường rõ dần từ tuần thứ 8 tới 12 nếu tập đều, nên mình cam kết từ gói 3 tháng.",
+      "noiDung": "Bạn tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần. Chỉ số của gói bạn chọn không tiến bộ thì mình kèm thêm 1 tháng miễn phí.",
       "chiSo": [
         "Vòng eo, cân nặng",
         "Mức tạ các bài chính",
         "Mức đau lưng, cổ vai gáy (tự chấm 0–10)"
       ],
       "apDung": "Áp dụng cho gói từ 3 tháng.",
-      "cachDo": "Đo ở buổi đầu và cuối tháng thứ 3, cùng giờ, cùng cách đo. Chỉ số tính là chỉ số của gói bạn chọn khi đăng ký."
+      "cachDo": "Đo ở buổi đầu và cuối tháng thứ 3, cùng giờ, cùng cách đo."
     },
     "baoHanh": {
       "tieuDe": "Bảo hành 1 tháng sau gói",
-      "noiDung": "Tháng đầu tự tập là lúc dễ bỏ nhất. Hết gói, mình vẫn theo bạn thêm 1 tháng, miễn phí, để kết quả không trôi mất.",
+      "noiDung": "Hết gói, mình theo bạn thêm 1 tháng miễn phí để kết quả không trôi mất.",
       "gom": [
-        "Giáo án tự tập 4 tuần, xếp theo lịch của bạn",
-        "Gửi video, mình xem và sửa form",
-        "Nhắn Zalo hỏi bài, hỏi món, trả lời trong ngày",
-        "Cân lên hay đau lại thì chỉnh bài, chỉnh thực đơn ngay",
-        "Cuối tháng gửi số đo, mình nhận xét và chỉ bước tiếp theo"
+        "Giáo án tự tập 4 tuần",
+        "Gửi video, mình sửa form",
+        "Hỏi Zalo, trả lời trong ngày",
+        "Cân lên hay đau lại thì chỉnh ngay",
+        "Cuối tháng xem lại số đo"
       ],
       "apDung": "Áp dụng cho mọi gói kèm 1-1 theo tháng, tính từ ngày sau buổi tập cuối. Buổi lẻ không kèm bảo hành."
     },
     "hoiDap": [
       {
         "q": "Chưa chắc có hợp không?",
-        "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm việc và nói thẳng bạn nên tập mấy buổi một tuần, gói nào là đủ. Thấy hợp thì mới đăng ký."
-      },
-      {
-        "q": "Hết gói rồi thì sao?",
-        "a": "Có 1 tháng bảo hành miễn phí: giáo án tự tập 4 tuần, gửi video để mình sửa form, hỏi Zalo trả lời trong ngày. Muốn tập tiếp thì gia hạn, còn không thì bạn đã đủ vững để tự đi."
+        "a": "Tập thử 1 buổi. Mình xem tư thế, hỏi lịch làm và nói thẳng gói nào là đủ. Thấy hợp thì mới đăng ký."
       },
       {
         "q": "Bận đột xuất, đi công tác thì sao?",
         "a": "Nhắn Zalo trước để dời buổi. Đi công tác dài ngày thì mình gửi bài tập ở khách sạn hoặc ở nhà để không bị đứt nhịp."
-      },
-      {
-        "q": "Tập ở đâu?",
-        "a": "Phòng gym gần nhà hoặc gần chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Hai bên chốt chỗ tập khi tư vấn."
       },
       {
         "q": "Có phải uống whey, thực phẩm chức năng không?",
@@ -234,28 +225,28 @@
       {
         "phut": "10 phút",
         "ten": "Khởi động đúng chỗ",
-        "noiDung": "Hỏi hôm nay mỏi đâu, ngủ thế nào. Khởi động theo bài chính của buổi, không làm cho có."
+        "noiDung": "Hỏi hôm nay mỏi đâu, ngủ thế nào."
       },
       {
         "phut": "35–45 phút",
         "ten": "Bài chính",
-        "noiDung": "2–3 bài nặng, ghi tạ và rep vào sổ. Mình đứng cạnh từng hiệp, nặng quá hay sai form là dừng."
+        "noiDung": "2–3 bài nặng, ghi tạ và rep. Sai form là dừng."
       },
       {
         "phut": "10–15 phút",
         "ten": "Bài phụ và core",
-        "noiDung": "Bù chỗ yếu riêng của bạn: lưng trên, mông, bụng sâu."
+        "noiDung": "Bù chỗ yếu riêng của bạn."
       },
       {
         "phut": "5 phút",
         "ten": "Giãn cơ và tổng kết",
-        "noiDung": "Giãn vùng vừa tập, xem lại bữa ăn hôm qua, chốt việc cần làm tới buổi sau."
+        "noiDung": "Xem lại bữa ăn, chốt việc tới buổi sau."
       }
     ]
   },
   "online": {
     "ten": "Coaching online",
-    "moTa": "Bạn tự tập ở gym hay ở nhà, mình đi cùng qua Zalo. Mỗi tuần mình xem số liệu, xem video của bạn rồi chỉnh kế hoạch. Giống có PT đứng phía sau, mà không phải trả tiền từng buổi.",
+    "moTa": "Bạn tự tập ở gym hay ở nhà, mình xem số liệu và video rồi chỉnh kế hoạch mỗi tuần.",
     "goi": [
       {
         "ten": "6 tháng",
@@ -271,55 +262,53 @@
       }
     ],
     "gom": [
-      "Giáo án riêng theo lịch và dụng cụ bạn có (gym, ở nhà, chỉ có tạ đơn), chỉnh lại mỗi 4 tuần",
-      "Mức calo, đạm và thực đơn theo món Việt bạn hay ăn, kể cả khi ăn ngoài",
-      "Sửa form qua video: chỉ rõ sai ở đâu, sửa thế nào, có video mẫu đi kèm",
-      "Báo cáo mỗi tuần, có nhận xét và điều chỉnh rõ ràng, không trả lời chung chung",
-      "Nhắn Zalo hỏi bài, hỏi món, trả lời trong ngày"
+      "Giáo án theo lịch và dụng cụ bạn có, làm mới mỗi 4 tuần",
+      "Thực đơn theo món Việt bạn hay ăn",
+      "Hỏi bài, hỏi món qua Zalo, trả lời trong ngày"
     ],
     "hopVoi": [
       "Tự đi tập được 3 buổi mỗi tuần",
-      "Chịu khó gửi báo cáo đúng hẹn mỗi tuần",
-      "Không ngại quay video để sửa form"
+      "Gửi báo cáo đúng hẹn",
+      "Không ngại quay video"
     ],
-    "kyLuat": "Gói online chạy được nhờ bạn đều đặn. Mình lo kế hoạch, sửa sai và điều chỉnh, còn phần đi tập và ăn đúng là của bạn. Chưa chắc giữ nhịp được thì thử giáo án miễn phí trước.",
+    "kyLuat": "Mình lo kế hoạch và sửa sai, còn đi tập và ăn đúng là phần của bạn.",
     "anh": "/assets/anh/online.webp",
     "moiTuan": [
       {
         "icon": "clipboard-list",
         "ten": "Đầu tuần",
-        "noiDung": "Nhận giáo án tuần mới: bài nào, mấy hiệp, mấy rep, tạ bao nhiêu. Có video mẫu từng bài."
+        "noiDung": "Nhận giáo án tuần mới, có video mẫu từng bài."
       },
       {
         "icon": "video",
         "ten": "Trong tuần",
-        "noiDung": "Quay hiệp nặng nhất gửi Zalo. Mình xem và chỉ ra chỗ sai trong ngày, bằng tin nhắn hoặc ghi âm."
+        "noiDung": "Quay hiệp nặng nhất gửi Zalo, mình chỉ chỗ sai trong ngày."
       },
       {
         "icon": "ruler",
         "ten": "Cuối tuần",
-        "noiDung": "Gửi báo cáo: cân nặng trung bình, vòng eo, ảnh, số buổi đã tập, bữa ăn khó nhất."
+        "noiDung": "Gửi cân nặng, vòng eo, ảnh và số buổi đã tập."
       },
       {
         "icon": "sliders-horizontal",
         "ten": "Mình chỉnh",
-        "noiDung": "Nhận xét từng điểm, chỉnh calo và bài cho tuần sau. Chững lại thì đổi cách, không để bạn tập mãi một kiểu."
+        "noiDung": "Đổi calo và bài cho tuần sau."
       }
     ],
     "chuaHop": [
-      "Chưa biết động tác cơ bản nào: nên kèm 1-1 vài buổi trước",
+      "Chưa biết động tác cơ bản: nên kèm 1-1 trước",
       "Cần người nhắc mới chịu đi tập",
       "Đang có chấn thương đau nhiều"
     ],
-    "viSao6Thang": "Vì sao tối thiểu 6 tháng: sửa form qua video chậm hơn đứng cạnh, tháng đầu chủ yếu là học. Sáu tháng đủ để bạn qua được ít nhất một lần chững cân, chững tạ và học cách vượt qua nó.",
+    "viSao6Thang": "Tối thiểu 6 tháng, vì sửa form qua video chậm hơn đứng cạnh, tháng đầu chủ yếu là học.",
     "tinMau": [
       {
         "ai": "Nghĩa",
-        "noiDung": "Video deadlift hôm qua: 2 rep cuối lưng bị cong. Tuần này giữ 60kg, hít sâu siết bụng rồi mới kéo. Tối thứ 5 quay lại gửi mình nhé."
+        "noiDung": "Deadlift hôm qua: 2 rep cuối lưng bị cong. Tuần này giữ 60kg, siết bụng rồi mới kéo."
       },
       {
         "ai": "Bạn",
-        "noiDung": "Ok anh, tối nay em tập rồi quay luôn."
+        "noiDung": "Ok anh, tối em quay lại."
       }
     ]
   }

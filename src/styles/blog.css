@@ -23,7 +23,7 @@
 .toc-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink);text-decoration:none;font-weight:700}
 .prose{font-size:18px;line-height:1.8;color:#DDE3EE;overflow-wrap:break-word}
 .prose a{overflow-wrap:anywhere}
-.prose h2{font:800 clamp(24px,2.6vw,30px)/1.3 var(--body);text-transform:none;letter-spacing:-.015em;margin:2em 0 .6em;scroll-margin-top:100px;color:var(--text)}
+.prose h2{font:700 clamp(24px,2.6vw,30px)/1.3 var(--body);text-transform:none;letter-spacing:-.015em;margin:2em 0 .6em;scroll-margin-top:100px;color:var(--text)}
 .prose h3{font-size:21px;margin:1.8em 0 .5em;scroll-margin-top:100px;color:var(--text)}
 .prose a{color:var(--accent-ink);text-underline-offset:3px}
 .prose strong{color:var(--text)}
@@ -99,7 +99,7 @@
 .prow-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .prow-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
 .prow-meta b{color:var(--pop);font-weight:700}
-.prow-t{font:800 17.5px/1.35 var(--display);letter-spacing:-.015em;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow-t{font:700 17.5px/1.35 var(--display);letter-spacing:-.015em;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prow:hover .prow-t{color:#fff}
 .prow-x{font-size:14px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:900px){.prows{grid-template-columns:1fr}}

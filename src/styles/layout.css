@@ -2,7 +2,7 @@
 .hd{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,border-color .35s,box-shadow .35s;border-bottom:1px solid transparent;background:var(--bg)}
 .hd.solid{border-color:var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:20px;height:72px}
-.logo{min-height:44px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 19px/1 var(--display);letter-spacing:-.01em}
+.logo{min-height:44px;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 19px/1 var(--display);letter-spacing:-.01em}
 .logo-mark{flex:none;border-radius:10px;transition:transform .4s var(--ease)}.logo:hover .logo-mark{transform:rotate(-8deg) scale(1.06)}
 .logo b{color:var(--warm)}
 #menu{display:flex;gap:2px;margin-inline:auto}
@@ -19,7 +19,7 @@
 .ft-id p{margin-top:18px;font:700 24px/1.32 var(--display);color:var(--text)}
 .ft-links{display:grid;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:4px 48px}
 .ft-links a{display:flex;align-items:center;min-height:40px;color:var(--text);font-weight:600}
-.ft-tel{display:block;font:800 26px/1.2 var(--display);color:var(--text);white-space:nowrap}
+.ft-tel{display:block;font:700 26px/1.2 var(--display);color:var(--text);white-space:nowrap}
 .ft-lh p{margin:8px 0 18px}.ft-lh p a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
 .ft-contact{display:flex;gap:8px}
 .ft-contact a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);font-weight:600;transition:border-color .2s}

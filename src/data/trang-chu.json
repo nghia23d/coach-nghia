@@ -4,38 +4,32 @@
     {
       "id": "lung",
       "icon": "activity",
-      "title": "Đau lưng dưới",
-      "text": "Ngồi gập hông cả ngày, lưng dưới gánh thay."
+      "title": "Đau lưng dưới"
     },
     {
       "id": "co",
       "icon": "user-round",
-      "title": "Mỏi cổ vai gáy",
-      "text": "Màn hình thấp, đầu chúi, vai cứng."
+      "title": "Mỏi cổ vai gáy"
     },
     {
       "id": "vai",
       "icon": "move-diagonal",
-      "title": "Vai tròn, lưng gù",
-      "text": "Gõ phím, cầm điện thoại, vai cuộn vào."
+      "title": "Vai tròn, lưng gù"
     },
     {
       "id": "bung",
       "icon": "circle-dot",
-      "title": "Bụng to dần",
-      "text": "Cơm ngoài, trà sữa, ngồi nhiều."
+      "title": "Bụng to dần"
     },
     {
       "id": "pin",
       "icon": "battery-low",
-      "title": "3 giờ chiều là cạn pin",
-      "text": "Ly cà phê thứ hai vẫn không tỉnh."
+      "title": "3 giờ chiều là cạn pin"
     },
     {
       "id": "ngu",
       "icon": "moon",
-      "title": "Ngủ không sâu",
-      "text": "Đầu còn chạy deadline."
+      "title": "Ngủ không sâu"
     }
   ],
   "story": [
@@ -100,19 +94,19 @@
   "method": [
     {
       "title": "Đánh giá",
-      "text": "Tư thế, khả năng vận động, giờ làm, cách bạn đang ăn. Biết bạn đang ở đâu rồi mới tính đường đi."
+      "text": "Xem tư thế, vận động, giờ làm và cách bạn đang ăn."
     },
     {
       "title": "Giáo án vừa sức",
-      "text": "3 đến 5 buổi mỗi tuần, đủ các nhóm cơ, tăng tạ có kế hoạch. Có bài sửa riêng cho lưng, cổ, vai."
+      "text": "3 đến 5 buổi mỗi tuần, tăng tạ có kế hoạch, có bài riêng cho lưng, cổ, vai."
     },
     {
       "title": "Ăn theo đời thật",
-      "text": "Tính calo và đạm vừa đủ, dựa trên món bạn hay ăn. Có hướng dẫn gọi món khi ăn ngoài."
+      "text": "Đủ calo và đạm từ món bạn hay ăn, kể cả khi ăn ngoài."
     },
     {
       "title": "Theo dõi và chỉnh",
-      "text": "Check-in hằng tuần qua Zalo. Số đo không đi đúng hướng thì mình đổi giáo án, không đổ lỗi cho bạn."
+      "text": "Check-in hằng tuần qua Zalo. Chưa đúng hướng thì mình đổi giáo án."
     }
   ],
   "programs": [
@@ -120,11 +114,11 @@
       "id": "offline",
       "icon": "dumbbell",
       "name": "Kèm 1-1 tại phòng gym",
-      "where": "Phú Nhuận và quận lân cận, 60–75 phút mỗi buổi",
+      "where": "Phú Nhuận và quận lân cận, 60–75 phút",
       "items": [
-        "Mình đứng cạnh cả buổi, sửa tư thế từng rep tới khi bạn tự làm đúng",
-        "Giáo án xếp theo giờ làm, thực đơn từ chính món bạn đang ăn",
-        "Hỏi bài, hỏi món qua Zalo giữa các buổi, đo lại số đo mỗi tháng"
+        "Đứng cạnh sửa tư thế từng rep",
+        "Giáo án xếp theo giờ làm",
+        "Thực đơn từ món bạn đang ăn"
       ],
       "img": "kem-1-1"
     },
@@ -132,11 +126,11 @@
       "id": "online",
       "icon": "smartphone",
       "name": "Coaching online",
-      "where": "Tự tập ở gym hay ở nhà, mình theo sát qua Zalo",
+      "where": "Tự tập ở gym hay ở nhà",
       "items": [
-        "Giáo án theo chu kỳ 4 tuần, có video mẫu từng bài",
-        "Quay hiệp nặng gửi Zalo, mình chỉ chỗ sai trong ngày",
-        "Báo cáo cuối tuần, mình chỉnh calo và bài cho tuần sau"
+        "Giáo án 4 tuần, có video mẫu",
+        "Gửi video, mình sửa trong ngày",
+        "Chỉnh calo và bài mỗi tuần"
       ],
       "img": "online"
     }
@@ -149,11 +143,7 @@
       },
       {
         "q": "Tập 3 tuần mà cân không nhúc nhích.",
-        "a": "Xem cân trung bình tuần, vòng eo, mức tạ. Đúng hướng thì đi tiếp."
-      },
-      {
-        "q": "Hết động lực, muốn bỏ.",
-        "a": "Hạ mục tiêu tuần xuống mức làm được. Không trách."
+        "a": "Xem thêm vòng eo với mức tạ. Đúng hướng thì đi tiếp."
       },
       {
         "q": "Đau lưng tái lại.",

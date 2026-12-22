@@ -5,7 +5,7 @@
 .hero-line p{margin:0}
 .hero-line button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:#fff;font:600 15.5px/1 var(--body);cursor:pointer;transition:background .2s}
 .hero-line button:hover{background:rgba(255,255,255,.14)}
-.clk{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--display);font-weight:800;font-feature-settings:"tnum"}
+.clk{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--display);font-weight:700;font-feature-settings:"tnum"}
 .clk div:last-child{text-align:right}
 .clk b{display:block;font-size:min(22.4vw,322px);line-height:.82;letter-spacing:-.045em}
 .clk div:first-child b{margin-left:-.045em}

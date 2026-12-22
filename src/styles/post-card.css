@@ -15,9 +15,9 @@
 /* Ảnh nền chụp (nen.webp): phủ kín, tối dần sang trái để đọc tiêu đề */
 .cover-art.photo img.cover-bg{inset:0;width:100%;height:100%;object-fit:cover}
 .cover-art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 36%,transparent 64%)}
-.cover-art-t{position:absolute;z-index:1;left:5%;bottom:20%;width:42.5%;font:800 clamp(15px,5.1cqi,24px)/1.2 var(--display);letter-spacing:-.02em;color:var(--text);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cover-art-t{position:absolute;z-index:1;left:5%;bottom:20%;width:42.5%;font:700 clamp(15px,5.1cqi,24px)/1.2 var(--display);letter-spacing:-.02em;color:var(--text);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .cover-art.big .cover-art-t{font-size:clamp(20px,4.9cqi,40px)}
-.cover-art-b{position:absolute;z-index:1;left:5%;bottom:7%;display:flex;align-items:center;gap:6px;font:800 clamp(13px,2.6cqi,14px) var(--display);color:var(--text)}.cover-art-b b{color:var(--warm)}
+.cover-art-b{position:absolute;z-index:1;left:5%;bottom:7%;display:flex;align-items:center;gap:6px;font:700 clamp(13px,2.6cqi,14px) var(--display);color:var(--text)}.cover-art-b b{color:var(--warm)}
 .cover-art-b .cover-logo{width:1.6em;height:1.6em;border-radius:.4em}
 .art-cover .cover-art{border-radius:var(--r-lg);border:1px solid var(--line)}
 .art-cover .cover-art img{width:auto;border:0;border-radius:0}

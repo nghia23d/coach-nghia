@@ -7,7 +7,7 @@ import '../../styles/home/Pains.css';
   <div class="wrap pain-wrap">
     <div class="pain-hd">
       <h2 class="h2">Bạn đang gặp cái nào?</h2>
-      <p class="lead">Bấm chọn. Giáo án sẽ ưu tiên đúng chỗ đó.</p>
+      <p class="lead">Bấm chọn, giáo án sẽ ưu tiên chỗ đó.</p>
       <div class="pain-out" id="painOut" hidden>
         <a class="btn btn-main" id="painGo" href="/cong-cu/giao-an/">Lên giáo án cho <b id="painN">0</b> vấn đề này</a>
       </div>
@@ -16,7 +16,6 @@ import '../../styles/home/Pains.css';
       {D.pains.map((p) => (
         <button class="pain" type="button" aria-pressed="false" data-id={p.id}>
           <span class="pain-t">{p.title}</span>
-          <span class="pain-x">{p.text}</span>
           <span class="pain-ck" aria-hidden="true"><Icon name="check" size={18} strokeWidth={3} /></span>
         </button>
       ))}

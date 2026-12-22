@@ -4,7 +4,7 @@ import Icon from '../Icon.astro';
 import PostCard from '../PostCard.astro';
 import '../../styles/track.css';
 import '../../styles/home/Posts.css';
-const posts = (await sortedPosts()).sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 10);
+const posts = (await sortedPosts()).sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 6);
 ---
 <section class="sec posts">
   <div class="wrap story-head">

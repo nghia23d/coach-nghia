@@ -13,18 +13,18 @@ const me = KQ.banThan;
 const real = KQ.hocVien.filter((h) => h.dongY); // chỉ đăng khi học viên đã đồng ý
 // Chưa có học viên thật: không hiện thẻ mẫu "—", thay bằng cách đo kết quả (trang có nội dung thật, không trông như đang làm dở)
 const DO = [
-  { t: 'Cân nặng trung bình tuần', s: 'Cân mỗi sáng, lấy trung bình 7 ngày. Một lần cân lệch vì nước không làm bạn nản.' },
-  { t: 'Vòng eo, vòng mông', s: 'Đo cùng giờ, cùng chỗ mỗi tuần. Thước dây thường nói thật hơn cái cân.' },
-  { t: 'Ảnh 4 góc mỗi tháng', s: 'Cùng góc, cùng ánh sáng. Nhiều thay đổi chỉ thấy rõ khi đặt hai tấm ảnh cạnh nhau.' },
-  { t: 'Mức tạ bài chính', s: 'Ghi tạ và rep từng buổi. Tạ tăng đều là dấu hiệu chắc nhất cơ đang khỏe lên.' },
-  { t: 'Mức đau 0–10', s: 'Với người đau lưng, cổ vai gáy: tự chấm mỗi tuần để biết đang đỡ thật hay chưa.' },
-  { t: 'Giấc ngủ, năng lượng', s: 'Ngủ mấy tiếng, 3 giờ chiều còn tỉnh không. Thay đổi này thường đến sớm nhất.' },
+  { t: 'Cân nặng trung bình tuần', s: 'Cân mỗi sáng, lấy trung bình 7 ngày.' },
+  { t: 'Vòng eo, vòng mông', s: 'Đo cùng giờ, cùng chỗ mỗi tuần.' },
+  { t: 'Ảnh 4 góc mỗi tháng', s: 'Cùng góc, cùng ánh sáng.' },
+  { t: 'Mức tạ bài chính', s: 'Ghi tạ và rep từng buổi.' },
+  { t: 'Mức đau 0–10', s: 'Tự chấm mỗi tuần, nếu bạn đau lưng, cổ vai gáy.' },
+  { t: 'Giấc ngủ, năng lượng', s: 'Ngủ mấy tiếng, 3 giờ chiều còn tỉnh không.' },
 ];
 ---
 <Base page="ket-qua" title="Kết quả: cách Nghĩa PT đo tiến bộ" description="Cách Nghĩa PT đo kết quả: cân trung bình tuần, vòng eo, mức tạ, giấc ngủ. Lộ trình mẫu từng tuần; học viên thật chỉ đăng khi có số đo và đồng ý.">
   <section class="page-hd wrap">
     <h1>Không đoán bằng mắt.<br>Ghi lại bằng số.</h1>
-    <p class="lead">Mỗi học viên được theo dõi sáu thứ này từ buổi đầu.{real.length === 0 && ' Kết quả của ai chỉ lên trang khi có số đo thật và người đó đồng ý, nên hiện chưa có ai.'}</p>
+    <p class="lead">Sáu thứ này được ghi từ buổi đầu.{real.length === 0 && ' Trang chưa có học viên nào: mình chỉ đăng khi có số đo thật và người đó đồng ý.'}</p>
   </section>
 
   <section class="wrap">
@@ -47,7 +47,7 @@ const DO = [
         : <figure class="nv-o kq-hinh"><img src="/assets/nhan-vat/ban-lam-viec.webp" alt="Nhân vật minh họa Nghĩa ngồi trước laptop" width="700" height="788" loading="lazy"><figcaption class="mh">Hình minh họa</figcaption></figure>}
       <div>
         <h2 class="h2">Người đầu tiên mình kèm là chính mình</h2>
-        <p class="lead">{me.moTa || 'Ngồi code 8 tiếng, tối lướt TikTok, lưng mỏi, bụng to dần. Rồi sửa từng thói quen nhỏ, cũng là cách mình kèm học viên bây giờ: mỗi lần một việc, đo lại rồi mới đi tiếp.'}</p>
+        <p class="lead">{me.moTa || 'Mỗi lần sửa một thói quen, đo lại rồi mới đi tiếp. Giờ mình kèm học viên cũng vậy.'}</p>
         {me.chiSo.length > 0 && <ul class="kq-stats">{me.chiSo.map((c) => <li><b>{c.giaTri}</b><span>{c.ten}</span></li>)}</ul>}
         <div class="kq-act"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi lộ trình</a><a class="btn btn-ghost" href="/cong-cu/giao-an/">Lấy giáo án miễn phí</a></div>
       </div>

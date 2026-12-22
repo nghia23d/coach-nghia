@@ -105,7 +105,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 - `src/data/story.json` là **lộ trình mẫu theo mục tiêu**, không phải học viên thật. Có học viên thật thì đưa vào `ket-qua.json`.
 - Bài tập: dữ liệu ở `src/data/giao-an.js` (EX, FIX), độ khó 1–5 sao ở `KHO` (thiếu là build báo lỗi). Clip: free-exercise-db (Unlicense) ghép 2 tư thế, hoặc video CC0 gymatlas-media (bảng `VIDEO`, `CUT` trong `tools/anh/bai-tap.mjs`).
 - Mobile không có thanh liên hệ dính đáy (chủ web thấy phiền), đừng thêm lại.
-- Tiêu đề: Archivo 800 rộng 112% (`src/styles/font/`, đã cắt còn chữ Latin + tiếng Việt), viết thường. Chữ thường: Be Vietnam Pro.
+- Một font cho cả web: Be Vietnam Pro, tiêu đề nét 700, viết thường (chủ web chê Archivo bè ngang là xấu).
 - Hiệu ứng: mỗi trang tối đa một chuyển động tự chạy (trang chủ: đồng hồ "đã ngồi" đếm lên một lần), còn lại chỉ chạy khi người xem bấm hoặc cuộn. Chủ web chê hiệu ứng nhiều, đừng thêm viền sáng, thẻ nghiêng, chữ chạy, banner tự trượt.
 - Nhân vật Gym Nghĩa ghép từ Open Peeps (CC0): đeo kính, dáng thon. Ảnh động tác: free-exercise-db (Unlicense).
 

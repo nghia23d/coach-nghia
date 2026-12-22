@@ -4,9 +4,8 @@
 .pain-out{margin-top:24px;min-height:52px}.pain-out b{font-weight:inherit;margin:0 -.35em}
 .pain{width:100%;display:grid;grid-template-columns:1fr 34px;gap:2px 20px;align-items:center;text-align:left;padding:20px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}
 .pain:last-child{border-bottom:1px solid var(--line)}
-.pain-t{font:800 clamp(21px,2.1vw,27px)/1.25 var(--display);letter-spacing:-.015em;transition:color .2s}
-.pain-x{grid-column:1;color:var(--muted);font-size:16px;line-height:1.5}
-.pain-ck{grid-area:1/2/3/3;width:34px;height:34px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;color:transparent;transition:.2s}
+.pain-t{font:700 clamp(21px,2.1vw,27px)/1.25 var(--display);letter-spacing:-.015em;transition:color .2s}
+.pain-ck{width:34px;height:34px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;color:transparent;transition:.2s}
 .pain:hover .pain-ck{border-color:var(--text)}
 .pain[aria-pressed=true] .pain-t{color:var(--warm)}
 .pain[aria-pressed=true] .pain-ck{background:var(--warm);border-color:var(--warm);color:var(--on-warm)}

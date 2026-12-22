@@ -11,7 +11,7 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 | Ảnh chụp minh họa trong bài (ảnh AI) | như trên | `node tools/anh/gan-anh-that.mjs <thư mục PNG> <manifest.jsonl>`; trong spec ghi `type: "photo"` để `npm run anh` không vẽ đè |
 | Ảnh và clip động tác | `public/assets/bai-tap/` | `npm run bai-tap` (cần ffmpeg); nguồn free-exercise-db (Unlicense) hoặc video CC0 trong bảng `VIDEO`, `CUT` của `tools/anh/bai-tap.mjs` |
 | Banner mạng xã hội | `brand/banner/` | chữ ở mảng `BANNERS` trong `tools/banner/tao-banner.mjs`; `npm run banner`. Ảnh `public/assets/banner/web-*.webp` là bản cũ, web không dùng |
-| Ảnh chia sẻ `og.jpg`, `og-co-the.jpg` | `public/assets/` | `node tools/anh/og.mjs` |
+| Ảnh chia sẻ `og.jpg`, `og-co-the.jpg` | `public/assets/` | `CHROME=<đường dẫn Chrome> node tools/anh/og.mjs`; chữ trên ảnh nằm trong file này. `og-co-the.jpg` lấy hình từ `tools/3d/snap.mjs`, đổi nhân vật thì chạy `snap.mjs` trước |
 | Nhân vật 3D, ảnh đội hình trang `/cong-cu/` | `public/assets/3d/` | `tools/3d/README.md` |
 
 ## Thêm dáng nhân vật mới
@@ -33,6 +33,9 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 - Có ảnh nền riêng: đặt ảnh chụp không chữ ở `public/assets/blog/<slug>/nen.webp`.
 - Ảnh minh họa riêng từng bài để in lên bìa: `brand/thumb/<slug>.webp` (gốc PNG đặt ở `brand/thumb-goc/`, `npm run nap-anh` tự chuyển).
 - Có file bìa in sẵn chữ (hiện khi chia sẻ Facebook, Zalo): thêm mục `cover` vào spec, `npm run anh`, rồi điền `cover: /assets/blog/<slug>/cover.webp`.
+
+## Đổi màu nền
+Sửa các biến nền trong `src/styles/tokens.css`. `#060A1E` còn viết cứng ở `src/layouts/Base.astro` (theme-color), `tools/khoa-web.mjs` và nền ảnh chia sẻ trong `tools/anh/og.mjs`: `grep -rniE "060A1E|101A58|24389E" src tools`.
 
 ## Đổi màu nhấn
 Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ (màu lấy từ `tokens.css`). `<hue_cũ>` là giá trị `ACCENT_HUE` trước khi sửa, đang là 222.

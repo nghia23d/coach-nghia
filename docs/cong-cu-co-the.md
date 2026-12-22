@@ -7,6 +7,7 @@ Vẽ dáng người 3D theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và d
 | Form, thanh kéo, sân khấu, thanh thời gian | `src/components/BodyTool.astro` + `src/styles/co-the.css` |
 | Hỏi đáp dưới công cụ | `src/components/BodyFaq.astro` |
 | Dáng mẫu (Gầy, Skinny fat, V-shape, Đô con…) | bảng `MAU` ở `src/scripts/body-tool.js`: BMI, % mỡ, tỉ lệ chỉnh thêm từng vòng |
+| Công thức % mỡ | `navyBf()` (có thước dây), `estBf()` (chỉ có cân nặng, chiều cao) ở `src/scripts/body-figure.js`; sửa `navyBf` thì sửa cả phép suy ngược vòng eo và bài tự kiểm tra trong cùng file |
 | Công thức vòng đo ước tính | bảng `VONG` ở `src/scripts/body-figure.js` (tự kiểm tra: `node src/scripts/body-figure.js`) |
 | Dáng mục tiêu, số tuần | `goalBody()`, `plan()` cùng file |
 | Ánh sáng, tư thế, chỉ số quanh người, thước dây | `src/scripts/body-3d.js` (three.js) |

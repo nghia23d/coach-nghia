@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "bash scripts/deploy.sh",
-    "kiem-tra": "node tools/kiem-tra.mjs && node tools/kiem-tra-dang.mjs",
+    "kiem-tra": "node tools/kiem-tra-dang.mjs && node tools/kiem-tra.mjs",
     "anh": "node tools/anh/tao-anh.mjs",
     "bai-tap": "node tools/anh/bai-tap.mjs",
     "banner": "node tools/banner/tao-banner.mjs",

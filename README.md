@@ -12,10 +12,12 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # ra dist/
 npm run preview      # xem bản vừa build
-npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ
+npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ (thêm <slug> để kiểm một bài); 140 dáng người 3D
 npm run seo          # mọi trang đã build: title, description, h1, canonical, alt, JSON-LD (chạy sau build)
 npm run deploy       # build + đẩy lên nhánh gh-pages, web cập nhật sau khoảng 1 phút
 ```
+
+Bản mới bị hỏng: `git revert <commit>` trên `main` rồi `npm run deploy` lại.
 
 Đẩy `main` lên GitHub **không** làm web đổi; phải chạy `npm run deploy`. Vừa sửa bằng CMS thì `git pull` trước. `npm run deploy` build với đường dẫn gốc `/coach-nghia/`, nên muốn xem `dist/` trên máy sau đó phải `npm run build` lại.
 
@@ -56,6 +58,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 | Cảnh cuộn "10 năm tích tụ" | `Scan` + `scripts/scan.js` | chữ viết trong component |
 | Chọn chỗ đang khó chịu → bài sửa | `Pains` + `scripts/home.js` | `trang-chu.json` → `pains`; bài tập: `FIX` trong `giao-an.js` |
 | Gói tập | `Programs` | `trang-chu.json` → `programs`; giá: `bang-gia.json` |
+| Bảng "Tự tập / Tập cùng mình" | `SoSanh` | chữ viết trong component |
 | Về Nghĩa | `Coach` | `trang-chu.json` → `coach` |
 | Kết quả | `KetQua` | `story.json` (lộ trình mẫu, có ghi minh họa) |
 | Bài viết mới | `Posts` + `scripts/track.js` | `src/content/blog/` |
@@ -81,6 +84,14 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 | `/cong-cu/1rm/` | `cong-cu/1rm.astro` | |
 | `/admin/` chăm sóc khách (mã `ADMIN_KEY`) | `admin.astro`, `scripts/admin.js` | Google Sheet |
 | `/ban-quyen/`, `/quyen-rieng-tu/`, 404, robots.txt | cùng tên | |
+
+### Thêm một công cụ mới vào `/cong-cu/`
+1. Một dòng trong `src/data/tools.js` (`id`, `href`, `icon`, `name`, `text`).
+2. Trang `src/pages/cong-cu/<id>.astro` dùng `components/ToolPage.astro`, chép theo `1rm.astro`.
+3. Hàm tính trả về `{ nodes, summary }`, thêm vào `{ body, orm }` trong `src/scripts/tools.js`; công thức thuần đặt ở `calc.js`.
+4. Hình trên thẻ: một nhánh theo `id` trong `components/ToolCard.astro` và `.is-<id>` trong `styles/cong-cu.css`.
+
+Tên dễ nhầm: `src/data/tools.js` là danh sách công cụ, `src/scripts/tools.js` là phần tính toán; `styles/tools.css` cho trang từng công cụ, `cong-cu.css` cho trang danh sách.
 
 ### Ngoài `src/`
 `tools/` lệnh tạo ảnh và kiểm tra · `scripts/` deploy · `brand/` ảnh gốc · `public/assets/` ảnh web dùng · `integrations/` Google Apps Script · `.pages.yml` cấu hình CMS.

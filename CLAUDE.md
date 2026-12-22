@@ -12,14 +12,14 @@ Web PT "Nghĩa PT" (Astro 7, tĩnh). `README.md` có mục lục: trang nào →
 | Việc | Sửa |
 |---|---|
 | SĐT, Zalo, mạng xã hội, menu | `src/config.mjs`; SĐT còn viết cứng ở `integrations/google-sheets/Code.gs` (`ZALO`, sửa xong phải triển khai lại Apps Script) và `tools/banner/tao-banner.mjs` (dạng `0907 754 718`) |
-| Giá | `src/data/bang-gia.json` + câu hỏi về giá trong `src/data/hoi-dap.json` |
+| Giá | `src/data/bang-gia.json` + câu hỏi về giá trong `src/data/hoi-dap.json`. Buổi nào rẻ hơn `sanBuoi` thì build báo lỗi; `nhan` của gói online ("Tiết kiệm 1 triệu") là chữ viết tay, đổi giá thì sửa theo |
 | Chữ trang chủ | `src/data/trang-chu.json`; đầu trang ở `src/components/home/Hero.astro` |
 | Thêm, bỏ, đổi thứ tự mục trang chủ | `src/pages/index.astro` + `src/components/home/<Tên>.astro` + `src/styles/home/<Tên>.css` |
 | Bài blog mới | `src/content/blog/<slug>.md` theo `docs/viet-blog.md` |
 | Học viên thật, chứng chỉ | `src/data/ket-qua.json` (lộ trình mẫu là `story.json`) |
 | Bài tập trong giáo án | `src/data/giao-an.js` (`EX`, `FIX`, độ khó `KHO`) + `src/data/bai-tap.json`, rồi `npm run bai-tap` |
 | Màu, font | `src/styles/tokens.css`, `fonts.css`; đọc `docs/thiet-ke.md` trước |
-| Công cụ cơ thể, người 3D | `docs/cong-cu-co-the.md` |
+| Công cụ cơ thể, người 3D | `docs/cong-cu-co-the.md`; thêm công cụ mới: README, mục "Thêm một công cụ mới" |
 | Menu điện thoại | `src/components/Header.astro`, `src/scripts/nav.js`, `src/styles/layout.css` |
 | Ảnh | `docs/anh.md` |
 

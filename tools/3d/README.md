@@ -12,7 +12,7 @@ Ra hai gói `public/assets/3d/nguoi-nam.bin.gz`, `nguoi-nu.bin.gz` (~1,7 MB mỗ
 - `mh/default.mhskel`, `mh/default_weights.mhw`: nằm ở `data/rigs/` của MakeHuman.
 - Python 3.12 trở lên: `pip install numpy scipy trimesh embreex`; riêng `xuat.py` cần thêm `pip install bpy` (Blender chạy bằng Python).
 
-## Chạy theo thứ tự (trong `tools/3d/dung/`)
+## Chạy theo thứ tự (`cd tools/3d/dung`, rồi `python <lệnh>`)
 
 | Bước | Lệnh | Làm gì |
 |---|---|---|

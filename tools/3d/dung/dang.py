@@ -16,8 +16,8 @@ def phong(X,mo,a,b,g,rong,ngoai=0.):
     return D
 def vongthem(X,mo): return {'midthigh':phong(X,mo,'hip','knee',lambda t:np.minimum((t-.20)/.35,(.97-t)/.42),.17),'forearm':phong(X,mo,'el','wr',lambda t:np.minimum((t+.16)/.36,(.92-t)/.66),.085,.17)}
 class Nguoi:
-    def __init__(s,sx,lv=1):
-        s.sx=sx; K=np.load(S+f'bl/khop_{sx}.npz'); s.K=K; G=ghep(sx,lv=lv,s=.86 if sx=='nam' else .9); s.G=G; s.V=yup(G['V']); s.F=G['F']; s.T=tri(s.F); X,F,A3=K['X'],K['F'],K['A3']; m=trimesh.Trimesh(X,F,process=False); p,d,t=m.nearest.on_surface(s.V); b=trimesh.triangles.points_to_barycentric(X[F[t]],p); b=np.clip(b,0,1); b/=b.sum(1,keepdims=True); s.neo=F[t]; s.b=b; print(sx,'neo xa nhất mm',(d.max()*1e3).round(1),'tb',(d.mean()*1e3).round(2))
+    def __init__(s,sx):
+        s.sx=sx; K=np.load(S+f'bl/khop_{sx}.npz'); s.K=K; G=ghep(sx); s.G=G; s.V=yup(G['V']); s.F=G['F']; s.T=tri(s.F); X,F,A3=K['X'],K['F'],K['A3']; m=trimesh.Trimesh(X,F,process=False); p,d,t=m.nearest.on_surface(s.V); b=trimesh.triangles.points_to_barycentric(X[F[t]],p); b=np.clip(b,0,1); b/=b.sum(1,keepdims=True); s.neo=F[t]; s.b=b; print(sx,'neo xa nhất mm',(d.max()*1e3).round(1),'tb',(d.mean()*1e3).round(2))
         n=len(s.V); f=s.F; e=np.vstack([f[:,[0,1]],f[:,[1,2]],np.where(f[:,[3]]>=0,f[:,[2,3]],f[:,[2,0]]),np.where(f[:,[3]]>=0,f[:,[3,0]],f[:,[2,0]])]); A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr(); A.data[:]=1; s.A=sp.diags(1/np.asarray(A.sum(1)).ravel())@A
         s.D={k:s.chuyen(np.einsum('nij,nj->ni',A3,v)) for k,v in doc(sx).items()}; [s.D.update({f'measure-{k}-circ-incr':s.chuyen(d),f'measure-{k}-circ-decr':s.chuyen(-d)}) for k,d in vongthem(X,MOC[sx]).items()]; H=1.684 if sx=='nam' else 1.641; mo=MOC[sx]; sh,el=np.array(mo['sh']),np.array(mo['el']); hp,kn,an=(np.array(mo[k]) for k in('hip','knee','ankle'))
         nam=sx=='nam'; ca=el+(sh-el)*.40; th=hp+(kn-hp)*(.245 if nam else .25); cv=kn+(an-kn)*(.33 if nam else .30)

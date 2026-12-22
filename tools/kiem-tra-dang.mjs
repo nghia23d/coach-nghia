@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { unpack, body, RINGS } from '../src/scripts/body-shape.js';
 import { measures, estBf } from '../src/scripts/body-figure.js';
-const SAI_VONG = 0.5, THE_TICH = [0.84, 1.14]; // cm; tỉ lệ thể tích lưới / thể tích suy từ cân nặng và % mỡ (mỡ 0,90 kg/lít, phần còn lại 1,10)
+const SAI_VONG = 0.5, THE_TICH = [0.84, 1.2]; // cm; tỉ lệ thể tích lưới / thể tích suy từ cân nặng và % mỡ (mỡ 0,90 kg/lít, phần còn lại 1,10). Cao mà rất gầy là dày nhất: đầu, bàn tay, bàn chân phóng theo chiều cao, không có vòng đo để thon lại; lưới tính cả tóc (~0,5 lít)
 
 const theTich = (P, q) => {
   let v = 0;

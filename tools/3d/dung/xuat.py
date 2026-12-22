@@ -1,10 +1,10 @@
-# xuất lưới gốc: thân thật (mức 0..3), thân hoạt hình, mắt (toạ độ thế giới đúng) → bl/goc.npz
+# xuất lưới gốc: người (mức chi tiết 0..3), mắt (toạ độ thế giới đúng) → bl/goc.npz
 import sys
 from lib import *
 sc=moi(); R={}
 def F(me): return np.array([list(p.vertices)+[-1]*(4-len(p.vertices)) for p in me.polygons],np.int32)
 for sx,g in(('nam','male'),('nu','female')):
-    for k in('realistic','stylized'):
+    for k in('realistic',):
         n=f'GEO-body_{g}_{k}'; ns=[n,n+'.eye.L',n+'.eye.R']
         with bpy.data.libraries.load(B) as (a,b): b.objects=[x for x in a.objects if x in ns]
         for x in ns: sc.collection.objects.link(bpy.data.objects[x])
@@ -23,5 +23,5 @@ for sx,g in(('nam','male'),('nu','female')):
                     R[f'{sx}_F{lv}']=F(em)
                     print(lv,len(em.vertices))
 np.savez(S+'bl/goc.npz',**R)
-a,b=R['nam_realistic_F'],R['nu_realistic_F']; print('cùng lưới thật?',a.shape,b.shape,a.shape==b.shape and (a==b).mean()); a,b=R['nam_stylized_F'],R['nu_stylized_F']; print('cùng lưới hoạt hình?',a.shape,b.shape,a.shape==b.shape and (a==b).mean())
+a,b=R['nam_realistic_F'],R['nu_realistic_F']; print('cùng lưới thật?',a.shape,b.shape,a.shape==b.shape and (a==b).mean())
 v0,v1=R['nam_realistic_V'],R['nam_V1']; print('mức 1 giữ thứ tự đỉnh gốc?',np.abs(v1[:len(v0)]-v0).max(0),v1.shape)

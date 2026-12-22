@@ -12,7 +12,7 @@ Vẽ dáng người 3D theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và d
 | Ánh sáng, tư thế, chỉ số quanh người, thước dây | `src/scripts/body-3d.js` (three.js) |
 | Kết quả chữ và bảng ở dưới | `src/scripts/tools.js`, công thức ở `calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, đổi công thức chung thì sửa cả hai |
 | Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và `<select name="act">` trong `BodyTool.astro` |
-| Mặt, tóc, quần áo của nhân vật | `tools/3d/README.md` |
+| Tóc, đồ mặc, màu da của nhân vật | `tools/3d/README.md` |
 | Trang danh sách `/cong-cu/` | `src/pages/cong-cu/index.astro`, `src/components/ToolCard.astro`, `src/styles/cong-cu.css` |
 
 ## Hình chạy thế nào

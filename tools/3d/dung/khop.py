@@ -1,4 +1,4 @@
-# khớp lưới MakeHuman (dáng trung bình châu Á) lên nhân vật ghép (mức 0) từng giới → bl/khop_<gioi>.npz: P (MH đã xoay theo tư thế), X (MH đã ôm nhân vật), xoay từng đỉnh
+# khớp lưới MakeHuman (dáng trung bình châu Á) lên người gốc từng giới → bl/khop_<gioi>.npz: P (MH đã xoay theo tư thế), X (MH đã ôm nhân vật), xoay từng đỉnh
 import sys,json
 import numpy as np,trimesh; from ghep import ghep; from khop_moc import tri,yup; from scipy.spatial import cKDTree; import scipy.sparse as sp, scipy.sparse.linalg as sl
 from vong import S; C=S
@@ -23,7 +23,7 @@ def coso(sx):
     return V*.1
 def ngoncai(P,w): "hướng ngón cái so với trục bàn tay"; d=P-w; tip=P[np.argmax(np.linalg.norm(d,axis=1))]; a=(tip-w)/np.linalg.norm(tip-w); q=d-(d@a)[:,None]*a; near=(d@a)<.75*np.linalg.norm(tip-w); q=np.where(near[:,None],q,0); return q[np.argmax(np.linalg.norm(q,axis=1))],a
 def lam(sx):
-    G=ghep(sx,lv=1,s=.86 if sx=='nam' else .9); SV=yup(G['V']); ST=tri(G['F']); m=trimesh.Trimesh(SV,ST,process=False); SN=m.vertex_normals*np.sign(m.volume); nB=G['nb']
+    G=ghep(sx); SV=yup(G['V']); ST=tri(G['F']); m=trimesh.Trimesh(SV,ST,process=False); SN=m.vertex_normals*np.sign(m.volume); nB=G['nb']
     V=coso(sx); J={k:V[v].mean(0) for k,v in sk['joints'].items()}; jb=lambda b,e='head':J[f'{b}____{e}']; H=SV[:,1].max(); mo=MOC[sx]; Z={}
     for s,q in (('L',1),('R',-1)):
         for k in('hip','knee','ankle','sh','el','wr'): a=np.array(mo[k],float); a[0]*=q; Z[k+s]=a
@@ -45,7 +45,7 @@ def lam(sx):
         T[f'upperleg01.{s}']=T[f'upperleg02.{s}']=seg(hp,kn,Z['hip'+s],Z['knee'+s]); T[f'lowerleg01.{s}']=T[f'lowerleg02.{s}']=seg(kn,an,Z['knee'+s],Z['ankle'+s]); T[f'foot.{s}']=seg(an,jb(f'toe3-1.{s}'),Z['ankle'+s],Z['toe'+s])
         c=jb(f'clavicle.{s}'); T[f'clavicle.{s}']=T[f'shoulder01.{s}']=seg(c,sh,Z['cl'+s],Z['sh'+s])
     hM=(jb('upperleg01.L')+jb('upperleg01.R'))/2; hZ=(Z['hipL']+Z['hipR'])/2; nk=jb('neck01'); T['spine']=seg(hM,nk,hZ,Z['neck'])
-    hi=np.array([i for i in range(nb) if V[i,1]>jb('head')[1]+.02]); hs=1.24 if sx=='nam' else 1.2; kx=np.ptp(hd[:,0])/np.ptp(V[hi][:,0])*.94; print('đầu phóng',hs,kx.round(3)); X=np.diag([kx,hs,hs]); top=V[hi][np.argmax(V[hi][:,1])]; T['head']=(X,hd[np.argmax(hd[:,1])]*[0,1,1]-X@(top*[0,1,1])+[0,0,0],np.eye(3))
+    hi=np.array([i for i in range(nb) if V[i,1]>jb('head')[1]+.02]); kx=np.ptp(hd[:,0])/np.ptp(V[hi][:,0]); print('đầu phóng',kx.round(3)); X=np.eye(3)*kx; top=V[hi][np.argmax(V[hi][:,1])]; T['head']=(X,hd[np.argmax(hd[:,1])]*[0,1,1]-X@(top*[0,1,1])+[0,0,0],np.eye(3))
     aT=T['head'][0]@jb('head')+T['head'][1]; T['neck']=seg(nk,jb('head'),Z['neck'],aT)
     def tf(b):
         while b:

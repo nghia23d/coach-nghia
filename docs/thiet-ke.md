@@ -9,7 +9,7 @@ Chủ web đã xem và chọn. Đừng thử lại những thứ ở cột "Đã
 | Điểm nhấn | badge nhỏ nằm cạnh nội dung (ví dụ "Thay đổi rõ nhất") | nhãn to, rực, dán đè lên hình |
 | Chuyển động | tối đa một chuyển động tự chạy mỗi trang (trang chủ: đồng hồ "đã ngồi" đếm lên một lần); còn lại chạy khi người xem bấm hoặc cuộn | viền sáng, thẻ nghiêng, chữ chạy, banner tự trượt |
 | Lượng chữ | mỗi mục một ý, câu ngắn | đoạn dài, chú thích thừa ở chân trang |
-| Nhân vật 3D | kiểu hoạt hình, da trơn, luôn mặc đồ tập, có tóc | bản lộ thớ cơ (gân guốc, ghê), bản xám trơn |
+| Nhân vật 3D | người mẫu gốc của Blender Studio, giữ nguyên hình; đứng thẳng, hai bên cân nhau, đồ lót thể thao ôm sát, tóc gọn sát đầu, da trơn | bản lộ thớ cơ (gân guốc, ghê), bản xám trơn, bản đầu hoạt hình mặc quần rộng (3/10: "dị", "như tờ giấy", "lỏng lẻo") |
 | Điện thoại | menu mở toàn màn hình (`Header.astro`, `scripts/nav.js`) | thanh liên hệ dính đáy |
 
 Logo có một nguồn duy nhất: `src/data/logo.mjs` (menu, chân trang, khung ảnh, ảnh bìa; `favicon.svg` tự sinh lại mỗi lần build).

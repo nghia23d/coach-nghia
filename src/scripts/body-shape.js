@@ -61,18 +61,15 @@ export function weights(M) {
 }
 
 export function body(pack) {
-  const { meta, get, has } = pack, base = get('da.v'), n = base.length / 3, pick = get('da.chon'), nm = meta.nm, T = {};
+  const { meta, get, has } = pack, base = get('da.v'), n = base.length / 3, nm = meta.nm, T = {};
   for (const k of meta.muc) if (has('m.' + k)) T[k] = { i: has('i.' + k) ? get('i.' + k) : null, d: get('m.' + k) };
   const bind = { n: get('da.n'), b: get('da.b') }, ring0 = get('v.p'), ringD = get('v.d'), K = meta.muc.length, col = Object.fromEntries(meta.muc.map((k, i) => [k, i]));
   const adj = neighbours(get('da.q'), 4, n), s8 = (a) => Int8Array.from(a), net = s8(get('da.net')), mui = s8(get('da.mui')), F = get('da.f');
-  // Đồ, tóc, giày, mắt: mỗi mảnh theo dáng một kiểu: 'da' bám da, 'dau' theo đầu, 'chanL/R' theo bàn chân
-  const parts = {}; for (const k of ['toc', 'vai', 'giay', 'mat']) { const v = get(k + '.v'), f = get(k + '.f'), p = (parts[k] = { v, f, list: meta[k], n: has(k + '.n') ? get(k + '.n') : null, b: has(k + '.b') ? get(k + '.b') : null }); let o = 0, q = 0; for (const m of p.list) { m.o = o; o += m.n; if (m.kieu === 'da') { m.q = q; q += m.n; } }
-    for (const m of p.list) if (m.muot) { const g = []; for (let i = 0; i < f.length; i += 3) if (f[i] >= m.o && f[i] < m.o + m.n) g.push(f[i] - m.o, f[i + 1] - m.o, f[i + 2] - m.o); m.adj = neighbours(g, 3, m.n); } }
-  const N0 = normals(gather(base, pick), F), groups = { dau: get('nhom.dau'), chanL: get('nhom.chanL'), chanR: get('nhom.chanR') };
+  const N0 = normals(base, F), mat = { v: get('mat.v'), f: get('mat.f') }, quanhMat = get('nhom.mat'); // mắt đi theo da quanh mắt
 
   // Độ dời ở lưới thưa cho bộ trọng số W, rồi nội suy lên đỉnh cần
   const coarse = (W) => { const D = new Float32Array(nm * 3); for (const k in T) { const w = W[k]; if (!w) continue; const { i, d } = T[k]; if (i) for (let j = 0; j < i.length; j++) { const o = i[j] * 3; D[o] += w * d[j * 3]; D[o + 1] += w * d[j * 3 + 1]; D[o + 2] += w * d[j * 3 + 2]; } else for (let j = 0; j < d.length; j++) D[j] += w * d[j]; } return D; };
-  const lift = (D, r, b, from, cnt) => { const o = new Float32Array(cnt * 3); for (let v = 0; v < cnt; v++) { const j = (from + v) * 3, e = (from + v) * 2, w0 = b[e] / 255, w1 = b[e + 1] / 255, w2 = 1 - w0 - w1, a = r[j] * 3, c = r[j + 1] * 3, f = r[j + 2] * 3; for (let k = 0; k < 3; k++) o[v * 3 + k] = w0 * D[a + k] + w1 * D[c + k] + w2 * D[f + k]; } return o; };
+  const lift = (D, r, b) => { const o = new Float32Array(n * 3); for (let v = 0; v < n; v++) { const j = v * 3, e = v * 2, w0 = b[e] / 255, w1 = b[e + 1] / 255, w2 = 1 - w0 - w1, a = r[j] * 3, c = r[j + 1] * 3, f = r[j + 2] * 3; for (let k = 0; k < 3; k++) o[v * 3 + k] = w0 * D[a + k] + w1 * D[c + k] + w2 * D[f + k]; } return o; };
 
   // Giải số đo trên riêng các điểm vòng: nhanh, và là phép đo trên đúng lưới sẽ dựng (dáng tuyến tính theo trọng số)
   function solve(M) {
@@ -99,23 +96,18 @@ export function body(pack) {
 
   // Dựng mọi lưới cho bộ số đo M (m, chân chạm y = 0). full: trả thêm lưới da kín để kiểm tra
   function shape(M, full) {
-    const S = solve(M), { W, f, y0 } = S, D = coarse(W), P = smooth(lift(D, bind.n, bind.b, 0, n), adj, 3);
+    const S = solve(M), { W, f, y0 } = S, D = coarse(W), P = smooth(lift(D, bind.n, bind.b), adj, 3);
     for (let i = 0; i < P.length; i++) P[i] += base[i];
-    const skin = gather(P, pick); for (let v = 0; v < pick.length; v++) { const e = (W.net * net[v] + W.mui * mui[v]) / 15000; for (let a = 0; a < 3; a++) skin[v * 3 + a] += N0[v * 3 + a] * e; }
-    const G = {}; for (const g in groups) G[g] = affine(P, groups[g]);
-    const out = { skin, S };
-    for (const k in parts) { const p = parts[k], O = (out[k] = new Float32Array(p.v.length)); for (const m of p.list) {
-      if (m.kieu === 'da') { let d = lift(D, p.n, p.b, m.q, m.n); if (m.muot) d = smooth(d, m.adj, m.muot); for (let i = 0; i < m.n * 3; i++) O[m.o * 3 + i] = p.v[m.o * 3 + i] + d[i]; }
-      else { const A = G[m.kieu], foot = m.kieu !== 'dau'; for (let v = m.o; v < m.o + m.n; v++) { const x = p.v[v * 3], y = p.v[v * 3 + 1], z = p.v[v * 3 + 2]; for (let a = 0; a < 3; a++) O[v * 3 + a] = foot && a === 1 ? y + y0 : A[0][a] * x + A[1][a] * y + A[2][a] * z + A[3][a]; } } // giày: đế luôn phẳng trên sàn
-    } }
-    for (const Q of [skin, out.toc, out.vai, out.giay, out.mat, ...(full ? [P] : [])]) for (let i = 0; i < Q.length; i += 3) { Q[i] *= f; Q[i + 1] = (Q[i + 1] - y0) * f; Q[i + 2] *= f; }
+    const skin = P.slice(); for (let v = 0; v < n; v++) { const e = (W.net * net[v] + W.mui * mui[v]) / 15000; for (let a = 0; a < 3; a++) skin[v * 3 + a] += N0[v * 3 + a] * e; }
+    const A = affine(P, quanhMat), O = new Float32Array(mat.v.length); for (let v = 0; v < O.length; v += 3) for (let a = 0; a < 3; a++) O[v + a] = A[0][a] * mat.v[v] + A[1][a] * mat.v[v + 1] + A[2][a] * mat.v[v + 2] + A[3][a];
+    const out = { skin, mat: O, S };
+    for (const Q of [skin, O, ...(full ? [P] : [])]) for (let i = 0; i < Q.length; i += 3) { Q[i] *= f; Q[i + 1] = (Q[i + 1] - y0) * f; Q[i + 2] *= f; }
     if (full) out.full = P;
     return out;
   }
-  return { meta, get, faces: F, parts, shape, solve };
+  return { meta, get, faces: F, mat, shape, solve };
 }
 
-export function gather(P, idx) { const o = new Float32Array(idx.length * 3); for (let i = 0; i < idx.length; i++) { const v = idx[i] * 3; o[i * 3] = P[v]; o[i * 3 + 1] = P[v + 1]; o[i * 3 + 2] = P[v + 2]; } return o; }
 export function normals(P, F, N = new Float32Array(P.length)) {
   N.fill(0); for (let t = 0; t < F.length; t += 3) { const a = F[t] * 3, b = F[t + 1] * 3, c = F[t + 2] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; for (const o of [a, b, c]) { N[o] += x; N[o + 1] += y; N[o + 2] += z; } }
   for (let i = 0; i < N.length; i += 3) { const l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1; N[i] /= l; N[i + 1] /= l; N[i + 2] /= l; }

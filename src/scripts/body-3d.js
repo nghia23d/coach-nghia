@@ -2,7 +2,7 @@
 // Lưới dựng từ Blender Studio Human Base Meshes và MakeHuman (đều CC0) bằng tools/3d/. Dáng và số đo tính ở body-shape.js, file này chỉ lo dựng hình:
 // mỗi đỉnh mang hai vị trí (hôm nay, mục tiêu), GPU pha theo uT nên kéo thanh mượt trên cả máy yếu.
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, SkinnedMesh, Mesh, Group, Bone, Skeleton, Matrix4, Vector3, Quaternion, Euler, Color, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, MeshDepthMaterial, ShaderMaterial, RGBADepthPacking, DirectionalLight, PMREMGenerator, CylinderGeometry, TorusGeometry, SphereGeometry, BoxGeometry, PCFShadowMap, NeutralToneMapping, BackSide, DoubleSide, AdditiveBlending } from 'three';
-import { unpack, body, normals, gather, hull, RINGS } from './body-shape.js';
+import { unpack, body, normals, hull, RINGS } from './body-shape.js';
 import { xepNhan } from './body-figure.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -21,33 +21,33 @@ const load = (sex) => (packs[sex] ||= fetch(`${B}/assets/3d/nguoi-${sex}.bin.gz`
 const uT = { value: 0 }; // 0 = hôm nay, 1 = mục tiêu
 // Chèn vào vật liệu có sẵn của three: pha hai dáng ở vertex, bóng khe kẽ (AO) nướng sẵn ở fragment, cộng phần riêng của từng chất liệu
 const AO = `float oc = vO; reflectedLight.indirectDiffuse *= mix(vec3(oc), sqrt(vec3(oc)), diffuseColor.rgb); reflectedLight.indirectSpecular *= oc * oc; reflectedLight.directDiffuse *= mix(.18, 1.0, smoothstep(.1, .85, oc)); reflectedLight.directSpecular *= oc;`;
-const mixed = (m, key, { vs = '', vm = '', fs = '', color = '', end = '', u = {} } = {}) => {
+const mixed = (m, key, { vs = '', vm = '', fs = '', color = '', rough = '', end = '', u = {} } = {}) => {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uT }, u); // u.uT ghi đè: bóng mờ luôn giữ dáng hôm nay
     s.vertexShader = `attribute vec3 aP; attribute vec3 aN; attribute float aO; uniform float uT; varying float vO;\n${vs}\n` + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = mix(normal, aN, uT);').replace('#include <begin_vertex>', `vec3 transformed = mix(position, aP, uT); vO = aO; ${vm}`);
-    s.fragmentShader = `varying float vO;\n${fs}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${color}`).replace('#include <aomap_fragment>', AO + end);
+    s.fragmentShader = `varying float vO;\n${fs}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${color}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${rough}`).replace('#include <aomap_fragment>', AO + end);
   };
   m.customProgramCacheKey = () => key;
   return m;
 };
 const depth = mixed(new MeshDepthMaterial({ depthPacking: RGBADepthPacking }), 'depth');
 
-const SKIN = () => mixed(new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.52, sheen: 0.3, sheenRoughness: 0.4, sheenColor: new Color(1, 0.72, 0.62), specularIntensity: 0.6 }), 'da', {
+// Da, đồ lót, tóc cùng một lưới: vE = khoảng cách (cm) tới mép vải (dương = trong vải), tới mép cạp (trên tóc: góc quanh xoáy tóc, để vẽ vân sợi), và độ đậm của tóc. Tính theo khoảng cách nên đường mép nét ở mọi cỡ
+const DO = { vai: { value: new Color('#2a429f') }, cap: { value: new Color('#101a47') } };
+const SKIN = () => mixed(new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.56, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new Color(1, 0.72, 0.6), specularIntensity: 0.55 }), 'da', {
+  vs: 'attribute vec3 aE; varying vec3 vE;', vm: 'vE = aE;', fs: 'varying vec3 vE; uniform vec3 uVai, uCap;', u: { uVai: DO.vai, uCap: DO.cap },
+  color: `float fw = max(fwidth(vE.x), 1e-4), trong = smoothstep(-fw, fw, vE.x), fc = max(fwidth(vE.y), 1e-4); diffuseColor.rgb *= mix(.62, 1.0, smoothstep(0.0, .55, -vE.x));
+    diffuseColor.rgb = mix(diffuseColor.rgb, mix(uCap, uVai, smoothstep(3.0 - fc, 3.0 + fc, vE.y)) * (1.0 - .3 * smoothstep(.16, .0, abs(vE.x - .55))), trong);
+    float toc = smoothstep(0.0, 1.0, vE.z); float h = vE.y * 60.0, soi = (sin(h) + sin(h * 2.3 + 1.7) + sin(h * 4.7 + .4)) * .33 * (1.0 - smoothstep(.5, 1.8, fwidth(h))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.008, .007, .008) * (1.0 + .75 * soi), toc * .97);`,
+  rough: 'roughnessFactor = mix(mix(roughnessFactor, .86, trong), .58 - .16 * soi, toc);',
   // Chỗ chuyển từ sáng sang tối ửng đỏ nhẹ: da cho ánh sáng lọt qua, không như nhựa
-  end: `float kl = dot(normal, directionalLights[0].direction); reflectedLight.directDiffuse += diffuseColor.rgb * vec3(.10, .022, .010) * exp(-kl * kl * 9.0) * directionalLights[0].color * RECIPROCAL_PI * oc;`,
+  end: `sheenSpecularDirect *= 1.0 - toc; sheenSpecularIndirect *= 1.0 - toc; float kl = dot(normal, directionalLights[0].direction); reflectedLight.directDiffuse += (1.0 - trong) * (1.0 - toc) * diffuseColor.rgb * vec3(.10, .022, .010) * exp(-kl * kl * 9.0) * directionalLights[0].color * RECIPROCAL_PI * oc;`,
 });
-// Vải: uv.x = góc quanh thân (0 trước, 1 sau), uv.y = độ cao (0..1 quần, 2..3 áo, âm = viền may): sọc hông và cạp quần vẽ bằng shader nên nét ở mọi cỡ
-const CLOTH = () => mixed(new MeshPhysicalMaterial({ roughness: 0.74, sheen: 0.7, sheenRoughness: 0.45, sheenColor: new Color(0.30, 0.40, 0.85), side: DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -30 }), 'vai', { vs: 'attribute vec2 aE; varying vec2 vE;', vm: 'vE = aE;', fs: 'varying vec2 vE; uniform vec3 uC1, uC2, uC3;', u: { uC1: { value: new Color('#25347f') }, uC2: { value: new Color('#6f8fff') }, uC3: { value: new Color('#101945') } },
-  color: `float fx = fwidth(vE.x) * 1.2, sd = abs(vE.x - .5); diffuseColor.rgb = uC1;
-    if (vE.y < -.5) diffuseColor.rgb = uC3; else { diffuseColor.rgb = mix(diffuseColor.rgb, uC2, 1.0 - smoothstep(.052 - fx, .052 + fx, sd)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .89, .97), (1.0 - smoothstep(.066 - fx, .066 + fx, sd)) * smoothstep(.056 - fx, .056 + fx, sd));
-      float fy = fwidth(vE.y) * 1.2; if (vE.y < 1.5) diffuseColor.rgb = mix(diffuseColor.rgb, uC3, smoothstep(.905 - fy, .905 + fy, vE.y)); }` });
-const HAIR = () => mixed(new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, specularIntensity: 0.42, side: DoubleSide }), 'toc'); // phản chiếu ít thôi, không thì hai bên thái dương ánh xanh như nhuộm
-const SHOE = () => mixed(new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, side: DoubleSide }), 'giay');
 // Mắt: uv là vị trí quanh trục nhìn (bán kính nhãn cầu = 1; mặt sau = 9)
 const EYE = () => mixed(new MeshPhysicalMaterial({ roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04 }), 'mat', { vs: 'attribute vec2 aE; varying vec2 vE;', vm: 'vE = aE;', fs: 'varying vec2 vE;',
   color: `float er = length(vE); vec3 iris = mix(vec3(.055, .022, .010), vec3(.23, .105, .042), smoothstep(.20, .46, er)) * (.86 + .14 * sin(atan(vE.y, vE.x) * 22.0));
-    vec3 ec = mix(iris, vec3(.016, .008, .006), smoothstep(.42, .50, er)); ec = mix(ec, vec3(.80, .79, .78), smoothstep(.50, .57, er)); ec = mix(vec3(.003), ec, smoothstep(.20, .25, er));
-    diffuseColor.rgb = ec * mix(.42, 1.0, smoothstep(.62, .12, vE.y));`,
+    vec3 ec = mix(iris, vec3(.016, .008, .006), smoothstep(.42, .50, er)); ec = mix(ec, vec3(.56, .54, .52), smoothstep(.50, .57, er)); ec = mix(vec3(.003), ec, smoothstep(.20, .25, er));
+    diffuseColor.rgb = ec * mix(.30, 1.0, smoothstep(.46, -.02, vE.y));`,
   end: `totalEmissiveRadiance += vec3(.95) * (1.0 - smoothstep(.075, .115, length(vE - vec2(-.17, .22)))) + vec3(.35) * (1.0 - smoothstep(.04, .07, length(vE - vec2(.17, -.2)))); float eg = smoothstep(.20, .42, length(vE)); clearcoatSpecularDirect *= eg; clearcoatSpecularIndirect *= eg; reflectedLight.indirectSpecular *= eg; reflectedLight.directSpecular *= eg;` }); // con ngươi không bóng: lòng mắt lõm, phản chiếu vào đó ra vệt xám
 
 // Quầng xanh của dáng hôm nay: vẽ trước, thân người vẽ đè lên sau nên chỉ còn lộ phần đã nhỏ đi. Độ trong = độ sáng để nền trang vẫn thấy qua
@@ -58,26 +58,26 @@ const TAPE = () => new ShaderMaterial({ side: DoubleSide, uniforms: { uL: { valu
   fragmentShader: `varying vec2 vU; varying float vS; uniform float uL, uW; void main() { if (vU.x > uL * uW) discard; float f = fwidth(vU.x), d = abs(fract(vU.x + .5) - .5), k = floor(vU.x + .5), len = mod(k, 10.0) < .5 ? .95 : mod(k, 5.0) < .5 ? .62 : .36;
     float t = (1.0 - smoothstep(.07 - f * .5, .07 + f * .5, d)) * step(vU.y, len) * (1.0 - smoothstep(.25, .5, f)); vec3 c = mix(vec3(.96, .97, 1.0), vec3(.09, .15, .50), t); c = mix(c, vec3(.27, .49, 1.0), step(uL * uW - 1.6, vU.x) + step(.93, vU.y) * .8); gl_FragColor = vec4(c * (.62 + .38 * abs(vS)), 1.0); }` });
 
+const CHAN = 0.1, NG = -0.02, VAI = [0.05, 0], TAY = [0.02, 0.06, 0.07, -0.1, -0.12, 0, 0];
 const LIN = Float32Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c < 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
 const SMP = 5; // lấy mẫu 1/5 số đỉnh khi dò khe hở tay với thân
-const KEYS = ['skin', 'toc', 'vai', 'giay', 'mat'];
+const KEYS = ['skin', 'mat'];
 
 // Dựng một người: các lưới dùng chung bộ xương 18 khớp. solve(số đo) → dáng, put(k, dáng) đổ dáng vào vị trí k (0 hôm nay, 1 mục tiêu)
 function person(b) {
-  const { meta, get, faces, parts } = b, root = new Group(), id = Object.fromEntries(meta.xuong.map((k, i) => [k, i])), nB = meta.xuong.length;
+  const { meta, get, faces, mat } = b, root = new Group(), id = Object.fromEntries(meta.xuong.map((k, i) => [k, i])), nB = meta.xuong.length;
   const bones = meta.xuong.map(() => new Bone()); meta.cha.forEach((p, i) => (p < 0 ? root : bones[p]).add(bones[i]));
   const inv = bones.map(() => new Matrix4()), skel = new Skeleton(bones, inv), head = Uint8Array.of(id.dau, 0, 0, 0), one = Uint8Array.of(255, 0, 0, 0);
   const show = (g, mat) => { const m = new SkinnedMesh(g, mat); m.bind(skel, new Matrix4()); m.frustumCulled = false; root.add(m); return m; };
   const meshes = {}, add = (k, mat, F, n, wi, ww, col, ao, uv) => {
     const g = new BufferGeometry(), at = (name, arr, size, norm) => g.setAttribute(name, new BufferAttribute(arr, size, norm)), rep = (v) => { const o = new Uint8Array(n * 4); for (let i = 0; i < n; i++) o.set(v, i * 4); return o; };
     for (const a of ['position', 'aP', 'normal', 'aN']) at(a, new Float32Array(n * 3), 3);
-    at('skinIndex', wi || rep(head), 4); at('skinWeight', ww || rep(one), 4, true); at('color', Float32Array.from(col, (v) => LIN[v]), 3); at('aO', ao, 1, true); if (uv) at('aE', uv, 2); g.setIndex(new BufferAttribute(F, 1));
+    at('skinIndex', wi || rep(head), 4); at('skinWeight', ww || rep(one), 4, true); at('color', Float32Array.from(col, (v) => LIN[v]), 3); at('aO', ao, 1, true); if (uv) at('aE', uv, uv.length / n); g.setIndex(new BufferAttribute(F, 1));
     const m = (meshes[k] = show(g, mat)); m.castShadow = m.receiveShadow = true; m.customDepthMaterial = depth;
   };
-  const wi = get('da.wi'), ww = get('da.ww'), n = wi.length / 4, base = gather(get('da.v'), get('da.chon'));
-  add('skin', SKIN(), faces, n, wi, ww, get('da.c'), get('da.ao'));
-  for (const [k, mat] of [['toc', HAIR()], ['vai', CLOTH()], ['giay', SHOE()], ['mat', EYE()]]) { const p = parts[k], own = k === 'vai' || k === 'giay'; add(k, mat, p.f, p.v.length / 3, own && get(k + '.wi'), own && get(k + '.ww'), get(k + '.c'), get(k + '.ao'), k === 'mat' ? get('mat.uv') : k === 'vai' ? clothUv(p.list, get('vai.uv')) : null); }
-  const aura = ['skin', 'vai'].map((k) => { const m = show(meshes[k].geometry, AURA()); m.renderOrder = -1; m.visible = false; return m; });
+  const wi = get('da.wi'), ww = get('da.ww'), n = wi.length / 4, base = get('da.v');
+  add('skin', SKIN(), faces, n, wi, ww, get('da.c'), get('da.ao'), get('da.vai')); add('mat', EYE(), mat.f, mat.v.length / 3, null, null, new Uint8Array(mat.v.length).fill(235), get('mat.ao'), get('mat.uv'));
+  const aura = [show(meshes.skin.geometry, AURA())]; aura[0].renderOrder = -1; aura[0].visible = false;
 
   // Khớp trôi theo da quanh nó khi dáng đổi: trung bình độ dời của các đỉnh chịu cả xương này lẫn xương cha
   const link = meta.xuong.map(() => []);
@@ -93,32 +93,32 @@ function person(b) {
   // Khép chân lại cho dáng đứng tự nhiên, tới khi hai đùi gần chạm nhau (đùi to thì đứng rộng hơn)
   const thigh = []; for (let v = 0; v < n; v += 3) for (let c = 0; c < 4; c++) if (wi[v * 4 + c] === id.duiL && ww[v * 4 + c] > 200) thigh.push(v * 3);
   const stance = (P, J) => { const [hx, hy] = J[id.duiL], ax = J[id.chanL][0], L = hy - J[id.chanL][1]; for (let s = 0.62; s < 1; s += 0.04) { const k = (ax * (1 - s)) / L; if (thigh.every((v) => P[v] - Math.max(0, hy - P[v + 1]) * k > 0.004)) return s; } return 1; };
-  // Điểm trên vòng đo mượn trọng số xương của đỉnh gần nhất để thước dây đi theo tư thế. Tìm cả trên quần áo (da dưới vải đã bỏ); vòng thân và chân không mượn của cánh tay, bàn tay
+  // Điểm trên vòng đo mượn trọng số xương của đỉnh gần nhất để thước dây đi theo tư thế. Vòng thân và chân không mượn của cánh tay, bàn tay
   const ringW = {}, r0 = get('v.p'), arms = new Set(['tay', 'cang', 'ban'].flatMap((k) => [id[k + 'L'], id[k + 'R']]));
-  const near = [[base, wi, ww], [parts.vai.v, get('vai.wi'), get('vai.ww')]].map(([p, i, w]) => { const ok = new Uint8Array(p.length / 3); for (let v = 0; v < ok.length; v++) { let s = 0; for (let c = 0; c < 4; c++) if (arms.has(i[v * 4 + c])) s += w[v * 4 + c]; ok[v] = s < 90; } return { p, i, w, ok }; });
-  for (const [k, m] of RINGS) { const [a, len] = meta.vong[k], o = (ringW[m] = []); for (let i = a; i < a + len; i++) { let best = 9, G, at; const x = r0[i * 3], y = r0[i * 3 + 1], z = r0[i * 3 + 2]; for (const g of near) for (let v = 0, p = g.p; v < g.ok.length; v++) { const dy = p[v * 3 + 1] - y; if (dy > 0.05 || dy < -0.05 || (m !== 'arm' && !g.ok[v])) continue; const d = (p[v * 3] - x) ** 2 + dy * dy + (p[v * 3 + 2] - z) ** 2; if (d < best) { best = d; G = g; at = v * 4; } } o.push([G.i.subarray(at, at + 4), G.w.subarray(at, at + 4)]); } }
+  const ok = new Uint8Array(n); for (let v = 0; v < n; v++) { let s = 0; for (let c = 0; c < 4; c++) if (arms.has(wi[v * 4 + c])) s += ww[v * 4 + c]; ok[v] = s < 90; }
+  for (const [k, m] of RINGS) { const [a, len] = meta.vong[k], o = (ringW[m] = []); for (let i = a; i < a + len; i++) { let best = 9, at; const x = r0[i * 3], y = r0[i * 3 + 1], z = r0[i * 3 + 2]; for (let v = 0; v < n; v++) { const dy = base[v * 3 + 1] - y; if (dy > 0.05 || dy < -0.05 || (m !== 'arm' && !ok[v])) continue; const d = (base[v * 3] - x) ** 2 + dy * dy + (base[v * 3 + 2] - z) ** 2; if (d < best) { best = d; at = v * 4; } } o.push([wi.subarray(at, at + 4), ww.subarray(at, at + 4)]); } }
 
-  const slot = [], solve = (M) => { const o = b.shape(M), J = joints(o.skin, o.S.f, o.S.y0), D = { J, d: drop(o.skin, J), s: stance(o.skin, J), rings: Object.fromEntries(RINGS.map(([, m]) => [m, o.S.rings[m].pts])), M, P: {}, N: {} }; for (const k of KEYS) { D.P[k] = o[k]; D.N[k] = normals(o[k], k === 'skin' ? faces : parts[k].f); } return D; };
+  const slot = [], solve = (M) => { const o = b.shape(M), J = joints(o.skin, o.S.f, o.S.y0), D = { J, d: drop(o.skin, J), s: stance(o.skin, J), rings: Object.fromEntries(RINGS.map(([, m]) => [m, o.S.rings[m].pts])), M, P: {}, N: {} }; for (const k of KEYS) { D.P[k] = o[k]; D.N[k] = normals(o[k], k === 'skin' ? faces : mat.f); } return D; };
   const put = (k, D) => { slot[k] = D; for (const m of KEYS) { const a = meshes[m].geometry.attributes, p = k ? a.aP : a.position, q = k ? a.aN : a.normal; p.array.set(D.P[m]); q.array.set(D.N[m]); p.needsUpdate = q.needsUpdate = true; } };
   const mixA = (A, C, t) => { if (!t) return A; const o = new Float32Array(A.length); for (let i = 0; i < o.length; i++) o[i] = A[i] + (C[i] - A[i]) * t; return o; }, all = (A, C, t) => Object.fromEntries(Object.keys(A).map((k) => [k, mixA(A[k], C[k], t)]));
   const blend = (A, C, t) => (!t || A === C ? A : { J: A.J.map((p, i) => p.map((v, a) => lerp(v, C.J[i][a], t))), d: lerp(A.d, C.d, t), s: lerp(A.s, C.s, t), rings: all(A.rings, C.rings, t), P: all(A.P, C.P, t), N: all(A.N, C.N, t), M: { ...C.M, cm: lerp(A.M.cm, C.M.cm, t) } }); // dáng ở giữa A và C, để chuyển mượt từ dáng đang thấy
 
-  // Tư thế đứng nghỉ: trọng tâm dồn sang một chân, hông và vai nghiêng ngược nhau, tay buông; s: nhịp thở −1..1, look: đầu hơi quay theo con trỏ
-  const vA = new Vector3(), vB = new Vector3(), E = new Euler(), rot = (x, y, z) => new Quaternion().setFromEuler(E.set(x, y, z)), aim = (a, b) => new Quaternion().setFromUnitVectors(a.clone().normalize(), b.clone().normalize());
+  // Tư thế đứng thẳng, hai bên đối xứng, chân duỗi, bàn tay úp vào đùi; s: nhịp thở −1..1, look: đầu hơi quay theo con trỏ
+  const vA = new Vector3(), vB = new Vector3(), E = new Euler(), rot = (x, y, z) => new Quaternion().setFromEuler(E.set(x, y, z)), aim = (a, b) => new Quaternion().setFromUnitVectors(a.clone().normalize(), b.clone().normalize()), twist = (a, r) => new Quaternion().setFromAxisAngle(a, r);
   const pose = (t, s, look) => {
-    const [A, C] = slot, J = A.J.map((p, i) => new Vector3(...p.map((v, a) => lerp(v, C.J[i][a], t)))), at = (k) => J[id[k]], d = (lerp(A.d, C.d, t) * Math.PI) / 180, st = lerp(A.s, C.s, t), G = {};
+    const [A, C] = slot, J = A.J.map((p, i) => new Vector3(...p.map((v, a) => lerp(v, C.J[i][a], t)))), at = (k) => J[id[k]], d = (lerp(A.d, C.d, t) * Math.PI) / 180, st = lerp(A.s, C.s, t);
     for (let i = 0; i < nB; i++) { const p = meta.cha[i]; bones[i].position.copy(J[i]); if (p >= 0) bones[i].position.sub(J[p]); inv[i].makeTranslation(-J[i].x, -J[i].y, -J[i].z); }
-    const set = (k, x, y, z) => bones[id[k]].quaternion.copy(rot(x, y, z)), tilt = meta.gioi === 'nu' ? 0.055 : 0.035, move = new Vector3(-0.022, -0.007 - 0.001 * s, 0);
-    set('goc', 0, 0, tilt); bones[id.goc].position.add(move); G.goc = rot(0, 0, tilt);
-    // Hai bàn chân đứng yên trên sàn: từ hông mới và cổ chân tính ngược ra gối (tam giác đùi, ống chân)
-    for (const [c, m] of [['L', 1], ['R', -1]]) {
-      const H = at('dui' + c), K = at('ong' + c), F = at('chan' + c), h = H.clone().sub(at('goc')).applyQuaternion(G.goc).add(at('goc')).add(move), f = F.clone(); f.x *= st; f.z += m * 0.022; if (m > 0) f.x += 0.012;
-      const l1 = K.distanceTo(H), l2 = F.distanceTo(K), dir = vA.copy(f).sub(h), D = Math.min(dir.length(), (l1 + l2) * 0.9995); dir.normalize();
-      const a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), up = vB.set(m * 0.18, 0, 1).addScaledVector(dir, -vB.dot(dir)).normalize(), k = h.clone().addScaledVector(dir, a).addScaledVector(up, Math.sqrt(Math.max(0, l1 * l1 - a * a)));
-      const g1 = aim(K.clone().sub(H), k.clone().sub(h)), g2 = aim(F.clone().sub(K), f.clone().sub(k)); bones[id['dui' + c]].quaternion.copy(G.goc).invert().multiply(g1); bones[id['ong' + c]].quaternion.copy(g1).invert().multiply(g2); bones[id['chan' + c]].quaternion.copy(g2).invert();
+    const set = (k, x, y, z) => bones[id[k]].quaternion.copy(rot(x, y, z));
+    // Hai bàn chân đặt dưới hông, người nâng lên vừa đủ để chân duỗi gần thẳng: từ hông và cổ chân tính ngược ra gối (tam giác đùi, ống chân)
+    const legs = [['L', 1], ['R', -1]].map(([c, m]) => { const H = at('dui' + c), K = at('ong' + c), F = at('chan' + c), f = F.clone(), l1 = K.distanceTo(H), l2 = F.distanceTo(K); f.x *= st; f.z = H.z - 0.026; return { c, m, H, K, F, f, l1, l2, up: f.y + Math.sqrt(((l1 + l2) * 0.9975) ** 2 - (f.x - H.x) ** 2 - (f.z - H.z) ** 2) - H.y }; });
+    const move = new Vector3(0, Math.min(legs[0].up, legs[1].up), 0); bones[id.goc].position.add(move); set('goc', 0, 0, 0);
+    for (const { c, m, H, K, F, f, l1, l2 } of legs) {
+      const h = H.clone().add(move), dir = vA.copy(f).sub(h), D = dir.length(); dir.normalize();
+      const a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), up = vB.set(m * 0.1, 0, 1).addScaledVector(dir, -vB.dot(dir)).normalize(), k = h.clone().addScaledVector(dir, a).addScaledVector(up, Math.sqrt(Math.max(0, l1 * l1 - a * a)));
+      const g1 = aim(K.clone().sub(H), k.clone().sub(h)), g2 = aim(F.clone().sub(K), f.clone().sub(k)); bones[id['dui' + c]].quaternion.copy(g1); bones[id['ong' + c]].quaternion.copy(g1).invert().multiply(g2); bones[id['chan' + c]].quaternion.copy(g2).invert().multiply(rot(0, -m * CHAN, 0));
     }
-    set('nguc', -0.006 * s, 0, -tilt * 1.75); set('co', 0.004 * s + look[1] * 0.35, look[0] * 0.4, tilt * 0.45); set('dau', look[1] * 0.65, look[0] * 0.6, tilt * 0.3 - look[0] * 0.05);
-    for (const [c, m] of [['L', 1], ['R', -1]]) { set('don' + c, 0, 0, m * 0.012 * s); set('tay' + c, -0.02 + 0.006 * s, 0, m * (-d - 0.004 * s) + tilt * 0.75); set('cang' + c, m > 0 ? -0.2 : -0.12, m * 0.12, m * 0.02); set('ban' + c, 0.05, 0, m * -0.03); }
+    set('nguc', NG - 0.006 * s, 0, 0); set('co', -NG * 0.6 + 0.004 * s + look[1] * 0.35, look[0] * 0.4, 0); set('dau', -NG * 0.4 + look[1] * 0.65, look[0] * 0.6, -look[0] * 0.05);
+    for (const [c, m] of [['L', 1], ['R', -1]]) { const ax = at('ban' + c).clone().sub(at('cang' + c)).normalize(); set('don' + c, 0, -m * VAI[0], m * (VAI[1] + 0.012 * s)); set('tay' + c, TAY[0] + 0.006 * s, 0, m * (-d - VAI[1] - 0.004 * s)); bones[id['cang' + c]].quaternion.copy(rot(TAY[1], 0, -m * TAY[2])).multiply(twist(ax, m * TAY[3])); bones[id['ban' + c]].quaternion.copy(rot(TAY[5], 0, m * TAY[6])).multiply(twist(ax, m * TAY[4])); }
     root.updateMatrixWorld(true);
   };
   // Vòng đo k ở tư thế hiện tại (tọa độ cảnh), sau pose()
@@ -129,7 +129,6 @@ function person(b) {
   };
   return { root, meshes, aura, slot, solve, put, blend, pose, ring };
 }
-const clothUv = (list, uv) => { for (const m of list) for (let v = m.o; v < m.o + m.n; v++) if (m.ten === 'ao') uv[v * 2 + 1] += 2; else if (m.ten !== 'quan') uv[v * 2 + 1] = -1; return uv; };
 
 // Dải thước dây quanh một vòng: nội suy đều theo chiều dài, là phẳng nhẹ, nhô khỏi da 3 mm
 const SEG = 144;
@@ -163,10 +162,10 @@ export async function mount3D(box) {
   const room = new Scene(), panel = (c, i, w, h, x, y, z) => { const m = new Mesh(new BoxGeometry(w, h, 0.05), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(i) })); m.position.set(x, y, z); m.lookAt(0, 1.2, 0); room.add(m); };
   room.add(new Mesh(new SphereGeometry(12, 24, 16), new MeshBasicMaterial({ color: new Color('#1b2450').multiplyScalar(1.1), side: BackSide })));
   panel('#fff3e6', 9, 3.4, 3.4, -3.6, 4.2, 4.2); panel('#dfe8ff', 3.2, 3, 4, 5, 2, 3.5); panel('#5f8dff', 10, 1.2, 4.5, 4.6, 2.4, -4); panel('#5f8dff', 8, 1.2, 4.5, -4.8, 2.4, -3.6); panel('#ffffff', 4, 5, 2, 0, 7, 0); panel('#33448f', 1.2, 8, 8, 0, -3, 0);
-  const pm = new PMREMGenerator(ren); scene.environment = pm.fromScene(room, 0.03).texture; scene.environmentIntensity = 0.72; pm.dispose();
+  const pm = new PMREMGenerator(ren); scene.environment = pm.fromScene(room, 0.03).texture; scene.environmentIntensity = 0.36; pm.dispose();
   const light = (c, i, x, y, z) => { const l = new DirectionalLight(c, i); l.position.set(x, y, z); l.target.position.set(0, 0.95, 0); scene.add(l, l.target); return l; };
-  const key = light('#fff1e4', 2.7, -1.5, 3.0, 3.1); key.castShadow = true; key.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -1.25, right: 1.25, top: 1.35, bottom: -1.35, near: 1, far: 8 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 2;
-  light('#4f83ff', 3.4, 2.6, 2.1, -3); light('#6f9bff', 2.2, -2.8, 1.8, -2.6);
+  const key = light('#fff3e8', 4.1, -2.7, 3.0, 2.2); key.castShadow = true; key.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -1.25, right: 1.25, top: 1.35, bottom: -1.35, near: 1, far: 8 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 4;
+  light('#86aaff', 4.6, 2.6, 2.1, -3); light('#a3bcff', 2.8, -2.8, 1.8, -2.6);
 
   // Bục tròn với vành sáng
   const disc = new Mesh(new CylinderGeometry(0.62, 0.66, 0.06, 96), new MeshStandardMaterial({ color: '#141a3c', roughness: 0.38, metalness: 0.2 })); disc.position.y = -0.03; disc.receiveShadow = true; scene.add(disc);

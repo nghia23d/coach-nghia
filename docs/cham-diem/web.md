@@ -67,6 +67,16 @@ Còn bị chê:
 - Mọi dáng dùng chung một khuôn mặt. Người béo phì có bụng căng tròn, cổ và cổ chân nhỏ.
 - Ảnh đội hình ở trang Công cụ chưa ghi tên từng dáng.
 
+**Chủ web chấm bản này 3/10** (23/12/2026, 3 giờ sáng): dáng méo, lỏng lẻo như tờ giấy, mặt dị. Bốn người chấm ở trên cho 7–8 là quá dễ, vì chỉ xem ảnh chụp đứng yên từ phía trước.
+
+Làm lại ngay trong đêm:
+- Bỏ đầu hoạt hình ghép vào thân thật, trả về người mẫu gốc của Blender Studio, không sửa mặt.
+- Dáng đứng thẳng, hai bên cân nhau, chân duỗi. Bản trước hông nghiêng, gối chùng, bàn tay xoè.
+- Bỏ quần áo, giày, tóc làm bằng lưới riêng. Đồ lót, tóc, mày, môi tô thẳng trên da nên dáng nào cũng ôm khít. Tóc có độ dày, nữ búi cao.
+- Đèn chính mạnh hơn, bóng rõ khối; bàn tay thả lỏng.
+
+Lần sau chấm nhân vật 3D: xem cả mặt bên, sau lưng, lúc xoay và lúc kéo cân nặng.
+
 ### Còn thiếu để lên 9 trở lên (chỉ chủ web bổ sung được)
 - Ảnh chụp thật của Nghĩa, chứng chỉ, làm PT từ khi nào, tên phòng gym hay tập.
 - Số đo trước/sau thật của Nghĩa hoặc một học viên đồng ý đăng.

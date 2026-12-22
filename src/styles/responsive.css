@@ -32,7 +32,7 @@
 @media (max-width:900px){
   html .scan{height:360vh}
   html .scan-pin{padding-top:64px}
-  html .scan-grid{grid-template-columns:1fr;gap:10px}
+  html .scan-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   html .scan-vis{display:contents}
   html .scan-frame{order:-1;max-height:48vh;max-width:48vh}
   html .scan-h{display:none}
@@ -45,8 +45,6 @@
   html .bug{font-size:13px;gap:4px}html .bug b{padding:3px 6px}
 }
 @media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}}
-@media (max-width:480px){.ft-contact a:first-child{flex:1 1 100%;justify-content:center}}
-@media (max-width:900px){html .ft{padding-bottom:24px}html .ft-links a,html .ft-cats a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:560px){html .page-hd{padding-top:110px}html .page-hd h1{font-size:clamp(36px,10vw,48px)}}
 @media (max-width:1024px){html .tl-grid.all{grid-template-columns:1fr 1fr}}@media (max-width:560px){html .tl-grid.all{grid-template-columns:1fr}html .tl-grid.all .tool.main{grid-row:auto}}
 @media (max-width:900px){html .bd-steps{grid-template-columns:1fr}}
@@ -65,3 +63,9 @@ html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){ht
 @media (max-width:560px){html .bf-card{padding:16px 12px 14px}html .bf-stage{margin-inline:-4px}html .bf-lab text{font-size:4.2px}html .bf-lab .v{font-size:6px}html .bf-cap{font-size:3.8px}html .bf-h text{font-size:4px}html .bf-ctl{padding:12px}html .bf-now{font-size:14.5px}html .calc .bd-tape{grid-template-columns:1fr 1fr 1fr;gap:8px}}
 @media (max-width:560px){html .tool.feat,html .tl-grid.all .tool.feat{padding:26px 46% 26px 22px;min-height:250px}html .tl-grid.all .tool.feat h3{font-size:24px}html .tl-grid.all .tool.feat h3{font-size:26px}html .tl-grid.all .tool.feat p{font-size:15.5px}html .tool-fig,html .tl-grid.all .tool-fig{width:46%;right:1%;top:14%;bottom:0}html .tool-new{top:16px;right:16px}}
 @media (max-width:560px){html .bd-more .bd-tape{grid-template-columns:1fr 1fr}}
+/* Thanh trên: máy nhỏ thu khoảng cách để nút menu không bị đẩy ra ngoài; dưới 350px nút Zalo chỉ còn icon */
+@media (max-width:420px){.hd .wrap{gap:10px}.logo{gap:8px;font-size:17px}.hd-zalo{padding:0 12px}}
+@media (max-width:350px){html .hud{gap:8px 10px}html .hud span{font-size:12px}.hd-zalo{padding:0 13px;gap:0;font-size:0}.hero-act .hero-cta{flex-wrap:wrap}.hero-act .btn,.hero-act .btn-main{flex:1 1 100%}}
+/* Footer: máy bảng đưa link xuống hàng dưới; điện thoại gom thành logo + icon, 3 cột link, một dòng cuối */
+@media (max-width:900px){.ft-top{grid-template-columns:1fr auto}.ft-tel{display:flex;align-items:center;min-height:44px}.ft-links{order:3;grid-column:1/-1;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:0;padding-top:20px;border-top:1px solid var(--line)}.ft-links a{min-height:44px}.ft-bot{margin-top:20px}}
+@media (max-width:560px){.ft{padding:32px 0 14px}.ft-top{grid-template-columns:minmax(0,1fr);gap:22px}.ft .logo{display:none}.ft-id p{font-size:21px;margin:0}.ft-links{grid-template-columns:repeat(3,auto);padding-top:12px}.ft-lh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.ft-tel{font-size:22px}.ft-lh p{order:3;width:100%;margin:0}.ft-contact{gap:6px}.ft-contact a:first-child{padding:0 16px}.ft-contact a:first-child .icon{display:none}.ft-bot{margin-top:12px;padding-top:6px;gap:0 18px;font-size:13px}.ft-yt{display:none}}

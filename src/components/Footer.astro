@@ -2,7 +2,6 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { SITE, NAV } from '../config.mjs';
-import CATS from '../data/categories.json';
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 const social = [
   { href: SITE.facebook, icon: 'brand:facebook', label: 'Facebook' },
@@ -13,22 +12,21 @@ const social = [
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-id">
-        <a class="logo" href="/"><Logo size={30} /><span>Nghĩa PT<b>.</b></span></a>
-        <p>PT cho dân văn phòng. Kèm 1-1 tại <a href="/pt-phu-nhuan/">{SITE.areas.join(", ")}</a> và online.</p>
+        <a class="logo" href="/"><Logo size={34} /><span>Nghĩa PT<b>.</b></span></a>
+        <p>Đọc tới đây rồi<br>thì đứng dậy, vươn vai cái đã.</p>
       </div>
-      <div class="ft-contact">
-        <a href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Zalo {phone}</a>
-        <a href={`tel:${SITE.phone}`}><Icon name="phone" size={18} />Gọi</a>
-        {social.map((s) => <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={18} /></a>)}
+      <nav class="ft-links" aria-label="Chân trang">
+        {NAV.filter((n) => n.id !== 'home').map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <div class="ft-lh">
+        <a class="ft-tel" href={`tel:${SITE.phone}`}>{phone}</a>
+        <p>Kèm 1-1 <a href="/pt-phu-nhuan/">quanh Phú Nhuận</a> và online</p>
+        <div class="ft-contact">
+          <a href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Zalo</a>
+          {social.map((s) => <a class="tron" href={s.href} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.icon} size={18} /></a>)}
+        </div>
       </div>
     </div>
-    <nav class="ft-links" aria-label="Chân trang">
-      {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-    </nav>
-    <nav class="ft-cats" aria-label="Danh mục blog">
-      {CATS.map((c) => <a href={`/blog/${c.id}/`}>{c.name}</a>)}
-    </nav>
-    <p class="ft-mh">Hình nhân vật và cảnh tập trên web là hình minh họa, không phải ảnh chụp học viên.</p>
-    <div class="ft-bot"><span>© {new Date().getFullYear()} {SITE.name}. Không sao chép nội dung, hình ảnh khi chưa được phép. <a href="/ban-quyen/">Bản quyền</a> · <a href="/quyen-rieng-tu/">Quyền riêng tư</a></span><span>Nội dung trên web không thay thế tư vấn y tế.</span></div>
+    <div class="ft-bot"><span>© {new Date().getFullYear()} {SITE.name}</span><a href="/ban-quyen/">Bản quyền</a><a href="/quyen-rieng-tu/">Quyền riêng tư</a><span class="ft-yt">Nội dung trên web không thay thế tư vấn y tế.</span></div>
   </div>
 </footer>

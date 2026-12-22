@@ -1,12 +1,14 @@
 # dáng theo số đo trên nhân vật mới (bản thử bằng Python, sau chuyển sang JS): đo vòng kiểu thước dây (bao lồi lát cắt)
 import sys,json
-import numpy as np,trimesh; from ghep import ghep; from khop import tg,V_,M as MK,C,MOC,S; from khop_moc import tri,yup; import scipy.sparse as sp; from scipy.spatial import ConvexHull
+import numpy as np,trimesh; from ghep import ghep; from khop import tg,V_,M as MK,C,MOC,S,wt; from khop_moc import tri,yup; import scipy.sparse as sp; from scipy.spatial import ConvexHull
 clamp=lambda v,a,b:min(b,max(a,v)); TV=['waist','hips','bust','neck','upperarm','thigh','calf']; VAO=[('hips','hip'),('waist','waist'),('bust','chest'),('neck','neck'),('upperarm','arm'),('thigh','thigh'),('calf','calf')]
+def phan(*dau): "tổng trọng số của các xương có tên bắt đầu bằng …, từng đỉnh MakeHuman"; w=np.zeros(len(V_)); [np.add.at(w,[int(i) for i,_ in L],[v for _,v in L]) for b,L in wt.items() if b.startswith(dau)]; return w[:13380]
 def doc(sx):
     g='male' if sx=='nam' else 'female'; n=[MK+f'universal-{g}-young-{m}muscle-{w}weight' for m in('min','average','max') for w in('min','average','max')]; n+=[f'data__targets__measure__measure-{k}-circ-{x}' for k in TV for x in('decr','incr')]; n+=['data__targets__measure__measure-shoulder-dist-decr','data__targets__measure__measure-shoulder-dist-incr']
     n+=['data__targets__stomach__stomach-pregnant-incr','data__targets__neck__neck-double-incr','data__targets__head__head-fat-incr','data__targets__cheek__l-cheek-volume-incr','data__targets__cheek__r-cheek-volume-incr','data__targets__buttocks__buttocks-volume-incr','data__targets__torso__torso-muscle-pectoral-incr','data__targets__torso__torso-muscle-dorsi-incr','data__targets__torso__torso-vshape-incr']+[f'data__targets__armslegs__{c}-{k}-incr' for c in 'lr' for k in('upperarm-shoulder-muscle','upperarm-muscle','upperleg-muscle')]
     R={}
-    for x in n: V=np.zeros_like(V_); tg(V,x+'.target',1.); k=x.split('__')[-1].replace(f'universal-{g}-young-',''); R[k]=V[:13380]*.1
+    y=(V_[:13380,1]-V_[:13380,1].min())/np.ptp(V_[:13380,1]); hong=1-np.interp(y,[.40,.47,.60,.68],[0,1,1,0])*np.clip(phan('spine','root','pelvis','upperleg'),0,1) # dáng gầy của MakeHuman xô lệch khoanh hông lên xuống 4 cm: bỏ, để cạp quần nằm ngang
+    for x in n: V=np.zeros_like(V_); tg(V,x+'.target',1.); k=x.split('__')[-1].replace(f'universal-{g}-young-',''); R[k]=V[:13380]*.1; R[k][:,1]*=hong if k.endswith('minweight') else 1
     return R
 def phong(X,mo,a,b,g,rong,ngoai=0.):
     "mục tiêu tự làm (MakeHuman không có): phồng 30% quanh trục khớp a→khớp b, độ mạnh g(t) dọc trục"
@@ -14,14 +16,18 @@ def phong(X,mo,a,b,g,rong,ngoai=0.):
     for s in(1,-1):
         h,k=[np.array(mo[n])*[s,1,1] for n in(a,b)]; u=k-h; L=np.linalg.norm(u); u=u/L; y=(X-h)@u; r=X-h-y[:,None]*u; q=np.clip(g(y/L),0,1); D+=.3*r*(q*q*(3-2*q)*(X[:,0]*s>ngoai)*(np.linalg.norm(r,axis=1)<rong))[:,None]
     return D
-def vongthem(X,mo): return {'midthigh':phong(X,mo,'hip','knee',lambda t:np.minimum((t-.20)/.35,(.97-t)/.42),.17),'forearm':phong(X,mo,'el','wr',lambda t:np.minimum((t+.16)/.36,(.92-t)/.66),.085,.17)}
+def than(X,duoi,tren):
+    "phồng khoanh thân giữa hai vòng đo (ở đúng hai vòng đó thì không đổi gì), không đụng tay và đùi"
+    t=np.clip((X[:,1]-duoi)/(tren-duoi),0,1)
+    return .3*(X-[0,0,.03])*[1,0,1]*(np.sin(np.pi*t)**2*np.clip(phan('spine','root','pelvis','breast'),0,1))[:,None]
+def vongthem(X,mo): return {'underbust':than(X,mo['eo'],mo['nguc']),'highhip':than(X,mo['mong'],mo['eo']),'midthigh':phong(X,mo,'hip','knee',lambda t:np.minimum((t-.20)/.35,(.97-t)/.42),.17),'forearm':phong(X,mo,'el','wr',lambda t:np.minimum((t+.16)/.36,(.92-t)/.66),.085,.17)}
 class Nguoi:
     def __init__(s,sx):
         s.sx=sx; K=np.load(S+f'bl/khop_{sx}.npz'); s.K=K; G=ghep(sx); s.G=G; s.V=yup(G['V']); s.F=G['F']; s.T=tri(s.F); X,F,A3=K['X'],K['F'],K['A3']; m=trimesh.Trimesh(X,F,process=False); p,d,t=m.nearest.on_surface(s.V); b=trimesh.triangles.points_to_barycentric(X[F[t]],p); b=np.clip(b,0,1); b/=b.sum(1,keepdims=True); s.neo=F[t]; s.b=b; print(sx,'neo xa nhất mm',(d.max()*1e3).round(1),'tb',(d.mean()*1e3).round(2))
         n=len(s.V); f=s.F; e=np.vstack([f[:,[0,1]],f[:,[1,2]],np.where(f[:,[3]]>=0,f[:,[2,3]],f[:,[2,0]]),np.where(f[:,[3]]>=0,f[:,[3,0]],f[:,[2,0]])]); A=sp.coo_matrix((np.ones(len(e)*2),(np.r_[e[:,0],e[:,1]],np.r_[e[:,1],e[:,0]])),(n,n)).tocsr(); A.data[:]=1; s.A=sp.diags(1/np.asarray(A.sum(1)).ravel())@A
         s.D={k:s.chuyen(np.einsum('nij,nj->ni',A3,v)) for k,v in doc(sx).items()}; [s.D.update({f'measure-{k}-circ-incr':s.chuyen(d),f'measure-{k}-circ-decr':s.chuyen(-d)}) for k,d in vongthem(X,MOC[sx]).items()]; H=1.684 if sx=='nam' else 1.641; mo=MOC[sx]; sh,el=np.array(mo['sh']),np.array(mo['el']); hp,kn,an=(np.array(mo[k]) for k in('hip','knee','ankle'))
         nam=sx=='nam'; ca=el+(sh-el)*.40; th=hp+(kn-hp)*(.245 if nam else .25); cv=kn+(an-kn)*(.33 if nam else .30)
-        s.moc={'neck':([0,1.425,-.015] if nam else [0,1.395,-.02],[0,1,.70]),'bust':([0,.718*H if nam else .722*H,0],[0,1,0]),'waist':([0,.604*H if nam else .640*H,0],[0,1,0]),'hips':([0,.500*H,0],[0,1,0]),'upperarm':(ca,sh-el),'thigh':(th,(hp-kn)*[.4,1,1]),'midthigh':(hp+(kn-hp)*.55,hp-kn),'forearm':(el+(np.array(mo['wr'])-el)*.24,el-np.array(mo['wr'])),'calf':(cv,kn-an)}
+        s.moc={'neck':([0,1.425,-.015] if nam else [0,1.395,-.02],[0,1,.70]),'bust':([0,mo['nguc'],0],[0,1,0]),'waist':([0,mo['eo'],0],[0,1,0]),'underbust':([0,(mo['eo']+mo['nguc'])/2,0],[0,1,0]),'highhip':([0,(mo['eo']+mo['mong'])/2,0],[0,1,0]),'hips':([0,mo['mong'],0],[0,1,0]),'upperarm':(ca,sh-el),'thigh':(th,(hp-kn)*[.4,1,1]),'midthigh':(hp+(kn-hp)*.55,hp-kn),'forearm':(el+(np.array(mo['wr'])-el)*.24,el-np.array(mo['wr'])),'calf':(cv,kn-an)}
         s.V0=s.V; s.vong={k:s.cat(np.array(o,float),np.array(u,float)) for k,(o,u) in s.moc.items()}; s.vong['neck']=s.vongco(); s.ref=dict(nu=int(not nam),cm=0,FFMI=21. if nam else 15.6,FMI=3. if nam else 5.,bf=13 if nam else 24)
         s.w0=s.trong(s.ref)
     def chuyen(s,D):

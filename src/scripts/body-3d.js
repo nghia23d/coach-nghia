@@ -21,11 +21,11 @@ const load = (sex) => (packs[sex] ||= fetch(`${B}/assets/3d/nguoi-${sex}.bin.gz`
 const uT = { value: 0 }; // 0 = hôm nay, 1 = mục tiêu
 // Chèn vào vật liệu có sẵn của three: pha hai dáng ở vertex, bóng khe kẽ (AO) nướng sẵn ở fragment, cộng phần riêng của từng chất liệu
 const AO = `float oc = vO; reflectedLight.indirectDiffuse *= mix(vec3(oc), sqrt(vec3(oc)), diffuseColor.rgb); reflectedLight.indirectSpecular *= oc * oc; reflectedLight.directDiffuse *= mix(.18, 1.0, smoothstep(.1, .85, oc)); reflectedLight.directSpecular *= oc;`;
-const mixed = (m, key, { vs = '', vm = '', fs = '', color = '', rough = '', end = '', u = {} } = {}) => {
+const mixed = (m, key, { vs = '', vm = '', fs = '', color = '', rough = '', norm = '', end = '', u = {} } = {}) => {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uT }, u); // u.uT ghi đè: bóng mờ luôn giữ dáng hôm nay
     s.vertexShader = `attribute vec3 aP; attribute vec3 aN; attribute float aO; uniform float uT; varying float vO;\n${vs}\n` + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = mix(normal, aN, uT);').replace('#include <begin_vertex>', `vec3 transformed = mix(position, aP, uT); vO = aO; ${vm}`);
-    s.fragmentShader = `varying float vO;\n${fs}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${color}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${rough}`).replace('#include <aomap_fragment>', AO + end);
+    s.fragmentShader = `varying float vO;\n${fs}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n${color}`).replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${rough}`).replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${norm}`).replace('#include <aomap_fragment>', AO + end);
   };
   m.customProgramCacheKey = () => key;
   return m;
@@ -33,20 +33,22 @@ const mixed = (m, key, { vs = '', vm = '', fs = '', color = '', rough = '', end 
 const depth = mixed(new MeshDepthMaterial({ depthPacking: RGBADepthPacking }), 'depth');
 
 // Da, đồ lót, tóc cùng một lưới: vE = khoảng cách (cm) tới mép vải (dương = trong vải), tới mép cạp (trên tóc: góc quanh xoáy tóc, để vẽ vân sợi), và độ đậm của tóc. Tính theo khoảng cách nên đường mép nét ở mọi cỡ
-const DO = { vai: { value: new Color('#2a429f') }, cap: { value: new Color('#101a47') } };
+const DO = { vai: { value: new Color('#2a429f') }, cap: { value: new Color('#c4d0f5') } };
 const SKIN = () => mixed(new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.56, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new Color(1, 0.72, 0.6), specularIntensity: 0.55 }), 'da', {
   vs: 'attribute vec3 aE; varying vec3 vE;', vm: 'vE = aE;', fs: 'varying vec3 vE; uniform vec3 uVai, uCap;', u: { uVai: DO.vai, uCap: DO.cap },
   color: `float fw = max(fwidth(vE.x), 1e-4), trong = smoothstep(-fw, fw, vE.x), fc = max(fwidth(vE.y), 1e-4); diffuseColor.rgb *= mix(.62, 1.0, smoothstep(0.0, .55, -vE.x));
     diffuseColor.rgb = mix(diffuseColor.rgb, mix(uCap, uVai, smoothstep(3.0 - fc, 3.0 + fc, vE.y)) * (1.0 - .3 * smoothstep(.16, .0, abs(vE.x - .55))), trong);
-    float toc = smoothstep(0.0, 1.0, vE.z); float h = vE.y * 60.0, soi = (sin(h) + sin(h * 2.3 + 1.7) + sin(h * 4.7 + .4)) * .33 * (1.0 - smoothstep(.5, 1.8, fwidth(h))); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.008, .007, .008) * (1.0 + .75 * soi), toc * .97);`,
+    float toc = smoothstep(0.0, 1.0, vE.z); float h = vE.y * 60.0, mo = .33 * (1.0 - smoothstep(.35, 1.1, fwidth(h))), soi = (sin(h) + sin(h * 2.3 + 1.7) + sin(h * 4.7 + .4)) * mo; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.008, .007, .008) * (1.0 + .75 * soi), toc * .97);`,
   rough: 'roughnessFactor = mix(mix(roughnessFactor, .86, trong), .58 - .16 * soi, toc);',
+  // Sợi tóc nổi khối: nghiêng pháp tuyến theo độ dốc của vân sợi
+  norm: `vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), ra = cross(sy, normal), rb = cross(normal, sx); float doc = (cos(h) + 2.3 * cos(h * 2.3 + 1.7) + 4.7 * cos(h * 4.7 + .4)) * mo * toc * .00035, dt = dot(sx, ra); normal = normalize(abs(dt) * normal - sign(dt) * doc * (dFdx(h) * ra + dFdy(h) * rb));`,
   // Chỗ chuyển từ sáng sang tối ửng đỏ nhẹ: da cho ánh sáng lọt qua, không như nhựa
-  end: `sheenSpecularDirect *= 1.0 - toc; sheenSpecularIndirect *= 1.0 - toc; float kl = dot(normal, directionalLights[0].direction); reflectedLight.directDiffuse += (1.0 - trong) * (1.0 - toc) * diffuseColor.rgb * vec3(.10, .022, .010) * exp(-kl * kl * 9.0) * directionalLights[0].color * RECIPROCAL_PI * oc;`,
+  end: `sheenSpecularDirect *= 1.0 - toc; sheenSpecularIndirect *= 1.0 - toc; float kl = dot(normal, directionalLights[0].direction); reflectedLight.directDiffuse += (1.0 - trong) * (1.0 - toc) * diffuseColor.rgb * vec3(.075, .020, .010) * exp(-kl * kl * 9.0) * directionalLights[0].color * RECIPROCAL_PI * oc;`,
 });
 // Mắt: uv là vị trí quanh trục nhìn (bán kính nhãn cầu = 1; mặt sau = 9)
 const EYE = () => mixed(new MeshPhysicalMaterial({ roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04 }), 'mat', { vs: 'attribute vec2 aE; varying vec2 vE;', vm: 'vE = aE;', fs: 'varying vec2 vE;',
   color: `float er = length(vE); vec3 iris = mix(vec3(.055, .022, .010), vec3(.23, .105, .042), smoothstep(.20, .46, er)) * (.86 + .14 * sin(atan(vE.y, vE.x) * 22.0));
-    vec3 ec = mix(iris, vec3(.016, .008, .006), smoothstep(.42, .50, er)); ec = mix(ec, vec3(.56, .54, .52), smoothstep(.50, .57, er)); ec = mix(vec3(.003), ec, smoothstep(.20, .25, er));
+    vec3 ec = mix(iris, vec3(.016, .008, .006), smoothstep(.42, .50, er)); ec = mix(ec, vec3(.52, .50, .48), smoothstep(.50, .57, er)); ec = mix(vec3(.003), ec, smoothstep(.20, .25, er));
     diffuseColor.rgb = ec * mix(.30, 1.0, smoothstep(.46, -.02, vE.y));`,
   end: `totalEmissiveRadiance += vec3(.95) * (1.0 - smoothstep(.075, .115, length(vE - vec2(-.17, .22)))) + vec3(.35) * (1.0 - smoothstep(.04, .07, length(vE - vec2(.17, -.2)))); float eg = smoothstep(.20, .42, length(vE)); clearcoatSpecularDirect *= eg; clearcoatSpecularIndirect *= eg; reflectedLight.indirectSpecular *= eg; reflectedLight.directSpecular *= eg;` }); // con ngươi không bóng: lòng mắt lõm, phản chiếu vào đó ra vệt xám
 
@@ -164,7 +166,7 @@ export async function mount3D(box) {
   panel('#fff3e6', 9, 3.4, 3.4, -3.6, 4.2, 4.2); panel('#dfe8ff', 3.2, 3, 4, 5, 2, 3.5); panel('#5f8dff', 10, 1.2, 4.5, 4.6, 2.4, -4); panel('#5f8dff', 8, 1.2, 4.5, -4.8, 2.4, -3.6); panel('#ffffff', 4, 5, 2, 0, 7, 0); panel('#33448f', 1.2, 8, 8, 0, -3, 0);
   const pm = new PMREMGenerator(ren); scene.environment = pm.fromScene(room, 0.03).texture; scene.environmentIntensity = 0.36; pm.dispose();
   const light = (c, i, x, y, z) => { const l = new DirectionalLight(c, i); l.position.set(x, y, z); l.target.position.set(0, 0.95, 0); scene.add(l, l.target); return l; };
-  const key = light('#fff3e8', 4.1, -2.7, 3.0, 2.2); key.castShadow = true; key.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -1.25, right: 1.25, top: 1.35, bottom: -1.35, near: 1, far: 8 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 4;
+  const key = light('#fff6ee', 4.1, -2.1, 3.2, 2.8); key.castShadow = true; key.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(key.shadow.camera, { left: -1.25, right: 1.25, top: 1.35, bottom: -1.35, near: 1, far: 8 }); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 8; key.shadow.intensity = 0.65; // bóng mềm và nhạt: bóng ngón tay trên đùi không thành vệt
   light('#86aaff', 4.6, 2.6, 2.1, -3); light('#a3bcff', 2.8, -2.8, 1.8, -2.6);
 
   // Bục tròn với vành sáng

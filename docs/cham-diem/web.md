@@ -75,6 +75,18 @@ Làm lại ngay trong đêm:
 - Bỏ quần áo, giày, tóc làm bằng lưới riêng. Đồ lót, tóc, mày, môi tô thẳng trên da nên dáng nào cũng ôm khít. Tóc có độ dày, nữ búi cao.
 - Đèn chính mạnh hơn, bóng rõ khối; bàn tay thả lỏng.
 
+Chấm mù lại, mỗi lượt một người chấm lạ, bảy khung chụp từ web (trước, ngang, sau, 95, 110, 60, 50 kg), không nói bản nào mới:
+
+| Lượt | Bản đang chạy | Bản làm lại đầu tiên | Bản hoạt hình (chủ web cho 3) |
+|---|---|---|---|
+| 1 | | 4 | 5,5 |
+| 2, sau khi sửa tóc, người gầy | 6 | 5,5 | 5 |
+| 3, sau khi sửa mặt, da, nét cơ | 6 | 5 | 4,5 |
+
+Lượt 1 chê đúng ba chỗ, đã sửa: tóc nam như mũ bơi (giờ có mái vuốt, có lọn), người 50 kg nổi cục dưới ngực (thêm hai vòng phụ dưới ngực và trên hông, cạp quần lệch 4 cm còn 0,7 cm), mắt trợn. Sau lượt 3 đổi cạp quần sang màu sáng vì cạp xanh đen chìm vào nền, chưa chấm lại.
+
+Còn bị chê: mặt vẫn hơi đơ, bàn tay to (đo ra lớn hơn người thật khoảng 3%), người 95–110 kg béo ở bụng nhiều hơn ở chân. Chỗ cuối giữ nguyên vì vòng đùi, bắp chân lấy theo số đo người thật (ANSUR II).
+
 Lần sau chấm nhân vật 3D: xem cả mặt bên, sau lưng, lúc xoay và lúc kéo cân nặng.
 
 ### Còn thiếu để lên 9 trở lên (chỉ chủ web bổ sung được)

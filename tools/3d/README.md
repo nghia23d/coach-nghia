@@ -27,8 +27,10 @@ Còn đủ file trung gian trong `.cache/bl/` thì chỉ chạy lại bước 3.
 | Mép quần, mép áo | `cap`, `gau()` trong `dung.py`; `ao_nu()` trong `may.py` |
 | Màu quần áo, màu tóc | `DO` và dòng `soi` trong `src/scripts/body-3d.js` |
 | Màu da | `DA` trong `dung.py` |
-| Chân tóc, độ dày tóc, chỗ búi | `bang`, `day`, `BUI` trong `dung.py` |
+| Chân tóc, độ dày tóc, lọn tóc, chỗ búi | `bang`, `day`, `lon`, `BUI` trong `dung.py` |
 | Lông mày, môi, má hồng | `may`, `moi`, `ung()` trong `dung.py` |
+| Khoé miệng mỉm nhiều hay ít | dòng "hơi mỉm" trong `dung.py` |
+| Thân người gầy, khoanh dưới ngực và trên hông | `than()` trong `dang.py`, `GIUA` trong `src/scripts/body-shape.js` |
 | Độ gập ngón tay | khối "bàn tay thả lỏng" trong `dung.py` |
 | Tư thế, ánh sáng | `CHAN`, `VAI`, `TAY`, `light()` trong `src/scripts/body-3d.js` |
 

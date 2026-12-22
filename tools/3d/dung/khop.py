@@ -12,8 +12,8 @@ def tg(V,n,w):
         if l[0]!='#' and l.strip(): a=l.split(); V[int(a[0])]+=w*np.array(a[1:4],float)
 M='data__targets__macrodetails__'
 sk=json.load(open(S+'mh/default.mhskel')); wt=json.load(open(S+'mh/default_weights.mhw'))['weights']; bones=sk['bones']
-MOC={'nam':dict(hip=(.088,.862,.008),knee=(.138,.452,-.012),ankle=(.172,.088,-.052),sh=(.172,1.362,-.016),el=(.289,1.094,-.006),wr=(.372,.893,.058),neck=(0,1.412,-.026)),
-     'nu':dict(hip=(.082,.842,.0),knee=(.112,.434,-.012),ankle=(.123,.084,-.028),sh=(.150,1.325,-.022),el=(.233,1.066,-.029),wr=(.341,.862,.026),neck=(0,1.378,-.03))}
+MOC={'nam':dict(hip=(.088,.862,.008),knee=(.138,.452,-.012),ankle=(.172,.088,-.052),sh=(.172,1.362,-.016),el=(.289,1.094,-.006),wr=(.372,.893,.058),neck=(0,1.412,-.026),nguc=1.209,eo=1.017,mong=.842),
+     'nu':dict(hip=(.082,.842,.0),knee=(.112,.434,-.012),ankle=(.123,.084,-.028),sh=(.150,1.325,-.022),el=(.233,1.066,-.029),wr=(.341,.862,.026),neck=(0,1.378,-.03),nguc=1.185,eo=1.050,mong=.8205)}
 def _rot(a,b): a=a/np.linalg.norm(a); b=b/np.linalg.norm(b); v=np.cross(a,b); c=a@b; K=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]); return np.eye(3)+K+K@K/(1+c)
 def axis(u,th): u=u/np.linalg.norm(u); K=np.array([[0,-u[2],u[1]],[u[2],0,-u[0]],[-u[1],u[0],0]]); return np.eye(3)+np.sin(th)*K+(1-np.cos(th))*K@K
 def vn(X): a,b,c=X[F[:,0]],X[F[:,1]],X[F[:,2]]; f=np.cross(b-a,c-a); N=np.zeros_like(X); [np.add.at(N,F[:,k],f) for k in range(3)]; return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)

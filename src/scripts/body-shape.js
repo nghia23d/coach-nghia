@@ -3,6 +3,8 @@
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // Vòng trên lưới ↔ tên số đo trong body-figure.js; chỉnh theo thứ tự này vì vòng sau ít kéo theo vòng trước
 export const RINGS = [['hips', 'hip'], ['waist', 'waist'], ['bust', 'chest'], ['neck', 'neck'], ['upperarm', 'arm'], ['forearm', 'cangTay'], ['thigh', 'thigh'], ['midthigh', 'giuaDui'], ['calf', 'calf']];
+// Hai khoanh thân nằm giữa các vòng đo: không có số đo riêng, lấy theo hai vòng kề để thân thu đều (thiếu thì người gầy phồng khoanh sườn dưới)
+const GIUA = [['underbust', 'bust', 'waist'], ['highhip', 'waist', 'hips']];
 
 // Gói: 4 byte độ dài + JSON + các mảng; mỗi cột lưu hiệu số với dòng trước, số 16 bit tách byte thấp rồi byte cao (nén tốt hơn)
 export function unpack(buf) {
@@ -50,13 +52,15 @@ export function weights(M) {
   for (const m in mu) for (const w in we) W[`${m}muscle-${w}weight`] = mu[m] * we[w];
   if (!nu) W['stomach-pregnant-incr'] = clamp((M.FMI - 7) / 10, 0, 0.6); // nam nhiều mỡ: bụng nhô ra trước
   const mw = clamp((ff - (nu ? 14.5 : 17.2)) / 3.4, 0, 1) * (nu ? 0.45 : 1) + (nu ? 0 : clamp((ff - 21) / 4, 0, 0.8));
-  W['torso-muscle-pectoral-incr'] = mw * (nu ? 0.4 : 1); W['torso-muscle-dorsi-incr'] = mw * 0.45; W['torso-vshape-incr'] = mw * 0.6;
+  const mt = nu ? mw : Math.max(mw, 0.7 + 0.3 * mw); // người gầy vẫn giữ phần lớn khối ngực: trừ hết thì ngực thành nếp gấp
+  W['torso-muscle-pectoral-incr'] = mt * (nu ? 0.4 : 1); W['torso-muscle-dorsi-incr'] = mt * 0.45; W['torso-vshape-incr'] = mt * 0.6;
   for (const c of 'lr') for (const k of ['upperarm-shoulder-muscle', 'upperarm-muscle', 'upperleg-muscle']) W[`${c}-${k}-incr`] = mw;
-  const fo = M.FMI - (nu ? 8 : 5.5); W['neck-double-incr'] = clamp(fo / 7, 0, 1); W['head-fat-incr'] = clamp(fo / 9, 0, 0.9);
-  for (const c of 'lr') W[`${c}-cheek-volume-incr`] = clamp(fo / 9, 0, 0.8);
+  const fo = M.FMI - (nu ? 8 : 5.5); W['neck-double-incr'] = clamp(fo / 7, 0, 1); W['head-fat-incr'] = clamp(fo / 12, 0, 0.65);
+  for (const c of 'lr') W[`${c}-cheek-volume-incr`] = clamp(fo / 14, 0, 0.45);
   if (nu) W['buttocks-volume-incr'] = clamp((M.FMI - 7) / 10, 0, 0.6);
   const co = clamp((M.FFMI - (nu ? 13 : 16)) / 5 + 0.4, 0.4, 1); // ít cơ thì gầy tới đâu cũng không nổi múi
-  W.net = clamp(nu ? (24 - M.bf) / 12 : (17 - M.bf) / 11, -0.85, 0.8) * (M.bf < (nu ? 24 : 17) ? co : 1); W.mui = clamp((nu ? 22 - M.bf : 17 - M.bf) / 7, 0, 1) * co * (nu ? 0.45 : 1);
+  W.net = clamp(nu ? (26 - M.bf) / 12 : (21 - M.bf) / 11, -0.85, 0.9) * (M.bf < (nu ? 26 : 21) ? co : 1); W.mui = clamp((nu ? 22 - M.bf : 17 - M.bf) / 7, 0, 1) * co * (nu ? 0.45 : 1);
+  const it = clamp(((nu ? 14.6 : 18.6) - M.FFMI) / 2.5, 0, 1); W.net += (-0.85 - W.net) * it; W.mui *= 1 - it; // rất ít cơ: da trơn, không khắc nét cơ
   return W;
 }
 
@@ -71,14 +75,16 @@ export function body(pack) {
   const coarse = (W) => { const D = new Float32Array(nm * 3); for (const k in T) { const w = W[k]; if (!w) continue; const { i, d } = T[k]; if (i) for (let j = 0; j < i.length; j++) { const o = i[j] * 3; D[o] += w * d[j * 3]; D[o + 1] += w * d[j * 3 + 1]; D[o + 2] += w * d[j * 3 + 2]; } else for (let j = 0; j < d.length; j++) D[j] += w * d[j]; } return D; };
   const lift = (D, r, b) => { const o = new Float32Array(n * 3); for (let v = 0; v < n; v++) { const j = v * 3, e = v * 2, w0 = b[e] / 255, w1 = b[e + 1] / 255, w2 = 1 - w0 - w1, a = r[j] * 3, c = r[j + 1] * 3, f = r[j + 2] * 3; for (let k = 0; k < 3; k++) o[v * 3 + k] = w0 * D[a + k] + w1 * D[c + k] + w2 * D[f + k]; } return o; };
 
+  const goc = Object.fromEntries(Object.entries(meta.vong).map(([k, [a, len]]) => [k, tape(ring0, a, len)])), tyLe = (P, k) => tape(P, meta.vong[k][0], meta.vong[k][1]) / goc[k];
+
   // Giải số đo trên riêng các điểm vòng: nhanh, và là phép đo trên đúng lưới sẽ dựng (dáng tuyến tính theo trọng số)
   function solve(M) {
     const W = weights(M), P = ring0.slice(), addTo = (Q, k, w) => { const c = col[k]; if (c === undefined || !w) return; for (let r = 0; r < Q.length / 3; r++) for (let a = 0; a < 3; a++) Q[r * 3 + a] += w * ringD[(r * K + c) * 3 + a]; };
     for (const k in meta.w0) W[k] = (W[k] || 0) - meta.w0[k];
     for (const k in W) addTo(P, k, W[k]);
     const top = meta.vong.cao[0], scale = () => M.cm / ((P[top * 3 + 1] - P[top * 3 + 4]) * 100);
-    for (let pass = 0; pass < 8; pass++) { const f = scale(); let off = 0; for (const [k, m] of [['shoulder', 'vai'], ...RINGS]) { // vai trước: kéo theo ngực và tay
-      const [a, len] = meta.vong[k], vai = k === 'shoulder', want = vai ? 2 * (M.vai / f / 100 - meta.lech) : M[m] / f / 100, c0 = tape(P, a, len), e = want - c0; off = Math.max(off, Math.abs(e)); if (Math.abs(e) * f * 100 < 0.05) continue;
+    for (let pass = 0; pass < 8; pass++) { const f = scale(); let off = 0; for (const [k, m, m2] of [['shoulder', 'vai'], ...RINGS, ...GIUA]) { // vai trước: kéo theo ngực và tay
+      const [a, len] = meta.vong[k], vai = k === 'shoulder', c0 = tape(P, a, len), want = vai ? 2 * (M.vai / f / 100 - meta.lech) : m2 ? c0 + (goc[k] * (tyLe(P, m) + tyLe(P, m2)) / 2 - c0) * clamp((9 - M.FMI) / 5, 0, 1) : M[m] / f / 100, e = want - c0; off = Math.max(off, Math.abs(e)); if (Math.abs(e) * f * 100 < 0.05) continue;
       const name = `measure-${k}-${vai ? 'dist' : 'circ'}-${e > 0 ? 'incr' : 'decr'}`, Q = P.slice(a * 3, (a + len) * 3), c = col[name]; for (let r = 0; r < len; r++) for (let x = 0; x < 3; x++) Q[r * 3 + x] += ringD[((a + r) * K + c) * 3 + x];
       const c1 = tape(Q); if (Math.abs(c1 - c0) < 1e-4) continue; const w = clamp(e / (c1 - c0), 0, 1.5); W[name] = (W[name] || 0) + w; addTo(P, name, w);
     } if (off < 0.0005) break; }

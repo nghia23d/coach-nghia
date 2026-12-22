@@ -5,6 +5,6 @@
 set -euo pipefail
 PROJECT="${CF_PROJECT:-nghia-pt}"
 export WRANGLER_HIDE_BANNER=true
-npx astro build
+SITE_URL="${SITE_URL:-https://$PROJECT.pages.dev}" npx astro build
 node tools/khoa-web.mjs dist # có file .mat-khau thì khóa web bằng mật khẩu
 npx -y wrangler@latest pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true

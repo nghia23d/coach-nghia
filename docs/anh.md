@@ -16,17 +16,26 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 ## Thêm dáng nhân vật mới
 1. Tạo ảnh bằng AI theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`, lưu `brand/nhan-vat-ai/nv-<tên>.webp`.
 2. `npm run nap-anh`. Lệnh này không ghi đè ảnh đã có trong `public/`; muốn nạp lại thì xóa file cũ trước.
-3. Cần nền trong suốt: tách bằng `tools/nhan-vat/cat-nen.m` (macOS Vision), làm sạch viền bằng `tools/nhan-vat/khu-vien.py`.
-4. Thêm một dòng vào `src/data/nhan-vat.json` (web, CMS và ảnh bìa dùng chung danh sách này).
+3. Cần nền trong suốt (macOS 14 trở lên, Python có `pillow`, `numpy`), lưu cả bản gốc đã tách vào `brand/nhan-vat-cat/`:
+   ```bash
+   clang -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreVideo -framework CoreGraphics tools/nhan-vat/cat-nen.m -o /tmp/catnen
+   /tmp/catnen brand/nhan-vat-ai/nv-<tên>.webp /tmp/<tên>.png
+   python3 tools/nhan-vat/khu-vien.py /tmp/<tên>.png brand/nhan-vat-ai/nv-<tên>.webp public/assets/nhan-vat/<tên>.webp
+   ```
+   `npm run nap-anh` nạp bản **còn nền**: xóa ảnh trong `public/` rồi nạp lại thì phải tách nền lại.
+4. Thêm một dòng vào `src/data/nhan-vat.json` (web và ảnh bìa dùng) **và** vào danh sách `pose` trong `.pages.yml` (CMS chép riêng, không tự cập nhật).
 
 Ảnh nhân vật đặt lên nền nào cũng được; cần ô nền xanh thì thêm class `.nv-o`. Ánh đèn trong ảnh cảnh chỉnh bằng `tools/anh/doi-neon.py` (giữ cây và đồ ăn đúng màu).
 
 ## Ảnh bìa bài blog
 - Mặc định: để trống `cover`. Web tự ghép nhân vật + tiêu đề + logo. Chọn dáng bằng `pose`.
 - Có ảnh nền riêng: đặt ảnh chụp không chữ ở `public/assets/blog/<slug>/nen.webp`.
+- Ảnh minh họa riêng từng bài để in lên bìa: `brand/thumb/<slug>.webp` (gốc PNG đặt ở `brand/thumb-goc/`, `npm run nap-anh` tự chuyển).
 - Có file bìa in sẵn chữ (hiện khi chia sẻ Facebook, Zalo): thêm mục `cover` vào spec, `npm run anh`, rồi điền `cover: /assets/blog/<slug>/cover.webp`.
 
 ## Đổi màu nhấn
-Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ.
+Sửa `--accent` ở `src/styles/tokens.css` và `ACCENT_HUE` ở `tools/anh/doi-mau.mjs`, rồi `node tools/anh/doi-mau.mjs --tat-ca <hue_cũ>` để đổi màu trong ảnh, và `node tools/anh/tao-anh.mjs --force` để in lại ảnh có chữ (màu lấy từ `tokens.css`). `<hue_cũ>` là giá trị `ACCENT_HUE` trước khi sửa, đang là 224.
+
+`--tat-ca` ghi đè mọi ảnh trong `public/` và `brand/`: commit sạch trước khi chạy, chỉ chạy một lần. Màu còn viết cứng ở `tools/banner/tao-banner.mjs`, `tools/anh/og-co-the.mjs`, `tools/khoa-web.mjs`.
 
 Open Peeps (`tools/nhan-vat/peep.cjs`) chỉ còn dùng cho ảnh in từ spec. Đừng dùng nó làm nhân vật trên trang.

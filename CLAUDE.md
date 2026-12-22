@@ -3,7 +3,7 @@
 Web PT "Nghĩa PT" (Astro 7, tĩnh). `README.md` có mục lục: trang nào → file nào → dữ liệu nào. Đọc file này xong là làm được; cần chi tiết mới mở tài liệu trong `docs/`.
 
 ## Ba điều dễ sai nhất
-1. Đẩy `main` không làm web đổi. Lên web bằng `npm run deploy` (nhánh gh-pages); CMS vừa sửa thì `git pull` trước.
+1. Đẩy `main` không làm web đổi. Lên web bằng `npm run deploy` (nhánh gh-pages); CMS vừa sửa thì `git pull` trước. Web đã đổi khi `curl -s https://nghia23d.github.io/coach-nghia/version.json` giống `dist/version.json`.
 2. Nhân vật trên web là ảnh AI theo ảnh thật (`public/assets/nhan-vat/`). Không vẽ SVG tay, không thay bằng Open Peeps.
 3. Không bao giờ commit `.mat-khau`, `.mat-khau.tat`: repo public.
 
@@ -11,7 +11,7 @@ Web PT "Nghĩa PT" (Astro 7, tĩnh). `README.md` có mục lục: trang nào →
 
 | Việc | Sửa |
 |---|---|
-| SĐT, Zalo, mạng xã hội, menu | `src/config.mjs`; SĐT còn viết cứng ở `integrations/google-sheets/Code.gs` (`ZALO`) và `tools/banner/tao-banner.mjs` |
+| SĐT, Zalo, mạng xã hội, menu | `src/config.mjs`; SĐT còn viết cứng ở `integrations/google-sheets/Code.gs` (`ZALO`, sửa xong phải triển khai lại Apps Script) và `tools/banner/tao-banner.mjs` (dạng `0907 754 718`) |
 | Giá | `src/data/bang-gia.json` + câu hỏi về giá trong `src/data/hoi-dap.json` |
 | Chữ trang chủ | `src/data/trang-chu.json`; đầu trang ở `src/components/home/Hero.astro` |
 | Thêm, bỏ, đổi thứ tự mục trang chủ | `src/pages/index.astro` + `src/components/home/<Tên>.astro` + `src/styles/home/<Tên>.css` |

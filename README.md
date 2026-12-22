@@ -39,7 +39,7 @@ npm run deploy       # build + đẩy lên nhánh gh-pages, web cập nhật sau
 
 | Phần | File |
 |---|---|
-| SĐT, Zalo, Facebook, Instagram, khu vực, menu, link Google Sheet | `src/config.mjs` |
+| SĐT, Zalo, Facebook, Instagram, khu vực, menu, link Google Sheet | `src/config.mjs`; SĐT còn hai chỗ viết cứng, xem `CLAUDE.md` |
 | Head, SEO, font, CSP | `src/layouts/Base.astro` (thêm script ngoài thì thêm tên miền vào thẻ Content-Security-Policy) |
 | Menu, chân trang | `src/components/Header.astro`, `Footer.astro`; menu điện thoại: `src/scripts/nav.js` |
 | Màu, font, bo góc | `src/styles/tokens.css` |
@@ -88,7 +88,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 ## Sửa nội dung bằng CMS (không cần code)
 Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit vào `main`; sau đó `git pull && npm run deploy`.
 
-- **Bài viết blog**: điền tiêu đề, mô tả, danh mục, nội dung. Ảnh bìa để trống thì web tự ghép.
+- **Bài viết blog**: điền tiêu đề, mô tả, danh mục, nội dung. Ảnh bìa để trống thì web tự ghép. Bài tạo bằng CMS chưa có `tools/anh/specs/<slug>.json` nên `npm run kiem-tra` sẽ báo thiếu; web vẫn build và deploy được, bổ sung spec sau theo `docs/viet-blog.md`.
 - **Lộ trình mẫu** (`story.json`): không phải học viên thật, luôn ghi là minh họa.
 - **Kết quả & chứng chỉ** (`ket-qua.json`): học viên thật, chứng chỉ, giải thưởng. Học viên chỉ hiện khi tích "đã đồng ý".
 - **Bảng giá** (`bang-gia.json`): thẻ gói tập, trang bảng giá và trang PT Phú Nhuận tự lấy theo. Riêng câu hỏi về giá trong `hoi-dap.json` là chữ viết tay, đổi giá thì sửa cả câu đó.
@@ -102,4 +102,4 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 1. Ảnh thật của Nghĩa cho đầu trang và trang Về Nghĩa.
 2. Học viên trước/sau, chứng chỉ, huy chương thật vào `ket-qua.json`.
 3. Nối Google Sheet: làm theo `integrations/google-sheets/README.md`, dán URL vào `sheetEndpoint`.
-4. Tên miền riêng: sửa `SITE.url`, `scripts/deploy.sh`.
+4. Tên miền riêng: sửa `SITE.url`, `scripts/deploy.sh`, `SITE_URL_DEFAULT` trong `Code.gs`.

@@ -5,7 +5,8 @@ Vẽ dáng người theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và dán
 | Phần | File |
 |---|---|
 | Khung trang, ô nhập, hỏi đáp | `src/components/BodyTool.astro`, `BodyFields.astro`, `BodyFaq.astro` |
-| Công thức | `src/scripts/calc.js` |
+| Công thức | `src/scripts/calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, hệ số khác nhau nên sửa cả hai nếu đổi công thức chung |
+| Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và thẻ `<select name="act">` trong `BodyTool.astro` |
 | Phân tích, hiện kết quả | `src/scripts/tools.js` |
 | Hình 2D, số đo, mục tiêu | `src/scripts/body-figure.js` (tự kiểm tra: `node src/scripts/body-figure.js`) |
 | Thanh kéo, đổi 2D/3D | `src/scripts/body-tool.js` |

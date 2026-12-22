@@ -34,5 +34,6 @@ if (existsSync('brand/thumb-goc')) for (const f of readdirSync('brand/thumb-goc'
 console.log(`Đã nạp ${t} ảnh minh họa bài viết.`);
 // Chuỗi ảnh "10 năm tích tụ" (trang chủ): brand/tich-tu/f0..f6.png → public/assets/anh/tich-tu-0..6.webp
 if (existsSync('brand/tich-tu')) for (const f of readdirSync('brand/tich-tu').filter((x) => /^f\d\.png$/.test(x))) {
-  await sharp(`brand/tich-tu/${f}`).resize(900).webp({ quality: 76 }).toFile(`public/assets/anh/tich-tu-${f[1]}.webp`);
+  const out = `public/assets/anh/tich-tu-${f[1]}.webp`; if (existsSync(out)) continue;
+  await sharp(`brand/tich-tu/${f}`).resize(900).webp({ quality: 76 }).toFile(out);
 }

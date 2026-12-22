@@ -29,7 +29,7 @@ Khuôn dưới đây sửa các vấn đề trên bằng cách cho bạn nguyên
 
 ## Bước 1: Chọn ngân sách calo
 
-Tính TDEE của bạn bằng [công cụ TDEE](/cong-cu/tdee/) (cách tính nằm ở bài [tính TDEE và calo mỗi ngày](/blog/tinh-tdee-calo-moi-ngay/)). Rồi trừ 300–500 kcal, hoặc khoảng 15–20% TDEE. Hai ví dụ lấy từ bài đó, đều là ước lượng:
+Tính TDEE của bạn bằng [công cụ TDEE](/cong-cu/tdee/) (cách tính nằm ở bài [tính TDEE và calo mỗi ngày](/blog/tinh-tdee-calo-moi-ngay/)). Rồi trừ 300–500 kcal, hoặc khoảng 15–20% TDEE. Hai người giả định lấy từ bài đó, số liệu đều là ước lượng:
 
 | Người | TDEE ước tính | Ngân sách giảm mỡ |
 |---|---|---|

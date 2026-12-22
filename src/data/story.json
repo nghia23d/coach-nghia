@@ -1,21 +1,21 @@
 {
-  "_note": "Story học viên (trang chủ + /ket-qua/). Mỗi người là một chuỗi ảnh, mỗi ảnh có caption nhỏ (vd 'Tuần 1'). Chỉ hiện người có 'hien' được tích. Ảnh mẫu thì tích 'minhHoa' để web ghi 'Minh họa'. Sửa trong Pages CMS.",
+  "_note": "Lộ trình mẫu và story học viên (trang chủ + /ket-qua/). Mỗi mục là một chuỗi ảnh, mỗi ảnh một caption nhỏ (vd 'Tuần 1 · đo eo'). Mẫu: tích 'minhHoa', đặt tên theo mục tiêu, không đặt tên người và không ghi số kg như kết quả thật. Học viên thật: bỏ 'minhHoa', chỉ đăng khi có số đo và người đó đồng ý. Sửa trong Pages CMS.",
   "giayMoiAnh": 3,
   "hocVien": [
     {
       "hien": true,
       "minhHoa": true,
-      "ten": "Anh Tuấn",
-      "moTa": "34 tuổi · lập trình viên",
-      "anh": "/assets/nhan-vat/sau.webp",
+      "ten": "Giảm mỡ bụng",
+      "moTa": "lộ trình mẫu, 16 tuần",
+      "anh": "/assets/nhan-vat/truoc.webp",
       "slides": [
         {
           "anh": "/assets/nhan-vat/truoc.webp",
-          "caption": "Tuần 1 · 82 kg, eo 94 cm"
+          "caption": "Tuần 1 · đo eo, cân trung bình, xem tư thế"
         },
         {
           "anh": "/assets/anh/tich-tu-3.webp",
-          "caption": "Tuần 2 · ngồi 10 tiếng, chiều nào lưng cũng nhức"
+          "caption": "Tuần 2 · ghi lại giờ ngồi và bữa vặt"
         },
         {
           "anh": "/assets/anh/tich-tu-4.webp",
@@ -23,28 +23,28 @@
         },
         {
           "anh": "/assets/anh/tich-tu-5.webp",
-          "caption": "Tuần 6 · squat đúng form, hết đau lưng"
+          "caption": "Tuần 6 · squat đúng kỹ thuật rồi mới thêm tạ"
         },
         {
           "anh": "/assets/anh/tich-tu-6.webp",
-          "caption": "Tuần 10 · bắt đầu thấy thay đổi"
+          "caption": "Tuần 10 · đo lại, chỉnh calo theo số mới"
         },
         {
           "anh": "/assets/nhan-vat/sau.webp",
-          "caption": "Tuần 16 · 74 kg, eo 84 cm"
+          "caption": "Tuần 16 · chốt số đo, chuyển sang giữ dáng"
         }
       ]
     },
     {
       "hien": true,
       "minhHoa": true,
-      "ten": "Chị Vy",
-      "moTa": "27 tuổi · kiểm thử phần mềm",
-      "anh": "/assets/nhan-vat/nu-tu-tin.webp",
+      "ten": "Nữ mới tập tạ",
+      "moTa": "lộ trình mẫu, 20 tuần",
+      "anh": "/assets/nhan-vat/nu-ta-don.webp",
       "slides": [
         {
           "anh": "/assets/nhan-vat/nu-uong-nuoc.webp",
-          "caption": "Tuần 1 · chỉ dám chạy bộ, sợ tập tạ"
+          "caption": "Tuần 1 · đo ban đầu, chốt mục tiêu"
         },
         {
           "anh": "/assets/nhan-vat/nu-day-khang-luc.webp",
@@ -52,36 +52,36 @@
         },
         {
           "anh": "/assets/nhan-vat/nu-ta-don.webp",
-          "caption": "Tuần 5 · lên tạ đơn"
+          "caption": "Tuần 5 · chuyển sang tạ đơn"
         },
         {
           "anh": "/assets/nhan-vat/nu-hip-thrust.webp",
-          "caption": "Tuần 10 · hip thrust 50 kg"
+          "caption": "Tuần 10 · thêm hip thrust, tăng tạ từng nấc"
         },
         {
           "anh": "/assets/nhan-vat/nu-do-eo.webp",
-          "caption": "Tuần 16 · eo giảm 4 cm"
+          "caption": "Tuần 16 · đo lại eo, mông, đùi"
         },
         {
           "anh": "/assets/nhan-vat/nu-tu-tin.webp",
-          "caption": "Tuần 20 · gọn và khỏe hơn"
+          "caption": "Tuần 20 · tự tập được, không cần nhắc"
         }
       ]
     },
     {
       "hien": true,
       "minhHoa": true,
-      "ten": "Anh Minh",
-      "moTa": "41 tuổi · trưởng phòng",
-      "anh": "/assets/nhan-vat/flex.webp",
+      "ten": "Bận, ngủ ít",
+      "moTa": "lộ trình mẫu, 20 tuần",
+      "anh": "/assets/nhan-vat/ban-lam-viec.webp",
       "slides": [
         {
           "anh": "/assets/nhan-vat/can-nang.webp",
-          "caption": "Tuần 1 · 84 kg, ngủ 5 tiếng"
+          "caption": "Tuần 1 · cân mỗi sáng, lấy trung bình tuần"
         },
         {
           "anh": "/assets/nhan-vat/an-uong.webp",
-          "caption": "Tuần 2 · chỉnh lượng cơm, thêm đạm"
+          "caption": "Tuần 2 · bớt cơm, thêm đạm, vẫn món cũ"
         },
         {
           "anh": "/assets/nhan-vat/chay-bo.webp",
@@ -89,73 +89,73 @@
         },
         {
           "anh": "/assets/nhan-vat/ta-don.webp",
-          "caption": "Tuần 8 · 4 buổi tạ mỗi tuần"
+          "caption": "Tuần 8 · đều 3 đến 4 buổi tạ mỗi tuần"
         },
         {
           "anh": "/assets/nhan-vat/do-eo.webp",
-          "caption": "Tuần 14 · eo giảm 7 cm"
+          "caption": "Tuần 14 · đo eo, chỉnh lại khẩu phần"
         },
         {
           "anh": "/assets/nhan-vat/flex.webp",
-          "caption": "Tuần 20 · 77 kg, ngủ đủ 7 tiếng"
+          "caption": "Tuần 20 · giữ nhịp, giảm số buổi kèm"
         }
       ]
     },
     {
       "hien": true,
       "minhHoa": true,
-      "ten": "Anh Khoa",
-      "moTa": "26 tuổi · thiết kế",
-      "anh": "/assets/nhan-vat/ta-vai.webp",
+      "ten": "Gầy, khó lên cân",
+      "moTa": "lộ trình mẫu, 24 tuần",
+      "anh": "/assets/nhan-vat/bua-sang.webp",
       "slides": [
         {
           "anh": "/assets/nhan-vat/suy-nghi.webp",
-          "caption": "Tuần 1 · 56 kg, ăn mãi không lên"
+          "caption": "Tuần 1 · ghi lại xem thật ra ăn bao nhiêu"
         },
         {
           "anh": "/assets/nhan-vat/bua-sang.webp",
-          "caption": "Tuần 2 · thêm một bữa phụ"
+          "caption": "Tuần 2 · thêm một bữa phụ mỗi ngày"
         },
         {
           "anh": "/assets/nhan-vat/squat.webp",
-          "caption": "Tuần 6 · squat 50 kg"
+          "caption": "Tuần 6 · tập nhóm cơ lớn trước"
         },
         {
           "anh": "/assets/nhan-vat/keo-xa.webp",
-          "caption": "Tuần 12 · kéo xà được 5 cái"
+          "caption": "Tuần 12 · thêm kéo xà, ghi mức tạ"
         },
         {
           "anh": "/assets/nhan-vat/ta-vai.webp",
-          "caption": "Tuần 24 · 61 kg, áo vừa người"
+          "caption": "Tuần 24 · so số đo, lên kế hoạch mới"
         }
       ]
     },
     {
       "hien": true,
       "minhHoa": true,
-      "ten": "Anh Phúc",
-      "moTa": "30 tuổi · kinh doanh",
-      "anh": "/assets/nhan-vat/khoanh-tay.webp",
+      "ten": "Hay bỏ giữa chừng",
+      "moTa": "lộ trình mẫu, 14 tuần",
+      "anh": "/assets/nhan-vat/dien-thoai.webp",
       "slides": [
         {
           "anh": "/assets/nhan-vat/ban-lam-viec.webp",
-          "caption": "Tuần 1 · OT liên tục, tập 2 tuần là bỏ"
+          "caption": "Tuần 1 · xếp lịch theo tuần bận nhất"
         },
         {
           "anh": "/assets/nhan-vat/gian-co-co.webp",
-          "caption": "Tuần 2 · bản 20 phút cho ngày bận"
+          "caption": "Tuần 2 · bản 20 phút cho ngày OT"
         },
         {
           "anh": "/assets/nhan-vat/dien-thoai.webp",
-          "caption": "Tuần 4 · Zalo nhắc lịch mỗi sáng"
+          "caption": "Tuần 4 · nhắc lịch qua Zalo"
         },
         {
           "anh": "/assets/nhan-vat/ngoi-thang.webp",
-          "caption": "Tuần 8 · ngồi thẳng, hết mỏi cổ"
+          "caption": "Tuần 8 · chỉnh bàn ghế, giãn cổ tại chỗ"
         },
         {
           "anh": "/assets/nhan-vat/khoanh-tay.webp",
-          "caption": "Tuần 14 · tập đều 14 tuần liền"
+          "caption": "Tuần 14 · đều rồi mới xét tăng bài"
         }
       ]
     }

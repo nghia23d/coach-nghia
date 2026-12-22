@@ -14,7 +14,7 @@ const social = [
     <div class="ft-top">
       <div class="ft-id">
         <a class="logo" href="/"><Logo size={30} /><span>Nghĩa PT<b>.</b></span></a>
-        <p>PT cho dân văn phòng. Kèm 1-1 tại <a href="/pt-phu-nhuan/">Phú Nhuận, {SITE.areas.slice(1, 4).join(", ")}</a> và online.</p>
+        <p>PT cho dân văn phòng. Kèm 1-1 tại <a href="/pt-phu-nhuan/">{SITE.areas.join(", ")}</a> và online.</p>
       </div>
       <div class="ft-contact">
         <a href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Zalo {phone}</a>
@@ -28,6 +28,7 @@ const social = [
     <nav class="ft-cats" aria-label="Danh mục blog">
       {CATS.map((c) => <a href={`/blog/${c.id}/`}>{c.name}</a>)}
     </nav>
+    <p class="ft-mh">Hình nhân vật và cảnh tập trên web là hình minh họa, không phải ảnh chụp học viên.</p>
     <div class="ft-bot"><span>© {new Date().getFullYear()} {SITE.name}. Không sao chép nội dung, hình ảnh khi chưa được phép. <a href="/ban-quyen/">Bản quyền</a> · <a href="/quyen-rieng-tu/">Quyền riêng tư</a></span><span>Nội dung trên web không thay thế tư vấn y tế.</span></div>
   </div>
 </footer>

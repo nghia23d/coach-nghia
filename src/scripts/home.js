@@ -1,23 +1,37 @@
 // Trang chủ: đồng hồ "đã ngồi", chọn vấn đề, chuyển phiên bản một ngày.
 export function initHome() {
-  sitClock(); pains(); day(); hard(); term();
+  sitClock(); pains(); day();
 }
 
+// Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
+// Bấm "Vừa đứng dậy": đếm lại từ lúc bấm, nhớ tới hết ngày (localStorage).
 function sitClock() {
-  const v = document.getElementById('sitClock'), bar = document.getElementById('sitBar'), note = document.getElementById('sitNote');
-  if (!v) return;
-  const START = 8.5 * 3600, DAY = 8 * 3600; // tính từ 8:30, một ngày làm 8 tiếng
-  const tick = () => {
-    const n = new Date(), s = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds() - START;
-    const sat = Math.min(Math.max(s, 0), DAY + 3600 * 2);
-    const p = (x) => String(Math.floor(x)).padStart(2, '0');
-    v.textContent = `${p(sat / 3600)}:${p((sat % 3600) / 60)}:${p(sat % 60)}`;
-    bar.style.width = `${Math.min(100, (sat / DAY) * 100)}%`;
-    if (s <= 0) note.textContent = 'Chưa vào ca. Tranh thủ đi bộ vài phút trước khi ngồi nhé.';
-    else if (s > DAY + 3600) { v.textContent = '08:00:00+'; note.textContent = 'Hết ca rồi. Hôm nay bạn đã ngồi hơn 8 tiếng, tối nay vận động chút nhé.'; }
-    else if (s > DAY) note.textContent = 'Quá 8 tiếng rồi. Đứng dậy vươn vai đi, mình đợi.';
+  const $ = (id) => document.getElementById(id), h = $('sitH'), m = $('sitM'), note = $('sitNote'), btn = $('sitReset');
+  if (!h) return;
+  const START = 8.5 * 60, DAY = 8 * 60, KEY = 'dung-day', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }, today = () => new Date().toDateString();
+  let up = null, shown = -1, raf = 0;
+  try { const [d, t] = (localStorage.getItem(KEY) || '').split('|'); if (d === today() && +t <= now()) up = +t; } catch {}
+  const put = (t) => { h.textContent = String(Math.floor(t / 60)).padStart(2, '0'); m.textContent = String(Math.floor(t % 60)).padStart(2, '0'); };
+  const read = () => {
+    const p = now(), off = [0, 6].includes(new Date().getDay()) || p < START;
+    if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
+    if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
+    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Vào làm 8:30, bạn đã ngồi'];
   };
-  tick(); setInterval(tick, 1000);
+  const tick = (run) => {
+    const [t, k] = read(); if (note.textContent !== k) note.textContent = k;
+    $('sitSr').textContent = `${Math.floor(t / 60)} giờ ${t % 60} phút`;
+    if (t === shown) return;
+    const from = shown < 0 ? 0 : shown, t0 = performance.now(); shown = t; cancelAnimationFrame(raf);
+    if (!run || calm) return put(t);
+    // Số chạy một lần lúc mở trang và lúc bấm đếm lại
+    const step = (x) => { const q = Math.min(1, Math.max(0, x - t0) / 1100), e = 1 - (1 - q) ** 4; put(Math.round(from + (t - from) * e)); if (q < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  btn.hidden = false;
+  btn.addEventListener('click', () => { up = now(); try { localStorage.setItem(KEY, `${today()}|${up}`); } catch {} tick(true); });
+  tick(true); setInterval(() => tick(false), 5000);
 }
 
 function pains() {
@@ -43,29 +57,3 @@ function day() {
     tl.dataset.v = b.dataset.v;
   });
 }
-
-// Thẻ "những ngày khó": bấm để lật xem cách xử lý
-function hard() {
-  document.getElementById('hardGrid')?.addEventListener('click', (e) => {
-    const b = e.target.closest('.hard'); if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
-  });
-}
-
-// Terminal ở hero: gõ từng dòng kết quả "quét" (giờ ngồi lấy từ đồng hồ bên cạnh)
-function term() {
-  const pre = document.getElementById('term'); if (!pre) return;
-  const out = document.getElementById('termOut'), lines = JSON.parse(pre.dataset.lines);
-  const sit = () => document.getElementById('sitClock')?.textContent || '';
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const add = (cls, txt) => { const s = document.createElement('span'); s.className = cls; s.textContent = txt; out.append(s); return s; };
-  if (calm) return lines.forEach(([c, t]) => add(c, t.replace('{sit}', sit())));
-  let i = 0;
-  const next = () => {
-    if (i >= lines.length) return;
-    const [c, t] = lines[i++], full = t.replace('{sit}', sit()), s = add(c, '');
-    let j = 0; const type = () => { s.textContent = full.slice(0, ++j); if (j < full.length) setTimeout(type, 22); else setTimeout(next, i === 1 ? 500 : 260); };
-    type();
-  };
-  setTimeout(next, 900);
-}
-

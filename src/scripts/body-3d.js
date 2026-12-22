@@ -118,7 +118,7 @@ export async function mount3D(box) {
   const texture = (name, use) => { if (tex[name]) return use(tex[name]); loader.load(`${B}/assets/3d/${name}.webp`, (t) => { t.anisotropy = 4; tex[name] = t; use(t); kick(); }); };
   const LIGHT = `vec3 K = normalize(vec3(.55,.75,.6)), Fl = normalize(vec3(-.6,.1,.8));`;
   const mat = new ShaderMaterial({ side: DoubleSide,
-    uniforms: { uRim: { value: col('--accent', '#3F87E5') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uPaint: { value: 1 }, uHide: { value: 0 }, uDef: { value: 0.3 }, uAge: { value: 0 }, uOld: { value: flat }, uMid: { value: flat }, uGreyS: { value: 0 } },
+    uniforms: { uRim: { value: col('--accent', '#4468CC') }, uSkin: { value: flat }, uTint: { value: new Color(1, 1, 1) }, uBra: { value: 0 }, uPaint: { value: 1 }, uHide: { value: 0 }, uDef: { value: 0.3 }, uAge: { value: 0 }, uOld: { value: flat }, uMid: { value: flat }, uGreyS: { value: 0 } },
     vertexShader: `attribute vec3 aB; attribute float aG; attribute float aZ; varying float vPy; varying float vZ; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying vec2 vUv;
       void main(){ vB = aB; vG = aG; vZ = aZ; vUv = uv; vPy = position.y; vTx = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vTy = normalize(normalMatrix * vec3(0.0, 1.0, 0.0)); vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = -mv.xyz; gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform vec3 uRim; uniform sampler2D uSkin; uniform vec3 uTint; uniform float uBra; uniform float uPaint; uniform float uHide; uniform float uAge; uniform float uGreyS; uniform sampler2D uOld; uniform sampler2D uMid; uniform float uDef; varying float vPy; varying vec3 vN; varying vec3 vV; varying vec3 vB; varying vec3 vTx; varying vec3 vTy; varying float vG; varying float vZ; varying vec2 vUv;
@@ -303,7 +303,8 @@ export async function mount3D(box) {
     o += '"/>';
     for (let c = 50; c < tall - 8; c += 50) o += `<text class="n" x="${X + 11}" y="${f(px(0, c)[1] + 3.5)}">${c}</text>`;
     o += `<text class="top" x="${X + 9}" y="${f(yT + 4)}">${Math.round(tall)} cm</text>`;
-    for (const m of marks) { let x = -1, y = 0; for (const q of m.pts) { const a = px(q[0], q[1], q[2]); if (a[0] > x) [x, y] = a; } const xe = w - 92; o += `<path class="ld" d="M${f(Math.min(x + 3, xe))} ${f(y)}H${xe}"/><circle cx="${f(Math.min(x + 3, xe))}" cy="${f(y)}" r="1.6"/><text x="${w - 6}" y="${f(y + 4)}" text-anchor="end"><tspan class="k">${m.name} </tspan><tspan class="v">${m.est ? '~' : ''}${Math.round(m.cm)}</tspan></text>`; }
+    let ly = -99; // nhãn cách nhau ít nhất 18px để không chạm nhau khi khung nhỏ
+    for (const m of marks) { let x = -1, y = 0; for (const q of m.pts) { const a = px(q[0], q[1], q[2]); if (a[0] > x) [x, y] = a; } const xe = w - 98; ly = Math.max(y, ly + 18); o += `<path class="ld" d="M${f(Math.min(x + 3, xe - 12))} ${f(y)}H${xe - 12}L${xe} ${f(ly)}"/><circle cx="${f(Math.min(x + 3, xe))}" cy="${f(y)}" r="1.6"/><text x="${w - 6}" y="${f(ly + 4)}" text-anchor="end"><tspan class="k">${m.name} </tspan><tspan class="v">${m.est ? '~' : ''}${Math.round(m.cm)}</tspan></text>`; }
     box.style.setProperty('--fy', `${f(y0)}px`); // bóng dưới chân bám theo vị trí bàn chân
     rule.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${o}</svg>`;
   };

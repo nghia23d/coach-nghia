@@ -1,31 +1,36 @@
-/* Đầu trang: khối xanh điện, chữ nhấn vàng chanh, nhân vật bên phải, thẻ "đã ngồi" nổi */
-.hero{position:relative;padding:128px 0 0;overflow:hidden}
-.hero-glow{position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 62%);filter:blur(20px);pointer-events:none;animation:glow 9s ease-in-out infinite alternate}
-@keyframes glow{to{transform:translate(-6%,8%) scale(1.08)}}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:end;position:relative}
-.hero-txt{padding-bottom:84px}
-.hero-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);color:var(--gold);font-size:14px;font-weight:600;margin:0 0 26px}
-.hero-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--pop);box-shadow:0 0 0 4px color-mix(in srgb,var(--pop) 30%,transparent);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}}
-.hero-h{font-size:clamp(42px,5.6vw,78px);margin-bottom:22px}
-.hero-h .hl{white-space:nowrap}
-.hero .lead{color:var(--muted);font-size:19px;max-width:540px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 26px}
-.btn-lg{min-height:60px;padding:0 10px 0 28px;font-size:17px}
-.btn-go{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;transition:transform .25s var(--ease)}
-.btn:hover .btn-go{transform:translateX(3px)}
-.btn-line{min-height:60px}
-.hero-checks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.hero-checks li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);font-size:13.5px;font-weight:600}
-.hero-checks .icon{color:var(--accent)}
-.hero-vis{position:relative;min-height:600px}
-.hero-peep{position:absolute;right:-40px;bottom:0;width:min(560px,115%);max-width:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
-.sit{position:absolute;left:-10px;top:70px;width:230px;z-index:2;padding:18px 20px;backdrop-filter:blur(12px);background:rgba(23,27,34,.82);animation:float 6s ease-in-out infinite}
-.sit-k{font-size:13px;color:var(--muted);margin:0 0 4px}
-.sit-v{font:800 38px/1 var(--display);font-variant-numeric:tabular-nums;margin:0 0 12px;letter-spacing:-.03em}
-.sit-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
-.sit-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:9px;transition:width 1s var(--ease)}
-.sit-n{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
-@keyframes float{50%{transform:translateY(-10px)}}
-@media (max-width:1024px){.hero-txt{padding-bottom:8px}.hero{padding-bottom:28px}}
-@media (max-width:560px){.hero-vis{gap:0!important}.hero-peep{width:min(300px,78%)!important}.hero-checks li{font-size:13px}}
+/* Đầu trang: mảng xanh đặc, giờ bên trái, phút bên phải, người đứng giữa che nhẹ lên số */
+.hero{position:relative;margin-top:72px;overflow:hidden;color:#fff}
+.hero-in{position:relative;height:clamp(640px,calc(100svh - 72px),840px);display:flex;flex-direction:column;padding:26px 0 40px}
+.hero-line{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-weight:600;font-size:18px}
+.hero-line p{margin:0}
+.hero-line button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:#fff;font:600 15.5px/1 var(--body);cursor:pointer;transition:background .2s}
+.hero-line button:hover{background:rgba(255,255,255,.14)}
+.clk{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--display);font-weight:800;font-feature-settings:"tnum"}
+.clk div:last-child{text-align:right}
+.clk b{display:block;font-size:min(22.4vw,322px);line-height:.82;letter-spacing:-.045em}
+.clk div:first-child b{margin-left:-.045em}
+.clk span{display:block;font-size:clamp(20px,2vw,28px);line-height:1.2;margin-top:14px}
+.hero-man{position:absolute;z-index:2;left:50%;bottom:0;height:calc(100% - 14px);margin:0;transform:translateX(-51.5%)}
+.hero-man img{display:block;height:100%;width:auto;max-width:none}
+.hero-man .mh{top:auto;right:auto;bottom:12px;left:51.5%;translate:-50% 0;white-space:nowrap}
+.hero-txt{position:relative;z-index:3;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32%}
+.hero-h{flex:1;font-size:clamp(28px,3.3vw,50px);margin:0;text-wrap:balance}
+.hero-act{flex:1}
+.hero-act .lead{font-size:17px;line-height:1.6;color:#fff;margin:0 0 20px}
+.hero-act .hero-cta{flex-wrap:nowrap}
+.hero-act .btn{padding:0 22px;white-space:nowrap}
+/* Điện thoại, máy bảng: hai cặp số nép hai bên đầu, chữ và nút xếp dưới người */
+@media (max-width:1000px){
+  .hero-in{height:auto;padding:12px 0 28px}
+  .hero-line{font-size:15.5px;line-height:1.35}.hero-line button{flex:none;font-size:14.5px;padding:0 16px}
+  .hero-line button span{display:none}
+  .clk{margin-top:10px}
+  .clk b{font-size:29.5vw;letter-spacing:-.06em}.clk span{margin-top:8px;font-size:clamp(17px,4.4vw,30px)}
+  .hero-man{position:relative;left:auto;bottom:auto;transform:none;width:min(74vw,560px);height:auto;margin:-17vw auto 0}
+  .hero-man img{width:100%;height:auto;aspect-ratio:1000/1010;object-fit:cover;object-position:top;mask-image:linear-gradient(#000 84%,transparent)}
+  .hero-man .mh{left:50%}
+  .hero-txt{display:block;margin:0 calc(50% - 50vw);padding:24px calc(50vw - 50%) 0;background:var(--block)}
+  .hero-h{font-size:clamp(29px,7.7vw,52px);margin-bottom:12px}
+  .hero-act .lead{font-size:16.5px}
+}
+@media (max-width:560px){.hero-act .hero-cta{gap:10px}.hero-act .btn{width:auto;flex:1;padding:0 12px;font-size:15px}.hero-act .btn-main{flex:1.45}}

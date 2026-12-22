@@ -1,0 +1,10 @@
+/* Dải thẻ cuộn ngang (.track), nút lùi/tiếp và thanh tiến độ. Dùng ở Posts.astro; logic: scripts/track.js */
+.story-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px}
+.story-head .h2{margin:0}
+.story-nav{display:flex;gap:10px}
+.rnd{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;transition:.3s}
+.rnd:hover{background:var(--text);color:var(--bg)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,(100% - var(--wrap))/2);padding:8px max(20px,(100% - var(--wrap))/2) 24px;align-items:stretch;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track-bar{height:3px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.track-bar i{display:block;height:100%;width:20%;background:var(--text);border-radius:9px;transition:width .2s}

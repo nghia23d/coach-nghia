@@ -179,6 +179,7 @@ content:
             type: object
             fields:
               - { name: tieuDe, label: Tiêu đề, type: string }
+              - { name: moDau, label: Vì sao từ 3 tháng (câu dẫn), type: text }
               - { name: noiDung, label: Nội dung, type: text }
               - { name: chiSo, label: Chỉ số theo dõi, type: string, list: true }
               - { name: cachDo, label: Cách đo, type: text }
@@ -191,14 +192,6 @@ content:
               - { name: noiDung, label: Nội dung, type: text }
               - { name: gom, label: Trong tháng bảo hành có, type: string, list: true }
               - { name: apDung, label: Áp dụng cho, type: string }
-          - name: viSao
-            label: "Vì sao nên đi từ 3 tháng ({caoNhat}, {thapNhat} tự thay bằng giá buổi cao nhất, thấp nhất)"
-            type: object
-            list: true
-            fields:
-              - { name: icon, label: "Icon (lucide.dev/icons)", type: string }
-              - { name: tieuDe, label: Tiêu đề, type: string }
-              - { name: noiDung, label: Nội dung, type: text }
           - name: hoiDap
             label: Hỏi nhanh
             type: object

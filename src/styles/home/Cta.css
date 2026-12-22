@@ -1,12 +1,21 @@
-.cta-end{padding:40px 0 120px}
-.cta-box{position:relative;overflow:hidden;border-radius:36px;padding:72px 64px;background:linear-gradient(90deg,rgba(22,25,31,.96) 30%,rgba(22,25,31,.75) 65%,rgba(22,25,31,.4)),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%),url(/assets/anh/phong-tap.webp) center/cover;border:1px solid var(--line-2)}
-.cta-box h2{font-size:clamp(38px,5.4vw,72px);max-width:640px}
-.cta-box .lead{max-width:520px}
-.cta-peep{position:absolute;right:30px;bottom:0;width:380px;pointer-events:none}
-.cta-form{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;max-width:min(820px,calc(100% - 330px));margin-top:26px}
-.cta-form .btn{min-height:52px}.cta-form .form-err,.cta-form .form-ok,.cta-form .form-note{grid-column:1/-1;margin:0}
-.cta-alt{position:relative;z-index:1;color:var(--muted);font-size:15px;margin:14px 0 0}.cta-alt a{color:var(--accent);font-weight:700}
-.form-err{color:#FF8A8A;min-height:1.2em;font-size:15px}.form-ok{color:var(--accent)}
-.num [aria-invalid=true]{border-color:#FF8A8A}
-.cta-form .btn{grid-column:1/-1;justify-self:start}
-.cta-steps{position:relative;z-index:1;list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:10px;max-width:560px;color:var(--muted);font-size:15px}.cta-steps li{display:flex;align-items:center;gap:8px}.cta-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font-size:13px}
+/* Khối cuối: mảng xanh đặc như đầu trang, người đứng bên phải */
+.cta-end{color:#fff;overflow:hidden;margin-top:40px}
+.cta-in{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.cta-tx{padding:88px 0}
+.cta-end h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:24px;max-width:11em}
+.cta-peep{align-self:end;width:min(430px,100%);justify-self:end;margin-top:40px}
+.cta-steps{list-style:none;counter-reset:b;padding:0;margin:0 0 32px;display:grid;gap:10px;font-size:17px}
+.cta-steps li{counter-increment:b;display:flex;gap:12px;align-items:baseline}
+.cta-steps li::before{content:counter(b);font:800 17px/1 var(--display);width:.9em}
+.cta-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;max-width:640px}
+.cta-form .num{color:#fff}
+.cta-form .num input,.cta-form .num select{background:#fff;color:var(--ink);border-color:transparent}
+.cta-form .num input:focus,.cta-form .num select:focus{outline:3px solid var(--warm);outline-offset:2px}
+.cta-form .btn{grid-column:1/-1;justify-self:start;min-width:220px}
+.cta-form .form-err,.cta-form .form-ok,.cta-form .form-note{grid-column:1/-1;margin:0}
+.cta-form .form-note{color:#fff;font-size:14.5px;line-height:1.6}.cta-form .form-note a{color:#fff;padding:0;margin:0;display:inline}
+.form-err{color:var(--bad);min-height:1.2em;font-size:15px}.form-ok{color:var(--accent-ink)}
+.blue .form-err{color:#fff;font-weight:700;min-height:0}
+.num [aria-invalid=true],.cta-form .num [aria-invalid=true]{border-color:var(--warm);box-shadow:0 0 0 2px var(--warm)}
+@media (max-width:900px){.cta-in{grid-template-columns:1fr;gap:0}.cta-tx{padding:64px 0 0}.cta-peep{width:min(300px,76%);justify-self:center;margin-top:28px}}
+@media (max-width:560px){.cta-form{grid-template-columns:1fr}.cta-form .btn{justify-self:stretch}}

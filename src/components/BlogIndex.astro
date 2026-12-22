@@ -22,14 +22,13 @@ const suffix = page > 1 ? ` (trang ${page})` : '';
 ---
 <Base page="blog" title={`Blog tập gym, dinh dưỡng cho dân văn phòng${suffix}`} description={`Bài viết về lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và dùng AI để tập. Có nguồn, có số liệu, làm theo được ngay${suffix}.`} crumbs={[{ name: 'Blog', url: '/blog/' }, ...(page > 1 ? [{ name: `Trang ${page}`, url: pageUrl(page) }] : [])]} prev={page > 1 ? pageUrl(page - 1) : undefined} next={page < pages ? pageUrl(page + 1) : undefined}>
   <div class="lp"><section class="page-hd page-ph wrap">
-    <p class="eyebrow">Blog{page > 1 && ` · Trang ${page}`}</p>
-    <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc 5 phút,<br><span class="hl">dùng được ngay</span></>}</h1>
+    <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc vài phút,<br><span class="hl">dùng được ngay</span></>}</h1>
     
   </section>
   <section class="wrap blog-list">
     <div class="b-search"><Icon name="search" size={20} /><input type="search" id="bSearch" placeholder="Tìm kiếm..." aria-label="Tìm bài viết" data-index={index}></div>
     <ul class="b-results" id="bResults" hidden></ul>
-    {top.length === 3 && <p class="eyebrow b-top-h">Bài nổi bật</p>}
+    {top.length === 3 && <h2 class="sr-only">Bài nổi bật</h2>}
     {top.length === 3 && <div class="b-top"><PostCard post={top[0]} big /><div class="b-top-side"><PostCard post={top[1]} /><PostCard post={top[2]} /></div></div>}
     <BlogList posts={list} /><Pager page={page} pages={pages} />
   </section></div>

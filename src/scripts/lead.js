@@ -25,7 +25,7 @@ export function initLead() {
       return;
     }
     const open = () => window.open(SITE.zalo, '_blank', 'noopener');
-    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => { ok.textContent = '✓ Đã chép nội dung. Dán vào khung chat Zalo rồi bấm Gửi.'; open(); }, () => { ok.textContent = `Zalo đang mở, gửi nội dung: ${msg}`; open(); });
+    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => { ok.textContent = 'Đã chép tin nhắn. Trong Zalo: giữ vào ô chat, chọn Dán, rồi bấm Gửi.'; open(); }, () => { ok.textContent = `Zalo đang mở, gửi nội dung: ${msg}`; open(); });
   });
 }
 

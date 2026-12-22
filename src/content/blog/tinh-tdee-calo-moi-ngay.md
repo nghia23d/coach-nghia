@@ -55,6 +55,8 @@ Người ngồi code 8 tiếng rồi tập gym 3 buổi/tuần thường nằm �
 
 ## Ví dụ có số: hai người, hai kết quả
 
+Anh Minh và chị Lan là hai người giả định, đặt ra để bạn dễ theo phép tính.
+
 **Anh Minh, 30 tuổi, 70 kg, cao 172 cm, nhân viên văn phòng, tập 3 buổi/tuần.**
 
 - BMR = 10 × 70 + 6,25 × 172 − 5 × 30 + 5 = 700 + 1.075 − 150 + 5 = **1.630 kcal**
@@ -185,6 +187,6 @@ Không có một mức tối thiểu phù hợp cho tất cả. Tránh cắt qu�
 - Frankenfield D và cộng sự, "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults", Journal of the American Dietetic Association, 2005. [PubMed](https://pubmed.ncbi.nlm.nih.gov/15883556/)
 - Morton RW và cộng sự, "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength", British Journal of Sports Medicine, 2018. [DOI](https://doi.org/10.1136/bjsports-2017-097608)
 - Institute of Medicine, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2005. [NAP](https://nap.nationalacademies.org/catalog/10490/)
+- Jäger R và cộng sự, International Society of Sports Nutrition Position Stand: protein and exercise (JISSN, 2017). https://pubmed.ncbi.nlm.nih.gov/28642676/
 
 Bài viết không thay thế tư vấn y tế. Nếu bạn có bệnh nền, đang mang thai hoặc cho con bú, hãy hỏi bác sĩ trước khi thay đổi lượng ăn. Muốn mình tính giúp và xem khẩu phần thực tế của bạn, cứ nhắn Zalo.
-- Jäger R và cộng sự, International Society of Sports Nutrition Position Stand: protein and exercise (JISSN, 2017). https://pubmed.ncbi.nlm.nih.gov/28642676/

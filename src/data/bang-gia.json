@@ -21,7 +21,7 @@
       },
       {
         "tuThang": 3,
-        "ten": "Giá từ 3 tháng",
+        "ten": "Giá khi đăng ký từ 3 tháng",
         "giaThang": [
           4800000,
           6000000,
@@ -30,7 +30,7 @@
       },
       {
         "tuThang": 6,
-        "ten": "Giá từ 6 tháng",
+        "ten": "Giá khi đăng ký từ 6 tháng",
         "giaThang": [
           4200000,
           5400000,
@@ -39,7 +39,7 @@
       },
       {
         "tuThang": 12,
-        "ten": "Giá từ 12 tháng",
+        "ten": "Giá khi đăng ký từ 12 tháng",
         "giaThang": [
           3800000,
           4900000,
@@ -55,7 +55,7 @@
       "Sổ theo dõi tạ, số đo và ảnh mỗi tháng, nhìn lại là thấy mình đã đi được bao xa"
     ],
     "luuY": [
-      "Dạy tận nơi trong khoảng 8km quanh Phú Nhuận (Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1). Xa hơn thì nhắn để hỏi.",
+      "Mình tới phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận (Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1). Xa hơn thì nhắn để hỏi.",
       "Giá chưa gồm vé phòng gym, nếu tập ở gym.",
       "Lịch tập, đổi buổi và cách thanh toán trao đổi qua Zalo."
     ],
@@ -74,7 +74,7 @@
           "Đi bộ 7.000–10.000 bước mỗi ngày, đếm bằng điện thoại. Cardio chỉ là phần phụ.",
           "Mỗi tuần đo vòng eo, mức tạ và chụp ảnh. Cân có thể đứng yên vài hôm vì nước, thước dây thì nói thật hơn."
         ],
-        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: không tụt sức, không bị bật cân lại, cơ vẫn lên.",
+        "nhip": "Giảm khoảng 0,5–1% cân nặng mỗi tuần là nhịp bền: đỡ tụt sức, ít bị bật cân lại, dễ giữ cơ hơn giảm gấp.",
         "phase": [
           {
             "ten": "Phase 1",
@@ -178,6 +178,7 @@
     "sanBuoi": 300000,
     "camKet": {
       "tieuDe": "Cam kết kết quả sau 3 tháng",
+      "moDau": "Bốn tuần đầu cơ thể học động tác và quen tạ. Vòng eo nhỏ lại, mức tạ tăng, lưng bớt mỏi thường rõ dần từ tuần thứ 8 tới 12 nếu tập đều. Vì vậy mình cam kết từ gói 3 tháng.",
       "noiDung": "Bạn giữ phần của bạn, mình giữ phần của mình. Trong 3 tháng, bạn tập đủ buổi, ăn theo hướng dẫn và gửi số đo mỗi tuần. Nếu chỉ số của mục tiêu bạn chọn không tiến bộ, mình kèm thêm 1 tháng, không lấy thêm đồng nào.",
       "chiSo": [
         "Vòng eo, cân nặng",
@@ -199,23 +200,6 @@
       ],
       "apDung": "Áp dụng cho mọi gói kèm 1-1 theo tháng, tính từ ngày sau buổi tập cuối. Buổi lẻ không kèm bảo hành."
     },
-    "viSao": [
-      {
-        "icon": "calendar-check",
-        "tieuDe": "Tháng đầu là học, tháng thứ ba mới thấy rõ",
-        "noiDung": "Bốn tuần đầu cơ thể học động tác và quen tạ. Vòng eo nhỏ lại, mức tạ tăng, lưng bớt mỏi thường rõ dần từ tuần thứ 8 tới 12 nếu tập đều."
-      },
-      {
-        "icon": "trending-down",
-        "tieuDe": "Cam kết càng dài, mỗi buổi càng rẻ",
-        "noiDung": "Đóng từng tháng, mỗi buổi tới {caoNhat}. Cam kết dài nhất thì chỉ còn {thapNhat}. Vẫn là mình đứng cạnh, vẫn đủ 60–75 phút."
-      },
-      {
-        "icon": "shield-check",
-        "tieuDe": "Mình chịu trách nhiệm cùng bạn",
-        "noiDung": "Gói từ 3 tháng có cam kết kết quả. Bạn làm đủ phần mình mà chỉ số không nhúc nhích thì mình kèm thêm 1 tháng, miễn phí."
-      }
-    ],
     "hoiDap": [
       {
         "q": "Chưa chắc có hợp không?",
@@ -243,7 +227,7 @@
       },
       {
         "q": "Thanh toán thế nào?",
-        "a": "Trao đổi qua Zalo khi chốt gói. Không có phí ẩn ngoài vé phòng gym (nếu tập ở gym)."
+        "a": "Trao đổi qua Zalo khi chốt gói. Ngoài tiền gói, bạn chỉ trả thêm vé phòng gym nếu tập ở gym."
       }
     ],
     "motBuoi": [

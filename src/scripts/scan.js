@@ -1,18 +1,20 @@
-// "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi, hiện log.
-// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (tia xanh quét qua, lỗi chuyển xanh); 5: đang tập; 6: bây giờ.
+// "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi.
+// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (tia xanh quét qua, lỗi đổi sang xanh = đang sửa); 5: đang tập, lỗi bớt dần; 6: bây giờ.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
 const put = (el, text, cls) => { if (el.textContent !== text) el.textContent = text; if (cls !== undefined && el.className !== cls) el.className = cls; };
-const LABELS = ['Năm 1', 'Năm 3', 'Năm 6', 'Năm 10', 'Ngày quyết định', 'Những tháng sau', 'Bây giờ'];
+const LABELS = { 4: 'Ngày quyết định', 5: 'Những tháng sau', 6: 'Bây giờ' };
+
+const NAM = [1, 3, 6, 10]; // số năm của bốn ảnh đầu, khớp STAGES trong Scan.astro
 
 export function initScan() {
   const sec = document.getElementById('quet-tu-the'); if (!sec) return;
   const $ = (id) => document.getElementById(id);
   const LOAD = JSON.parse(sec.dataset.load), BUGS = JSON.parse(sec.dataset.bugs), N = LOAD.length - 1;
   const imgs = [...sec.querySelectorAll('.scan-frame img')], tags = [...$('scBugTags').children];
-  const stages = [...$('scStages').children], logs = [...$('scLog').children], clock = $('scClock'), zoom = $('scZoom');
-  const frame = sec.querySelector('.scan-frame'), hours = $('scHours'), snack = $('scSnack'), load = $('scLoad'), bugs = $('scBugs'), bar = $('scBar');
+  const stages = [...$('scStages').children], clock = $('scClock'), zoom = $('scZoom');
+  const frame = sec.querySelector('.scan-frame'), hours = $('scHours'), snack = $('scSnack'), load = $('scLoad'), bar = $('scBar');
   let last = -1;
   // Giải mã ảnh trước, tránh khựng ở lần đầu ảnh hiện lên
   imgs.forEach((im) => im.decode?.().catch(() => {}));
@@ -25,35 +27,32 @@ export function initScan() {
       if (im.style.opacity !== o) im.style.opacity = o;
     });
     stages.forEach((li, i) => li.classList.toggle('on', i === s));
-    put(clock, LABELS[s], 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (LABELS[s].length > 7 ? ' long' : ''));
-    logs.forEach((li) => li.classList.toggle('in', +li.dataset.s <= s));
+    const q = Math.min(f, 2.999), a = Math.floor(q), yrs = Math.round(NAM[a] + (NAM[a + 1] - NAM[a]) * (q - a));
+    const nhan = s < 4 ? `Năm ${yrs}` : LABELS[s]; // năm chạy cùng số giờ, luôn khớp nhau
+    put(clock, nhan, 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (nhan.length > 7 ? ' long' : ''));
     // Năm càng lâu: ảnh càng sát vào người, viền đỏ càng dày; quyết định xong thì trả lại
     const heavy = f < 3.6 ? clamp(f / 3) : clamp(1 - (raw - 3.6) / 0.4);
     zoom.style.transform = `scale(${(1 + 0.07 * ease(heavy)).toFixed(4)})`;
-    frame.style.setProperty('--danger', (0.8 * heavy).toFixed(3));
+    frame.style.setProperty('--danger', (0.42 * heavy).toFixed(3));
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
     sec.classList.toggle('done', s === N);
     // Tia quét lúc ảnh "quyết định" đứng yên (raw 3.8 → 4.35): đi tới đâu lỗi xanh tới đó
     const beam = clamp((raw - 3.8) / 0.55), beaming = beam > 0 && beam < 1;
     sec.classList.toggle('beaming', beaming); frame.style.setProperty('--beam', `${(beam * 105 - 3).toFixed(2)}%`);
-    let open = 0;
     BUGS.forEach((b, j) => {
       const el = tags[j], p0 = b.pos[i0], p1 = b.pos[Math.min(N, i0 + 1)], y = p0[1] + (p1[1] - p0[1]) * t;
       const x = p0[0] + (p1[0] - p0[0]) * t;
       const L = `${x.toFixed(2)}%`, T = `${y.toFixed(2)}%`;
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
-      const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.5, fixed = raw >= 4.35 || (beaming && beam * 105 - 3 > y);
+      const on = f >= b.from - 0.45 + j * 0.05 && raw < 4.5 + j * 0.16, fixed = raw >= 4.35 || (beaming && beam * 105 - 3 > y);
       el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
-      if (on && !fixed) open++;
     });
-    const yrs = 1 + 9 * clamp(f / 3);
-    put(hours, fmt(Math.round(yrs * 20) * 100));
-    put(snack, `${fmt(Math.round(yrs * 25) * 10)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
+    put(hours, fmt(yrs * 2000));
+    put(snack, `${fmt(yrs * 250)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
     const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
     put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4 ? 'good' : '');
-    put(bugs, String(open), open ? 'bad' : f > 4 ? 'good' : '');
     bar.style.transform = `scaleX(${k.toFixed(4)})`;
   };
 

@@ -20,11 +20,11 @@ const STEPS = [
 ];
 const Opt = ({ o }) => null;
 ---
-<ToolPage id="giao-an" title="Giáo án tập miễn phí 3, 6, 9 tháng kèm thực đơn" h1='Giáo án <span class="hl">3 · 6 · 9 tháng</span>' lead={SITE.sheetEndpoint ? 'Trả lời 8 câu, để lại email. Giáo án gửi tới hộp thư: phân tích cơ thể, lịch tập từng buổi, thực đơn và link mở bản đầy đủ.' : "Trả lời 8 câu. Nhận lịch tập từng buổi có số hiệp, số rep, thời gian nghỉ, cùng calo, đạm và thực đơn mẫu. Tải PDF được."} description="Tạo giáo án tập gym hoặc tại nhà 3, 6, 9 tháng theo giới tính, tuổi, thể trạng. Lịch từng buổi, số hiệp, rep, thời gian nghỉ, thực đơn mẫu. Miễn phí, tải PDF.">
+<ToolPage id="giao-an" title="Giáo án tập miễn phí 3, 6, 9 tháng kèm thực đơn" h1='Giáo án 3,&nbsp;6,&nbsp;9&nbsp;tháng' lead={SITE.sheetEndpoint ? 'Trả lời 8 câu, để lại email. Giáo án gửi tới hộp thư: phân tích cơ thể, lịch tập từng buổi, thực đơn và link mở bản đầy đủ.' : "Trả lời 8 câu. Nhận lịch tập từng buổi có số hiệp, số rep, thời gian nghỉ, cùng calo, đạm và thực đơn mẫu. Tải PDF được."} description="Tạo giáo án tập gym hoặc tại nhà 3, 6, 9 tháng theo giới tính, tuổi, thể trạng. Lịch từng buổi, số hiệp, rep, thời gian nghỉ, thực đơn mẫu. Miễn phí, tải PDF.">
   <form id="ga" class="ga card" data-zalo={SITE.zalo} data-endpoint={SITE.sheetEndpoint} novalidate>
     <div class="ga-top"><span id="gaCount">1/8</span><div class="ga-bar"><i id="gaBar"></i></div></div>
-    {STEPS.map((s) => (
-      <fieldset class="ga-step" data-auto={s.auto ? '' : undefined}>
+    {STEPS.map((s, k) => (
+      <fieldset class="ga-step" hidden={k > 0} data-auto={s.auto ? '' : undefined}>
         <legend>{s.q}</legend>
         {s.hint && <p class="ga-hint">{s.hint}</p>}
         {s.body && <BodyFields />}
@@ -33,7 +33,7 @@ const Opt = ({ o }) => null;
       </fieldset>
     ))}
     {SITE.sheetEndpoint && (
-      <fieldset class="ga-step ga-mail">
+      <fieldset class="ga-step ga-mail" hidden>
         <legend>Nhận giáo án qua email</legend>
         <p class="ga-hint">Mình gửi phân tích cơ thể, lịch tập từng buổi và link mở giáo án đầy đủ (clip động tác, thực đơn, tải PDF).</p>
         <label class="num"><span>Email</span><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ban@gmail.com"></label>
@@ -44,7 +44,7 @@ const Opt = ({ o }) => null;
       </fieldset>
     )}
     <div class="ga-nav">
-      <button type="button" class="btn btn-ghost" id="gaBack"><Icon name="arrow-left" />Quay lại</button>
+      <button type="button" class="btn btn-ghost" id="gaBack" hidden><Icon name="arrow-left" />Quay lại</button>
       <button type="button" class="btn btn-main" id="gaNext">Tiếp <Icon name="arrow-right" /></button>
       <button type="submit" class="btn btn-main" id="gaDone" hidden><Icon name={SITE.sheetEndpoint ? 'send' : 'sparkles'} />{SITE.sheetEndpoint ? 'Gửi giáo án cho mình' : 'Tạo giáo án'}</button>
     </div>

@@ -19,38 +19,17 @@ const BUGS = [
   { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [39, 22], [46, 28], [50, 28], [37, 8], [39, 24], [38, 11]] },
   { t: 'Cổ chúi', from: 1, pos: [[35, 29], [37, 30], [44, 34], [47, 37], [36, 15], [38, 31], [37, 18]] },
   { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [42, 58], [44, 56], [44, 46], [38, 55], [37, 38]] },
-  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [37, 30], [38, 25], [29, 14], [32, 30], [31, 17]] },
-  { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [33, 40], [33, 40], [29, 22], [31, 38], [31, 22]] },
-  { t: 'Gù lưng', side: 'l', from: 3, pos: [[25, 40], [23, 41], [23, 42], [29, 33], [26, 28], [27, 40], [28, 26]] },
+  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [37, 30], [38, 25], [29, 14], [32, 29], [31, 14]] },
+  { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [33, 40], [33, 40], [29, 22], [31, 37], [31, 22]] },
+  { t: 'Gù lưng', side: 'l', from: 3, pos: [[25, 40], [23, 41], [23, 42], [29, 32], [26, 30], [28, 45], [28, 30]] },
   { t: 'Mỏi lưng', side: 'l', from: 3, pos: [[27, 58], [25, 58], [24, 58], [24, 54], [27, 47], [21, 58], [30, 40]] },
 ];
-// Nhật ký lỗi kiểu terminal: s = hiện từ ảnh nào
-const LOG = [
-  { s: 0, k: 'cmd', t: 'git init · năm đầu đi làm, ngồi 8 tiếng mỗi ngày' },
-  { s: 0, k: 'warn', t: '15:00 order trà sữa size L, full đường, thêm trân châu' },
-  { s: 1, k: 'warn', t: 'cổ chúi ~15°: cổ gánh khoảng 12 kg thay vì 5 kg' },
-  { s: 1, k: 'warn', t: '23:00 mì gói + snack, nằm lướt TikTok' },
-  { s: 1, k: 'warn', t: 'ngủ muộn, sáng dậy vẫn mệt' },
-  { s: 2, k: 'err', t: 'ăn vặt cả ngày, không nhớ nổi đã ăn gì' },
-  { s: 2, k: 'err', t: 'vòng bụng tăng, áo cũ không còn vừa' },
-  { s: 2, k: 'warn', t: 'vai cuộn, ngực bó, lưng trên yếu' },
-  { s: 3, k: 'err', t: 'lưng dưới mỏi sau mỗi buổi ngồi' },
-  { s: 3, k: 'risk', t: 'ngồi nhiều, ít vận động: tăng nguy cơ tim mạch, tiểu đường type 2 (WHO)' },
-  { s: 3, k: 'risk', t: 'mỡ bụng nhiều: tăng nguy cơ gan nhiễm mỡ' },
-  { s: 4, k: 'cmd', t: 'git commit -m "fix: đứng dậy khỏi ghế"' },
-  { s: 5, k: 'fix', t: 'tập sức mạnh đúng kỹ thuật, tăng tạ từ từ' },
-  { s: 5, k: 'fix', t: 'trà sữa: mỗi ngày → cuối tuần, ít đường' },
-  { s: 5, k: 'fix', t: 'ăn vặt → trái cây, sữa chua; ăn đủ đạm' },
-  { s: 5, k: 'fix', t: 'ngủ trước 12 giờ' },
-  { s: 6, k: 'ok', t: 'build passed · 0 lỗi đang mở' },
-];
-const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 'OK' };
 ---
 <section class="scan" id="quet-tu-the" data-load={JSON.stringify(STAGES.map((s) => s.load))} data-bugs={JSON.stringify(BUGS)}>
   <div class="scan-pin">
     <div class="wrap scan-grid">
       <div class="scan-txt">
-        <p class="eyebrow">Chuyện của mình · 10 năm tích tụ</p>
+        <h2 class="scan-h">Mười năm ngồi ghế làm gì với cơ thể mình</h2>
         <p class="scan-clock" id="scClock">{STAGES[0].t}</p>
         <ol class="scan-stages" id="scStages">
           {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
@@ -58,13 +37,8 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
-          <div class="hud-neck"><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
-          <div><span>Lỗi đang mở</span><b id="scBugs">0</b></div>
+          <div><span>Cổ gánh khi cúi*</span><b id="scLoad">5 kg</b></div>
         </div>
-        <ol class="scan-log" id="scLog" aria-hidden="true">
-          {LOG.map((l) => <li data-s={l.s} class={l.k}><i>{TAG[l.k]}</i>{l.t}</li>)}
-        </ol>
-        <a class="btn btn-main scan-cta" href="/bang-gia/">Xem bảng giá, đăng ký ngay<Icon name="arrow-right" /></a>
       </div>
       <div class="scan-vis">
         <div class="scan-frame">
@@ -77,9 +51,10 @@ const TAG = { warn: 'WARN', err: 'ERR', risk: 'RISK', cmd: '$', fix: 'FIX', ok: 
           </div>
           </div>
           <i class="scan-beam" aria-hidden="true"></i>
+          <small class="mh">Minh họa</small>
           <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
-        <p class="hud-note">*Ước tính: 8 tiếng và 1 lần trà sữa hoặc ăn vặt mỗi ngày làm, 250 ngày mỗi năm. Tải lên cổ theo góc cúi, mô hình Hansraj 2014.</p>
+        <p class="hud-note">*Ước tính: 8 tiếng và 1 lần trà sữa hoặc ăn vặt mỗi ngày làm, 250 ngày mỗi năm. Tải lên cổ theo góc cúi, mô hình <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>.</p>
       </div>
     </div>
   </div>

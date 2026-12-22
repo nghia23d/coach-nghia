@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Nghĩa PT',
   tagline: 'PT cho dân văn phòng',
-  description: 'Nghĩa PT: từng làm lập trình viên AI hơn 10 năm, giờ là PT cho dân văn phòng. Kèm 1-1 tại Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3 và coaching online.',
+  description: 'Nghĩa PT: từng làm lập trình viên AI hơn 10 năm, giờ là PT cho dân văn phòng. Kèm 1-1 tại Phú Nhuận và các quận lân cận, coaching online.',
   url: 'https://nghia23d.github.io',
   phone: '0907754718',
   zalo: 'https://zalo.me/0907754718',
@@ -22,6 +22,6 @@ export const NAV = [
   { id: 'ket-qua', href: '/ket-qua/', label: 'Kết quả' },
   { id: 'bang-gia', href: '/bang-gia/', label: 'Bảng giá' },
   { id: 'blog', href: '/blog/', label: 'Blog' },
-  { id: 'cong-cu', href: '/cong-cu/', label: 'Công cụ', badge: 'Free' },
+  { id: 'cong-cu', href: '/cong-cu/', label: 'Công cụ' },
   { id: 'lien-he', href: '/lien-he/', label: 'Liên hệ' },
 ];

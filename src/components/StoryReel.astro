@@ -11,22 +11,21 @@ const items = S.hocVien.filter((h) => h.hien && h.slides?.length);
 {items.length > 0 && (
   <div class="reel" data-reel id={id} data-giay={S.giayMoiAnh || 3}>
     <div class="reel-wrap">
-      <button type="button" class="reel-arr reel-arr-l" aria-label="Xem người trước" hidden><Icon name="chevron-left" size={22} /></button>
+      <button type="button" class="reel-arr reel-arr-l" aria-label="Lùi" hidden><Icon name="chevron-left" size={22} /></button>
       <ul class="reel-row" role="list">
         {items.map((s, i) => (
           <li>
-            <button type="button" class="reel-bub" data-i={i} aria-label={`Xem story của ${s.ten}${s.moTa ? `, ${s.moTa}` : ''}${s.minhHoa ? ' (minh họa)' : ''}`}>
+            <button type="button" class="reel-bub" data-i={i} aria-label={`Xem ${s.minhHoa ? 'lộ trình' : 'story của'} ${s.ten}${s.moTa ? `, ${s.moTa}` : ''}${s.minhHoa ? ' (minh họa)' : ''}`}>
               <span class="reel-ring"><img src={s.anh || s.slides.at(-1).anh} alt="" width="168" height="168" loading="lazy" /></span>
               <b>{s.ten}</b>
               {s.moTa && <small>{s.moTa}</small>}
-              {s.minhHoa && <span class="reel-mhc">Minh họa</span>}
             </button>
           </li>
         ))}
       </ul>
-      <button type="button" class="reel-arr reel-arr-r" aria-label="Xem thêm người" hidden><Icon name="chevron-right" size={22} /></button>
+      <button type="button" class="reel-arr reel-arr-r" aria-label="Xem thêm" hidden><Icon name="chevron-right" size={22} /></button>
     </div>
-    <dialog class="reel-dlg" aria-label="Story học viên">
+    <dialog class="reel-dlg" aria-label="Lộ trình từng tuần">
       <div class="reel-stage">
         {items.map((s, i) => (
           <article class="reel-user" data-i={i} hidden>
@@ -37,7 +36,7 @@ const items = S.hocVien.filter((h) => h.hien && h.slides?.length);
             </div>
             {s.slides.map((sl, k) => (
               <figure class="reel-slide" data-k={k} hidden>
-                <img src={sl.anh} alt={`${s.ten}: ${sl.caption || `ảnh ${k + 1}`}`} loading="lazy" />
+                <img class:list={{ nv: sl.anh.includes('/nhan-vat/') }} src={sl.anh} alt={`${s.ten}: ${sl.caption || `ảnh ${k + 1}`}`} loading="lazy" />
                 {sl.caption && <figcaption>{sl.caption}</figcaption>}
               </figure>
             ))}

@@ -8,16 +8,14 @@ const TOOLS = Astro.props.all ? ALL : ALL.slice(0, 3);
 ---
 <section class:list={['sec tools', { 'tools-all': Astro.props.all }]}>
   <div class="wrap">
-    {!Astro.props.all && <><p class="eyebrow" data-rv>Công cụ miễn phí</p>
-    <h2 class="h2" data-rv style="--d:1">Thử trước, <span class="hl">tính sau</span>.</h2></>}
+    {!Astro.props.all && <><h2 class="h2">Thử trước, <span class="hl">tính sau</span>.</h2></>}
     {Astro.props.all && <h2 class="sr-only">Danh sách công cụ miễn phí</h2>}
     <div class:list={['tl-grid', { all: Astro.props.all }]}>
       {TOOLS.map((t, i) => (
-        <a class:list={['tool card glow tilt', { main: t.main, feat: t.feat, blue: t.feat }]} href={t.href} data-rv style={`--d:${i}`}>
-          {t.feat && <><span class="tool-new">Mới · 3D</span><div class="tool-fig" aria-hidden="true"><img src="/assets/3d/hom-nay.webp" alt="" width="691" height="1159" loading={Astro.props.all ? "eager" : "lazy"}><img src="/assets/3d/muc-tieu.webp" alt="" width="691" height="1159" loading={Astro.props.all ? "eager" : "lazy"}></div></>}
+        <a class:list={['tool card', { main: t.main, feat: t.feat }]} href={t.href}>
+          {t.feat && <><div class="tool-fig" aria-hidden="true"><img src="/assets/3d/hom-nay.webp" alt="" width="691" height="1159" loading={Astro.props.all ? "eager" : "lazy"}><img src="/assets/3d/muc-tieu.webp" alt="" width="691" height="1159" loading={Astro.props.all ? "eager" : "lazy"}></div></>}
           <span class="tool-ic"><Icon name={t.icon} /></span>
           <h3>{t.name}</h3><p>{t.text}</p>
-          <span class="tool-free">Miễn phí</span>
           <span class="tool-go">{t.feat ? 'Mở công cụ' : 'Dùng thử'} <Icon name="arrow-up-right" size={18} /></span>
         </a>
       ))}

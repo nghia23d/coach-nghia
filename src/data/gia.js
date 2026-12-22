@@ -18,4 +18,3 @@ export function tinh(buoi, thang) {
   return { moc, giaThang, giaBuoi: giaThang / (buoi * 4), soBuoi: buoi * 4, tong: giaThang * thang, tietKiem: (le - giaThang) * thang };
 }
 export const tuBuoi = Math.min(...K.moc.flatMap((m) => m.giaThang.map((g, i) => g / (K.buoiTuan[i] * 4))));
-export const tuOnline = Math.min(...G.online.goi.map((g) => g.gia / g.thang));

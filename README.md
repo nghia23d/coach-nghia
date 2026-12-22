@@ -33,7 +33,6 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | · Hero + đồng hồ "đã ngồi" + code | | `home/Hero.astro`, `scripts/home.js` | |
 | · Chọn vấn đề (đau lưng, mỏi cổ…) | | `home/Pains.astro`, `scripts/home.js` | `pains` |
 | · Câu chuyện git log (cuộn ngang) | | `home/Story.astro`, `scripts/track.js` | `story` |
-| · Vì sao là Nghĩa | | `home/Why.astro` | `why` |
 | · Một ngày hai phiên bản | | `home/Day.astro`, `scripts/home.js` | `day` |
 | · Cách làm 4 bước | | `home/Method.astro` | `method`, `never` |
 | · Gói tập | | `home/Programs.astro` | `programs` |
@@ -43,7 +42,7 @@ Các lệnh tạo ảnh cần Chrome. Nếu Playwright chưa có trình duyệt:
 | Kết quả, trước/sau, chứng chỉ, giải thưởng | `/ket-qua/` | `src/pages/ket-qua.astro`, `components/Compare.astro`, `scripts/compare.js` | `src/data/ket-qua.json` |
 | Blog: danh sách (12 bài/trang), danh mục, bài viết | `/blog/`, `/blog/trang/<n>/`, `/blog/<danh-muc>/`, `/blog/<slug>/` | `src/pages/blog/index.astro`, `trang/[page].astro`, `[slug].astro`, `components/BlogIndex.astro`, `Pager.astro`, `data/blog.js`, `components/BlogList.astro`, `PostCard.astro`, `scripts/article.js` | `src/content/blog/*.md`, `src/data/categories.json` |
 | Ảnh blog (bìa có nhân vật, infographic, ảnh động tác) | `/assets/blog/<slug>/` | `tools/anh/tao-anh.mjs` | `tools/anh/specs/<slug>.json` |
-| Banner: slider trang chủ (ảnh thật) và mạng xã hội | `/assets/banner/web-*.webp` (slider, `components/home/Banners.astro`), `brand/banner/` (mạng xã hội) | `tools/banner/tao-banner.mjs`, chạy `npm run banner` | chữ nằm trong mảng `BANNERS`; ảnh gốc ở `brand/anh-goc/` (nguồn: `NGUON.md`) |
+| Banner mạng xã hội (slider trang chủ đã bỏ 22/12/2026, ảnh web-* không còn dùng trên web) | `/assets/banner/web-*.webp` (cũ), `brand/banner/` (mạng xã hội) | `tools/banner/tao-banner.mjs`, chạy `npm run banner` | chữ nằm trong mảng `BANNERS`; ảnh gốc ở `brand/anh-goc/` (nguồn: `NGUON.md`) |
 | Cảnh cuộn "10 năm tích tụ" ở trang chủ (ảnh AI, 7 khung) | `/assets/anh/tich-tu-0..6.webp` | ảnh gốc `brand/tich-tu/f0..f6.png` (Codex, sửa từ f0 để giữ khung hình), `npm run nap-anh`; chữ, vị trí "lỗi" trên người: `src/components/home/Scan.astro`; hiệu ứng: `src/scripts/scan.js` | — |
 | Nhân vật Nghĩa PT (ảnh AI theo ảnh thật) | `/assets/nhan-vat/` | `tools/nhan-vat/nap-anh-ai.mjs` (`npm run nap-anh`); ảnh gốc ở `brand/nhan-vat-ai/` | danh sách dáng + danh mục: `src/data/nhan-vat.json` (dùng chung cho web, CMS, tạo ảnh bìa) |
 | Ảnh bìa tự ghép (bài không có cover) | thẻ bài, đầu bài | `components/CoverArt.astro`, `data/pose.js` | `pose` trong frontmatter |
@@ -88,7 +87,7 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 ## Tốc độ (tự động khi build)
 - `tools/anh/toi-uu-build.mjs` (gọi trong `astro.config.mjs`) xử lý mọi `<img>` trỏ vào `/assets/`, kể cả ảnh mới thêm qua CMS: tạo bản 160/480/720/960px + `srcset`/`sizes`, gắn `width/height`, `loading="lazy"`, `decoding="async"`, nền màu chủ đạo của ảnh làm chỗ giữ. Ảnh muốn tải ngay thì ghi `loading="eager"` hoặc `fetchpriority="high"`; muốn cỡ riêng thì ghi `sizes` (vd. `PostCard.astro`). Bản nhỏ lưu cache ở `tools/anh/.cache/build/`.
 - `?v=` của file trong `/assets/` là mã theo nội dung từng file: chỉ file đổi mới bắt khách tải lại. `version.json` vẫn theo lần build để trang tự tải lại khi có bản mới.
-- Chuyển trang: tải trước HTML các link đang hiện (`prefetch` trong `astro.config.mjs`). Đã bỏ `speculationrules` (dựng sẵn cả trang chạy ngầm): trên điện thoại thật có lúc bấm không ăn, không đáng đánh đổi. Không dùng `@view-transition` và không cho ảnh/khối trượt khi cuộn (trên điện thoại trông như bị lắc); `[data-rv]` chỉ mờ dần, ảnh hiện ngay, ảnh lazy được tải sớm 1,5 màn hình (`reveal.js`).
+- Chuyển trang: tải trước HTML các link đang hiện (`prefetch` trong `astro.config.mjs`). Đã bỏ `speculationrules` (dựng sẵn cả trang chạy ngầm): trên điện thoại thật có lúc bấm không ăn, không đáng đánh đổi. Không dùng `@view-transition` và không cho ảnh/khối trượt khi cuộn (trên điện thoại trông như bị lắc); ảnh lazy được tải sớm 1,5 màn hình (`anh-som.js`).
 - Font chỉ nạp gói latin + tiếng Việt (bỏ latin-ext, trùng chữ "đ"). Không preload font: đo thấy làm chữ hiện chậm hơn ~100ms.
 
 ## Khóa web bằng mật khẩu (tạm thời)
@@ -101,11 +100,13 @@ Vào https://app.pagescms.org, đăng nhập GitHub, chọn repo. Lưu = commit 
 `npm run deploy:cf` (build ở gốc "/", khóa nếu có `.mat-khau`, đẩy lên project `nghia-pt`). Lần đầu trên máy cần `npx wrangler login`. Header cache và bảo mật ở `public/_headers`.
 
 ## Thiết kế
-- Tông xanh dương (hue 214°, ngày 13/12/2026; trước đó xanh ngọc 172°, cam 24°, xanh lá vàng 108°): nền than ánh xanh `#14171A`, màu nhấn `#3F87E5` (chữ trên nút dùng đen `--on-accent`), chữ `#EEF1F5`. Đổi màu nhấn: đổi mọi mã màu thương hiệu trong `src/` và `tools/` sang hue mới (chỉ đổi đúng các mã màu thương hiệu, đừng quét theo dải hue vì sẽ trúng màu da trong `tools/nhan-vat/`), sửa `ACCENT_HUE` trong `tools/anh/doi-mau.mjs`. Ảnh: đổi từ bản gốc còn xanh lá 108° trong git (commit trước 004a17a) bằng `doiMau(vào, ra, hue_mới, 108, satK)`; đừng đổi tiếp từ ảnh đang cam vì dải cam trùng màu da. `npm run nap-anh` tự đổi màu ảnh mới nạp.
+- Màu (22/12/2026, ở `src/styles/tokens.css`): nền than `#12151B`, xanh trầm `--accent #4468CC` cho nút, `--block #273F80` cho mảng lớn (chỉ đầu trang chủ và khối cuối trang), đào `--warm #FFB86B` chỉ cho thứ đáng chú ý nhất mỗi trang (badge "Thay đổi rõ nhất", viền khi chọn). Chủ web đã chê: xanh tươi `#2458F2` (chói), lime, cam, teal, nền sáng.
+- Ảnh nhân vật ở `public/assets/nhan-vat/` là ảnh **trong suốt**: đặt lên nền nào cũng được, thêm class `.nv-o` nếu cần ô nền xanh. Bản lớn ở `brand/nhan-vat-cat/`. Tạo ảnh mới: tách nền bằng `tools/nhan-vat/cat-nen.m` (macOS Vision) rồi làm sạch viền bằng `khu-vien.py`. Ánh đèn trong ảnh cảnh và ảnh bìa: `tools/anh/doi-neon.py` (giữ cây và đồ ăn đúng màu).
+- `src/data/story.json` là **lộ trình mẫu theo mục tiêu**, không phải học viên thật. Có học viên thật thì đưa vào `ket-qua.json`.
 - Bài tập: dữ liệu ở `src/data/giao-an.js` (EX, FIX), độ khó 1–5 sao ở `KHO` (thiếu là build báo lỗi). Clip: free-exercise-db (Unlicense) ghép 2 tư thế, hoặc video CC0 gymatlas-media (bảng `VIDEO`, `CUT` trong `tools/anh/bai-tap.mjs`).
 - Mobile không có thanh liên hệ dính đáy (chủ web thấy phiền), đừng thêm lại.
-- Tiêu đề: Kanit ExtraBold Italic, viết hoa. Chữ thường: Be Vietnam Pro. Cả hai đủ dấu tiếng Việt.
-- Hiệu ứng: hiện dần khi cuộn, chữ chạy, thẻ cuộn ngang có thanh tiến độ, viền sáng theo chuột, đồng hồ "đã ngồi", chuyển phiên bản một ngày, thanh kéo trước/sau. Tắt hết khi máy bật giảm chuyển động.
+- Tiêu đề: Archivo 800 rộng 112% (`src/styles/font/`, đã cắt còn chữ Latin + tiếng Việt), viết thường. Chữ thường: Be Vietnam Pro.
+- Hiệu ứng: mỗi trang tối đa một chuyển động tự chạy (trang chủ: đồng hồ "đã ngồi" đếm lên một lần), còn lại chỉ chạy khi người xem bấm hoặc cuộn. Chủ web chê hiệu ứng nhiều, đừng thêm viền sáng, thẻ nghiêng, chữ chạy, banner tự trượt.
 - Nhân vật Gym Nghĩa ghép từ Open Peeps (CC0): đeo kính, dáng thon. Ảnh động tác: free-exercise-db (Unlicense).
 
 ## Việc tiếp theo

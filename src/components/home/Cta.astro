@@ -4,13 +4,11 @@ import { SITE } from '../../config.mjs';
 import '../../styles/home/Cta.css';
 import '../../styles/tools.css';
 ---
-<section class="cta-end">
-  <div class="wrap">
-    <div class="cta-box" data-rv>
-      <img src="/assets/nhan-vat/khoanh-tay.webp" alt="" width="700" height="788" loading="lazy" class="cta-peep" data-rv="img">
-      <p class="eyebrow">Bước đầu tiên</p>
-      <h2>Đứng dậy khỏi ghế.<br><span class="hl">Nhắn mình</span>.</h2>
-      <ol class="cta-steps"><li><b>1</b>Nhắn Zalo hoặc để lại số</li><li><b>2</b>Buổi đầu: xem tư thế, chốt mục tiêu</li><li><b>3</b>Tập theo giáo án riêng, xem kết quả mỗi tuần</li></ol>
+<section class="cta-end blue">
+  <div class="wrap cta-in">
+    <div class="cta-tx">
+      <h2>Đứng dậy khỏi ghế. Nhắn mình.</h2>
+      <ol class="cta-steps"><li>Nhắn Zalo, hoặc điền form bên dưới</li><li>Buổi đầu: xem tư thế, chốt mục tiêu, nói rõ chi phí</li><li>Hợp thì tập tiếp, không hợp thì thôi</li></ol>
       <form id="lead" class="cta-form" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
         <input type="hidden" name="note" value="">
@@ -18,11 +16,11 @@ import '../../styles/tools.css';
         <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
         <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
-        <button class="btn btn-main" type="submit"><Icon name="send" />Gửi cho mình</button>
+        <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Chép và mở Zalo'}</button>
         <p class="form-err" id="leadErr" role="alert"></p><p class="form-ok" id="leadOk" role="status"></p>
-        <p class="form-note">Bấm gửi là bạn đồng ý để mình dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
+        <p class="form-note">{SITE.sheetEndpoint ? 'Mình gọi lại trong ngày.' : 'Web soạn sẵn tin nhắn và mở Zalo, bạn dán vào rồi gửi.'} Hoặc nhắn thẳng <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>. Thông tin chỉ dùng để tư vấn, xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
       </form>
-      <p class="cta-alt">{SITE.sheetEndpoint ? 'Mình gọi lại trong ngày.' : 'Bấm gửi sẽ mở Zalo.'} Hoặc nhắn thẳng <a href={SITE.zalo} target="_blank" rel="noopener">Zalo {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a></p>
     </div>
+    <img src="/assets/nhan-vat/chi-tay.webp" alt="" width="700" height="889" loading="lazy" class="cta-peep">
   </div>
 </section>

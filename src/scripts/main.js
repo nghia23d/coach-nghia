@@ -1,10 +1,9 @@
 // Mỗi module tự thoát nếu trang không có phần tử của nó.
 import { initNav } from './nav.js';
-import { initReveal } from './reveal.js';
 import { initHome } from './home.js';
+import { initAnhSom } from './anh-som.js';
 import { initTracks } from './track.js';
-import { initGlow } from './glow.js';
-initNav(); initReveal(); initGlow(); initTracks(); initHome();
+initNav(); initAnhSom(); initTracks(); initHome();
 import { initArticle } from './article.js';
 initArticle();
 import { initGiaoAn } from './giao-an.js';
@@ -17,8 +16,6 @@ import { initFx } from './fx.js';
 initFx();
 import { initScan } from './scan.js';
 initScan();
-import { initBanners } from './banners.js';
-initBanners();
 import { initVersion } from './version.js';
 initVersion();
 import { initAdmin } from './admin.js';

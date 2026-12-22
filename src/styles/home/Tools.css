@@ -2,31 +2,16 @@
 .tool{padding:30px;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s var(--ease)}
 .tool:hover{transform:translateY(-6px)}
 .tool h3{font-size:24px;margin:20px 0 8px}.tool p{color:var(--muted);font-size:15.5px}
-.tool-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(232,195,106,.1);color:var(--gold)}
-.tool.main{background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--accent) 30%,transparent),transparent 55%),var(--surface)}
-.tool.main .tool-ic{background:var(--accent);color:var(--on-accent)}
+.tool-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--tint);color:var(--accent-ink)}
 .tool-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent-ink)}
 .tl-grid.all{grid-template-columns:repeat(3,1fr);margin:0 auto;max-width:1080px}
 /* Trang /cong-cu/: lưới 3 x 2 đều nhau, không có tiêu đề phụ */
 .sec.tools-all{padding-top:8px}
-/* Thẻ nổi bật (Phân tích cơ thể): hình người phát sáng của công cụ, nhãn Mới. Trang /cong-cu/: chiếm cả hàng. */
-.tool.feat{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:radial-gradient(70% 90% at 85% 55%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%),var(--surface);padding-right:44%}
-.tool.feat .tool-ic{background:var(--accent);color:var(--on-accent)}
-.tool.feat>*:not(.tool-fig,.tool-new,.tool-free){position:relative;z-index:1}.tool-new{z-index:2}
-.tool-new{position:absolute;top:22px;right:22px;padding:4px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent);font:800 12px var(--body);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 18%,transparent)}
+/* Thẻ nổi bật (Phân tích cơ thể) chiếm cả hàng, có hình người của công cụ */
+.tool.feat{position:relative;overflow:hidden;border:2px solid var(--accent);padding-right:44%}
+.tool.feat .tool-go{align-self:flex-start;margin-top:22px;padding:14px 22px;border-radius:99px;background:var(--accent);color:var(--on-accent)}
 .tool-fig{position:absolute;right:2%;top:8%;bottom:0;width:52%;display:flex;align-items:flex-end;justify-content:center;gap:2%;pointer-events:none}
-.tool-fig img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--accent) 35%,transparent))}.tool-fig img:first-child{opacity:.45;height:94%}
+.tool-fig img{height:100%;width:auto;object-fit:contain}.tool-fig img:first-child{opacity:.55;height:94%}
 .tl-grid.all .tool.feat{grid-column:1/-1;order:-1;min-height:300px;padding:40px 52% 40px 40px}
 .tl-grid.all .tool.feat h3{font-size:clamp(28px,3vw,38px)}.tl-grid.all .tool.feat p{font-size:17px;max-width:420px}
 .tl-grid.all .tool-fig{width:50%;right:3%;top:6%}
-/* Bản mới: nhãn Miễn phí trên mọi thẻ, thẻ 3D nền xanh điện */
-.tool{position:relative}
-.tool-free{position:absolute;top:24px;right:24px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;background:var(--tint);color:var(--pop);border:1px solid color-mix(in srgb,var(--pop) 35%,transparent)}
-.tool.feat .tool-free{top:22px;right:112px;background:var(--pop);color:var(--on-pop);border:0}
-.tool-ic{background:var(--tint);color:var(--accent-ink)}
-.tool.feat{border:0;background:radial-gradient(120% 120% at 100% 0,color-mix(in srgb,var(--accent) 30%,transparent),transparent 55%),var(--surface);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 40px 90px -36px rgba(0,0,0,.6)}
-.tool.feat .tool-ic{background:rgba(255,255,255,.16);color:#fff}
-.tool.feat p{color:#DCE6FF}
-.tool.feat .tool-go{align-self:flex-start;margin-top:22px;padding:12px 20px;border-radius:999px;background:var(--pop);color:var(--on-pop)}
-.tool-new{background:rgba(4,19,34,.55);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.25)}
-.tool-fig img{filter:drop-shadow(0 20px 30px rgba(4,10,40,.5))}.tool-fig img:first-child{opacity:.6}

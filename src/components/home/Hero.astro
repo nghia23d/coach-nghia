@@ -1,32 +1,30 @@
 ---
+// Đầu trang: "hôm nay bạn đã ngồi mấy giờ, mấy phút" cỡ khổng lồ, Nghĩa đứng ngay chỗ dấu hai chấm.
+// Số chạy theo giờ thật (scripts/home.js, sitClock). Không có JS thì vẫn đúng: một ngày làm việc 8 giờ 00 phút.
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/Hero.css';
 ---
-<section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-txt">
-      <p class="hero-chip" data-rv><span class="dot" aria-hidden="true"></span>PT cho dân văn phòng · Phú Nhuận & online</p>
-      <h1 class="hero-h">Mình cũng từng ngồi <span class="hl">8 tiếng</span> một ngày.</h1>
-      <p class="lead" data-rv style="--d:2">10 năm code AI, giờ là PT. Mình giúp người ngồi nhiều bớt đau lưng, giảm mỡ và khỏe lên, theo lịch đi làm của bạn.</p>
-      <div class="hero-cta" data-rv style="--d:3">
-        <a class="btn btn-main btn-lg" href="/cong-cu/giao-an/">Nhận giáo án miễn phí<span class="btn-go" aria-hidden="true"><Icon name="arrow-right" size={18} /></span></a>
-        <a class="btn btn-ghost btn-line" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
-      </div>
-      <ul class="hero-checks" data-rv style="--d:4">
-        <li><Icon name="check" size={15} strokeWidth={3} />Kèm 1-1 tại Phú Nhuận</li>
-        <li><Icon name="check" size={15} strokeWidth={3} />Coaching online</li>
-        <li><Icon name="check" size={15} strokeWidth={3} />Trả lời Zalo trong ngày</li>
-      </ul>
+<section class="hero blue">
+  <div class="wrap hero-in">
+    <div class="hero-line">
+      <p id="sitNote" aria-live="polite">Mỗi ngày đi làm, bạn ngồi khoảng</p>
+      <button type="button" id="sitReset" hidden><span>Vừa đứng dậy? </span>Đếm lại</button>
     </div>
-    <div class="hero-vis">
-      <img data-rv="img" class="hero-peep" src="/assets/nhan-vat/hero-ta.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay, cười tươi, đứng trước một chiếc tạ đĩa lớn" width="1000" height="1282" fetchpriority="high">
-      <div class="sit card" aria-live="off">
-        <p class="sit-k">Hôm nay bạn đã ngồi khoảng</p>
-        <p class="sit-v" id="sitClock">--:--:--</p>
-        <div class="sit-bar"><i id="sitBar"></i></div>
-        <p class="sit-n" id="sitNote">Tính từ 8:30 sáng, giờ vào làm quen thuộc.</p>
+    <p class="sr-only" id="sitSr">8 giờ 00 phút</p>
+    <div class="clk" aria-hidden="true">
+      <div><b id="sitH">08</b><span>giờ</span></div>
+      <div><b id="sitM">00</b><span>phút</span></div>
+    </div>
+    <figure class="hero-man"><img src="/assets/nhan-vat/hero-ta.webp" alt="Hình minh họa Nghĩa PT khoanh tay, cười" width="1000" height="1282" fetchpriority="high"><figcaption class="mh">Hình minh họa</figcaption></figure>
+    <div class="hero-txt">
+      <h1 class="hero-h">PT cho người ngồi 8&nbsp;tiếng một&nbsp;ngày.</h1>
+      <div class="hero-act">
+        <p class="lead">Mình cũng từng vậy: 10 năm code AI, rồi thành PT. Kèm 1-1 quanh Phú Nhuận hoặc online, tập theo giờ làm của bạn.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a>
+          <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
+        </div>
       </div>
     </div>
   </div>

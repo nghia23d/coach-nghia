@@ -41,4 +41,4 @@
 .adm-cms{margin-top:36px;padding:24px;display:grid;gap:14px}.adm-cms h2{font-size:24px;margin:0}
 .adm-cms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .adm-cms-grid a{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r);border:1px solid var(--line-2);text-decoration:none}.adm-cms-grid a:hover{border-color:var(--accent)}
-.adm-cms-grid .icon{color:var(--accent);flex:none}.adm-cms-grid b{display:block}.adm-cms-grid span{font-size:13.5px;color:var(--muted)}
+.adm-cms-grid .icon{color:var(--accent-ink);flex:none}.adm-cms-grid b{display:block}.adm-cms-grid span{font-size:13.5px;color:var(--muted)}

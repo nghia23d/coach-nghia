@@ -6,7 +6,7 @@ import Khung from './Khung.astro';
 import Icon from './Icon.astro';
 const { h, demo = false } = Astro.props;
 ---
-<article class="story-card card" data-rv>
+<article class="story-card card">
   <Khung caption={demo ? 'Ảnh minh họa' : h.ten}><Compare before={h.truoc} after={h.sau} alt={h.ten} demo={demo} /></Khung>
   <div class="sc-body">
     <p class="sc-who"><b>{h.ten}</b>{[h.tuoi && `${h.tuoi} tuổi`, h.nghe].filter(Boolean).join(' · ')}</p>

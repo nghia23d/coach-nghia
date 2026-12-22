@@ -27,9 +27,8 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 <Base page="pt-phu-nhuan" title="PT kèm 1-1 Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3" description="Thuê PT kèm 1-1 tại Phú Nhuận và quận lân cận: Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1. PT từng là dân văn phòng, giáo án theo giờ làm. Nhắn Zalo tư vấn." crumbs={[{ name: 'PT Phú Nhuận', url: '/pt-phu-nhuan/' }]}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
-    <p class="eyebrow">Kèm 1-1 · Phú Nhuận, TP.HCM</p>
-    <h1>PT kèm 1-1 <span class="hl">Phú Nhuận</span></h1>
-    <p class="lead">Dân văn phòng quanh Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3: tập sau giờ làm, có người đứng cạnh sửa từng động tác. Không áp lực, nhìn vào kết quả.</p>
+    <h1>PT kèm 1&#8288;-&#8288;1 Phú&nbsp;Nhuận</h1>
+    <p class="lead">Dân văn phòng ở Phú Nhuận và 5 quận lân cận: tập sau giờ làm, có người đứng cạnh sửa từng động tác.</p>
     <div class="hero-cta">
       <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
       <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Thử giáo án miễn phí</a>
@@ -37,27 +36,25 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
   </section>
 
   <section class="sec wrap">
-    <p class="eyebrow">Khu vực</p>
     <h2 class="h2">Phú Nhuận và <span class="hl">các quận giáp ranh</span></h2>
     <div class="area-grid">
-      {NEAR.map((n) => <article class="card area"><Icon name="map-pin" /><h3>PT {n.d}</h3><p>{n.s}</p></article>)}
+      {NEAR.map((n) => <article class="card area"><h3>PT {n.d}</h3><p>{n.s}</p></article>)}
     </div>
   </section>
 
   <section class="sec wrap">
-    <p class="eyebrow">Kèm 1-1 gồm gì</p>
     <h2 class="h2">Một buổi <span class="hl">60–75 phút</span>, đi cùng từng tuần</h2>
-    <div class="area-grid">
-      <article class="card area"><Icon name="scan-search" /><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
-      <article class="card area"><Icon name="dumbbell" /><h3>Tập cùng tại phòng gym</h3><p>Sửa kỹ thuật từng rep, tăng tạ có kế hoạch.</p></article>
-      <article class="card area"><Icon name="utensils" /><h3>Thực đơn theo món bạn ăn</h3><p>Cơm văn phòng, ăn ngoài vẫn đủ đạm.</p></article>
-      <article class="card area"><Icon name="chart-line" /><h3>Xem kết quả mỗi tuần</h3><p>Số đo, mức tạ, giấc ngủ. Không đúng hướng thì chỉnh.</p></article>
+    <div class="area-grid vach">
+      <article class="area"><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
+      <article class="area"><h3>Tập cùng tại phòng gym</h3><p>Sửa kỹ thuật từng rep, tăng tạ có kế hoạch.</p></article>
+      <article class="area"><h3>Thực đơn theo món bạn ăn</h3><p>Cơm văn phòng, ăn ngoài vẫn đủ đạm.</p></article>
+      <article class="area"><h3>Xem kết quả mỗi tuần</h3><p>Số đo, mức tạ, giấc ngủ. Không đúng hướng thì chỉnh.</p></article>
     </div>
   </section>
 
   <section class="sec faq">
     <div class="wrap faq-grid">
-      <div><p class="eyebrow">Hỏi đáp</p><h2 class="h2">PT Phú Nhuận: hỏi nhanh</h2></div>
+      <div><h2 class="h2">PT Phú Nhuận: hỏi nhanh</h2></div>
       <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>

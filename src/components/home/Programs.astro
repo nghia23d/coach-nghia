@@ -1,42 +1,41 @@
 ---
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
-import H from '../../data/hoi-dap.json';
 import { SITE } from '../../config.mjs';
-import { vnd, tuBuoi, tuOnline } from '../../data/gia.js';
-const TU = { offline: `Từ ${vnd(tuBuoi)}/buổi`, online: `Từ ${vnd(tuOnline)}/tháng` };
+import { G, vnd, gon, tinh } from '../../data/gia.js';
+// Nêu đúng một gói cụ thể kèm điều kiện, không dùng "giá từ" của gói dài nhất
+const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1, o2] = G.online.goi;
+const GIA = {
+  offline: [gon(r1.giaThang), '/tháng', `Gói ${g1.thang} tháng, ${g1.buoi} buổi mỗi tuần: tổng ${gon(r1.tong)}, khoảng ${vnd(r1.giaBuoi)} một buổi`],
+  online: [vnd(o1.gia / o1.thang), '/tháng', `Gói ${o1.thang} tháng: tổng ${gon(o1.gia)}. Gói ${o2.thang} tháng: tổng ${gon(o2.gia)}`],
+};
 import '../../styles/home/Programs.css';
 ---
 <section class="sec programs" id="goi-tap">
   <div class="wrap">
-    <p class="eyebrow" data-rv>Gói tập</p>
-    <h2 class="h2" data-rv style="--d:1">Chọn cách tập hợp với bạn</h2>
+    <h2 class="h2">Có mình đứng cạnh, hoặc có mình theo qua Zalo</h2>
     <div class="pg-grid">
       {D.programs.map((p, i) => (
-        <article class="pg card glow tilt" data-rv style={`--d:${i}`}>
-          <img class="pg-img" src={`/assets/anh/${p.img}.webp`} alt={p.name} width="900" height="560" loading="lazy">
-          <span class="pg-ic"><Icon name={p.icon} /></span>
-          <h3>{p.name}</h3>
-          <p class="pg-where">{p.where}</p>
-          <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-          <a class="pg-price" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>{TU[p.id]}<span>Xem bảng giá <Icon name="arrow-right" size={16} /></span></a>
-          <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />{p.id === 'online' ? 'Hỏi gói online' : 'Hỏi lịch trống'}</a>
+        <article class:list={['pg', 'card', { 'noi': i === 0 }]}>
+          <div class="pg-pic"><img class="pg-img" src={`/assets/anh/${p.img}.webp`} alt={`Minh họa: ${p.name.toLowerCase()}`} width="900" height="560" loading="lazy"><small class="mh">Minh họa</small></div>
+          <div class="pg-tx">
+            <h3>{p.name}</h3>
+            <p class="pg-where">{p.where}</p>
+            <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+            <p class="pg-price"><b>{GIA[p.id][0]}</b>{GIA[p.id][1]}<small>{GIA[p.id][2]}</small></p>
+            <div class="pg-act">
+              <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
+              <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener">{p.id === 'online' ? 'Hỏi gói online' : 'Hỏi lịch trống'}</a>
+            </div>
+          </div>
         </article>
       ))}
-      <article class="pg card pg-free" data-rv style="--d:2">
-        <img class="pg-img" src="/assets/anh/giao-an.webp" alt="Giáo án tập miễn phí" width="900" height="560" loading="lazy">
-        <span class="pg-ic"><Icon name="gift" /></span>
-        <h3>Giáo án miễn phí</h3>
-        <p class="pg-where">Tự tập, 3 · 6 · 9 tháng</p>
-        <ul>
-          <li><Icon name="check" size={18} strokeWidth={3} />Theo giới tính, tuổi, thể trạng</li>
-          <li><Icon name="check" size={18} strokeWidth={3} />Lịch từng buổi, số hiệp, thời gian nghỉ</li>
-          <li><Icon name="check" size={18} strokeWidth={3} />Calo, đạm và thực đơn mẫu</li>
-        </ul>
-        <p class="pg-price">0đ, không cần đăng ký</p>
-        <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án</a>
-      </article>
     </div>
-    <ul class="pg-never" data-rv>{H.camKet.map((n) => <li><Icon name="shield-check" size={18} />{n}</li>)}</ul>
+    <div class="pg-free">
+      <img src="/assets/anh/giao-an.webp" alt="" width="900" height="560" loading="lazy">
+      <div><h3>Chưa sẵn sàng? Lấy giáo án miễn phí trước.</h3><p>Trả lời 8 câu, có lịch tập từng buổi, calo và thực đơn mẫu. Không cần đăng ký.</p></div>
+      <a class="btn btn-ghost" href="/cong-cu/giao-an/">Tạo giáo án</a>
+    </div>
+    <p class="pg-ck"><b>Gói từ 3 tháng có cam kết.</b> Bạn làm đủ phần mình mà số đo không tiến bộ, mình kèm thêm 1 tháng miễn phí. <a href="/bang-gia/#cam-ket">Xem điều kiện</a></p>
   </div>
 </section>

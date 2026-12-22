@@ -1,30 +1,24 @@
 ---
-// So sánh tự tập và tập cùng PT: trung thực, không chê tự tập, chỉ ra chỗ PT giúp nhanh và an toàn hơn
-import Icon from '../Icon.astro';
+// So sánh tự tập và tập cùng PT: trung thực, không chê tự tập, chỉ ra chỗ PT giúp nhanh hơn
 import { SITE } from '../../config.mjs';
 import '../../styles/home/SoSanh.css';
 const ROWS = [
-  ['Kỹ thuật', 'Xem video, tự đoán.', 'Có người sửa từng rep.'],
-  ['Giáo án', 'Tập theo cảm hứng.', 'Theo giờ làm, tăng tạ có kế hoạch.'],
-  ['Ăn uống', 'Ăn kiêng vài tuần rồi bỏ.', 'Chỉnh theo món bạn ăn ngoài.'],
-  ['Duy trì', 'Mất nhịp, khó quay lại.', 'Có người nhắn, có bản 20 phút.'],
+  ['Kỹ thuật', 'Xem video, tự đoán đúng sai', 'Có người sửa từng rep'],
+  ['Giáo án', 'Chép trên mạng, tập theo hứng', 'Xếp theo giờ làm, tăng tạ có kế hoạch'],
+  ['Ăn uống', 'Kiêng gắt vài tuần rồi bỏ', 'Chỉnh lượng trên món bạn vẫn ăn'],
+  ['Tuần bận', 'Nghỉ luôn, tháng sau tính', 'Có bản 20 phút để giữ nhịp'],
 ];
 ---
 <section class="sec sosanh">
   <div class="wrap">
-    <p class="eyebrow" data-rv>Tự tập hay có PT</p>
-    <h2 class="h2" data-rv style="--d:1">Tự tập vẫn được.<br>Có PT thì <span class="hl">đúng hướng nhanh hơn</span>.</h2>
-    <div class="ss-duo" data-rv style="--d:2">
-      <div class="ss-card ss-self">
-        <p class="ss-t"><Icon name="user-round" size={20} />Tự tập một mình</p>
-        <ul>{ROWS.map(([k, a]) => <li><Icon name="x" size={16} strokeWidth={3} /><span><b>{k}</b>{a}</span></li>)}</ul>
-      </div>
-      <div class="ss-card ss-pt blue">
-        <p class="ss-t"><Icon name="dumbbell" size={20} />Tập cùng Nghĩa PT</p>
-        <ul>{ROWS.map(([k, , b]) => <li><Icon name="check" size={16} strokeWidth={3} /><span><b>{k}</b>{b}</span></li>)}</ul>
-      </div>
+    <h2 class="h2">Tự tập vẫn được. Có PT thì đỡ mò.</h2>
+    <table class="ss">
+      <thead><tr><td></td><th scope="col">Tự tập</th><th scope="col">Tập cùng mình</th></tr></thead>
+      <tbody>{ROWS.map(([k, a, b]) => <tr><th scope="row">{k}</th><td data-k="Tự tập">{a}</td><td data-k="Tập cùng mình">{b}</td></tr>)}</tbody>
+    </table>
+    <div class="ss-end">
+      <p>Tập có người hướng dẫn thường lên sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.47206/ijsc.v2i1.101" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener">Hỏi lịch tập 1-1</a>
     </div>
-    <p class="ss-note" data-rv>Có người hướng dẫn thường tiến bộ sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.51224/srxiv.18" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
-    <div class="hero-cta" data-rv><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi lịch tập 1-1</a><a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tự tập trước với giáo án free</a></div>
   </div>
 </section>

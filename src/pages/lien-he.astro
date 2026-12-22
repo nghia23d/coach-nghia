@@ -8,8 +8,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 ---
 <Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc để lại số điện thoại. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
   <section class="page-hd page-ph wrap">
-    <p class="eyebrow">Liên hệ</p>
-    <h1>Nói rõ mục tiêu.<br><span class="hl">Mình trả lời trong ngày</span>.</h1>
+    <h1><span class="cum">Nói rõ mục tiêu,</span> <span class="cum">mình trả lời trong ngày.</span></h1>
   </section>
   <section class="wrap contact">
     <form id="lead" class="card calc" novalidate>
@@ -24,9 +23,9 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
       <p class="form-err" id="leadErr" role="alert"></p>
-      <button class="btn btn-main" type="submit"><Icon name="send" />Gửi để mình tư vấn</button>
+      <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép và mở Zalo'}</button>
       <p class="form-ok" id="leadOk" role="status"></p>
-      <p class="form-note">Bấm gửi là bạn đồng ý để mình dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
+      <p class="form-note">{!SITE.sheetEndpoint && 'Web soạn sẵn tin nhắn và mở Zalo, bạn dán vào rồi gửi. '}Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
     </form>
     <aside class="contact-side">
       <a class="card c-item" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Zalo</b>{phone}</span></a>

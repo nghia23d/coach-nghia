@@ -1,37 +1,17 @@
 ---
-import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
 import '../../styles/home/Coach.css';
 const C = D.coach;
 ---
 <section class="sec coach" id="kem-1-1">
-  <div class="wrap">
-    <p class="eyebrow" data-rv>Kèm 1-1</p>
-    <h2 class="h2" data-rv style="--d:1">Không áp lực.<br><span class="hl">Đồng hành</span> và nhìn vào kết quả.</h2>
-    <div class="coach-grid">
-      <div class="coach-personal">
-        <h3 class="coach-sub" data-rv>Cá nhân hóa thật sự</h3>
-        {C.personal.map((p, i) => (
-          <article class="cp" data-rv style={`--d:${i}`}>
-            <span class="cp-ic"><Icon name={p.icon} /></span>
-            <div><h4>{p.title}</h4></div>
-          </article>
-        ))}
-      </div>
-      <div class="coach-hard">
-        <h3 class="coach-sub" data-rv>Những ngày khó, mình xử lý thế nào</h3>
-        
-        <div class="hard-grid" id="hardGrid">
-          {C.hard.map((h, i) => (
-            <button type="button" class="hard card" aria-expanded="false" data-rv style={`--d:${i % 2}`}>
-              <span class="hard-in">
-                <span class="hard-f"><Icon name="message-square-quote" size={22} /><b>{h.q}</b><i>Mình làm gì?</i></span>
-                <span class="hard-b"><Icon name="check-circle-2" size={22} /><span>{h.a}</span></span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
+  <div class="wrap coach-grid">
+    <div>
+      <h2 class="h2">Những ngày khó, mình trả lời thế này</h2>
+      <p class="lead">Ai tập cũng có hôm muốn nghỉ. Nhắn mình, mình chỉnh lại cho vừa sức.</p>
+    </div>
+    <div class="chat">
+      <ol>{C.hard.map((h) => <li><p class="me"><span class="sr-only">Bạn: </span>{h.q}</p><p class="pt"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><span class="sr-only">Nghĩa: </span>{h.a}</span></p></li>)}</ol>
+      <p class="chat-n">Tin nhắn minh họa, theo đúng cách mình xử lý.</p>
     </div>
   </div>
 </section>

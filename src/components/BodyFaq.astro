@@ -6,7 +6,7 @@ const FAQ = [
   { q: 'Hình người trong công cụ có giống mình thật không?', a: 'Hình 3D dựng từ mô hình người MakeHuman, chỉnh theo chiều cao, cân nặng, % mỡ và số đo thước dây bạn nhập. Vùng mỡ chỉ minh họa các kiểu phân bố thường gặp, không xác định nơi mỡ tập trung trên cơ thể bạn. Hình không thay được ảnh chụp hay máy quét 3D.' },
   { q: '% mỡ cơ thể được tính thế nào?', a: 'Có vòng eo và vòng cổ (nữ thêm vòng mông): dùng công thức Hải quân Mỹ, có thể lệch vài %. Chỉ có chiều cao, cân nặng: ước tính từ BMI và tuổi theo Deurenberg, sai số lớn hơn. Đã đo bằng máy InBody thì nhập thẳng % mỡ.' },
   { q: 'Vì sao BMI chuẩn châu Á khác chuẩn quốc tế?', a: 'Ở cùng một BMI, người châu Á thường nhiều mỡ hơn người châu Âu. Vì vậy WHO đề xuất ngưỡng thấp hơn cho người châu Á: từ 23 là thừa cân, từ 25 là béo phì, thay vì 25 và 30.' },
-  { q: 'Số liệu của tôi có bị gửi đi đâu không?', a: 'Không. Mọi phép tính chạy ngay trên máy bạn. Giới tính, tuổi, chiều cao, cân nặng chỉ lưu trong trình duyệt để lần sau khỏi nhập lại.' },
+  { q: 'Số liệu của mình có bị gửi đi đâu không?', a: 'Không. Mọi phép tính chạy ngay trên máy bạn. Giới tính, tuổi, chiều cao, cân nặng chỉ lưu trong trình duyệt để lần sau khỏi nhập lại.' },
 ];
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ld = [
@@ -18,7 +18,7 @@ const ld = [
 ---
 <section class="sec faq bd-faq">
   <div class="wrap faq-grid">
-    <div><p class="eyebrow">Hỏi đáp</p><h2 class="h2">Hỏi nhanh về <span class="hl">công cụ</span></h2></div>
+    <div><h2 class="h2">Hỏi nhanh về <span class="hl">công cụ</span></h2></div>
     <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </div>
 </section>

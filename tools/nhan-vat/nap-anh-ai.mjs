@@ -7,7 +7,8 @@ import { readdirSync, existsSync, mkdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { doiMau, ACCENT_HUE } from '../anh/doi-mau.mjs';
 // Ảnh AI hay ra màu lime cũ: mọi ảnh nạp vào đều qua doiMau() để khớp màu nhấn hiện tại (chạy lại không sao).
-const nap = async (p, out, fn) => { await fn(sharp(p)).toFile(out); await doiMau(out, out, ACCENT_HUE); };
+// Ảnh nhân vật và cảnh đang dùng đã được tách nền / chỉnh đèn riêng (cat-nen.m, khu-vien.py, tools/anh/doi-neon.py): có rồi thì không ghi đè, muốn nạp lại thì xóa file cũ trước.
+const nap = async (p, out, fn) => { if (existsSync(out)) return; await fn(sharp(p)).toFile(out); await doiMau(out, out, ACCENT_HUE); };
 const SRC = 'brand/nhan-vat-ai';
 const NV = { 'ref.webp': ['hero'], 'nv-nghieng.webp': ['nghieng', 'khoanh-tay'], 'nv-ban-lam-viec.webp': ['ban-lam-viec'], 'nv-chi-tay.webp': ['chi-tay'], 'nv-dien-thoai.webp': ['dien-thoai'], 'nv-ca-phe.webp': ['ca-phe'], 'nv-avatar.webp': ['avatar'], 'nv-truoc.webp': ['truoc'], 'nv-sau.webp': ['sau'] };
 const ANH = { 'goal-dau-lung.webp': ['dau-lung', 900, 1100], 'goal-giam-mo.webp': ['giam-mo', 900, 1100], 'goal-tang-co.webp': ['tang-co', 900, 1100], 'goal-nu-tap-ta.webp': ['nu-tap-ta', 900, 1100], 'prog-kem-1-1.webp': ['kem-1-1', 900, 560], 'prog-online.webp': ['online', 900, 560], 'prog-giao-an.webp': ['giao-an', 900, 560], 'scene-phong-tap.webp': ['phong-tap', 1800, 700] };

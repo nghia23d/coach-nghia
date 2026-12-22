@@ -49,7 +49,9 @@ export function initBodyFig() {
   const update = () => {
     P = plan(read());
     end.textContent = P.weeks ? `Mục tiêu · ~${P.weeks} tuần` : 'Mục tiêu';
-    src.textContent = { nhap: 'Theo % mỡ bạn nhập', navy: 'Theo số đo thước dây', bmi: 'Ước tính từ BMI, đo vòng eo, cổ để chính xác hơn' }[P.src];
+    const trong = [...f.querySelectorAll('input[type=number][required]')].some((x) => x.value === '');
+    document.getElementById('bfTitle').textContent = trong ? 'Hình ví dụ' : 'Dáng của bạn';
+    src.textContent = trong ? `${DEF.cm} cm, ${DEF.kg} kg, ${DEF.age} tuổi. Nhập số của bạn, hình đổi theo` : { nhap: 'Theo % mỡ bạn nhập', navy: 'Theo số đo thước dây', bmi: 'Ước tính từ BMI, đo vòng eo, cổ để chính xác hơn' }[P.src];
     if (v3) v3.set(P.M, P.G, read().age);
     at(true);
   };

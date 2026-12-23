@@ -1,24 +1,85 @@
-# vùng áo của nữ, và độ thuộc về tay, chân, đầu của từng đỉnh (hệ trục Blender: z lên, -y trước)
-import numpy as np,trimesh; from ghep import ghep; from khop_moc import tri; from khop import S,wt
-st=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-class Than:
-    def __init__(s,sx):
-        s.sx=sx; G=ghep(sx); s.G=G; s.V=G['V']; s.T=tri(G['F']); s.H=1.684 if sx=='nam' else 1.641; s.m=trimesh.Trimesh(s.V,s.T,process=False); s.N=np.array(s.m.vertex_normals)
-        K=np.load(S+f'bl/khop_{sx}.npz'); y=np.stack([s.V[:,0],s.V[:,2],-s.V[:,1]],1); m=trimesh.Trimesh(K['X'],K['F'],process=False); p,_,t=m.nearest.on_surface(y); b=np.clip(trimesh.triangles.points_to_barycentric(K['X'][K['F'][t]],p),0,1); b/=b.sum(1,keepdims=True); s.neo,s.b=K['F'][t],b
-        nh={'tay':('upperarm','lowerarm','wrist','finger','metacarp'),'chan':('upperleg','lowerleg','foot','toe'),'dau':('head','jaw','neck')}; s.w={}
-        for k,v in nh.items():
-            a=np.zeros(len(wt) and 20000)
-            for bn,L in wt.items():
-                if bn.startswith(v): L=np.array(L); a[L[:,0].astype(int)]+=L[:,1]
-            s.w[k]=(a[s.neo]*b).sum(1)
-def ao_nu(B):
-    "áo tập: thân áo + hai dây vai bản rộng nối liền qua vai, cổ chữ U trước, lưng chữ U; tính bằng khoảng cách tới đường tâm dây trên da"
-    V,H=B.V,B.H; x,y,z=V.T; ax=np.abs(x); m=B.m; T_=.752*H
-    # đường tâm dây: từ mép áo trước, qua đỉnh vai, xuống lưng
-    k=np.linspace(0,1,60); g=np.pi*k; O=np.stack([.074-.004*np.sin(g)+0*k,0*k,np.full(60,.735*H)],1); d=np.stack([0*k,-np.cos(g),np.sin(g)],1); hit,ir,_=m.ray.intersects_location(O,d,multiple_hits=True); P=[]
-    for i in range(60):
-        q=hit[ir==i]; 
-        if len(q): P.append(q[np.argmax(np.linalg.norm(q-O[i],axis=1)*(np.linalg.norm(q-O[i],axis=1)<.22))])
-    P=np.array(P); W=np.abs(V)*[1,0,0]+V*[0,1,1]; from scipy.spatial import cKDTree; seg=np.vstack([P[:-1]*(1-t)+P[1:]*t for t in(0,.25,.5,.75)]); dd,_=cKDTree(seg).query(W); day_=.0205-dd
-    wt_=B.w['tay']; nach=z[(wt_>.4)&(wt_<.6)&(ax>.08)].min()-.010; sm_=st(.084,.132,ax); tren_=np.where(y<0,.757*H+.42*np.maximum(ax-.028,0),.765*H+.10*ax); than=np.minimum(z-(.673*H+.004*st(.02,-.05,y)),tren_*(1-sm_)+nach*sm_-z) # nách áo võng xuống dưới hõm nách, không cắt vào cánh tay
-    k_=.012; hop=np.logaddexp(than/k_,day_/k_)*k_-.0; duoi=z-(.673*H+.004*st(.02,-.05,y)); f=np.minimum(hop-.002,duoi); return np.where((B.w['tay']>.45)&(dd>.02),-.03,f)
+# May đồ cho nhân vật Quaternius: da giữ uv (đỉnh tách theo đường nối), vải là lớp riêng; mọi đỉnh tuyến tính theo tham số
+import numpy as np,scipy.sparse as sp; from scipy.sparse.csgraph import dijkstra; from scipy.sparse.csgraph import connected_components as cc; from scipy.spatial import cKDTree; from nhanvat import ISX,CAO,tron; from luoi import npha,ke,vien,dothi; from docq import toc
+def xe(X,F,noi,f):
+    "cắt lưới dọc f=0, giữ hai bên đường nối uv khớp nhau. noi: số hiệu đỉnh đã hàn"
+    h=f(X); E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0); nw=noi.max()+1; ho=np.zeros(nw); ho[noi]=h; h=ho[noi]
+    c=E[(h[E[:,0]]*h[E[:,1]])<0]; t=h[c[:,0]]/(h[c[:,0]]-h[c[:,1]]); ho[noi[c[t<.12,0]]]=0; ho[noi[c[t>.88,1]]]=0; h=ho[noi]
+    c=E[(h[E[:,0]]*h[E[:,1]])<0]; dao=noi[c[:,0]]>noi[c[:,1]]; c[dao]=c[dao][:,::-1]; t=h[c[:,0]]/(h[c[:,0]]-h[c[:,1]]); n=X.shape[1]; moi={(int(min(a,b)),int(max(a,b))):n+i for i,(a,b) in enumerate(c)}; X=np.concatenate([X,X[:,c[:,0]]*(1-t)[None,:,None]+X[:,c[:,1]]*t[None,:,None]],1)
+    _,i=np.unique(noi[c[:,0]].astype(np.int64)*nw+noi[c[:,1]],return_inverse=True); noi=np.r_[noi,nw+i.ravel()]; h=np.r_[h,np.zeros(len(c))]; g=lambda a,b:moi[(min(a,b),max(a,b))]; s=np.sign(h[F]); qua=(s.min(1)<0)&(s.max(1)>0); them=[]
+    for a,b,d in F[qua].tolist():
+        for _ in range(3):
+            if h[a]*h[b]<0 and h[a]*h[d]<0: p,q=g(a,b),g(a,d); them+=[(a,p,q),(p,b,d),(p,d,q)]; break
+            if h[a]==0 and h[b]*h[d]<0: p=g(b,d); them+=[(a,b,p),(a,p,d)]; break
+            a,b,d=b,d,a
+    F=np.concatenate([F[~qua],np.array(them,int).reshape(-1,3)]); m=h[F]; return X,F,noi,np.where(m.max(1)>0,1,-1)
+KT={'nam':dict(cap=.574,ong=.375),'nu':dict(cap=.588,ong=.392)}; DOC=.21 # cạp quần, gấu quần (phần chiều cao); DOC: cạp hạ thấp phía trước để bụng nằm trên cạp
+VAI={1:dict(la=40,day=.38,mep=.16),2:dict(la=10,day=.3,mep=.14)}
+RON={'nam':.624,'nu':.619} # độ cao rốn trong ảnh da; đầu gối và rốn luôn giữ chút nét vẽ
+def nghieng(do): # chân mày: đầu trong nâng lên, đuôi hạ xuống cho nét mặt hiền hơn
+    def f(Y):
+        Y=Y.copy()
+        for d in(1,-1): m=Y[:,0]*d>0; c=Y[m].mean(0); a=np.radians(-do)*d; x,y=Y[m,0]-c[0],(Y[m,1]-c[1])*.84; Y[m,0]=c[0]+x*np.cos(a)-y*np.sin(a); Y[m,1]=c[1]+x*np.sin(a)+y*np.cos(a)
+        return Y
+    return f
+def bui(t,o=(0,1.783,-.092),c=1.): # tóc nữ: bỏ hai búi hai bên, một búi cao phía sau
+    V,F=t['V'],t['F']; tr=V[F[:,0],0]; p=(abs(V[:,0])>.056)&(V[:,1]>1.655)&(V[:,2]<-.035); g=lien(V,F); la=[k for k in np.unique(g) if (g==k).sum()==max(1,(g==k).sum()) and abs(abs(V[g==k,0].mean())-.108)<.006]; phai=[k for k in la if V[g==k,0].mean()>0][0]; giu=~np.isin(g,la); b=g==phai; V=V.copy(); dai=np.isin(g,[k for k in np.unique(g) if V[g==k,1].min()<1.56]); h=np.maximum(0,1.672-V[:,1])*dai; V[:,1]+=.56*h; V[:,2]-=.10*h; V[:,0]*=1-.25*h; m=V[b].mean(0); V[b]=(V[b]-m)*c+o; F=F[(giu|b)[F[:,0]]]; u,i=np.unique(F,return_inverse=True); return dict(V=V[u],uv=t['uv'][u],F=i.reshape(-1,3))
+def lien(V,F):
+    v,no=np.unique(np.round(V,5),axis=0,return_inverse=True); no=no.ravel(); f=no[F]; n=len(v); return cc(sp.coo_matrix((np.ones(len(f)*2),(np.r_[f[:,0],f[:,1]],np.r_[f[:,1],f[:,2]])),shape=(n,n)),False)[1][no]
+def may(mo,**kt):
+    sx=mo.sx; H=mo.H; J=mo.J; j=mo.j; K={**KT[sx],**kt}; noi=mo.noi; F=mo.Fuv; F=F[(noi[F[:,0]]!=noi[F[:,1]])&(noi[F[:,1]]!=noi[F[:,2]])&(noi[F[:,0]]!=noi[F[:,2]])]
+    X=np.concatenate([mo.V0[None],mo.B])[:,noi]; giu=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('Head','hand','thumb','index','middle','ring','pinky','foot','ball'))]].sum(1); giu=tron((giu-.3)/.6); P=mo.V0; o=lambda c,r,a:a*np.exp(-.5*(((P-c)/r)**2).sum(1)); C=CAO[sx]; kn=mo.J[j['l_lowleg']]
+    for d in(1,-1): giu=np.maximum(giu,o([d*kn[0],C['knee']*H,0],[9,7,1e9],.5)*(1-mo.tay))
+    giu=np.maximum(giu,o([0,RON[sx]*H,9],[2.6,2.6,6],.85)*(1-mo.tay)); giu=np.minimum(giu,mo.catnoi()); phu=np.zeros((2,len(noi),3)); phu[0,:,0]=giu[noi]; phu[0,:,1]=(1-np.clip(1.6*mo.dau,0,1)*(1-giu))[noi]; phu[0,:,2]=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('hand','thumb','index','middle','ring','pinky'))]].sum(1)[noi]; phu[1,:,0]=mo.tay[noi]; phu[1,:,1:]=mo.uv; X=np.concatenate([X,phu]); xa=99.; T=lambda X:X[-1,:,0]>.5; p=lambda X:X[0].T; vung=np.zeros(len(F),int)
+    def xet(so,fs,het=.5):
+        nonlocal X,F,noi,vung; m=vung==0; P=F[m]; FF=[F[~m]]; VV=[vung[~m]]
+        for f in fs: X,P,noi,s=xe(X,P,noi,f); FF.append(P[s<0]); VV.append(np.zeros((s<0).sum(),int)); P=P[s>0]
+        t=X[-1,:,0][P].mean(1)>het; FF+=[P[t],P[~t]]; VV+=[np.zeros(t.sum(),int),np.full((~t).sum(),so)]; F=np.concatenate(FF); vung=np.concatenate(VV)
+    def cap(X): x,y,z=p(X); return np.where(T(X),-xa,K['cap']*H-DOC*z-y)
+    def ong(X): x,y,z=p(X); return np.where(T(X),-xa,y-(K['ong']*H+.14*(abs(x)-9)))
+    xet(1,[cap,ong])
+    if sx=='nu':
+        s=J[j['l_uparm']]; q=.6655*H; e=lambda X,c,r:(((abs(X[0,:,0])-c[0])/r[0])**2+((X[0,:,1]-c[1])/r[1])**2+((X[0,:,2]-c[2])/r[2])**2)**.5
+        fa=[lambda X:np.where(X[0,:,1]>.86*H,-xa,X[0,:,1]-(q-.05*X[0,:,2])),lambda X:((((X[0,:,0]/9.2)**2+(np.minimum(X[0,:,1]-.86*H,0)/13.6)**2+((X[0,:,2]-1.5)/13)**2)**.5)-1)*9,lambda X:(e(X,(s[0]+1.8,s[1]-2.8,s[2]),(5.6,11.5,15))-1)*6]; xet(2,fa,.62)
+    # mép cắt trượt về giữa hai đỉnh kề cho đường may mượt (làm trên đỉnh đã hàn)
+    k=X.shape[0]; nw=noi.max()+1; dd=np.zeros(nw,int); dd[noi]=np.arange(len(noi)); XW=X[:,dd]
+    for so in VAI:
+        if not(vung==so).any(): continue
+        b=vien(noi[F[vung==so]]); A=sp.coo_matrix((np.ones(2*len(b)),(np.r_[b[:,0],b[:,1]],np.r_[b[:,1],b[:,0]])),shape=(nw,nw)).tocsr(); m=np.unique(b); A=A[m]; A=sp.diags(1/np.asarray(A.sum(1)).ravel())@A
+        for _ in range(4):
+            for c in range(k-1): XW[c][m]=.5*XW[c][m]+.5*(A@XW[c])
+    X[:-1]=XW[:-1][:,noi]; huong=np.sign(np.einsum('ij,ij->i',np.cross(XW[0][noi[F[:,0]]],XW[0][noi[F[:,1]]]),XW[0][noi[F[:,2]]]).sum())
+    XX=[];FF=[];VG=[];E=[];U=[];NO=[]; n0=0; nn=0
+    def them(Xm,Fm,so,e,uv=None,no=None):
+        nonlocal n0,nn; n=Xm.shape[1]; XX.append(Xm); FF.append(Fm+n0); VG.append(np.full(n,so)); E.append(e); U.append(np.zeros((n,2)) if uv is None else uv); no=np.arange(n) if no is None else np.unique(no,return_inverse=True)[1].ravel(); NO.append(no+nn); nn+=no.max()+1; n0+=n
+    gon=lambda Fm:(lambda u,i:(u,i.reshape(Fm.shape)))(*np.unique(Fm,return_inverse=True)); u,f=gon(F[vung==0]); u0,f0,uv0=u,f,X[-1,u,1:]; them(X[:-2][:,u],f,0,X[-2][u,:2],X[-1,u,1:],noi[u])
+    for so,O in VAI.items():
+        if not(vung==so).any(): continue
+        u,f=gon(noi[F[vung==so]]); Y=XW[:-2][:,u].copy(); G0=Y.copy(); n=len(u); b=vien(f); mep=np.zeros(n,bool); mep[b.ravel()]=True; A=ke(f,n); D=dijkstra(dothi(f,Y[0]),indices=np.where(mep)[0],min_only=True); S0=Y[0].copy(); w=np.clip(D/3,0,1)*.6; W=sp.diags(w); T_=sp.identity(n)-W+W@A
+        def la(Z):
+            for _ in range(O['la']): Z=T_@Z
+            return Z
+        Y[0]=la(S0) # chỉ là phẳng dáng gốc: là cả các trường thì người béo có vòng mông trên quần nhỏ hơn số đo
+        for _ in range(2 if so==1 else 0): Y[0]+=la(S0-Y[0]) # trả lại dáng lớn (hông, đùi), chỉ bỏ nếp nhỏ
+        ph=np.exp(-.5*(((Y[0]-[0,mo.V0[mo.hang][1]+5.5,7])/[7,6.5,9])**2).sum(1))*tron((D-3)/6) if so==1 else np.zeros(n); T_=sp.identity(n)-sp.diags(ph*.6)+sp.diags(ph*.6)@A # háng: vải căng phẳng, không bó theo cơ thể
+        for _ in range(90 if so==1 else 0): Y[0]=T_@Y[0]
+        t=tron(D/2.5)[:,None]; N=(npha(Y[0],f)*t+npha(S0,f)*(1-t))*huong; Lb=sp.coo_matrix((np.ones(2*len(b)),(np.r_[b[:,0],b[:,1]],np.r_[b[:,1],b[:,0]])),shape=(n,n)).tocsr(); Lb=sp.diags(1/np.maximum(1,np.asarray(Lb.sum(1)).ravel()))@Lb
+        for _ in range(12): N[mep]=.4*N[mep]+.6*(Lb@N)[mep]
+        N/=np.linalg.norm(N,axis=1,keepdims=True); sau=np.maximum(0,((S0-Y[0])*N).sum(1))*(1-ph)
+        for _ in range(4): sau=np.maximum(sau,.5*sau+.5*(A@sau))
+        t=tron(D/1.6); Y[0]+=N*(sau*np.clip(D/2,0,1)+O['mep']+(O['day']-O['mep'])*t)[:,None]
+        x,y,z=Y[0].T; kc=(K['cap']*H-DOC*z-y) if so==1 else (y-(.6655*H-.05*z)) # cách cạp quần / cách gấu áo (cm), tính theo vị trí vải cuối cùng cho đường kẻ thẳng
+        if so==1: dm=np.minimum(kc,y-(K['ong']*H+.14*(abs(x)-9)))
+        else: YY=np.concatenate([Y[:1],np.zeros_like(Y[:1])]); dm=np.minimum(np.minimum(kc,fa[1](YY)),fa[2](YY))
+        mE=np.stack([dm,kc],1); them(Y,f,so,mE)
+        m=np.unique(b); vt={int(v):i for i,v in enumerate(m)}; q=len(m); Xi=G0[:,m].copy(); Xi[0]-=N[m]*.12; bb=np.array([(vt[a],vt[c]) for a,c in b.tolist()]); them(np.concatenate([Y[:,m],Xi],1),np.concatenate([np.stack([bb[:,0],bb[:,0]+q,bb[:,1]],1),np.stack([bb[:,1],bb[:,0]+q,bb[:,1]+q],1)]),so+10,np.r_[mE[m],mE[m]])
+    than=len(np.concatenate(VG)) # tới đây là thân; sau đây là mắt, mày, tóc: đi theo đầu
+    G=mo.G; dv0=mo.dv-(0,mo.y0,0); Bm=np.concatenate([G['MD'][:mo.nd],G['ME'][ISX]]); hs=mo.dau>.9; Pd=mo.X[hs]; ddv=dv0[hs]; kd=cKDTree(Pd); Bd=mo.B[:,hs]
+    def gandau(V,Fm,so,uv,N=None,sua=None):
+        Y=G['dinhdau'](V)[0]; Y=Y if sua is None else sua(Y); d,i=kd.query(Y,k=40); w=1/(d+.6)**2; w/=w.sum(1,keepdims=True); c=Y.mean(0); B=(Bd[:,i]*w[None,:,:,None]).sum(2); b0=(ddv[i]*w[:,:,None]).sum(1); v,no=np.unique(np.round(V,5),axis=0,return_inverse=True); them(np.concatenate([(Y+b0)[None],B]),Fm,so,np.zeros((len(Y),2)),uv,no.ravel())
+    L=G['L']; gandau(L['mat']['V'],L['mat']['F'],5,L['mat']['uv']); gandau(L['may']['V'],L['may']['F'],6,L['may']['uv'],sua=nghieng(5 if sx=='nam' else 7)); t=toc('Hair_SimpleParted') if sx=='nam' else bui(toc('Hair_Buns')); gandau(t['V'],t['F'],7,t['uv'])
+    # màu da nền: lấy từ ảnh da, bỏ chỗ quần áo vẽ sẵn, loang mượt trên mặt da (không lộ đường nối uv)
+    zz=np.load(f'tex/mau-{sx}.npz'); a=zz['a']/255.; a=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4); xam=zz['xam']; g=noi[u0]; q=np.clip((uv0*1024).astype(int),0,1023); cs=a[q[:,1],q[:,0]]; w0=1.-xam[q[:,1],q[:,0]]; lk,li=np.unique(g,return_inverse=True); li=li.ravel(); nl=len(lk); W0=np.bincount(li,w0,nl); C=np.stack([np.bincount(li,cs[:,c]*w0,nl) for c in range(3)],1); fl=li[f0]; Ak=ke(fl,nl); ok=W0>0; C[ok]/=W0[ok,None]; C[~ok]=C[ok].mean(0); w1=ok*1.
+    for _ in range(80): C=.35*C+.65*(Ak@(C*w1[:,None]))/np.maximum(Ak@w1,1e-3)[:,None]; w1=np.maximum(w1,(Ak@w1>0)*1.)
+    mau=np.zeros((n0,3)); mau[:len(u0)]=C[li]; ban=np.zeros(n0); ban[:len(u0)]=X[-2,u0,2]
+    return dict(mau=mau,ban=ban,X=np.concatenate(XX,1),F=np.concatenate(FF),vung=np.concatenate(VG),E=np.concatenate(E),uv=np.concatenate(U),noi=np.concatenate(NO),than=than,H=H)
+def phapw(V,F,noi): g=noi.max()+1; f=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); N=np.zeros((g,3)); [np.add.at(N,noi[F[:,k]],f) for k in range(3)]; N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-12; return N[noi]

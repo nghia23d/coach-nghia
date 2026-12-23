@@ -12,7 +12,7 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # ra dist/
 npm run preview      # xem bản vừa build
-npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ (thêm <slug> để kiểm một bài); 140 dáng người 3D
+npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ (thêm <slug> để kiểm một bài); 182 dáng người 3D
 npm run seo          # mọi trang đã build: title, description, h1, canonical, alt, JSON-LD (chạy sau build)
 npm run deploy       # build + đẩy lên nhánh gh-pages, web cập nhật sau khoảng 1 phút
 ```

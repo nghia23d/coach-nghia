@@ -8,7 +8,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const r2 = (n) => Math.round(n * 10) / 10;
 
-// % mỡ: công thức Hải quân Mỹ (Hodgdon & Beckett 1984) khi có thước dây; không thì ước tính từ BMI (Deurenberg 1991).
+// % mỡ: công thức Hải quân Mỹ (Hodgdon & Beckett 1984) khi có thước dây; không thì ước tính từ BMI, tuổi, giới (estBf).
 export function navyBf({ sex, cm, waist, neck, hip }) {
   if (!waist || !neck || waist <= neck) return null;
   const bf = sex === 'nu'
@@ -16,27 +16,27 @@ export function navyBf({ sex, cm, waist, neck, hip }) {
     : 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(cm)) - 450;
   return bf && isFinite(bf) && bf >= 3 && bf <= 60 ? bf : null;
 }
-export const estBf = ({ sex, cm, kg, age }) => clamp(1.2 * bmi(kg, cm) + 0.23 * age - (sex === 'nu' ? 0 : 10.8) - 5.4, 4, 55);
+// % mỡ khi chỉ có cân nặng, chiều cao, tuổi: khớp trên 28.876 người đo máy quét DXA (NHANES 1999–2018, CDC Mỹ), hạ 2,3 (nam), 3,3 (nữ) điểm cho cùng mức với máy đo điện trở quen dùng ở phòng tập
+const MO = { nam: [21.899, 24.563, -1.425, 0.21, 0.185], nu: [33.069, 25.505, -11.153, 0.254, 0.166] };
+export const estBf = ({ sex, cm, kg, age = 30 }) => { const L = Math.log(bmi(kg, cm) / 25), t = (age - 30) / 10, m = MO[sex === 'nu' ? 'nu' : 'nam']; return clamp(m[0] + m[1] * L + m[2] * L * L + m[3] * t + m[4] * t * t, 4, 55); };
 
-// Vòng (cm) = e^(a + b·ln(cao, m) + c·ln(nặng, kg) + d·tỉ lệ mỡ): hồi quy trên 6.068 người đo thước thật (ANSUR II, 2012, dữ liệu công khai của quân đội Mỹ),
-// lệch trung bình dưới 0,5 cm ở mọi nhóm từ gầy tới béo, từng người lệch cỡ 1,5–3 cm. Bắp tay, cẳng tay đổi từ lúc gồng sang thả lỏng (nam bớt 2,2 và 1 cm, nữ 1,1 và 0,7 cm). vai: bề ngang hai vai.
+// Vòng (cm) = e^(a + b·ln(cao, m) + c·ln(nặng, kg) + d·lệch mỡ + e·t + f·t² + g·ln²(BMI/25)), t = (tuổi - 30)/10, lệch mỡ = (% mỡ đang dùng - estBf)/100.
+// Eo, mông, bắp tay khớp trên người 18–80 tuổi của NHANES (eo hơn 40.000 người); ngực, cổ, vai, đùi, bắp chân trên 6.062 người của ANSUR II (quân đội Mỹ, 2012). Cách khớp, sai số: docs/cong-cu-co-the.md.
+// Eo đã nhân 0,98 (người Việt trong các khảo sát đã công bố nhỏ eo hơn chừng đó). Không trộn với công thức % mỡ khác: lệch mỡ phải tính từ chính estBf ở trên.
 const VONG = {
-  nam: { hip: [2.9369, -0.1205, 0.3867, 0.1739], chest: [2.8251, -0.3895, 0.4561, 0.1389], arm: [0.4982, -1.2266, 0.8719, -0.7642], thigh: [1.8458, -0.5702, 0.5897, -0.0436], calf: [1.6897, -0.5342, 0.5281, -0.2989], neck: [1.9296, -0.6632, 0.4982, -0.3929], cangTay: [1.158, -0.6611, 0.6203, -0.6392], vai: [2.3074, -0.3067, 0.4111, -0.1267] },
-  nu: { hip: [3.5532, 0.2801, 0.1731, 0.6348], chest: [2.8896, -0.3587, 0.4174, 0.2383], arm: [0.6326, -1.0731, 0.8023, -0.3219], thigh: [2.3205, -0.2495, 0.432, 0.3136], calf: [1.357, -0.7524, 0.669, -0.5715], neck: [1.8521, -0.6078, 0.4933, -0.4161], cangTay: [1.0997, -0.6783, 0.6283, -0.511], vai: [2.3096, -0.2664, 0.389, -0.0297] },
+  nam: { waist: [1.8896, -0.8175, 0.7002, 0.6957, 0.0202, 0, 0], hip: [2.8208, -0.2226, 0.4346, 0.2579, -0.0089, 0.0025, 0.1446], chest: [2.7457, -0.4527, 0.4892, 0.0625, 0.0119, -0.003, 0], arm: [1.2058, -0.7612, 0.6217, -0.3586, -0.0016, -0.0026, -0.1541], thigh: [1.6633, -0.6819, 0.6442, 0.0876, -0.0151, 0, -0.1819], calf: [1.9526, -0.3471, 0.4305, -0.2233, -0.0085, 0, 0], neck: [2.3716, -0.3529, 0.3399, -0.4966, 0.0063, 0, 0], cangTay: [1.8204, -0.1941, 0.3805, -0.7199, -0.0016, -0.0026, 0], vai: [2.4507, -0.2122, 0.3612, -0.1441, 0.0023, -0.0037, 0] },
+  nu: { waist: [1.9669, -0.7166, 0.65, 0.2069, 0.0194, 0.0012, 0], hip: [2.7305, -0.3149, 0.4846, 0.2567, -0.0007, 0.0011, 0.0877], chest: [2.6883, -0.5352, 0.505, 0.1805, 0.0143, -0.0025, 0], arm: [1.0233, -0.8545, 0.664, 0.102, 0.0024, -0.0011, -0.0871], thigh: [1.8737, -0.5904, 0.6021, 0.0807, -0.0165, 0, -0.103], calf: [1.9705, -0.2602, 0.4216, -0.1538, -0.0073, 0, 0], neck: [2.3563, -0.2155, 0.2958, -0.4459, 0.006, 0, 0], cangTay: [1.6812, -0.218, 0.3972, -0.5023, 0, 0, 0], vai: [2.3366, -0.2439, 0.3779, -0.0298, -0.001, -0.0012, 0] },
 };
 // Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck…) ghi đè.
-export function measures({ sex, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf, vai }) {
+export function measures({ sex, age = 30, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf, vai }) {
   const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100;
   const FMI = clamp(fat / m2, 1, 22), FFMI = clamp((kg - fat) / m2, 11, 27); // tổ hợp phi thực tế (vd 130 cm, 200 kg, 4% mỡ) không làm hình vỡ
-  const mo = FMI / (FMI + FFMI), e = {}, V = VONG[nu ? 'nu' : 'nam'];
-  for (const k in V) { const [a, b, c, d] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log((FMI + FFMI) * m2) + d * mo); }
-  // Eo suy ngược từ công thức Hải quân: đo đúng số này thì navyBf() ra lại đúng % mỡ
-  const q = 495 / (mo * 100 + 450), L = Math.log10(cm);
-  e.waist = nu ? 10 ** ((1.29579 + 0.221 * L - q) / 0.35004) + e.neck - e.hip : 10 ** ((1.0324 + 0.15456 * L - q) / 0.19077) + e.neck;
+  const B = FMI + FFMI, t = (age - 30) / 10, lech = clamp(bf - estBf({ sex, cm, kg, age }), -15, 15) / 100, e = {}, V = VONG[nu ? 'nu' : 'nam'];
+  for (const k in V) { const [a, b, c, d, u, v, g] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log(B * m2) + d * lech + u * t + v * t * t + g * Math.log(B / 25) ** 2); }
   const got = { waist, hip, neck, chest, arm, thigh, calf, vai }, real = {}, tay = e.arm;
   for (const k in got) if ((real[k] = !!got[k])) e[k] = got[k];
-  e.sh = e.vai / 2; e.giuaDui = e.thigh * (0.9 - 0.04 * clamp((FMI + FFMI - 20) / 15, 0, 1)); e.cangTay *= (e.arm / tay) ** 0.6; // giữa đùi, cẳng tay: chỉ để dựng hình, theo vòng đùi và bắp tay
-  return { ...e, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
+  e.sh = e.vai / 2; e.cangTay *= (e.arm / tay) ** 0.6; // cẳng tay: chỉ để dựng hình, theo bắp tay
+  return { ...e, age, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
 }
 
 // Dáng mục tiêu tham khảo theo mục tiêu: giảm mỡ giữ cơ, tăng cơ, vừa giảm vừa tăng, giữ dáng.
@@ -173,10 +173,11 @@ export const mix = (A, B, t) => { const o = { ...A }; for (const k in A) if (typ
 // Gom một lần cho cả hình và phần phân tích: % mỡ (nguồn), số đo hiện tại, dáng mục tiêu, calo, số tuần ước tính.
 export function plan(d) {
   const navy = navyBf(d), bf = d.bf || navy || estBf(d), src = d.bf ? 'nhap' : navy ? 'navy' : 'bmi';
-  const M = measures({ ...d, bf }), g = goalBody(d, bf), G = measures({ sex: d.sex, cm: d.cm, kg: g.kg, bf: g.bf });
+  const M = measures({ ...d, bf }), g = goalBody(d, bf), G = measures({ sex: d.sex, age: d.age, cm: d.cm, kg: g.kg, bf: g.bf });
   // Có số đo thật: dáng mục tiêu giữ đúng tỉ lệ riêng của người đó (vd. eo thật nhỏ hơn ước tính)
-  const E = measures({ sex: d.sex, cm: d.cm, kg: d.kg, bf }); // cùng người, chỉ dùng ước tính: để biết số đo thật lệch bao nhiêu
+  const E = measures({ sex: d.sex, age: d.age, cm: d.cm, kg: d.kg, bf }); // cùng người, chỉ dùng ước tính: để biết số đo thật lệch bao nhiêu
   for (const k in M.real) if (M.real[k]) G[k] *= M[k] / E[k];
+  G.cangTay *= M.cangTay / E.cangTay;
   // Đã ít mỡ mà chọn giảm mỡ: ăn duy trì, không khuyên thâm hụt khi dáng mục tiêu không đổi
   const goal = d.goal === 'giam' && g.fatLoss <= 0.3 ? 'giu' : d.goal;
   const e = energy({ ...d, goal, bf: src === 'bmi' ? 0 : bf });
@@ -200,6 +201,8 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.j
   const ok = (c, m) => { if (!c) throw new Error(m); };
   const nam = plan({ sex: 'nam', age: 30, cm: 172, kg: 70, act: 1.375, goal: 'giam', pace: 'vua' });
   ok(nam.M.waist > 75 && nam.M.waist < 90, 'eo nam 172/70 khoảng 80 cm');
+  const gia = plan({ sex: 'nam', age: 75, cm: 173, kg: 66, act: 1.2, goal: 'giu' }).M;
+  ok(Math.abs(gia.waist - 87) < 1 && gia.waist < gia.hip && gia.waist > plan({ sex: 'nam', age: 30, cm: 173, kg: 66, act: 1.2, goal: 'giu' }).M.waist + 5, 'cùng cân nặng, 75 tuổi eo to hơn 30 tuổi nhưng vẫn nhỏ hơn mông (người thật: 89 và 80)');
   ok(Math.abs(navyBf({ sex: 'nam', cm: 175, waist: 85, neck: 38 }) - 16.9) < 0.2, 'Navy nam 175/85/38 ≈ 16,9%');
   const beo = plan({ sex: 'nam', age: 35, cm: 170, kg: 95, act: 1.2, goal: 'giam', pace: 'vua' });
   ok(beo.g.kg < 95 && beo.weeks > 10, 'người béo: mục tiêu nhẹ hơn, cần nhiều tuần');

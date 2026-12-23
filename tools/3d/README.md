@@ -1,44 +1,48 @@
 # Nhân vật 3D của công cụ Phân tích cơ thể
 
-Ra hai gói `public/assets/3d/nguoi-nam.bin.gz`, `nguoi-nu.bin.gz` (~1,7 MB mỗi gói) mà trang web tải. Chỉ cần chạy lại khi muốn đổi tóc, đồ mặc, màu da. Đổi công thức số đo thì sửa `src/scripts/body-figure.js`, không cần đụng tới đây.
+Ra các file trong `public/assets/3d/` mà trang web tải: `nguoi-nam.bin.gz`, `nguoi-nu.bin.gz` (~0,5 MB mỗi gói) và ảnh da, vân, tóc, mắt, nếp nhăn (`*.webp`). Chỉ chạy lại khi muốn đổi nhân vật, tóc, đồ mặc, màu da. Đổi công thức số đo thì sửa `src/scripts/body-figure.js`; đổi ánh sáng, chất vải thì sửa `src/scripts/body-3d.js`; cả hai không cần đụng tới đây.
 
-## Nguồn, đều CC0 (dùng tự do, không cần ghi công)
-- Người (thân, đầu, mắt), giữ nguyên hình: "Human Base Meshes" v1.4.1 của Blender Studio, tải tay ở https://www.blender.org/download/demo-files/ (mục Asset Bundles).
-- Mục tiêu đổi dáng, trọng số xương: MakeHuman, https://github.com/makehumancommunity/makehuman (xem `LICENSE-MakeHuman.txt`).
+## Nguồn
+- Nhân vật (mặt, tóc, tay chân, ảnh da): **Universal Base Characters [Standard]** của Quaternius, CC0, tải ở https://quaternius.itch.io/universal-base-characters (bản miễn phí).
+- Các hướng đổi dáng (cao, béo, vai rộng, tay to…): **MHR** của Meta, giấy phép Apache 2.0, https://github.com/facebookresearch/MHR.
+- Bề dày ngực, bụng, mông theo vòng đo; cỡ bàn tay, bàn chân: ANSUR II, https://www.openlab.psu.edu/ansur2/.
+
+Ghi công nằm ở `public/assets/3d/GIAY-PHEP.txt` và trang `/ban-quyen/`. Đổi nguồn thì sửa cả hai.
 
 ## Chuẩn bị `tools/3d/.cache/` (không lên git)
-- `bl/hbm/`: giải nén gói Blender ở trên, giữ nguyên tên thư mục bên trong.
-- `data__...`: file của MakeHuman, tên file là đường dẫn trong repo đó, đổi `/` thành `__`. Thiếu file nào script báo tên file đó; tải ở `https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/<đường dẫn>`.
-- `mh/default.mhskel`, `mh/default_weights.mhw`: nằm ở `data/rigs/` của MakeHuman.
-- Python 3.12 trở lên: `pip install numpy scipy trimesh embreex`; riêng `xuat.py` cần thêm `pip install bpy` (Blender chạy bằng Python).
+- `quaternius/ubc/`: giải nén gói Quaternius, giữ nguyên tên thư mục bên trong (`Base Characters/`, `Hairstyles/`).
+- `mhr/assets/`: giải nén hai file `mhr-assets-v1-common.zip`, `mhr-assets-v1-lod1.zip` ở trang Releases của MHR.
+- `mhr/venv/`: Python 3.12, `pip install mhr numpy scipy torch trimesh embreex`. Riêng `anh.py` cần `opencv-python`, `numpy`.
 
-## Chạy theo thứ tự (`cd tools/3d/dung`, rồi `python <lệnh>`)
+## Chạy theo thứ tự
 
-| Bước | Lệnh | Làm gì |
-|---|---|---|
-| 1 | `xuat.py` | lấy lưới người và mắt từ file Blender → `.cache/bl/goc.npz` |
-| 2 | `khop.py nam`, `khop.py nu` | khớp MakeHuman lên nhân vật để mượn các mục tiêu đổi dáng |
-| 3 | `dung.py nam`, `dung.py nu` | thả lỏng bàn tay, tô đồ mặc, tóc, mày, môi, nướng bóng khe kẽ, ghi ra `public/assets/3d/` (~5 giây mỗi người) |
+`cd tools/3d/.cache/mhr`, rồi `venv/bin/python ../../dung/<lệnh>`:
 
-Còn đủ file trung gian trong `.cache/bl/` thì chỉ chạy lại bước 3.
+| Bước | Lệnh | Làm gì | Khi nào chạy lại |
+|---|---|---|---|
+| 1 | `mohinh.py` | đưa người MHR về tư thế đứng, ra `mh15.npz` | đổi tư thế |
+| 2 | `khop.py nam`, `khop.py nu` | khớp người MHR trùng lên nhân vật, ra `khop_<giới>.npz` (~20 giây) | đổi nhân vật |
+| 3 | `anh.py <thư mục ra>` | ảnh da, vân, mắt, tóc, nếp nhăn | đổi màu da, môi, rốn, nếp nhăn |
+| 4 | `xuat.py <thư mục ra>` | gắn nhân vật lên các hướng đổi dáng, may đồ, đóng hai gói (~6 giây) | sau mọi thay đổi |
+
+Chép kết quả bước 3 và 4 vào `public/assets/3d/`.
 
 | Muốn đổi | Sửa ở |
 |---|---|
-| Mép quần, mép áo | `cap`, `gau()` trong `dung.py`; `ao_nu()` trong `may.py` |
-| Màu quần áo, màu tóc | `DO` và dòng `soi` trong `src/scripts/body-3d.js` |
-| Màu da | `DA` trong `dung.py` |
-| Chân tóc, độ dày tóc, lọn tóc, chỗ búi | `bang`, `day`, `lon`, `BUI` trong `dung.py` |
-| Lông mày, môi, má hồng | `may`, `moi`, `ung()` trong `dung.py` |
-| Khoé miệng mỉm nhiều hay ít | dòng "hơi mỉm" trong `dung.py` |
-| Thân người gầy, khoanh dưới ngực và trên hông | `than()` trong `dang.py`, `GIUA` trong `src/scripts/body-shape.js` |
-| Độ gập ngón tay | khối "bàn tay thả lỏng" trong `dung.py` |
-| Tư thế, ánh sáng | `CHAN`, `VAI`, `TAY`, `light()` trong `src/scripts/body-3d.js` |
+| Cạp quần, gấu quần, cổ áo, độ dày vải | `KT`, `DOC`, `VAI`, `fa` trong `may.py` |
+| Màu vải, màu tóc | `uVai`, `uCap`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
+| Kiểu tóc, búi tóc | hai lệnh `toc(...)` cuối `may()` và `bui()` trong `may.py` |
+| Chân mày, miệng cười | `nghieng()` trong `may.py`, `cuoi()` trong `nhanvat.py` |
+| Bụng nhô, lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
+| Cỡ bàn tay, bàn chân | `THU` trong `nhanvat.py` |
+| Chỗ lưới bị gập (nách, đũng, vai) | `lam()` trong `nhanvat.py` |
+| Dáng gốc, tỉ lệ bề dày | `goc.json` |
 
-Đồ mặc, tóc, mày không phải lưới riêng mà tô thẳng trên da theo khoảng cách tới mép (mảng `da.vai`), nên dáng nào cũng ôm khít, không bao giờ lòi da.
+Các file còn lại: `tuthe.py` (tư thế đứng của MHR), `docq.py` (đọc nhân vật Quaternius), `luoi.py` (hàm lưới, bóng khe kẽ).
 
-Phần dùng chung: `ghep.py` (xếp lại đỉnh thân, đầu), `dang.py` (đo vòng, mục tiêu dáng), `khop_moc.py`, `vong.py`, `lib.py`.
+Mọi thứ trên người (da, vải, tóc, mắt) đều là đỉnh của cùng một mô hình tuyến tính, nên dáng nào quần áo cũng ôm khít. Đừng kéo giãn từng vòng riêng lẻ: cách đó đúng số nhưng hình bị móp. Vòng mông, đùi (nữ thêm ngực) lấy trên chính lớp vải; trong `may.py` chỉ là phẳng dáng gốc, là phẳng cả các hướng đổi dáng thì người béo có mông nhỏ hơn số ghi.
 
 ## Sau khi dựng lại
-1. `npm run kiem-tra`: 140 người đủ cỡ, vòng nào lệch số quá 0,5 cm là báo lỗi.
+1. `npm run kiem-tra`: 182 dáng, vòng nào lệch số quá 0,5 cm, hay quấn thước ngoài quần áo lệch quá 2 cm, là báo lỗi.
 2. `npx astro dev --port 4330`, cửa sổ khác: `CHROME=<đường dẫn Chrome> node tools/3d/snap.mjs` chụp lại ảnh đội hình của trang `/cong-cu/`.
 3. `CHROME=<đường dẫn Chrome> node tools/anh/og.mjs` tạo lại ảnh chia sẻ.

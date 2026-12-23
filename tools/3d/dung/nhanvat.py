@@ -1,0 +1,127 @@
+# Nhân vật Quaternius gắn lên không gian dáng người MHR. Dáng gốc (x = 0) là người trung bình khỏe ghi ở goc.json; đầu, tay, chân giữ nét của nhân vật
+import json,os,numpy as np,torch; from scipy.spatial import cKDTree; from scipy.sparse.csgraph import dijkstra; from tuthe import chay,q,j,PN; from mohinh import XUONG,cat,vong,nenmp; from docq import nguoi; from luoi import npha,ke,han,dothi
+GOC=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'goc.json')))
+SX=['scale_spine_length','scale_neck_length','scale_shoulder_width','scale_uparms','scale_lowarms','scale_hip_width','scale_uplegs','scale_lowlegs']; ISX=[XUONG.index(k) for k in SX]; SGC=(('neck',3.2),('chest',7),('eothat',6),('waist',6.5),('hip',8),('thigh',7),('calf',6),('arm',6),('forearm',5))
+CAO={'nam':dict(chest=.713,under=.690,eothat=.642,waist=.603,hip=.497,thigh=.449,midthigh=.375,lowthigh=.312,knee=.292,calf=.215,ankle=.078,uc=.815,c7=.858),'nu':dict(chest=.7265,under=.692,eothat=.649,waist=.602,hip=.489,thigh=.439,midthigh=.370,lowthigh=.310,knee=.290,calf=.215,ankle=.075,uc=.815,c7=.858)} # độ cao vòng đo / chiều cao, trên người mẫu của từng giới
+THU={'nam':(.975,.965),'nu':(.943,.93)} # thu bàn tay, bàn chân về cỡ người thật (ANSUR II: tay dài ,110–,111 chiều cao, chân ,154 nam, ,151 nữ)
+def vongco(V,F,nk): # vòng cổ: chỗ nhỏ nhất, mặt cắt nghiêng theo trục cổ
+    n=np.array([0,np.cos(.38),np.sin(.38)]); r=[]
+    for d in np.arange(5,12.6,.5): p=nk+np.array([0,d,0]); a,b,t=cat(V,F,p,n); r.append((float(vong(V[a]*(1-t)[:,None]+V[b]*t[:,None],nenmp(n))),d))
+    return nk+np.array([0,min(r)[1],0]),tuple(n)
+def gan(V,N,P,F,NP,k=14):
+    "điểm gần nhất trên lưới (P,F) có pháp tuyến cùng hướng: chỉ số 3 đỉnh, trọng số"
+    T=[[] for _ in range(len(P))]
+    for t,f in enumerate(F.tolist()): [T[a].append(t) for a in f]
+    d,i=cKDTree(P).query(V,k=k); A=np.zeros((len(V),3),int); W=np.zeros((len(V),3)); D=np.zeros(len(V))
+    for v in range(len(V)):
+        c=[a for a in i[v] if NP[a]@N[v]>.2] or [i[v][0]]; ts=np.array(sorted({t for a in c[:5] for t in T[a]})); f=F[ts]; a,b,e=P[f[:,0]],P[f[:,1]],P[f[:,2]]; p=V[v]
+        # điểm gần nhất trên từng tam giác (Ericson)
+        ab,ac,ap=b-a,e-a,p-a; d00=(ab*ab).sum(1);d01=(ab*ac).sum(1);d11=(ac*ac).sum(1);d20=(ap*ab).sum(1);d21=(ap*ac).sum(1);m=d00*d11-d01*d01+1e-12; y=(d11*d20-d01*d21)/m; z=(d00*d21-d01*d20)/m; w=np.stack([1-y-z,y,z],1); w=np.maximum(w,0); w/=w.sum(1,keepdims=True); r=w[:,:1]*a+w[:,1:2]*b+w[:,2:]*e; g=((r-p)**2).sum(1); o=g.argmin(); A[v]=f[o]; W[v]=w[o]; D[v]=g[o]**.5
+    return A,W,D
+def xoay(P,Q,F):
+    "phép xoay mỗi đỉnh từ P sang Q theo cạnh quanh nó"
+    n=len(P); E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0); E=np.r_[E,E[:,::-1]]; C=np.zeros((n,3,3)); np.add.at(C,E[:,0],np.einsum('ij,ik->ijk',P[E[:,1]]-P[E[:,0]],Q[E[:,1]]-Q[E[:,0]])); A=ke(F,n)
+    N1,N2=npha(P,F),npha(Q,F); C+=np.einsum('ij,ik->ijk',N1,N2)*np.trace(C,axis1=1,axis2=2)[:,None,None]*.5; c=C.reshape(n,9)
+    for _ in range(3): c=.5*c+.5*(A@c)
+    U,_,Vt=np.linalg.svd(c.reshape(n,3,3)); R=np.einsum('nji,nkj->nik',Vt,U); s=np.sign(np.linalg.det(R)); Vt[:,2]*=s[:,None]; return np.einsum('nji,nkj->nik',Vt,U)
+def ghep(sx):
+    M=np.load('mh15.npz'); K=np.load(f'khop_{sx}.npz'); P=K['V'].astype(float); F=M['F'].astype(int); p=torch.tensor(M['p']).clone(); s=torch.tensor(K['p']); p[0,136:]=s[0,136:]; b=torch.tensor(K['b'])[None]
+    with torch.no_grad(): v,J=chay(p,b)
+    S=v[0].numpy().astype(float); J=J[0].numpy()[:,:3]; y0=np.sort(S[:,1])[:40].mean(); S-=[0,y0,0]; J=J-[0,y0,0]; R=xoay(P,S,F); L,xg,_=nguoi(sx); T=L['than']; V=T['V']*100; Vw,Fw,noi=han(T['V'],T['F']); Vw=Vw*100; g=(Fw[:,0]!=Fw[:,1])&(Fw[:,1]!=Fw[:,2])&(Fw[:,0]!=Fw[:,2]); NP=npha(P,F); NV=npha(Vw,Fw[g]); NP*=np.sign(np.einsum('ij,ij->i',NP,P-P.mean(0)).sum()); NV*=np.sign(np.einsum('ij,ij->i',NV,Vw-Vw.mean(0)).sum())
+    A,W,D=gan(Vw,NV,P,F,NP); X=sum(W[:,k:k+1]*(S[A[:,k]]+np.einsum('nij,nj->ni',R[A[:,k]],Vw-P[A[:,k]])) for k in range(3)) # vị trí đứng
+    nen=sum(W[:,k:k+1]*S[A[:,k]] for k in range(3)); print(sx,'cách mặt MHR tb %.2f, p95 %.2f, max %.1f cm'%(D.mean(),np.percentile(D,95),D.max()))
+    f=lambda B:sum(W[:,k][None,:,None]*B[:,A[:,k]] for k in range(3))
+    dau=np.where(S[:,1]>J[j['c_head']][1]+4)[0]; C=(P[dau]-P[dau].mean(0)).T@(S[dau]-S[dau].mean(0)); U,_,Vt=np.linalg.svd(C); Rd=Vt.T@np.diag([1,1,np.sign(np.linalg.det(Vt.T@U.T))])@U.T; cd=lambda Y:(Y*100-P[dau].mean(0))@Rd.T+S[dau].mean(0); kd=cKDTree(S[dau])
+    def dinhdau(Y): d,i=kd.query(cd(Y),k=40); w=1/(d+.5)**2; w/=w.sum(1,keepdims=True); return cd(Y),dau[i],w
+    return dict(X=X,F=Fw,noi=noi,uv=T['uv'],Fuv=T['F'],D=f(M['D']),E=f(M['E']),nen=nen,A=A,W=W,S=S,J=J,JE=M['JE'],b=K['b'],s=K['p'][0],L=L,dinhdau=dinhdau,Rd=Rd,MD=M['D'],ME=M['E'])
+# bàn tay: đi cứng theo cổ tay của tư thế đứng, ngón cong tự nhiên bằng xương riêng của nhân vật
+def quay(a,t): a=a/np.linalg.norm(a); K=np.array([[0,-a[2],a[1]],[a[2],0,-a[0]],[-a[1],a[0],0]]); return np.eye(3)+np.sin(t)*K+(1-np.cos(t))*K@K
+CONG=dict(thumb=(0,2,6),index=(12,20,14),middle=(16,24,16),ring=(20,27,18),pinky=(24,30,20))
+def bantay(sx,X,P,S,cong=1.,khep=48.,thu=1.):
+    "X: vị trí đứng (đỉnh chưa hàn, cm). P,S: lưới MHR lúc khớp và lúc đứng (cm)"
+    L,xg,ten=nguoi(sx); T=L['than']; V=T['V']*100; id={n:i for i,n in enumerate(ten)}; W=np.zeros((len(V),len(ten))); [np.add.at(W,(np.arange(len(V)),T['J'][:,k]),T['W'][:,k]) for k in range(4)]; X=X.copy()
+    for s,d in(('l',1),('r',-1)):
+        co=xg[f'hand_{s}']*100; kh=xg[f'lowerarm_{s}']*100; u=(co-kh)/np.linalg.norm(co-kh); ra=[n for n in ten if n.endswith('_'+s) and any(f in n for f in('hand','thumb','index','middle','ring','pinky'))]
+        # phép dời cứng của cổ tay: các đỉnh MHR quanh cổ tay (từ 5 cm trước tới 5 cm sau)
+        t=(P-co)@u; r=np.linalg.norm(P-co-t[:,None]*u,axis=1); m=(t>-5)&(t<5)&(r<6)&(P[:,0]*d>0); A=P[m]-P[m].mean(0); C=S[m]-S[m].mean(0); U,_,Vt=np.linalg.svd(A.T@C); R=Vt.T@np.diag([1,1,np.sign(np.linalg.det(Vt.T@U.T))])@U.T; dc=S[m].mean(0)-R@P[m].mean(0)
+        Y=V.copy(); G={}; n_long=None; a=xg[f'index_01_{s}']-co/100; b=xg[f'pinky_01_{s}']-co/100; tr=np.cross(a,b); tr/=np.linalg.norm(tr)
+        Z=np.zeros_like(V); tw=np.zeros(len(V))
+        # ngón cái khép: xoay cả ngón quanh gốc cho nằm dọc theo ngón trỏ
+        dai=xg[f'middle_01_{s}']*100-co; dai/=np.linalg.norm(dai); quayR=a*100-(a*100@dai)*dai; quayR/=np.linalg.norm(quayR); long=np.cross(dai,quayR); g0=xg[f'thumb_01_{s}']*100; hd=xg[f'thumb_03_{s}']*100-g0; hd/=np.linalg.norm(hd); long*=np.sign(long@hd); dich=.88*dai+.42*quayR+.10*long; dich/=np.linalg.norm(dich); goc=np.arccos(np.clip(hd@dich,-1,1)); Kc=np.eye(4); Kc[:3,:3]=quay(np.cross(hd,dich),min(goc,np.radians(khep))); Kc[:3,3]=g0-Kc[:3,:3]@g0
+        for f,g in CONG.items():
+            M=Kc.copy() if f=='thumb' else np.eye(4)
+            for k in(1,2,3):
+                x0=xg[f'{f}_0{k}_{s}']*100; x1=xg.get(f'{f}_0{k+1}_{s}'); x1=x1*100 if x1 is not None else xg.get(f'{f}_04_leaf_{s}',xg[f'{f}_0{k}_{s}']+(xg[f'{f}_0{k}_{s}']-xg[f'{f}_0{k-1}_{s}']))*100; e=(x1-x0)/np.linalg.norm(x1-x0); ax=np.cross(e,tr); Q=quay(ax,-d*np.radians(g[k-1]*cong)); N=np.eye(4); N[:3,:3]=Q; N[:3,3]=x0-Q@x0; M=M@N; w=W[:,id[f'{f}_0{k}_{s}']]+(W[:,id[f'{f}_04_leaf_{s}']] if k==3 else 0); Z+=w[:,None]*(V@M[:3,:3].T+M[:3,3]); tw+=w
+        lw=np.clip(1-tw,0,1); Y=(Z+lw[:,None]*V); Y=Y@R.T+dc; ct=R@co+dc; Y=(Y-ct)*thu+ct; tay=W[:,[id[n] for n in ra]].sum(1); t=(V-co)@u; g=np.clip((t+1)/4,0,1); g=g*g*(3-2*g)*(tay>.02); X=X*(1-g[:,None])+Y*g[:,None]
+    return X,W
+tron=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1))
+def giongdang(d,V,w): # thay độ dời d trong vùng w bằng phép phóng đều + dời gần nhất
+    m=w>.6; c=V[m].mean(0); q=V[m]-c; e=d[m]; k=(q*(e-e.mean(0))).sum()/(q*q).sum(); return d*(1-w[:,None])+w[:,None]*((V-c)*k+e.mean(0))
+def affin(B,V,w): # làm phẳng trường trong vùng w thành hàm bậc nhất theo vị trí (ngón tay bám nhầm chỗ thì không bị xé)
+    m=w>.6; P=np.c_[V,np.ones(len(V))]; C=np.linalg.lstsq(P[m],B[:,m].transpose(1,0,2).reshape(m.sum(),-1),rcond=None)[0]; Y=(P@C).reshape(len(V),len(B),3).transpose(1,0,2); return B*(1-w[None,:,None])+Y*w[None,:,None]
+class NhanVat:
+    def __init__(s,M,sx,m0=.5,vaigoc=1.):
+        G=ghep(sx); T=G['L']['than']; noi=G['noi']; P=np.load(f'khop_{sx}.npz')['V'].astype(float); Xu,W=bantay(sx,G['X'][noi],P,G['S'],thu=THU[sx][0]); n=len(G['X']); X=np.zeros((n,3)); c=np.bincount(noi,minlength=n)[:,None]; np.add.at(X,noi,Xu); X/=c; Ww=np.zeros((n,W.shape[1])); np.add.at(Ww,noi,W); Ww/=c
+        ten=nguoi(sx)[2]; tong=lambda *k:Ww[:,[i for i,t in enumerate(ten) if any(q in t for q in k)]].sum(1); dau=tong('Head'); ban=tong('hand','thumb','index','middle','ring','pinky'); chan=tong('foot','ball'); s.tay=np.clip(tong('upperarm','lowerarm','hand','thumb','index','middle','ring','pinky'),0,1)
+        F=s.F=G['F']; F=s.F=F[(F[:,0]!=F[:,1])&(F[:,1]!=F[:,2])&(F[:,0]!=F[:,2])]; A=s.A=ke(F,n); z=GOC[sx]; s.sx=sx; s.nd=24; s.G=G; s.noi=noi; s.uv=G['uv']; s.Fuv=G['Fuv']; s.W=Ww; s.ten_x=ten
+        db=np.where(np.arange(45)<20,np.array(z['b'],np.float32)-G['b'],0); ds=np.array([np.float32(z['s'][i])-G['s'][PN.index(k)] for i,k in enumerate(XUONG)]); D=G['D']; E=G['E']; dv=np.tensordot(db,D,1)+np.tensordot(ds,E,1); hop=lambda w:tron((w-.15)/.7)
+        for d in(1,-1): w=hop(chan*(X[:,0]*d>0)); c=X[(w>.2)&(w<.8)].mean(0); X=X+w[:,None]*(X-c)*(THU[sx][1]-1)
+        for w in(dau,ban*(X[:,0]>0),ban*(X[:,0]<0),chan*(X[:,0]>0),chan*(X[:,0]<0)): dv=giongdang(dv,X,hop(w))
+        ct=X-G['nen']; than=(1-hop(dau))*(1-hop(ban))*(1-hop(chan)); l0=.2 if sx=='nam' else .85; lo=ct*than[:,None]
+        for _ in range(25): lo=.4*lo+.6*(A@lo)
+        hi=(ct-lo)*than[:,None]; s.lo=lo; s.hi=hi; V=X+dv-(1-m0)*hi-(1-l0)*lo
+        B=np.concatenate([D[:s.nd],E[ISX]])
+        for w in(ban*(X[:,0]>0),ban*(X[:,0]<0),chan*(X[:,0]>0),chan*(X[:,0]<0)): B=affin(B,X,hop(w))
+        for _ in range(3): B=.5*B+.5*np.stack([A@b for b in B])
+        y0=np.sort(V[:,1])[:30].mean(); s.V0=V=V-[0,y0,0]; s.B=B; s.JE=M['JE'][ISX]; s.j=j; xs=np.array(z['s'],np.float32)[ISX]; J=M['J0']+np.tensordot(xs,s.JE,1); Vb=M['V0']+np.tensordot(np.array(z['b'],np.float32),M['D'],1)+np.tensordot(xs,M['E'][ISX],1); s.J=J-[0,np.sort(Vb[:,1])[:40].mean(),0]; s.H=V[:,1].max(); s.net=hi+(.3 if sx=='nam' else 0)*lo*(1-hop(np.clip(1.5*tong('neck')+dau,0,1)))[:,None]; s.dv=dv; s.y0=y0; s.X=X; s.dau=dau; s.cuoi(); s.beo=s.matbeo()*.88
+        s.vongdo()
+    def catnoi(s,xa=2.6): # 0 ở đường nối uv của cổ, cổ tay, cổ chân; 1 khi cách xa hơn xa cm. Đường nối trong miệng, hốc mắt không tính: môi, viền mắt phải giữ màu vẽ
+        F,Fu=s.noi[s.Fuv],s.Fuv; e={}
+        for f,u in zip(F.tolist(),Fu.tolist()):
+            for i in range(3): a,b,p,q=f[i],f[(i+1)%3],u[i],u[(i+1)%3]; e.setdefault((min(a,b),max(a,b)),set()).add((p,q) if a<b else (q,p))
+        zz=np.load(f'tex/mau-{s.sx}.npz')['a']/255.; q=np.clip((s.uv*1024).astype(int),0,1023); c=zz[q[:,1],q[:,0]]; lo=np.full((len(s.V0),3),9.); hi=-lo; np.minimum.at(lo,s.noi,c); np.maximum.at(hi,s.noi,c); V=s.V0; m=np.unique(np.array([k for k,v in e.items() if len(v)>1])); m=m[((hi-lo).max(1)>.045)[m]]; mat=s.noi[(abs(s.uv[:,0]-.186)<.1)&(abs(s.uv[:,1]-.225)<.08)]; m=np.setdiff1d(m,mat); m=np.union1d(m,s.noi[(s.uv[:,0]>.7)&(s.uv[:,1]<.3)]); return tron(dijkstra(dothi(s.F,V),indices=m,min_only=True)/xa)
+    def cuoi(s): # nhếch nhẹ hai khóe miệng
+        V=s.V0; cao=.38 if s.sx=='nam' else .52; c=(.152,.268) if s.sx=='nam' else (.153,.265); c=V[s.noi[np.argmin(((s.uv-c)**2).sum(1)+9*(s.dau[s.noi]<.5))]] # khóe trái; khóe phải lấy đối xứng để miệng không lệch
+        for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.05**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*.16,cao,-.05])
+        s.V0=V
+    def matbeo(s):
+        V=s.V0; N=npha(V,s.F); N*=np.sign(np.einsum('ij,ij->i',np.cross(V[s.F[:,0]],V[s.F[:,1]]),V[s.F[:,2]]).sum()); m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()]; s.moc=dict(mui=mui,cam=cam); L=mui[1]-cam[1]; o=np.array([0,mui[1],mui[2]-11.]); d=V-o; az=np.degrees(np.arctan2(abs(d[:,0]),d[:,2])); t=(V[:,1]-cam[1])/L # 0 cằm, 1 chóp mũi
+        ma=np.exp(-.5*((az-47)/21)**2)*tron((1.75-t)/1.0)*tron((t+.75)/.6); ham=np.exp(-.5*((t+.12)/.42)**2)*tron((az-14)/22)*tron((118-az)/40); duoi=tron((-N[:,1]-.15)/.5)*tron((t+1.5)/.6)*tron((.25-t)/.5)*tron((75-az)/40); w=np.clip(.85*ma+.7*ham+1.05*duoi,0,1.25)*tron((s.dau+.25)/.5)
+        for _ in range(4): w=.5*w+.5*(s.A@w)
+        N=N.copy()
+        for _ in range(30): N=.5*N+.5*(s.A@N) # hướng phồng thật mượt, không thì khóe miệng người béo bị nhíu
+        N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9; return N*w[:,None]
+    def theotuoi(s):
+        "ba trường cộng thêm (1 đơn vị): bung = bụng nhô 1 cm và mỡ eo hai bên; gu = lưng trên hơi còng, đầu đưa ra trước; gia = má chùng xuống, thái dương và má hóp"
+        V,H=s.V0,s.H; C=CAO[s.sx]; h=V[:,1]/H; ta=tron((s.tay-.1)/.6); than=(1-ta)*(1-tron((s.dau-.05)/.3)); co=V[(abs(h-C['waist'])<.012)&(ta<.1)]; cz=(co[:,2].max()+co[:,2].min())/2; az=np.degrees(np.arctan2(abs(V[:,0]),V[:,2]-cz)); g=lambda t,a,b:np.exp(-.5*(t/np.where(t>0,b,a))**2)
+        w=g(h-(C['waist']+(.012 if s.sx=='nam' else -.002)),.034,.056)*np.exp(-.5*(az/52)**2); e=.45*g(h-(C['waist']-.008),.02,.03)*np.exp(-.5*((az-108)/26)**2); r=np.stack([V[:,0],0*az,V[:,2]-cz],1); r/=np.linalg.norm(r,axis=1,keepdims=True)+1e-9; bung=((w*than)[:,None]*(r*[.75,1,1]+[0,-.18,0])+(e*than)[:,None]*r)
+        y=V[:,1]; y0,yn=.70*H,.835*H; yv=.80*H; f=lambda y:np.where(y<y0,0,np.where(y<yn,(y-y0)**2/(2*(yn-y0)),(yn-y0)/2+(np.minimum(y,.885*H)-yn)*1.5)); goc=.12; dz=((1-ta)*f(y)+ta*f(np.maximum(np.minimum(y,yv),yv)))*goc; xu=tron((y-y0)/(yn-y0)); gu=np.stack([-.012*V[:,0]*(1-ta)*xu*(1-s.dau),-.55*np.where(ta>.5,1,xu),dz],1)
+        for _ in range(12): gu=.5*gu+.5*(s.A@gu)
+        mui,cam=s.moc['mui'],s.moc['cam']; L=mui[1]-cam[1]; d=V-[0,mui[1],mui[2]-11.]; a=np.degrees(np.arctan2(abs(d[:,0]),d[:,2])); t=(y-cam[1])/L; m=tron((s.dau+.25)/.5); x=np.sign(V[:,0]); xe=np.exp(-.5*((a-42)/13)**2)*g(t+.02,.45,.4)*m; hop_=np.exp(-.5*((a-52)/14)**2)*g(t-1.05,.35,.35)*m; td=np.exp(-.5*((a-62)/16)**2)*g(t-2.6,.35,.4)*m
+        gia=xe[:,None]*np.stack([x*.16,0*x-.42,0*x+.1],1)-hop_[:,None]*np.stack([x*.30,0*x,0*x+.2],1)-td[:,None]*np.stack([x*.26,0*x,0*x],1)
+        for _ in range(4): gia=.5*gia+.5*(s.A@gia)
+        return np.stack([bung,gu,gia])
+    def lam(s,Y,r=1.,lan=30,vai=0.): # làm mượt chỗ lưới hay gập: khe nách, đũng, mỏm vai. r: bán kính vùng
+        P=s.P0; nam=s.sx=='nam'; o=lambda x,y,z,a,b,c:np.exp(-.5*(((abs(P[:,0])-x)/a)**2+((P[:,1]/s.H-y)*170/b)**2+((P[:,2]-z)/c)**2)); w=np.maximum(np.maximum(o(16.8 if nam else 13.6,.75 if nam else .745,-2 if nam else -6,2.4*r,2.6*r,5*r),o(0,.452 if nam else .463,-4,2.5,4,10)),vai*o(20 if nam else 17.5,.822,-3,4,3,6))[:,None]*.6
+        for _ in range(lan): Y=Y*(1-w)+w*(s.A@Y)
+        return Y
+    def vongdo(s):
+        s.P0=s.V0.copy(); s.V0=s.lam(s.V0,.85,8); V,J,j,H=s.V0,s.J,s.j,s.H; C=CAO[s.sx]; sh,el,wr,hp,kn,an=(J[j[k]] for k in('l_uparm','l_lowarm','l_wrist','l_upleg','l_lowleg','l_foot')); nk=J[j['c_neck']]
+        ngang=lambda k,x=0,z=-3:((x,C[k]*H,z),(0,1,0)); dx=lambda y:np.interp(y,[an[1],kn[1],hp[1]],[an[0],kn[0],hp[0]+1.2])
+        s.ring={'neck':vongco(V,s.F,nk),**{k:ngang(k) for k in('chest','under','eothat','waist','hip')},**{k:ngang(k,dx(C[k]*H),-4) for k in('thigh','midthigh','lowthigh','knee','calf','ankle')},'arm':(el+(sh-el)*.5,sh-el),'forearm':(el+(wr-el)*.1,el-wr),'wrist':(wr+(el-wr)*.08,el-wr)}; s.R={}
+        for k,(o,n) in s.ring.items(): a,b,t=cat(V,s.F,o,n); s.R[k]=dict(a=a,b=b,t=t,P=V[a]*(1-t)[:,None]+V[b]*t[:,None],bas=nenmp(n))
+        s.chinh(); s.B=np.concatenate([s.B,s.beo[None],s.theotuoi()]); s.ten+=['beo','bung','gu','gia']; B=s.B=np.stack([s.lam(b,1.2,vai=.7) for b in s.B])
+        for r in s.R.values(): r['B']=B[:,r['a'],:]*(1-r['t'])[:,None]+B[:,r['b'],:]*r['t'][:,None]
+        s.dinh=int(np.argmax(V[:,1])); g=lambda m,y:int(np.where(m)[0][np.argmin(abs(V[m,1]-y))]); s.hang=int(np.where((abs(V[:,0])<1.2)&(V[:,1]>.35*H)&(V[:,1]<.55*H))[0][np.argmin(V[(abs(V[:,0])<1.2)&(V[:,1]>.35*H)&(V[:,1]<.55*H),1])]); s.uc=g((abs(V[:,0])<1.2)&(V[:,2]>-2),C['uc']*H); s.c7=g((abs(V[:,0])<1.2)&(V[:,2]<-6),C['c7']*H); s.delta=np.where((V[:,0]>14)&(V[:,1]>.765*H)&(V[:,1]<.84*H))[0]; s.san=int(np.argmin(V[:,1])); s.goc={k:round(float(vong(r['P'],r['bas'])),1) for k,r in s.R.items()}
+    def chinh(s):
+        "trường chỉnh vòng: phóng nhẹ quanh trục của đoạn thân, tắt dần theo Gauss. 1 đơn vị = 10%"
+        V,J,j=s.V0,s.J,s.j; T=[]; tron=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1)); than=1-tron((s.tay-.15)/.5); tayw=tron((s.tay-.3)/.5); x=abs(V[:,0])
+        for k,sg in SGC:
+            o,n=s.ring[k]; o=np.asarray(o,float); n=np.asarray(n,float)/np.linalg.norm(n)
+            if k in('chest','eothat','waist','hip'): c=s.R[k]['P'].mean(0); d=V-c; w=np.exp(-.5*(d[:,1]/sg)**2)*than; D=np.stack([V[:,0],0*x,d[:,2]],1)*w[:,None]
+            elif k=='neck': c=s.R[k]['P'].mean(0); d=V-c; t=d@n; q=d-t[:,None]*n; w=np.exp(-.5*(t/sg)**2)*tron((11-np.linalg.norm(q,axis=1))/3); D=q*w[:,None]; D[:,0]=V[:,0]*w
+            else:
+                a,b=(J[j[q]] for q in{'thigh':('l_upleg','l_lowleg'),'calf':('l_lowleg','l_foot'),'arm':('l_uparm','l_lowarm'),'forearm':('l_lowarm','l_wrist')}[k]); P=np.stack([x,V[:,1],V[:,2]],1); L=np.linalg.norm(b-a); u=(b-a)/L; c=s.R[k]['P'].mean(0); c=np.array([abs(c[0]),c[1],c[2]]); d=P-c; q=d-(d@u)[:,None]*u; t=((P-a)@u)/L
+                l0,l1,l2,l3={'thigh':(-.12,.16,.72,1.),'calf':(-.1,.12,.55,.95),'arm':(-.05,.28,.85,1.25),'forearm':(-.12,.1,.5,.97)}[k]; w=tron((t-l0)/(l1-l0))*tron((l3-t)/(l3-l2))*(tayw if 'arm' in k else than*tron(x/4)); D=q*w[:,None]; D[:,0]*=np.sign(V[:,0]) # phẳng cả đoạn, không thắt một chỗ
+            T.append(D*.1)
+        s.B=np.concatenate([s.B,s.net[None],np.array(T)]); s.ten=['b%d'%i for i in range(s.nd)]+SX+['net']+['v_'+k for k,_ in SGC]

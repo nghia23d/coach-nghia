@@ -13,7 +13,7 @@ const chup = (L, PM) => p.evaluate(async ([L, PM]) => {
   const { mount3D } = await import('/src/scripts/body-3d.js'), { plan, measures } = await import('/src/scripts/body-figure.js');
   const box = window.hop ||= Object.assign(document.createElement('div'), { style: 'position:fixed;inset:0;width:100px;height:100px' }); document.body.append(box);
   const api = (window.api ||= await mount3D(box)), D = api.dev, ra = [];
-  D.scene.traverse((o) => { if (/Cylinder|Torus/.test(o.geometry?.type)) o.visible = false; });
+  D.scene.traverse((o) => { if (/Cylinder|Torus|Plane/.test(o.geometry?.type)) o.visible = false; });
   for (const o of L) {
     const base = { goal: 'giam', pace: 'vua', act: 1.375, age: 30, ...o.q }, A = plan(base), M = o.x ? measures({ ...base, ...Object.fromEntries(Object.entries(o.x).map(([k, v]) => [k, A.M[k] * v])) }) : A.M;
     const m = 1.215 * (base.cm / 100), h = Math.round(PM * m), w = Math.round(h * 0.72); box.style.width = w + 'px'; box.style.height = h + 'px';

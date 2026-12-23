@@ -138,6 +138,11 @@ def khuyu(c,a): # khuỷu tay người già nhìn từ sau AI vẽ như khớp b
         d=doan(a,r)
         if d: X=np.arange(w); t[r]=np.maximum(em(X,d[0][0]+4,d[0][0]+13)*(1-em(X,d[0][0]+rong-14,d[0][0]+rong-2)),em(X,d[-1][1]-rong+2,d[-1][1]-rong+14)*(1-em(X,d[-1][1]-13,d[-1][1]-4)))
     t=cv2.GaussianBlur(t*np.exp(-((y-555-DU)/30)**2/2),(0,0),4); da=((c[...,2]>c[...,0]+14)&(a>.9)).astype(np.float32); tb=lambda q:cv2.GaussianBlur(L*da[...,None],(0,0),q)/np.maximum(cv2.GaussianBlur(da,(0,0),q),1e-3)[...,None]; n=tb(24); n[...,0]=tb(8)[...,0]; return np.clip(cv2.cvtColor((L+(n-L)*(t*.75*da)[...,None]).astype(np.float32),cv2.COLOR_Lab2BGR),0,1)*255
+RON={'nam-gia':(515,613,'nam-skinnyfat',515,612),'nam-gia-cheo':(464,630,'nam-skinnyfat-cheo',478,622)} # rốn AI vẽ như vết rách thì mượn rốn của dáng khác: chỗ nằm trên ảnh đã canh của dáng này, dáng cho mượn
+def ron(i,c):
+    x,y,j,u,v=RON[i]; m=np.zeros((44,60),np.uint8); cv2.ellipse(m,(30,22),(20,12),0,0,360,1,-1); w=cv2.GaussianBlur(m.astype(np.float32),(0,0),2.5)[...,None]
+    o=lambda x,y:(slice(y-22,y+22),slice(x-30,x+30)); nen=lambda q:cv2.GaussianBlur(cv2.inpaint(np.clip(q,0,255).astype(np.uint8),m,5,cv2.INPAINT_TELEA).astype(np.float32),(0,0),1.5)
+    p=anhve(j)[o(u,v)][...,:3]; q=c[o(x,y)]; c=c.copy(); c[o(x,y)]=np.clip(q*(1-w)+nen(q)*np.clip(p/np.maximum(nen(p),1),.2,1.08)**1.35*w,0,255); return c
 def lam(i):
     sex=i.split('-')[0]; ck,ak=tai(f'{C}/k/{i}.png'); c0,a0=tia(i,*tai(f'{C}/v/{i}.png')); xa=cv2.dilate(taygan(i,*ak.shape,True).astype(np.uint8),np.ones((5,5),np.uint8)) if i.endswith('-ben') else 0*ak; ak=ak*(1-xa) # nhìn ngang thì bỏ bàn tay bên kia ló ra: để lại thì bàn tay gần bị kéo to cho vừa, nhìn như sáu ngón
     a0=don(a0); c,a,dc=canhchung(c0,a0,ak); T=daunguyen(khop(nhan(ck,ak,sex),nhan(c,a,sex),chat(i,ak.shape[0])),i,ak); c,a=nan(c0,a0,T,dc,DU)
@@ -148,6 +153,7 @@ def lam(i):
         c,a=cang(c,a,ak,sex=='nu')
         if '-gia' in i and i.endswith('-sau'): c=khuyu(c,a)
         if sex=='nam' and not i.endswith('-cheo'): c,a=gau(c,a)
+    if i in RON: c=ron(i,c)
     d=np.hypot(T[...,0],T[...,1])[a[DU:]>.5]
     print(f'{i}: viền lệch tb/90/max  %.1f/%.1f/%.1f  →  %.1f/%.1f/%.1f px, dời chung %d,%d, dời riêng tối đa %.0f'%(*lech(a0,ak),*lech(a[DU:],ak),*dc,d.max()))
     for ma,c,a in [(i,c,a)]+[(i[:-len(q)]+l,c[:,::-1],a[:,::-1]) for q,l in (('-ben','-phai'),('-cheo','-cheophai')) if i.endswith(q)]: cv2.imwrite(f'{C}/g/{ma}.png',np.dstack([c,a*255]).astype(np.uint8)); xuat(ma,c,a) # người cân hai bên nên góc quay sang phải là ảnh lật của góc quay sang trái

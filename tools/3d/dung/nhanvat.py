@@ -91,6 +91,8 @@ class NhanVat:
             for T,c,k in ve: r=((T-c)*er).sum(1); T[q]+=(w[q]*k*(M@r[g]-r[q]))[:,None]*er[q]
         Nv=npha(V,F); Nv*=np.sign(np.einsum('ij,ij->i',Nv,V-V.mean(0)).sum()); kh=((NOI*cao+s.tac(V,s.tay)+s.tacchi(V,s.tay))*than)[:,None]*Nv; h=V[:,1]/s.H; em=(tron((.45-h)/.05)*(1-s.tay)+tron((s.tay-.2)/.4))[:,None]*(1-hop(ban))[:,None]; goi=s.tacchi(V,s.tay,1)*than; mong=s.comong(V); s.V0=V=V+m0*kh-em*m0*hi+mong+(goi+s.xuong(V))[:,None]*Nv; s.net=s.net*(1-em)+kh+.4*mong; w=(tron((.6-h)/.05)*tron((h-.37)/.05)*(1-s.tay))[:,None]*.65
         for _ in range(24): s.net=s.net*(1-w)+w*(A@s.net) # dưới quần: khối cơ mượt, mông không nhọn
+        w=(np.exp(-.5*(V[:,0]/3.4)**2)*tron((h-.68)/.04)*tron((-V[:,2]-4)/3)*(1-hop(dau)))[:,None]*.6
+        for _ in range(40): s.net=s.net*(1-w)+w*(A@s.net) # rãnh giữa lưng trên và gáy: khối cơ gốc khoét sâu 4–5 cm ở người nhiều cơ, người thật 2–3 cm
         s.dv=dv; s.y0=y0; s.X=X; s.dau=dau; s.dui(); s.cangchan(); s.cuoi(); s.dinhdau=s.V0[np.argmax(s.V0[:,1])]*[0,1,1]; s.V0=s.phongdau(s.V0,hop(dau)); s.beo=s.matbeo()*.88
         s.vongdo()
     def phongdau(s,Y,w=np.ones(1)): return Y+w[:,None]*(Y-s.dinhdau)*(.045 if s.sx=='nam' else 0) # đầu nam to thêm, đỉnh đầu giữ nguyên nên cằm hạ xuống: gốc cằm cao hơn người thật 1,5 cm, cổ nhìn dài như ống
@@ -140,10 +142,10 @@ class NhanVat:
         if s.sx!='nu': return Y
         x,y,z=Y.T; y=y-s.mui[1]; z=z-s.mui[2]; d=y-3.2; g=lambda t,a:np.exp(-.5*(t/a)**2)
         c=tron((-4.6-y)/3.4)*tron((z+10)/6)*dau; mi=g(abs(x)-3.55,1.15)*tron((d+.1)/.4)*(1-tron((d-.55)/1.))*tron((z+8)/2)*dau; m=g(x,1.3)*g(y,1.1)*g(z,1.6)*dau
-        return Y+np.stack([-.12*m*x,1.05*c+.27*mi,-.6*c-.07*mi-.35*m],1)
+        moi=g(x,1.5)*tron((z+4)/2)*dau; return Y+np.stack([-.12*m*x,1.05*c+.27*mi,-.6*c-.07*mi-.35*m-.16*moi*g(y+4.25,.4)+.3*moi*g(y+5.3,.5)],1)
     def matbeo(s):
         V=s.V0; N=npha(V,s.F); N*=np.sign(np.einsum('ij,ij->i',np.cross(V[s.F[:,0]],V[s.F[:,1]]),V[s.F[:,2]]).sum()); m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()] if s.sx=='nam' else mui-[0,3.07,1.1]; s.moc=dict(mui=mui,cam=cam); L=mui[1]-cam[1]; o=np.array([0,mui[1],mui[2]-11.]); d=V-o; az=np.degrees(np.arctan2(abs(d[:,0]),d[:,2])); t=(V[:,1]-cam[1])/L # 0 cằm, 1 chóp mũi
-        nu=s.sx=='nu'; ma=np.exp(-.5*((az-43)/20)**2)*np.exp(-.5*((t-(.9 if nu else .7))/(.55 if nu else .62))**2); ham=np.exp(-.5*((t+.12)/.42)**2)*tron((az-14)/22)*tron((112-az)/40); thai=np.exp(-.5*((az-72)/18)**2)*np.exp(-.5*((t-2.3)/.7)**2); duoi=tron((-N[:,1]-.15)/.5)*tron((t+1.2)/.6)*tron((.25-t)/.5)*tron((75-az)/40); w=np.clip(1.*ma+(.2 if nu else .42)*ham+1.2*duoi+.35*thai,0,1.3)*tron((s.dau+.25)/.5); mieng=tron((40-az)/22)*tron((t+.25)/.4)*tron((1.55-t)/.4)*(s.dau>.5)
+        nu=s.sx=='nu'; ma=np.exp(-.5*((az-43)/20)**2)*np.exp(-.5*((t-(.9 if nu else .7))/(.55 if nu else .62))**2); ham=np.exp(-.5*((t+.12)/.42)**2)*tron((az-14)/22)*tron((112-az)/40); thai=np.exp(-.5*((az-72)/18)**2)*np.exp(-.5*((t-2.3)/.7)**2); duoi=tron((-N[:,1]-.15)/.5)*tron((t+1.2)/.6)*tron((.25-t)/.5)*tron((75-az)/40); w=np.clip(1.*ma+(.2 if nu else .42)*ham+(1.2 if nu else 1.9)*duoi+.35*thai,0,1.3)*tron((s.dau+.25)/.5); mieng=tron((40-az)/22)*tron((t+.25)/.4)*tron((1.55-t)/.4)*(s.dau>.5)
         for _ in range(4): w=.5*w+.5*(s.A@w)
         N=N.copy()
         for _ in range(30): N=.5*N+.5*(s.A@N) # hướng phồng thật mượt, không thì khóe miệng người béo bị nhíu
@@ -152,8 +154,8 @@ class NhanVat:
         "ba trường cộng thêm (1 đơn vị): bung = bụng nhô 1 cm, trễ xuống đè lên cạp quần, bụng dưới đầy theo (không thì trước quần có bậc), mỡ eo hai bên tràn trên cạp, ngực nam xệ nhẹ, đùi trong nam khép lại; gu = lưng trên hơi còng, đầu đưa ra trước; gia = má chùng xuống, thái dương và má hóp, vai xuôi, ngực chùng có nếp, xương đòn lộ"
         V,H=s.V0,s.H; C=CAO[s.sx]; h=V[:,1]/H; ta=tron((s.tay-.1)/.6); than=(1-ta)*(1-tron((s.dau-.05)/.3)); co=V[(abs(h-C['waist'])<.012)&(ta<.1)]; cz=(co[:,2].max()+co[:,2].min())/2; az=np.degrees(np.arctan2(abs(V[:,0]),V[:,2]-cz)); g=lambda t,a,b:np.exp(-.5*(t/np.where(t>0,b,a))**2)
         w=g(h-(C['waist']+(.004 if s.sx=='nam' else -.006)),.036 if s.sx=='nam' else .05,.05 if s.sx=='nam' else .062)*np.exp(-.5*(az/50)**2)+(.2 if s.sx=='nam' else .6)*g(h-.527,.026,.03)*np.exp(-.5*(az/42)**2); e=.62*g(h-(C['waist']-.012),.045,.06)*np.exp(-.5*((az-100)/32)**2); tre=.3*g(h-(C['waist']-.028),.03,.026)*np.exp(-(az/76)**4); r=np.stack([V[:,0],0*az,V[:,2]-cz],1); r/=np.linalg.norm(r,axis=1,keepdims=True)+1e-9; u=V[:,1]-CAP[s.sx]*H+DOC*V[:,2]; tran=(.13 if s.sx=='nam' else .22)*g(u-4.2,2.2,3.4)*(np.exp(-.5*((az-100)/42)**2)+.45*np.exp(-.5*(az/40)**2))-.09*np.exp(-.5*((u+1.2)/1.7)**2) # mỡ tràn trên cạp, cạp thắt lại một chút
-        ngan=-(.14*np.exp(-.5*((az-90)/36)**2)+.12*np.exp(-.5*(az/42)**2))*g(h-.684,.014,.018)*(s.sx=='nam') # ngấn dưới ngực nam béo, vòng ra hai sườn: thiếu thì ngực, bụng liền một khối như cái ống
-        bung=(((tran+ngan)*than)[:,None]*r)+((w*than)[:,None]*(r*[.75,1,1]+[0,-.18,0])-(tre*than)[:,None]*[0,1,0]-(.38*(s.sx=='nam')*g(h-.425,.075,.02)*np.exp(-.5*((abs(V[:,0])-1.5-22*np.clip(.43-h,0,.2))/3.4)**2)*than*np.sign(V[:,0]))[:,None]*[1,0,0]+(e*than)[:,None]*r+(.42*(s.sx=='nam')*np.exp(-.5*((abs(V[:,0])-9.6)/4.8)**2)*g(h-.722,.021,.04)*tron(V[:,2]/4)*than)[:,None]*[0,-.4,1])
+        ngan=-(.14*np.exp(-.5*((az-90)/36)**2)+.13*np.exp(-.5*(az/46)**2))*g(h-.682,.013,.019)*(s.sx=='nam') # ngấn dưới ngực nam béo, vòng ra hai sườn: thiếu thì ngực, bụng liền một khối như cái ống
+        bung=(((tran+ngan)*than)[:,None]*r)+((w*than)[:,None]*(r*[.75,1,1]+[0,-.18,0])-(tre*than)[:,None]*[0,1,0]-(.38*(s.sx=='nam')*g(h-.425,.075,.02)*np.exp(-.5*((abs(V[:,0])-1.5-22*np.clip(.43-h,0,.2))/3.4)**2)*than*np.sign(V[:,0]))[:,None]*[1,0,0]+(e*than)[:,None]*r+(.42*(s.sx=='nam')*np.exp(-.5*((abs(V[:,0])-9.4)/5.)**2)*g(h-.715,.026,.043)*tron(V[:,2]/4)*than)[:,None]*[0,-.4,1])
         if s.sx=='nu': bung=bung-(.2*np.exp(-.5*(((abs(V[:,0])-11)/4)**2+((h-.722)/.032)**2))*tron(V[:,2]/4)*than*np.sign(V[:,0]))[:,None]*[1,0,0] # ngực người béo gọn vào trong, không tràn ra ngoài sườn
         y=V[:,1]; y0,yn=.70*H,.835*H; yv=.80*H; f=lambda y:np.where(y<y0,0,np.where(y<yn,(y-y0)**2/(2*(yn-y0)),(yn-y0)/2+(np.minimum(y,.885*H)-yn)*1.5)); goc=.12; dz=((1-ta)*f(y)+ta*f(np.maximum(np.minimum(y,yv),yv)))*goc; xu=tron((y-y0)/(yn-y0)); gu=np.stack([-.012*V[:,0]*(1-ta)*xu*(1-s.dau),-.55*np.where(ta>.5,1,xu),dz],1)
         for _ in range(12): gu=.5*gu+.5*(s.A@gu)

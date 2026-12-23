@@ -52,7 +52,7 @@ const SKIN = (map, normalMap, nep) => mixed(new MeshPhysicalMaterial({ map, norm
 });
 // Vải: vE.x = khoảng cách (cm) tới mép (kẻ đường may), vE.y = tới cạp quần hay gấu áo (2,4 cm đầu là dải xanh)
 const VAI = () => mixed(new MeshPhysicalMaterial({ roughness: 0.8, sheen: 0.22, sheenRoughness: 0.45, sheenColor: new Color('#aebcff').multiplyScalar(0.35), side: DoubleSide }), 'vai', { vien: '.15', oc: 'mix(.55, 1.0, vO)', end: QUANH('vec3(1.3 * qu)'), // khe đũng, dưới ngực áo không đen kịt
-  vs: 'attribute vec3 aE; attribute float aS; varying vec3 vE; varying float vS;', vm: 'vE = aE; vS = aS;', u: { uVai: { value: new Color('#2b3352') }, uCap: { value: new Color('#2F6BF6') } },
+  vs: 'attribute vec3 aE; attribute float aS; varying vec3 vE; varying float vS;', vm: 'vE = aE; vS = aS;', u: { uVai: { value: new Color('#454c62') }, uCap: { value: new Color('#2F6BF6') } },
   color: `float w = max(fwidth(vE.x), 1e-4), k = vE.y, wk = max(fwidth(k), 1e-4); diffuseColor.rgb = mix(uVai, uCap, 1.0 - smoothstep(2.4 - wk * .7, 2.4 + wk * .7, k)) * (1.0 - .38 * smoothstep(.07 + w, .07 - w * .2, abs(vE.x - 1.0)) * step(2.4, k));
     float ws = max(fwidth(vS), 1e-4); diffuseColor.rgb = mix(diffuseColor.rgb, uCap, (1.0 - smoothstep(.75 - ws * .7, .75 + ws * .7, abs(vS))) * step(2.4, k) * (1.0 - smoothstep(2.0, 4.0, ws)));`,
   fs: 'varying vec3 vE; varying float vS; uniform vec3 uVai, uCap;',

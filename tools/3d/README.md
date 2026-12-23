@@ -39,6 +39,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay) | `catnoi()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối |
 | Thân trơn, không nếp | `trondoc()` trong `nhanvat.py` làm trơn cả thân theo bán kính quanh trục người, khối cơ đặt lên sau |
 | Đùi nam; gối, bắp chân, cổ chân, chân thẳng hay cong | `dui()`; `cangchan()`, `tacchi(…, 1)` (xương bánh chè, bắp chân ai cũng có) trong `nhanvat.py` |
+| Rãnh giữa lưng, gáy ở người nhiều cơ | vòng làm mượt `s.net` thứ hai trong `__init__` của `nhanvat.py`: khối cơ gốc khoét sâu 4–5 cm, người thật 2–3 cm |
 | Mông (đầy, tròn) | `comong()` trong `nhanvat.py`, rãnh giữa trên vải ở `may()` trong `may.py` |
 | Quầng mắt, mũi đỏ, râu | `suada()` trong `anh.py` |
 | Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `src/scripts/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |

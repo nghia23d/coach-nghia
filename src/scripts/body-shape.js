@@ -32,7 +32,7 @@ export function tape(P, from, n) { const { pts } = hull(P, from, n); return pts.
 // Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
 export function net({ nu, bf, FFMI, FMI, age = 30 }) {
   const gay = clamp(((nu ? 32 : 25) - bf) / 7, 0, 1), nac = clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0, 1), co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * Math.max(0.2, nac), gia = clamp((age - 45) / 30, 0, 1.15);
-  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35) * (nu ? 0.7 : 1), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.7 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
+  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.75) * (nu ? 0.75 : 1), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.7 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
 }
 
 const HUONG = 72, U = Array.from({ length: HUONG }, (_, i) => [Math.cos((i * 2 * Math.PI) / HUONG), Math.sin((i * 2 * Math.PI) / HUONG)]);

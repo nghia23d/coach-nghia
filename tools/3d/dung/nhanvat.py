@@ -139,7 +139,7 @@ class NhanVat:
         V[:,0]=d*np.maximum(x+w*g*((x-cx)*-.09-1.),0); V[:,2]+=w*(V[:,2]-cz)*.07
     def cuoi(s): # nhếch nhẹ hai khóe miệng
         V=s.V0; c=(.152,.268) if s.sx=='nam' else (.153,.265); c=V[s.noi[np.argmin(((s.uv-c)**2).sum(1)+9*(s.dau[s.noi]<.5))]] # khóe trái; khóe phải lấy đối xứng để miệng không lệch
-        for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.25**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*(.08 if s.sx=='nam' else .3),.7 if s.sx=='nam' else .97,-.05])
+        for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.25**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*(.08 if s.sx=='nam' else .2),.7 if s.sx=='nam' else .8,-.05])
         if s.sx=='nu': # hàm và cằm nữ thon lại: gốc hàm vuông như nam
             m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()]; t=(V[:,1]-cam[1])/(mui[1]-cam[1]); w=tron((1.25-t)/1.)*tron((t+1.3)/1.)*tron((s.dau-.05)/.5)*tron((V[:,2]-mui[2]+15)/6); V[:,0]*=1-.11*w; s.mui=mui; V=s.nanmat(V,tron((s.dau-.05)/.5))
         m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; X=abs(V[:,0]); xd=7. if s.sx=='nam' else 6.6; y,z=V[:,1]-mui[1]-1.,V[:,2]-mui[2]+13.5; w=tron((s.dau-.5)/.3)*tron((y+6.5)/1.5)*tron((6.2-y)/1.)*tron((z+6)/1.5)*tron((5-z)/1.5); r=np.maximum(X-xd,0); k=w*tron(r/.9) # tai nhỏ lại và nép vào đầu: gốc cao 9 cm, vểnh 2,3 cm, người thật cao hơn 6 cm. Nữ chỉ thu nhỏ chút: nép vào thì tai chìm nửa vời trong tóc

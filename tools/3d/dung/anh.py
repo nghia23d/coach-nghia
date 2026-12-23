@@ -33,6 +33,7 @@ def van(n): # vân nổi: thân lấy khối cơ đã lọc nét mảnh, mặt, 
     O,S,d,_=doc(n); w=cv2.GaussianBlur(cv2.dilate(cho(n,'Head','hand','thumb','index','middle','ring','pinky','foot','ball'),np.ones((7,7))),(0,0),5)[...,None]/255.; O*=1.5; O/=np.maximum(1,np.linalg.norm(O,axis=2,keepdims=True)/.55)**.7
     if n=='nam': S*=1-(.75*sum(np.exp(-((X-x)/11.)**4-((Y-276)/11.)**4) for x in(149,229))+.8*sum(np.exp(-((X-x)/10.)**4-((Y-238)/8.)**4) for x in(178,200)))[...,None]
     if n=='nu': S*=1-(.9*np.exp(-((X-187)/11.)**4-((Y-248)/12.)**4)+.85*sum(np.exp(-((X-x)/9.)**4-((Y-274)/8.)**4) for x in(151,227)))[...,None] # nét đứng dưới mũi, hai lỗ lõm ở khóe miệng
+    S*=1-((.85 if n=='nu' else .55)*np.exp(-((X-189)/30.)**4-((Y-291-.012*(X-189)**2)/7.)**4))[...,None] # nếp cong úp dưới môi dưới: để nguyên thì nhìn xa thành miệng mếu
     N,k,D,kd=them(n); O=O*(1-k)+.75*N*k+D*kd
     G=O*(1-w)+S*w; m=(d>0).astype(np.float32); mo=lambda z,s:cv2.GaussianBlur(z*m,(0,0),s)/np.maximum(cv2.GaussianBlur(m,(0,0),s),.05); k=np.gradient(G[...,0],axis=1)+np.gradient(G[...,1],axis=0); k=np.maximum(mo(k,1.5)*4+mo(k,4)*5,0); N=np.stack([-G[...,0],G[...,1],np.ones(d.shape)],2); N/=np.linalg.norm(N,axis=2,keepdims=True)
     return np.stack([(1-.35*np.tanh(k*1.1))*255,(N[...,1]+1)*127.5,(N[...,0]+1)*127.5],2).round().clip(0,255).astype(np.uint8)

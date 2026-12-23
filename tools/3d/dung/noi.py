@@ -5,11 +5,17 @@ def dao(uv,F): # số hiệu mảnh uv trên từng điểm ảnh, đã nới ra
     n=len(uv); g=cc(sp.coo_matrix((np.ones(len(F)*2),(np.r_[F[:,0],F[:,1]],np.r_[F[:,1],F[:,2]])),shape=(n,n)),False)[1]; m=np.zeros((R,R),np.int32)
     for f in F: cv2.fillConvexPoly(m,np.round(uv[f]*R).astype(np.int32),int(g[f[0]])+1)
     return m
-def doc(sx,mem=5.,nguc=11.):
+def ve(uv,F,w): # vẽ một đại lượng theo đỉnh lên ảnh da
+    m=np.zeros((R,R),np.float32)
+    for f,c in zip(F,w[F].mean(1)):
+        if c>.01: cv2.fillConvexPoly(m,np.round(uv[f]*R).astype(np.int32),float(c))
+    return cv2.GaussianBlur(m,(0,0),4)
+def doc(sx,mem=5.,nguc=11.,lung=9.,chan=8.):
     "độ dốc (sang phải, xuống dưới) đã lọc nét mảnh, bản gốc, số hiệu mảnh, lưới"
     a=cv2.resize(cv2.imread(Q+f"Base Characters/Godot - UE/T_Superhero_{'Male' if sx=='nam' else 'Female'}_Normal.png").astype(np.float32),(R,R),interpolation=cv2.INTER_AREA)/127.5-1; z=np.maximum(a[...,0],.25); S=np.stack([-a[...,2]/z,a[...,1]/z],2); T=nguoi(sx)[0]['than']; d=dao(T['uv'],T['F'])
     X,Y=np.meshgrid(np.arange(R),np.arange(R)); w=(np.exp(-((X-137)/112.)**8-((Y-618)/52.)**6)*(1-np.exp(-((X-137)/11.)**4)) if sx=='nam' else 0*X)[...,None]; S=S*(1+.4*np.exp(-((X-137)/66.)**6-((Y-494)/56.)**6)*(sx=='nam'))[...,None] # ngực nam: bỏ các rãnh chéo trong lòng ngực, chỉ giữ bờ dưới và rãnh giữa; múi bụng rõ thêm
-    return loc(S,d,mem)*(1-w)+loc(S,d,nguc)*w,S,d,T
+    V=T['V']; h=V[:,1]/V[:,1].max(); u=lambda t:np.clip(t,0,1); l=ve(T['uv'],T['F'],u((h-.58)/.03)*u((.85-h)/.03)*u((.02-V[:,2])/.03)*u((.19-abs(V[:,0]))/.03))[...,None]; c=ve(T['uv'],T['F'],u((.42-h)/.06)*u((h-.07)/.03)*(abs(V[:,0])<.3))[...,None]; w=w*(1-l) # lưng: rãnh dọc dưới bả vai nhìn như xương sườn; gối, bắp chân: đỡ nổi cục
+    return loc(S,d,mem)*(1-w-l-c)+loc(S,d,nguc)*w+loc(S,d,lung)*l+loc(S,d,chan)*c,S,d,T
 def loc(S,d,s): # làm mờ riêng từng mảnh uv, không lấy lẫn mảnh bên cạnh
     O=np.zeros_like(S); G=lambda x:cv2.GaussianBlur(x,(0,0),s)
     for k in np.unique(d)[1:]: m=(d==k).astype(np.float32); O+=(G(S*m[...,None])/np.maximum(G(m),.02)[...,None])*m[...,None]

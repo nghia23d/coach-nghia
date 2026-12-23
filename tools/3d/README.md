@@ -33,13 +33,16 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Cạp quần, gấu quần, cổ áo, độ dày vải | `KT`, `DOC`, `VAI`, `fa` trong `may.py` |
 | Màu vải, màu tóc | `uVai`, `uCap`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
 | Kiểu tóc | hai lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/` |
-| Cơ nổi nhiều hay ít | `NOI` trong `nhanvat.py` (khối thật), `net()` trong `src/scripts/body-shape.js` (theo % mỡ, tuổi); mịn hay gắt: `mem`, `nguc` của `doc()` trong `noi.py` |
-| Ngực, đùi nam | `conguc()`, `dui()` trong `nhanvat.py` |
+| Cơ nổi nhiều hay ít | `NOI` trong `nhanvat.py` (khối thật), `net()` trong `src/scripts/body-shape.js` (theo % mỡ, tuổi); mịn hay gắt từng vùng: `mem`, `nguc`, `lung`, `chan` của `doc()` trong `noi.py` |
+| Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay) | `catnoi()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối |
+| Ngực, đùi nam | trong `nhanvat.py`: `trondoc()` làm trơn mặt ngực, `conguc()` đắp khối ngực lên, `dui()` |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |
 | Hai chân rộng hay khép, tay xa thân | `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày, miệng cười | `nghieng()` trong `may.py`, `cuoi()` trong `nhanvat.py` |
+| Lọn tóc nữ trước mặt; sợi tóc | `vuot()` trong `may.py`; `toc()` trong `anh.py` |
+| Da ửng hồng ở gối, khuỷu, vai | biến `do` cuối `may()` trong `may.py` |
 | Bụng nhô, lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
-| Cỡ bàn tay, bàn chân | `THU` trong `nhanvat.py` |
+| Cỡ bàn tay, bàn chân; bề ngang bàn chân | `THU` và dòng "bàn chân thon lại" trong `nhanvat.py` |
 | Chỗ lưới bị gập (nách, đũng, vai) | `lam()` trong `nhanvat.py` |
 | Dáng gốc, tỉ lệ bề dày | `goc.json` |
 

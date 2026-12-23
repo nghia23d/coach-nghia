@@ -24,7 +24,12 @@ for n,p in(('nam','Textures/T_Superhero_Male_Ligh.png'),('nu','Textures/T_Superh
     a=cv2.resize(cv2.imread(Q+p),(1024,1024),interpolation=cv2.INTER_AREA); f=a.astype(int); xam=(f.max(2)-f.min(2)<26)&(f.max(2)>90); xam=cv2.morphologyEx(xam.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5))); xam=cv2.dilate(xam,np.ones((9,9))); a=suada(cv2.inpaint(a,xam*255,3,cv2.INPAINT_TELEA),n); np.savez_compressed(f'tex/mau-{n}.npz',a=a[:,:,::-1],xam=xam>0); O('da-'+n,a,92)
     O('van-'+n,van(n),93)
 m=cv2.resize(cv2.imread(Q+'Godot - UE/T_Eye_Brown.png'),(256,256),interpolation=cv2.INTER_AREA).astype(np.float32); d=(m.max(2)-m.min(2))/np.maximum(m.max(2),1); m*=1-.5*np.clip((d-.25)/.25,0,1)[...,None]; O('mat',m.astype(np.uint8),88) # tròng mắt nâu sẫm
-for k,n in((1,'nam'),(2,'nu')): O(f'toc-{n}',cv2.resize(cv2.imread(Q+f'Godot - UE/T_Hair_{k}_BaseColor.png'),(512,512),interpolation=cv2.INTER_AREA),80)
+def toc(k,n): # tóc: thêm sợi chạy dọc theo lọn (lọn xếp đứng trong ảnh), khe giữa các lọn tối hơn theo bản đồ nổi; không có thì nhìn như nhựa
+    P=Q+f'../Hairstyles/Origin at 0/glTF (Godot)/T_Hair_{k}_'; doc_=lambda t:cv2.resize(cv2.imread(P+t+'.png')[...,:3],(1024,1024),interpolation=cv2.INTER_AREA).astype(np.float32); a=doc_('BaseColor'); z=doc_('Normal')[...,:1]/127.5-1; r=np.random.default_rng(5)
+    def h(x,y): n=cv2.GaussianBlur(r.standard_normal((1024,1024)).astype(np.float32),(0,0),sigmaX=x,sigmaY=y); return (n/n.std())[...,None]
+    may=nguoi(n)[0]['may']; m=np.zeros((1024,1024),np.uint8); [cv2.fillConvexPoly(m,np.round(may['uv'][f]*1024).astype(np.int32),255) for f in may['F']]; m=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),2)[...,None]/255. # chân mày dùng chung ảnh này: giữ nguyên, kẻo vằn sọc
+    b=a*((.55+.45*np.clip(z,0,1)**2)*np.exp(.17*h(1.7,60)+.09*h(5,90))*(1-m)+m*.8); return cv2.resize(np.clip(b*a.mean()/b.mean(),0,255),(512,512),interpolation=cv2.INTER_AREA).astype(np.uint8)
+for k,n in((1,'nam'),(2,'nu')): O(f'toc-{n}',toc(k,n),84)
 
 # nếp nhăn người lớn tuổi, dùng chung hai giới (hai ảnh da xếp mặt gần trùng nhau): nhân vào màu da, 128 = giữ nguyên. Tọa độ là điểm ảnh trên ảnh da 1024, vùng x 20–368, y 51–379
 def nep():

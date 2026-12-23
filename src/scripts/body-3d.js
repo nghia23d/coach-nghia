@@ -55,7 +55,7 @@ const VAI = () => mixed(new MeshPhysicalMaterial({ roughness: 0.8, sheen: 0.5, s
   color: `float w = max(fwidth(vE.x), 1e-4), k = vE.y, wk = max(fwidth(k), 1e-4); diffuseColor.rgb = mix(uVai, uCap, 1.0 - smoothstep(2.4 - wk * .7, 2.4 + wk * .7, k)) * (1.0 - .38 * smoothstep(.07 + w, .07 - w * .2, abs(vE.x - 1.0)) * step(2.4, k));`,
 });
 const EYE = (map) => mixed(new MeshPhysicalMaterial({ map, roughness: 0.25, specularIntensity: 0.3, clearcoat: 0.3, clearcoatRoughness: 0.05, color: new Color(0.9, 0.9, 0.9) }), 'mat');
-const DEN = new Color('#3a2920'), BAC = new Color('#c0bab2'), HAIR = (map) => mixed(new MeshPhysicalMaterial({ map, roughness: 0.48, specularIntensity: 0.85, side: DoubleSide }), 'toc', { vien: '.2' }); // tóc và chân mày, bạc dần từ 45 tuổi
+const DEN = new Color('#3a2920'), BAC = new Color('#c0bab2'), HAIR = (map) => mixed(new MeshPhysicalMaterial({ map, roughness: 0.55, specularIntensity: 0.8, side: DoubleSide }), 'toc', { vien: '.2', map: 'vec4 soi = texture2D(map, vMapUv); diffuseColor *= soi;', oc: 'vO * mix(.6, 1.1, smoothstep(.35, .75, soi.g))' }); // tóc và chân mày, bạc dần từ 45 tuổi
 
 // Quầng xanh của dáng hôm nay: vẽ trước, thân người vẽ đè lên sau nên chỉ còn lộ phần đã nhỏ đi. Độ trong = độ sáng để nền trang vẫn thấy qua
 const uA = { value: 0 }, AURA = () => mixed(new MeshStandardMaterial({ depthWrite: false, depthTest: false, blending: AdditiveBlending }), 'bong', { u: { uT: { value: 0 }, uA }, fs: 'uniform float uA;', end: 'reflectedLight.directDiffuse = reflectedLight.indirectDiffuse = reflectedLight.directSpecular = reflectedLight.indirectSpecular = vec3(0.0); totalEmissiveRadiance = vec3(.10, .27, 1.0); diffuseColor.a = uA * (.20 + .62 * pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 1.4));' });
@@ -150,14 +150,14 @@ export async function mount3D(box) {
   // Vị trí chữ chỉ tính lại khi dáng, cỡ khung đổi (theo góc nhìn cả người); đường kẻ tới nhãn thì theo hình từng khung hình
   const place = () => {
     const x0 = Math.max(12, px(home, -0.62, 0, 0)[0] - 26), top = px(home, 0, H, 0)[1], y = (h) => px(home, 0, h, 0)[1]; let o = `<path d="M${f1(x0)} ${f1(top)}V${f1(y(0))}"/>`;
-    for (let h = 0; h <= H * 100 - 3; h += 10) { const b = h % 50 === 0; o += `<path d="M${f1(x0)} ${f1(y(h / 100))}h${b ? 9 : 5}"/>${b && h ? `<text x="${f1(x0 + 14)}" y="${f1(y(h / 100) + 4)}">${h}</text>` : ''}`; }
+    for (let h = 0; h <= H * 100 - 3; h += 10) { const b = h % 50 === 0; o += `<path d="M${f1(x0)} ${f1(y(h / 100))}h${b ? 9 : 5}"/>${b && h && H * 100 - h > 7 ? `<text x="${f1(x0 + 14)}" y="${f1(y(h / 100) + 4)}">${h}</text>` : ''}`; }
     axis.innerHTML = o + `<path class="top" d="M${f1(x0 - 5)} ${f1(top)}h20"/><text class="top" x="${f1(x0 + 20)}" y="${f1(top + 5)}">${n1(H * 100)} cm</text>`;
     const gap = Math.min(matchMedia('(pointer: coarse)').matches ? 42 : 36, (HH - 20) / LAB.length), Y = LAB.map(([k]) => { const r = P.ring(k, uT.value); let s = 0; for (let i = 1; i < r.length; i += 3) s += r[i]; return px(home, 0, (s * 3) / r.length, 0)[1]; });
     const cho = xepNhan(Y, gap, matchMedia('(max-width: 999px)').matches ? 48 : gap / 2, HH - gap / 2); // màn nhỏ: chừa chỗ cho tiêu đề ở góc trên phải
     LAB.forEach(([k], i) => { tag[k].y = cho[i]; tag[k].w = tag[k].btn.offsetWidth; tag[k].btn.style.transform = `translateY(${f1(cho[i])}px) translateY(-50%)`; });
   };
   // Chấm nằm trên mặt trước của thân, cách mép một chút; đường kẻ chéo tới nhãn nên hai chỗ sát nhau (ngực, bắp tay) không chồng lên nhau
-  const lines = () => { for (const [k] of LAB) { const g = tag[k]; if (sel && sel !== k) continue; const r = P.ring(k, uT.value), n = r.length / 3; let cx = 0, cz = 0, hi = -1, D = 1e9, x = 0, y = 0; for (let i = 0; i < r.length; i += 3) { cx += r[i] / n; cz += r[i + 2] / n; hi = Math.max(hi, r[i]); } const to = cx + (hi - cx) * ({ chest: 0.6, hip: 0.5, thigh: 0.5 }[k] ?? 0.8);
+  const lines = () => { for (const [k] of LAB) { const g = tag[k]; if (sel && sel !== k) continue; const r = P.ring(k, uT.value), n = r.length / 3; let cx = 0, cz = 0, hi = -1, D = 1e9, x = 0, y = 0; for (let i = 0; i < r.length; i += 3) { cx += r[i] / n; cz += r[i + 2] / n; hi = Math.max(hi, r[i]); } const to = cx + (hi - cx) * ({ neck: 0.45, chest: 0.6, hip: 0.7, thigh: 0.2 }[k] ?? 0.8);
     for (let i = 0; i < r.length; i += 3) if (r[i + 2] >= cz && Math.abs(r[i] - to) < D) { D = Math.abs(r[i] - to); [x, y] = px(cam, r[i], r[i + 1], r[i + 2]); }
     const xe = W - g.w - 6; g.line.setAttribute('d', `M${f1(x)} ${f1(y)}L${f1(Math.max(x, xe - 12))} ${f1(g.y)}H${f1(Math.max(x, xe))}`); g.dot.setAttribute('cx', f1(x)); g.dot.setAttribute('cy', f1(y)); } };
   const numbers = () => { const [A, C] = goal(), M = A.M, G = C.M; for (const [k] of LAB) { const v = lerp(M[k], G[k], t), real = M.real[k] && !t; tag[k].num.textContent = real ? n1(v) : `~${Math.round(v)}`; } };

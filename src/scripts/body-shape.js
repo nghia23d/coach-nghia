@@ -32,7 +32,7 @@ export function tape(P, from, n) { const { pts } = hull(P, from, n); return pts.
 // Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
 export function net({ nu, bf, FFMI, FMI, age = 30 }) {
   const gay = clamp(((nu ? 32 : 25) - bf) / 7, 0, 1), nac = clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0, 1), co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * Math.max(0.2, nac), gia = clamp((age - 45) / 30, 0, 1.15);
-  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.2 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
+  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.7 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
 }
 
 const HUONG = 72, U = Array.from({ length: HUONG }, (_, i) => [Math.cos((i * 2 * Math.PI) / HUONG), Math.sin((i * 2 * Math.PI) / HUONG)]);
@@ -99,9 +99,12 @@ export function body(pack) {
 
   // Khép chân cho tới khi hai đùi ép vào nhau (lún mỗi bên 1 cm, sát đũng 4 cm, khuất bên trong) hoặc hai bàn chân cách nhau 10 cm: đẩy ngang từng lát cắt nên vòng đùi, vòng bắp chân giữ nguyên. da: độ dời theo chiều cao, bắt đầu êm từ đũng quần; sát đũng tính như đã dời 25 cm, không thì kéo cân nặng tới lúc hai đùi chạm nhau là bàn chân nhảy
   const da = (h) => (h > 0.5 ? 0 : h > 0.38 ? (0.5 - h) ** 2 / 0.24 : 0.44 - h) * meta.H, cao = (P, i) => P[i * 3 + 1] / meta.H;
+  const chanGiua = [0.09, 0.27, 0.39].map((h0) => Array.from({ length: n }, (_, i) => i).filter((i) => Math.abs(cao(goc, i) - h0) < 0.015 && goc[i * 3] > 0 && goc[i * 3] < 19));
   function khepChan(V, R) {
     let k = 0.075; for (let i = 0; i < n; i++) { const h = cao(goc, i); if (h < 0.43 && h > 0.03 && !canh[i] && goc[i * 3] > 0) k = Math.min(k, (V[i * 3] - (h < 0.1 ? 5 : -1 - 30 * clamp(h - 0.3, 0, 0.1))) / Math.max(da(h), 25)); } k = Math.max(k, 0);
-    for (const [P, G] of [[V, goc], [R, r0]]) for (let i = 0; i < P.length / 3; i++) { const h = cao(G, i), x = G[i * 3]; if (h < 0.5 && (P === R || canh[i] < 0.1)) P[i * 3] -= Math.sign(x) * Math.min(1, Math.abs(x) / 1.5) * k * da(h); }
+    const dich = (f) => { for (const [P, G] of [[V, goc], [R, r0]]) for (let i = 0; i < P.length / 3; i++) { const h = cao(G, i), x = G[i * 3]; if (h < 0.5 && (P === R || canh[i] < 0.1)) P[i * 3] -= Math.sign(x) * Math.min(1, Math.abs(x) / 1.5) * f(h); } }; dich((h) => k * da(h));
+    // Người béo: gối bị đẩy ra ngoài thành chân chữ O, trong khi đùi béo thật thì gối chụm vào. Đo gối lệch khỏi đường thẳng cổ chân – đùi rồi dời từng lát về
+    const [co, goi, dui] = chanGiua.map((L) => { let a = 99, b = -99; for (const i of L) { a = Math.min(a, V[i * 3]); b = Math.max(b, V[i * 3]); } return (a + b) / 2; }), cong_ = Math.max(0, goi - (co * 0.4 + dui * 0.6) - 0.3); dich((h) => cong_ * em(h, 0.07, 0.25) * (1 - em(h, 0.29, 0.42)));
   }
   // Thế đứng thả lỏng: dồn người lên một chân, vai nghiêng ngược hông, đầu hơi quay. Mỗi lát ngang chỉ xoay và dời cứng (tay đi theo vai, chân theo từng chân) nên vòng đo giữ nguyên
   const em = (h, a, b) => { const t = clamp((h - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };

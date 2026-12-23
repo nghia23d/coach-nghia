@@ -11,7 +11,7 @@ const FAQ = [
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Phân tích cơ thể: hình dáng, % mỡ, BMI, calo và macro', url, applicationCategory: 'HealthApplication', operatingSystem: 'Web', inLanguage: 'vi', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND' },
-    featureList: ['Người 3D xoay 360° theo chỉ số, nam và nữ', 'Xem dáng mục tiêu theo từng tuần', '% mỡ cơ thể bằng thước dây (công thức Hải quân Mỹ)', 'BMI chuẩn châu Á, tỉ lệ eo trên chiều cao', 'Chỉ số khối nạc (FFMI)', 'TDEE, calo mục tiêu, đạm, béo, tinh bột'],
+    featureList: ['Dáng người theo chỉ số, nam và nữ, xem được từ sáu góc', 'Xem dáng mục tiêu theo từng tuần', '% mỡ cơ thể bằng thước dây (công thức Hải quân Mỹ)', 'BMI chuẩn châu Á, tỉ lệ eo trên chiều cao', 'Chỉ số khối nạc (FFMI)', 'TDEE, calo mục tiêu, đạm, béo, tinh bột'],
     author: { '@type': 'Person', '@id': new URL('/gioi-thieu/#nghia', Astro.site).href, name: `Lê Trọng Nghĩa (${SITE.name})` } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];

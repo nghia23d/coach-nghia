@@ -1,15 +1,15 @@
-# Lưới 3D của công cụ Phân tích cơ thể
+# Lưới 3D dùng để làm tranh nhân vật
 
-Phần nhìn của nhân vật (mặt, da, đồ, ánh sáng) là ảnh AI vẽ, xem [ve/README.md](ve/README.md). File này nói cách dựng **lưới** bên dưới: dáng người, tay chân, kiểu tóc, đường may, và 46 hướng đổi dáng để vòng nào cũng đúng số đo.
+Người trên web là tranh phẳng, xem [ve/README.md](ve/README.md); muốn đổi mặt, da, đồ, ánh sáng thì đọc file đó. File này nói cách dựng **lưới** phía sau tranh, chỉ chạy ở máy mình: dáng người, tay chân, kiểu tóc, đường may, và 46 hướng đổi dáng để vòng nào cũng đúng số đo. Ít khi phải đụng tới.
 
-Kết quả là hai gói `nguoi-nam.bin.gz`, `nguoi-nu.bin.gz` cùng ảnh da, vân, tóc trong `tools/3d/ve/goc/`; `ve/trai.py` rút gọn chúng thành hai gói web tải (`public/assets/3d/`, ~0,5 MB). Chỉ chạy lại khi muốn đổi lưới, và chạy xong phải vẽ, nướng lại theo `ve/README.md`. Đổi công thức số đo thì sửa `src/scripts/body-figure.js`, không cần đụng tới đây.
+Kết quả là hai gói `nguoi-nam.bin.gz`, `nguoi-nu.bin.gz` cùng ảnh da, vân, tóc trong `tools/3d/ve/goc/`; `ve/trai.py` rút gọn chúng thành hai gói `tools/3d/nguoi-*.bin.gz` (~0,5 MB) cho `body-shape.js` đọc. Chỉ chạy lại khi muốn đổi lưới, và chạy xong phải vẽ lại theo `ve/README.md`. Đổi công thức số đo thì sửa `src/scripts/body-figure.js`, không cần đụng tới đây.
 
 ## Nguồn
 - Nhân vật (mặt, tóc, tay chân, ảnh da): **Universal Base Characters [Standard]** của Quaternius, CC0, tải ở https://quaternius.itch.io/universal-base-characters (bản miễn phí).
 - Các hướng đổi dáng (cao, béo, vai rộng, tay to…): **MHR** của Meta, giấy phép Apache 2.0, https://github.com/facebookresearch/MHR.
 - Bề dày ngực, bụng, mông theo vòng đo; cỡ bàn tay, bàn chân: ANSUR II, https://www.openlab.psu.edu/ansur2/.
 
-Ghi công nằm ở `public/assets/3d/GIAY-PHEP.txt` và trang `/ban-quyen/`. Đổi nguồn thì sửa cả hai.
+Ghi công nằm ở `public/assets/nguoi/GIAY-PHEP.txt` và trang `/ban-quyen/`. Đổi nguồn thì sửa cả hai.
 
 ## Chuẩn bị `tools/3d/.cache/` (không lên git)
 - `quaternius/ubc/`: giải nén gói Quaternius, giữ nguyên tên thư mục bên trong (`Base Characters/`, `Hairstyles/`).
@@ -39,20 +39,20 @@ Chép kết quả bước 4 và 5 vào `tools/3d/ve/goc/`, rồi làm tiếp the
 | Hình khối cơ | `nhanvat.py`: `tac()` (ngực, sáu múi, lưng nam), `tacchi()` (vai, tay, đùi, bắp chân cả hai giới, nữ bằng nửa). Viết bằng công thức theo cm nên luôn sạch và cân hai bên; `them()` trong `anh.py` tính lại đúng khối đó trên từng điểm ảnh, sửa xong chạy cả bước 4 và 5 |
 | Độ rõ của cơ tay, chân trên ảnh vân | `anh.py`, chỗ gọi `mo.tacchi(…, nhe=.7)`: tay nam nhân 1,4, còn lại nhân 1. Nhân 2 thì dưới vai, ở gối, ống chân hiện gờ như vẽ lên da; `nhe` làm thoải mép cơ vai, không có nó sau vai hiện vệt nâu |
 | Thân nam thon từ nách xuống eo | biến `xo` (cơ xô) trong `tac()`; thiếu nó dáng V bị thắt gấp dưới nách |
-| Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `src/scripts/body-shape.js` |
+| Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `tools/3d/body-shape.js` |
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay); vết nhăn ở nách, mép ngực, bắp tay | `catnoi()` rồi `damvan()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối, vân nhạt đi ở chỗ ảnh bị kéo giãn, cân hai bên |
 | Thân trơn, không nếp | `trondoc()` trong `nhanvat.py` làm trơn cả thân theo bán kính quanh trục người, khối cơ đặt lên sau |
 | Đùi nam; gối, bắp chân, cổ chân, chân thẳng hay cong | `dui()`; `cangchan()`, `tacchi(…, 1)` (xương bánh chè, bắp chân ai cũng có) trong `nhanvat.py` |
 | Rãnh giữa lưng, gáy ở người nhiều cơ | vòng làm mượt `s.net` thứ hai trong `__init__` của `nhanvat.py`: khối cơ gốc khoét sâu 4–5 cm, người thật 2–3 cm |
 | Mông (đầy, tròn) | `comong()` trong `nhanvat.py`, người nhiều cơ đầy thêm phần trên: dòng `if nam: s.net+=` trong `__init__`; rãnh giữa trên vải ở `may()` trong `may.py`. Đừng là phẳng vải ở chân mông: mông bị khoét, vòng đo hỏng |
 | Quầng mắt, mũi đỏ, râu | `suada()` trong `anh.py` |
-| Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `src/scripts/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
+| Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `tools/3d/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |
-| Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `src/scripts/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
-| Đầu ngoái về phía người xem khi xoay thân | `goDau()`, `vungCo()` trong `src/scripts/body-view.js`: vặn dần từ gốc cổ tới cằm, làm ở GPU nên không tốn thêm; vòng cổ ngoái theo trong `ring()` |
+| Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `tools/3d/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
+| Đầu ngoái về phía người xem khi xoay thân | `goDau()`, `vungCo()` trong `tools/3d/body-view.js`: vặn dần từ gốc cổ tới cằm, làm ở GPU nên không tốn thêm; vòng cổ ngoái theo trong `ring()` |
 | Viền vai, viền mông gãy góc | `tronvai()` trong `nhanvat.py` (làm mượt không co) |
-| Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`); lộ rõ tới đâu theo lượng mỡ: `xuong` trong `net()` ở `src/scripts/body-shape.js` |
-| Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `src/scripts/body-shape.js`: web tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
+| Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`); lộ rõ tới đâu theo lượng mỡ: `xuong` trong `net()` ở `tools/3d/body-shape.js` |
+| Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `tools/3d/body-shape.js`: lưới tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày | `nghieng()` trong `may.py`; màu chân mày, viền mi: `vM` trong vật liệu `HAIR` ở `khung-3d.js`. Lưới chân mày của Quaternius kèm cả viền mi mắt: viền mi phải nằm yên trên mí, dời theo mày là mặt dại đi |
 | Tròng mắt | dòng `T_Eye_Brown` trong `anh.py` |
 | Nếp cong úp dưới môi dưới (nhìn xa thành miệng mếu) | dòng `S*=1-…` ngay trước `them(n)` trong `van()` của `anh.py` |
@@ -62,7 +62,7 @@ Chép kết quả bước 4 và 5 vào `tools/3d/ve/goc/`, rồi làm tiếp the
 | Da ửng hồng ở gối, khuỷu, vai; cẳng tay, cẳng chân rám hơn thân | biến `do`, `nang` cuối `may()` trong `may.py`; bàn tay, bàn chân, rốn: `suada()` trong `anh.py` |
 | Da lốm đốm nhẹ, chỗ bóng chỗ lì; da người lớn tuổi hơi nhăn (`uGia`); bóng trên da ấm hay xám | `loang` và dòng `end` của `SKIN` trong `khung-3d.js`. Đậm hơn chút là giống bệnh ngoài da |
 | Bụng dưới người béo thụt gắt vào bẹn trong quần | `pb` trong `may.py` (chỉ nữ: áp cho nam thì vòng mông lệch quá 0,5 cm) |
-| Bụng nhô, mỡ tràn trên cạp quần (`tran`), ngấn dưới ngực nam béo (`ngan`), lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
+| Bụng nhô, mỡ tràn trên cạp quần (`tran`), ngấn dưới ngực nam béo (`ngan`), lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `tools/3d/body-shape.js` |
 | Cỡ bàn tay, bàn chân; bề ngang bàn chân | `THU` và dòng "bàn chân thon lại" trong `nhanvat.py` |
 | Chỗ lưới bị gập (nách, đũng, vai) | `lam()` trong `nhanvat.py` |
 | Dáng gốc, tỉ lệ bề dày | `goc.json` |
@@ -73,5 +73,6 @@ Mọi thứ trên người (da, vải, tóc, mắt) đều là đỉnh của cù
 
 ## Sau khi dựng lại
 1. `npm run kiem-tra`: 182 dáng, vòng nào lệch số quá 0,5 cm, hay quấn thước ngoài quần áo lệch quá 2 cm, là báo lỗi.
-2. `npx astro dev --port 4330`, cửa sổ khác: `CHROME=<đường dẫn Chrome> node tools/3d/snap.mjs` chụp lại ảnh đội hình của trang `/cong-cu/`.
-3. `CHROME=<đường dẫn Chrome> node tools/anh/og.mjs` tạo lại ảnh chia sẻ.
+2. `$PY tools/3d/ve/trai.py`, rồi làm theo các bước trong `ve/README.md`.
+3. `node tools/3d/doi-hinh.mjs` ghép lại ảnh đội hình của trang `/cong-cu/`.
+4. `CHROME=<đường dẫn Chrome> node tools/anh/og.mjs` tạo lại ảnh chia sẻ.

@@ -12,7 +12,7 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # ra dist/
 npm run preview      # xem bản vừa build
-npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ (thêm <slug> để kiểm một bài); 182 dáng người 3D
+npm run kiem-tra     # bài blog: số từ, ảnh, nguồn, link nội bộ (thêm <slug> để kiểm một bài); 182 dáng người của công cụ cơ thể
 npm run seo          # mọi trang đã build: title, description, h1, canonical, alt, JSON-LD (chạy sau build)
 npm run deploy       # build + đẩy lên nhánh gh-pages, web cập nhật sau khoảng 1 phút
 ```
@@ -30,7 +30,7 @@ Bản mới bị hỏng: `git revert <commit>` trên `main` rồi `npm run deplo
 | Ảnh: tạo, thay, thêm dáng nhân vật | [docs/anh.md](docs/anh.md) |
 | Gu màu, chữ, hiệu ứng đã chốt | [docs/thiet-ke.md](docs/thiet-ke.md) |
 | SEO kỹ thuật, tốc độ | [docs/seo-toc-do.md](docs/seo-toc-do.md) |
-| Công cụ Phân tích cơ thể, người 3D | [docs/cong-cu-co-the.md](docs/cong-cu-co-the.md) |
+| Công cụ Phân tích cơ thể, nhân vật | [docs/cong-cu-co-the.md](docs/cong-cu-co-the.md) |
 | Chấm điểm giao diện toàn web | [docs/cham-diem/web.md](docs/cham-diem/web.md) |
 | Điểm từng bài blog | `docs/cham-diem/<danh-muc>.md` |
 | Lưu khách vào Google Sheet, trang quản trị | [integrations/google-sheets/README.md](integrations/google-sheets/README.md) |

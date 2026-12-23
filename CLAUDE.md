@@ -19,7 +19,7 @@ Web PT "Nghĩa PT" (Astro 7, tĩnh). `README.md` có mục lục: trang nào →
 | Học viên thật, chứng chỉ | `src/data/ket-qua.json` (lộ trình mẫu là `story.json`) |
 | Bài tập trong giáo án | `src/data/giao-an.js` (`EX`, `FIX`, độ khó `KHO`) + `src/data/bai-tap.json`, rồi `npm run bai-tap` |
 | Màu, font | `src/styles/tokens.css`, `fonts.css`; đọc `docs/thiet-ke.md` trước |
-| Công cụ cơ thể, người 3D | `docs/cong-cu-co-the.md`; thêm công cụ mới: README, mục "Thêm một công cụ mới" |
+| Công cụ cơ thể, nhân vật (tranh phẳng, không phải 3D) | `docs/cong-cu-co-the.md`; thêm công cụ mới: README, mục "Thêm một công cụ mới" |
 | Menu điện thoại | `src/components/Header.astro`, `src/scripts/nav.js`, `src/styles/layout.css` |
 | Ảnh | `docs/anh.md` |
 

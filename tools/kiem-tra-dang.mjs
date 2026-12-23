@@ -1,9 +1,10 @@
-// Kiểm hình người 3D bằng Node (không cần trình duyệt): vòng đo trên lưới phải đúng số đã nhập, thể tích phải khớp cân nặng.
+// Kiểm hình người của công cụ Phân tích cơ thể (không cần trình duyệt): vòng đo trên lưới phải đúng số đã nhập, thể tích phải khớp cân nặng, tranh và bảng số của mọi dáng mẫu phải có đủ.
 // Chạy trong `npm run kiem-tra`. Sửa body-shape.js, body-figure.js hoặc dựng lại nguoi-*.bin.gz thì chạy lại.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { unpack, body, tape, hull, VONG } from '../src/scripts/body-shape.js';
-import { measures, estBf } from '../src/scripts/body-figure.js';
+import { unpack, body, tape, hull, VONG } from './3d/body-shape.js';
+import { measures, estBf, MAU, ANH, DO } from '../src/scripts/body-figure.js';
+import { KHUNG } from './3d/body-view.js';
 const SAI_VONG = 0.5, SAI_THAY = 2, THE_TICH = [0.84, 1.18]; // cm; tỉ lệ thể tích thân (không tính tóc) / thể tích suy từ cân nặng và % mỡ (mỡ 0,90 kg/lít, phần còn lại 1,10)
 
 const theTich = (P, F, noi) => {
@@ -24,7 +25,7 @@ const quan = (P, F, vong) => {
 };
 let loi = 0, dem = 0, lon = 0, lonT = 0, tl = [9, 0];
 for (const sex of ['nam', 'nu']) {
-  const nguoi = body(unpack(new Uint8Array(gunzipSync(readFileSync(new URL(`../public/assets/3d/nguoi-${sex}.bin.gz`, import.meta.url)))))), than = nguoi.F0.subarray(0, nguoi.meta.nhom[1][0] + nguoi.meta.nhom[1][1]), hien = nguoi.faces.subarray(0, nguoi.nhom[1][0] + nguoi.nhom[1][1]), nu = sex === 'nu';
+  const nguoi = body(unpack(new Uint8Array(gunzipSync(readFileSync(new URL(`./3d/nguoi-${sex}.bin.gz`, import.meta.url)))))), than = nguoi.F0.subarray(0, nguoi.meta.nhom[1][0] + nguoi.meta.nhom[1][1]), hien = nguoi.faces.subarray(0, nguoi.nhom[1][0] + nguoi.nhom[1][1]), nu = sex === 'nu';
   const thu = [];
   for (const cm of nu ? [150, 158, 168] : [160, 170, 184]) for (const b of [17, 20, 23, 27, 32, 38, 45]) for (const [d, age] of [[-5, 30], [0, 30], [5, 30], [0, 75]]) { const kg = b * (cm / 100) ** 2; thu.push([`${age} tuổi, ${cm} cm, BMI ${b}, mỡ ${d}`, { age, cm, kg, bf: Math.max(nu ? 14 : 6, estBf({ sex, cm, kg, age }) + d) }, true]); }
   // Người dùng tự nhập số đo lệch hẳn mức trung bình: vẫn phải ra đúng số đó
@@ -36,5 +37,10 @@ for (const sex of ['nam', 'nu']) {
     if (sai > SAI_VONG || Math.abs(thay[1]) > SAI_THAY || (can && (v < THE_TICH[0] || v > THE_TICH[1]))) { loi++; console.log(`  ✗ ${sex} ${ten}: vòng lệch ${sai.toFixed(2)} cm, quấn thước ngoài quần áo lệch ${thay[1].toFixed(1)} cm ở ${thay[0]}, thể tích ${v.toFixed(2)}`); }
   }
 }
-console.log(`Hình 3D: ${dem} dáng, vòng lệch nhiều nhất ${lon.toFixed(2)} cm (quấn thước ngoài quần áo: ${lonT.toFixed(1)}), thể tích so với cân nặng ${tl.map((x) => x.toFixed(2)).join('–')}${loi ? `, ${loi} LỖI` : ', đạt'}`);
+// Tranh web đang dùng: sáu góc mỗi dáng, bảng co giãn đúng số cột, số nút mà body-2d.js đọc
+for (const sex in MAU) for (const [ma] of MAU[sex]) {
+  const goc = new URL(`../public/assets/nguoi/${sex}-${ma}`, import.meta.url).pathname, so = existsSync(`${goc}.json`) ? JSON.parse(readFileSync(`${goc}.json`)) : [], thieu = KHUNG.duoi.filter((q) => !existsSync(`${goc}${q}.webp`)), cot = 2 * (DO.length + 1);
+  if (thieu.length || so.length !== KHUNG.duoi.length || so.some((g) => g.s.length !== cot || Buffer.from(g.d, 'base64').length !== cot * ANH.cot * ANH.hang)) { loi++; console.log(`  ✗ ${sex}-${ma}: thiếu tranh ${thieu.join(' ') || 'không'}, hoặc bảng số cũ: chạy lại tools/3d/ve/xuat.mjs, ghep.py`); }
+}
+console.log(`Dáng người: ${dem} dáng, vòng lệch nhiều nhất ${lon.toFixed(2)} cm (quấn thước ngoài quần áo: ${lonT.toFixed(1)}), thể tích so với cân nặng ${tl.map((x) => x.toFixed(2)).join('–')}${loi ? `, ${loi} LỖI` : ', đạt'}`);
 process.exitCode = loi ? 1 : 0;

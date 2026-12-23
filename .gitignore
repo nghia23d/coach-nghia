@@ -8,4 +8,5 @@ brand/thumb-goc/
 .mat-khau*
 tools/3d/.cache/
 tools/3d/ve/.cache/
+tools/3d/ve/tranh/*-da.webp
 __pycache__/

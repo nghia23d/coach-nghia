@@ -2,8 +2,9 @@
 // Nhân vật của Quaternius (CC0), dáng người học từ Meta MHR (Apache 2.0), dựng gói bằng tools/3d/. Dáng và số đo tính ở body-shape.js, file này chỉ lo dựng hình:
 // mỗi đỉnh mang hai vị trí (hôm nay, mục tiêu), GPU pha theo uT nên kéo thanh mượt trên cả máy yếu.
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, Group, Vector2, Vector3, Vector4, Color, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, MeshDepthMaterial, ShaderMaterial, ShaderChunk, TextureLoader, SRGBColorSpace, NoColorSpace, RGBADepthPacking, DirectionalLight, PMREMGenerator, CylinderGeometry, TorusGeometry, SphereGeometry, BoxGeometry, PlaneGeometry, PCFShadowMap, NeutralToneMapping, BackSide, DoubleSide, AdditiveBlending, MathUtils } from 'three';
-import { unpack, body, hull } from '../../../src/scripts/body-shape.js';
+import { unpack, body, hull } from '../body-shape.js';
 import { xepNhan } from '../../../src/scripts/body-figure.js';
+import { goDau, vungCo } from '../body-view.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
@@ -86,7 +87,7 @@ function person(b, da, van, mat, toc, nep) {
   const uC = { value: [new Vector2(), new Vector2()] }, bong = new Mesh(new PlaneGeometry(1.2, 1.1), BONGCHAN(uC)); bong.rotation.x = -Math.PI / 2; bong.position.y = 0.0015; root.add(bong);
   bong.onBeforeRender = () => uC.value.forEach((c, i) => c.lerpVectors(slot[0].chan[i], slot[1].chan[i], uT.value));
 
-  const slot = [], solve = (M) => { const { P, N, rings, van, xuong, gia } = b.shape(M), c = rings.neck.pts; let y = 0, z = 0; for (let i = 0; i < c.length; i += 3) { y += (c[i + 1] * 3) / c.length; z += (c[i + 2] * 3) / c.length; } return { P, N, M, van, xuong, gia, co: [y, z], chan: tamChan(P), rings: Object.fromEntries(LAB.map(([k]) => [k, rings[k].pts])) }; };
+  const slot = [], solve = (M) => { const { P, N, rings, van, xuong, gia } = b.shape(M, true), c = rings.neck.pts; let y = 0, z = 0; for (let i = 0; i < c.length; i += 3) { y += (c[i + 1] * 3) / c.length; z += (c[i + 2] * 3) / c.length; } return { P, N, M, van, xuong, gia, co: [y, z], chan: tamChan(P), rings: Object.fromEntries(LAB.map(([k]) => [k, rings[k].pts])) }; };
   const put = (k, D) => { slot[k] = D; const { position, aP, normal, aN } = g.attributes, [p, q] = k ? [aP, aN] : [position, normal]; p.array.set(D.P); q.array.set(D.N); p.needsUpdate = q.needsUpdate = true; const tuoi = D.M.age || 30, thap = nhom[5][1] > 0 && tuoi >= 60; hair.forEach((m, i) => { m.color.lerpColors(DEN, BAC, clamp((tuoi - 45) / 30, 0, 1)); m.visible = [true, !thap, thap][i]; aura.material[3 + i] = m.visible ? ma : undefined; }); }; // nam từ 60 tuổi tóc ép thấp
   const pha = (A, C, t) => { if (!t) return A; const o = new Float32Array(A.length); for (let i = 0; i < o.length; i++) o[i] = A[i] + (C[i] - A[i]) * t; return o; };
   const blend = (A, C, t) => (!t || A === C ? A : { P: pha(A.P, C.P, t), N: pha(A.N, C.N, t), van: lerp(A.van, C.van, t), xuong: lerp(A.xuong, C.xuong, t), gia: lerp(A.gia, C.gia, t), co: pha(A.co, C.co, t), chan: C.chan, rings: Object.fromEntries(Object.keys(A.rings).map((k) => [k, pha(A.rings[k], C.rings[k], t)])), M: { ...C.M, cm: lerp(A.M.cm, C.M.cm, t) } }); // dáng ở giữa A và C, để chuyển mượt từ dáng đang thấy
@@ -196,7 +197,7 @@ export async function mount3D(box) {
     if (tween) { tween.k += dt / 0.42; if (tween.k >= 1) settle(); else uT.value = 1 - (1 - tween.k) ** 3; } if (!tween) uT.value = t;
     if (intro) { rot += (0.35 - rot) * Math.min(1, dt * 2.6); if (Math.abs(0.35 - rot) < 0.004) intro = false; } else if (drag === null && spin) { rot += spin * dt; spin *= Math.exp(-4 * dt); if (Math.abs(spin) < 0.02) spin = 0; }
     turn.rotation.y = rot; turn.updateMatrixWorld(); uVan.value = lerp(P.slot[0].van, P.slot[1].van, uT.value); uXuong.value = lerp(P.slot[0].xuong, P.slot[1].xuong, uT.value); uGia.value = lerp(P.slot[0].gia, P.slot[1].gia, uT.value); uTho.value = still ? 0 : 0.0022 * Math.sin(clock * 1.5) * calm; uNguc.value = H * 0.72;
-    const g = Math.atan2(Math.sin(rot - 0.15), Math.cos(rot - 0.15)), [y, z] = P.slot[0].co.map((v, i) => lerp(v, P.slot[1].co[i], uT.value)); uDau.value.set(-g * Math.exp(-1.2 * g * g), y - 0.06 * H, y - 0.008 * H, z); // 0.15: đầu đã quay sẵn chừng đó trong theDung(). Người quay lưng đi thì thôi ngoái
+    const [y, z] = P.slot[0].co.map((v, i) => lerp(v, P.slot[1].co[i], uT.value)); uDau.value.set(goDau(rot), ...vungCo(H, [y, z]));
     uA.value = tween ? 0 : clamp(t * 4, 0, 1); P.aura.visible = uA.value > 0;
     if (sel) wrap = Math.min(1, wrap + dt / 0.6); band.visible = !!sel; if (sel) { band.wrap(P.ring(sel, uT.value), 0.02); band.material.uniforms.uW.value = 1 - (1 - wrap) ** 2; }
     if (dirty || tween) { place(); dirty = false; } lines(); ren.render(scene, cam);

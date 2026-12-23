@@ -9,7 +9,7 @@ Chủ web đã xem và chọn. Đừng thử lại những thứ ở cột "Đã
 | Điểm nhấn | badge nhỏ nằm cạnh nội dung (ví dụ "Thay đổi rõ nhất") | nhãn to, rực, dán đè lên hình |
 | Chuyển động | tối đa một chuyển động tự chạy mỗi trang (trang chủ: đồng hồ "đã ngồi" đếm lên một lần); còn lại chạy khi người xem bấm hoặc cuộn | viền sáng, thẻ nghiêng, chữ chạy, banner tự trượt |
 | Lượng chữ | mỗi mục một ý, câu ngắn | đoạn dài, chú thích thừa ở chân trang |
-| Nhân vật 3D | nhân vật game của Quaternius (mặt, tóc, ảnh da vẽ tay) gắn lên dáng người thật; đứng thẳng, hai bên cân nhau, đồ thể thao ôm sát màu xám than, cạp xanh; cơ là khối phồng thật, không vẽ gân; đèn chính ấm từ bên trái, viền sáng xanh rất nhẹ; có nét tuổi tác | bản lộ thớ cơ (gân guốc, ghê), bản xám trơn, bản đầu hoạt hình mặc quần rộng (3/10: "dị", "như tờ giấy", "lỏng lẻo"), bản người mẫu Blender kéo giãn từng vòng (5/10: "móp", "kỳ kỳ") |
+| Nhân vật công cụ cơ thể | tranh như nhân vật game trả phí, sáu góc, sáng đều rồi tô đèn: đèn chính ấm bên trái, viền xanh bên phải, bục tròn phát sáng; đồ thể thao xanh đêm cạp xanh, kín đáo; cơ rõ mà mềm, không gân; mặt hiền, có tóc, có nét tuổi tác | lưới 3D chạy trên web dưới mọi kiểu: lộ thớ cơ (gân guốc), xám trơn, đầu ghép mặc đồ rộng (3/10: "dị", "như tờ giấy"), kéo giãn từng vòng (5/10: "móp"), chiếu tranh lên lưới (xoay thì nhòe). Nhịp thở, bóp hình lúc xoay (nhìn thành méo) |
 | Điện thoại | menu mở toàn màn hình (`Header.astro`, `scripts/nav.js`) | thanh liên hệ dính đáy |
 
 Logo có một nguồn duy nhất: `src/data/logo.mjs` (menu, chân trang, khung ảnh, ảnh bìa; `favicon.svg` tự sinh lại mỗi lần build).

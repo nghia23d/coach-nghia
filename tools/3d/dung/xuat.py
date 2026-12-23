@@ -1,4 +1,4 @@
-# Đóng gói cho web: python xuat.py <thư mục ra> → nguoi-nam.bin.gz, nguoi-nu.bin.gz. Định dạng: 4 byte độ dài + JSON + các mảng (đọc ở src/scripts/body-shape.js)
+# Đóng gói: python xuat.py <thư mục ra> → nguoi-nam.bin.gz, nguoi-nu.bin.gz. Định dạng: 4 byte độ dài + JSON + các mảng (đọc ở tools/3d/body-shape.js)
 import sys,json,gzip,struct,numpy as np,scipy.sparse as sp; from scipy.sparse.csgraph import reverse_cuthill_mckee as rcm; from scipy.spatial import cKDTree; from nhanvat import NhanVat,GOC,SX; from may import may,phapw; from luoi import chekhuat
 M0=dict(np.load('mh15.npz')); EO=('waist','eothat') # nam: eo ngang rốn; nữ: chỗ nhỏ nhất
 def xep(m):

@@ -1,5 +1,5 @@
 // Ảnh chia sẻ mạng xã hội 1200×630, màu và font lấy từ web: CHROME=<đường dẫn Chrome> node tools/anh/og.mjs
-// → public/assets/og.jpg (cả web), og-co-the.jpg (công cụ cơ thể, dùng ảnh bảy dáng người của tools/3d/snap.mjs)
+// → public/assets/og.jpg (cả web), og-co-the.jpg (công cụ cơ thể, dùng ảnh bảy dáng người của tools/3d/doi-hinh.mjs)
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
@@ -14,7 +14,7 @@ const ANH = {
     <div class="l">Nghĩa PT.</div><h1>PT cho người ngồi <i>8&nbsp;tiếng</i> một&nbsp;ngày.</h1><p>Từng ngồi code 10 năm. Giờ là PT.<br>TP.HCM và online.</p><img src="${data('image/webp', 'public/assets/nhan-vat/hero-ta.webp')}">`,
   'og-co-the.jpg': `${CHUNG}<style>body{background:radial-gradient(46% 62% at 50% 74%,rgba(47,107,246,.55),transparent 72%),url(${data('image/svg+xml', 'public/assets/sao.svg')}),${mau('bg')};text-align:center}h1{padding-top:44px;font-size:76px}h1 i{color:${mau('hl')}}p{margin-top:10px;color:${mau('muted')}}
     img{position:absolute;left:50%;bottom:26px;width:880px;transform:translateX(-50%);z-index:2}.s{position:absolute;inset:auto 0 0;height:64px;background:linear-gradient(#101A58,#24389E);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}</style>
-    <h1>Phân tích <i>cơ thể</i></h1><p>Nhập số đo, thấy dáng người 3D, % mỡ, BMI và calo của bạn. Miễn phí.</p><div class="s"></div><img src="${data('image/webp', 'public/assets/3d/doi-hinh.webp')}">`,
+    <h1>Phân tích <i>cơ thể</i></h1><p>Nhập số đo, thấy dáng người, % mỡ, BMI và calo của bạn. Miễn phí.</p><div class="s"></div><img src="${data('image/webp', 'public/assets/nguoi/doi-hinh.webp')}">`,
 };
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 for (const [ten, html] of Object.entries(ANH)) {

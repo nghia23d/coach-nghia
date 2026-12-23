@@ -1,7 +1,7 @@
 ---
-// Công cụ phân tích cơ thể (gộp BMI, % mỡ, TDEE & macro): thanh kéo bên trái, người 3D bên phải (điện thoại: hình dính ở trên), phân tích ở dưới.
+// Công cụ phân tích cơ thể (gộp BMI, % mỡ, TDEE & macro): thanh kéo bên trái, nhân vật bên phải (điện thoại: hình dính ở trên), phân tích ở dưới.
 // Dùng ở /cong-cu/co-the/ và các trang cũ /bmi/, /tdee/, /mo-co-the/ (giữ link cho Google, mỗi trang tiêu đề riêng).
-// JS: scripts/body-tool.js (hình, thanh kéo), scripts/tools.js (tính kết quả). Kiểu: styles/co-the.css.
+// JS: scripts/body-tool.js (thanh kéo), scripts/body-2d.js (nhân vật), scripts/tools.js (tính kết quả). Kiểu: styles/co-the.css.
 import '../styles/co-the.css';
 // Thanh kéo đi cặp với ô số cùng tên. min/max: khoảng nhận khi gõ; lo/hi: khoảng của thanh (hẹp hơn cho dễ chỉnh trên điện thoại)
 const KEO = [
@@ -41,7 +41,7 @@ const { h1, lead } = Astro.props;
 </form>
 <section class="bf-card" aria-labelledby="bfTitle">
   <div class="bf-hd"><h2 id="bfTitle">Hình ví dụ</h2><p id="bfSrc" class="bf-src"></p></div>
-  <div class="bf-stage"><div id="bfFig" class="bf-2d"></div><div id="bf3d" class="bf-3d" hidden></div></div>
+  <div class="bf-stage"><div id="bfHinh" class="bf-hinh"><div class="bf-san"><img class="bf-buc" src="/assets/nguoi/buc.webp" alt="" width="1164" height="320"><img class="bf-nv" src="/assets/nguoi/nam-thuong.webp" alt="Nhân vật ví dụ: nam 30 tuổi, 170 cm, 68 kg" width="680" height="1680" fetchpriority="high"></div></div></div>
   <div class="bf-ctl">
     <button type="button" class="bf-play" id="bfPlay" aria-label="Xem quá trình từ hôm nay tới mục tiêu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6c0 .7.7 1 1.2.7l10.7-6.8c.5-.3.5-1 0-1.4L9.2 4.5C8.7 4.2 8 4.500 8 5.200z"/></svg></button>
     <div class="bf-tl">
@@ -52,7 +52,6 @@ const { h1, lead } = Astro.props;
     <a class="bf-xem" href="#calcOut">Xem phân tích</a>
   </div>
   <div class="bf-mau" id="bfMau" role="group" aria-label="Xem thử dáng mẫu"></div>
-  <div class="bf-leg bf-leg2d"><label class="bf-chk"><input type="checkbox" id="bfGhost" checked><span>Dáng mục tiêu (nét đứt)</span></label><span class="bf-key"><i class="k-fat"></i>Vùng mỡ (minh họa)</span></div>
 </section>
 </div>
 <div id="calcOut" class="calc-out" hidden aria-live="polite"></div>

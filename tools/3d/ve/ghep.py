@@ -24,11 +24,12 @@ def ghep(ma,q,L):
     g,m=ve(P,F,A[:,2],np.c_[s[:,:2],n2[:,:2]],H,W); g=loangmem(g,m); sang,vien,vr,cao=[g[...,k] for k in range(4)]; yy=np.arange(H)[:,None]
     sang=(sang+(np.maximum(sang,.6)-sang)*np.clip(4*vr*(1-vr),0,1)).clip(0,1) # cổ nằm dưới cằm nên lưới cho tối quá, nâng lên
     # Nét khối: chỗ sáng sáng thêm, chỗ tối tối thêm quanh mức trung bình của vùng 1 cm, để múi cơ rõ hơn một chút. Mặt và tóc giữ nguyên
-    lum=np.float32([.11,.59,.3]); l=c@lum/255; x=np.log2((l+.03)/(mo(l*a,9.5)/np.maximum(mo(a,9.5),1e-3)+.03)); c=c/255*np.exp2(x*.35*np.exp(-7*x*x)*np.clip(vr,0,1))[...,None]
-    c=mayquan(c,a,k,vai,ma); v=mo(vai,1.5)[...,None]
+    lum=np.float32([.11,.59,.3]); l=c@lum/255; x=np.log2((l+.03)/(mo(l*a,9.5)/np.maximum(mo(a,9.5),1e-3)+.03)); c=c/255*np.exp2(x*(.6 if duoi=='-sau' else .35)*np.exp(-7*x*x)*np.clip(vr,0,1))[...,None]
+    c=mayquan(c,a,k,vai,ma); g=dy+1350; giay=em(yy.astype(np.float32),g-14,g)*(1-em(c[...,2]-c[...,0],.05,.14)); v=np.maximum(mo(vai,1.5),mo(giay.astype(np.float32),1.2))[...,None] # giày, tất trắng: vào bóng thì ngả xanh như vải, không ngả nâu như da
+    x=(em(c[...,0]-c[...,2],.45,.7)*em(c[...,0],.55,.75))[...,None]; c=c*(1-x*.45)+(c@lum)[...,None]*x*.12+np.float32([.72,.36,.20])*x*.33 # xanh ở cạp quần, viền áo dịu bớt cho khỏi chói
     # Da vào bóng thì ngả nâu ấm (mặt nhẹ hơn thân), vải vào bóng thì ngả xanh; càng gần sàn càng tối
-    tron=lambda p,r,t:np.float32(p[::-1])*(1-t[...,None])+np.float32(r[::-1])*t[...,None]; tran=tron((.88,.87,.90),(1,1,1),em(cao,0,.62)); den=lambda toi:toi*(1-sang[...,None])+np.float32([1.03,1.07,1.10])*sang[...,None]; w=np.clip(vr,0,1)[...,None]
-    c=(c*(den(np.float32([.62,.48,.46]))*v+den(np.float32([.79,.78,.84])*(1-w)+np.float32([.66,.64,.74])*w)*(1-v))+np.float32([.42,.18,.10])*np.clip(vien,0,1)[...,None])*tran+np.float32([.03,.008,0])*(1-em(cao,0,.16))[...,None]
+    tron=lambda p,r,t:np.float32(p[::-1])*(1-t[...,None])+np.float32(r[::-1])*t[...,None]; tran=tron((.88,.87,.90),(1,1,1),em(cao,0,.62)); den=lambda toi:toi*(1-sang[...,None])+np.float32([1.025,1.055,1.075])*sang[...,None]; w=np.clip(vr,0,1)[...,None]
+    c=(c*(den(np.float32([.62,.48,.46]))*v+den(np.float32([.82,.81,.865])*(1-w)+np.float32([.70,.685,.775])*w)*(1-v))+np.float32([.42,.18,.10])*np.clip(vien,0,1)[...,None])*tran+np.float32([.03,.008,0])*(1-em(cao,0,.16))[...,None]
     # Hình soi trên mặt bục: cẳng chân lật ngược, tối và ngả xanh, mờ dần theo độ cao; bóng tối ngay dưới bàn chân
     Pm=s[:,2:4]; Fm=F[(ng[F,1].max(1)<.34)]; u,k=ve(Pm,Fm,s[:,4],np.c_[P,ng[:,1:2]],H,W); soi=cv2.remap(c,u[...,0]-.5,u[...,1]-.5,cv2.INTER_LINEAR); sa=mo(k*.40*(1-em(u[...,2],0,.3))*(1-em(yy,H-150,H-112)),1.2); soi=soi*.55+np.float32([.62,.24,.14])*.45
     d=(yy>H*.80)*a; day=np.nonzero(a.max(1)>.5)[0].max(); chan=d*em(yy.astype(np.float32),day-75,day-20); b=np.clip(mo(np.roll(chan,10,0),15)*1.15,0,1)*.62+cv2.GaussianBlur(np.roll(chan,8,0),(0,0),52,sigmaY=16)*.45

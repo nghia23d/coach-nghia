@@ -2,6 +2,7 @@
 // Công cụ phân tích cơ thể (gộp BMI, % mỡ, TDEE & macro): thanh kéo bên trái, nhân vật bên phải (điện thoại: hình dính ở trên), phân tích ở dưới.
 // Dùng ở /cong-cu/co-the/ và các trang cũ /bmi/, /tdee/, /mo-co-the/ (giữ link cho Google, mỗi trang tiêu đề riêng).
 // JS: scripts/body-tool.js (thanh kéo), scripts/body-2d.js (nhân vật), scripts/tools.js (tính kết quả). Kiểu: styles/co-the.css.
+import '../styles/tools.css'; // phải đứng trước co-the.css: hai file có luật cùng độ mạnh, file sau thắng
 import '../styles/co-the.css';
 // Thanh kéo đi cặp với ô số cùng tên. min/max: khoảng nhận khi gõ; lo/hi: khoảng của thanh (hẹp hơn cho dễ chỉnh trên điện thoại)
 const KEO = [

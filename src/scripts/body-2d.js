@@ -7,7 +7,7 @@ const { W, H, cot, hang } = ANH, NUT = cot * hang, TAI = `${(document.documentEl
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Sáu góc theo chiều xoay: [đuôi tên ảnh, thứ tự trong bảng số, tên đọc cho người dùng trình đọc màn hình]
 const GOC = [['', 0, 'phía trước'], ['-cheophai', 5, 'chếch phải'], ['-phai', 3, 'bên phải'], ['-sau', 1, 'sau lưng'], ['-ben', 2, 'bên trái'], ['-cheo', 4, 'chếch trái']];
-const LAB = [['neck', 'Cổ'], ['chest', 'Ngực'], ['arm', 'Bắp tay'], ['waist', 'Eo'], ['hip', 'Mông'], ['thigh', 'Đùi'], ['calf', 'Bắp chân']];
+const LAB = [['neck', 'Cổ'], ['arm', 'Bắp tay'], ['chest', 'Ngực'], ['waist', 'Eo'], ['hip', 'Mông'], ['thigh', 'Đùi'], ['calf', 'Bắp chân']];
 const n1 = (v) => (Math.round(v * 10) / 10).toLocaleString('vi-VN'), f1 = (v) => v.toFixed(1);
 
 // Chỗ của điểm cao f, lệch ngang x (phần của chiều cao người) trên khung hình W × H, đúng máy quay lúc vẽ tranh

@@ -16,12 +16,19 @@ AI vẽ bốn góc: trước, sau (`-sau`), ngang (`-ben`), chếch (`-cheo`). H
 
 | Muốn đổi | Làm |
 |---|---|
-| Sáng tối, viền xanh, bóng chân, bục | sửa `toSang()` trong `xuat.mjs` hoặc `ghep()`, `buc()` trong `ghep.py`, chạy 5, 6 |
-| Màu da cả bộ | `DA` trong `khop.py`, chạy `khop.py --xuat` rồi 6 |
-| Mặt, tóc, đồ, độ nổi cơ của một dáng | sửa câu tả trong `lenh.py`, chạy 3, 4, 6 |
-| Một tấm vẽ hỏng (tay, mặt) | `bash ve.sh <mã> "câu dặn thêm"`, rồi 4, 6 |
+| Sáng tối, viền xanh, bóng chân, bục | sửa `toSang()` trong `xuat.mjs` hoặc `ghep()`, `buc()` trong `ghep.py`, chạy 4, 6 |
+| Màu da cả bộ | `DA` trong `khop.py`, chạy `khop.py --xuat` rồi 6. Da sáng, tối gắt hay dịu: ba bộ số ở dòng `den(...)` trong `ghep.py` |
+| Mặt, tóc, đồ, độ nổi cơ của một dáng | sửa câu tả trong `lenh.py`, chạy 3, 5, 6 |
+| Một tấm vẽ hỏng (tay, mặt) | `bash ve.sh <mã> "câu dặn thêm"`, rồi 5, 6 |
+| Tranh gần được, chỉ vướng vệt sườn, nếp nhăn, hàm vuông, dây rút chói | thêm vào `tia()`, `MIN` trong `khop.py`, chạy 5, 6. Khỏi vẽ lại |
 | Thêm dáng mẫu | thêm vào `MAU`, tả dáng trong `lenh.py`, chạy từ 1 tới 6 |
-| Tư thế, vai, tỉ lệ chân, máy quay | `canDoi()`, `tiLe()`, `coChan()` trong `tools/3d/body-shape.js`, `KHUNG` trong `tools/3d/body-view.js`; đổi rồi làm lại từ 1 cho cả 20 dáng |
+| Thế đứng, vai, chân | `theDung()`, `canDoi()`, `tiLe()`, `khepChan()`, `coChan()` trong `tools/3d/body-shape.js` |
+| Tay, ngón, khoảng hở giữa tay với quần | `buongTay()`, `congNgon()`, `khep()` (cùng file) |
+| Ngực, lưng, nách, cạp quần, người già, mỡ mềm | `tronNguc()`, `lungNguc()`, `minNach()`, `canCap()`, `giaNu()`, `lamXo()` (cùng file) |
+| Quần nam rộng hay ôm | `quanRong()` và `QUAN` (cùng file), câu tả đồ trong `lenh.py` |
+| Máy quay | `KHUNG` trong `tools/3d/body-view.js` |
+
+Đụng vào `body-shape.js` hay máy quay thì làm lại từ bước 1 cho cả 20 dáng, nên thử một dáng cho ưng đã.
 
 ## Các bước
 Chạy ở thư mục gốc của repo. `PY` là `tools/3d/.cache/mhr/venv/bin/python` (cần `numpy scipy opencv-python`). File tạm ở `tools/3d/ve/.cache/`, không lên git.
@@ -29,17 +36,22 @@ Chạy ở thư mục gốc của repo. `PY` là `tools/3d/.cache/mhr/venv/bin/p
 1. **Dựng khung**: `npx astro dev --port 4330` ở cửa sổ khác, rồi `CHROME=<đường dẫn Chrome> node tools/3d/ve/khung.mjs [mã,mã…]`. Vừa sửa code xong thì lần chạy đầu hay báo "Execution context was destroyed", chạy lại là được.
 2. **Xuất lưới**: `node tools/3d/ve/luoi.mjs` (3 giây). Phải chạy trước bước 4.
 3. **Vẽ**: `bash tools/3d/ve/ve.sh nam-gay,nu-gay` (Codex CLI, tối đa 3 hình một lệnh, 1–2 phút, chạy song song được). Người mẫu gốc (`GOC` trong `lenh.py`: `nam-vshape`, `nu-candoi`) vẽ trước, hình trước rồi ba góc kia; các dáng khác lấy đó làm mẫu. **Mở từng ảnh ra xem** trước khi đi tiếp: đúng người, đúng dáng, đủ năm ngón, đồ kín đáo.
-4. **Canh vào khung**: `$PY tools/3d/ve/khop.py [mã…]`. Lệch trung bình dưới 1,5 điểm ảnh là tốt. Bước này cũng đưa da mọi tranh về một màu.
-5. **Bảng kéo giãn, sáng tối**: `node tools/3d/ve/xuat.mjs [mã,mã…]`, 7 giây cho cả 20 dáng nếu chia năm phần chạy song song.
+4. **Bảng kéo giãn, chỗ quấn thước dây, sáng tối**: `node tools/3d/ve/xuat.mjs [mã,mã…]`, 7 giây cho cả 20 dáng nếu chia năm phần chạy song song. Phải chạy trước bước 5, vì bước 5 đọc chỗ quấn thước dây.
+5. **Canh vào khung**: `$PY tools/3d/ve/khop.py [mã…]`. Chỉ khớp chặt ở các vòng đo, bàn chân và đầu (`chat()`), chỗ khác giữ nét vẽ, nên lệch trung bình 2–5 điểm ảnh là bình thường. Bước này cũng tỉa tranh (`tia()`) và đưa da mọi tranh về một màu.
 6. **Tô sáng, ra ảnh web**: `cd tools/3d/ve && $PY ghep.py [mã…]`, 6 giây một dáng.
 
 Xong: `npm run kiem-tra`, mở `/cong-cu/co-the/` xoay đủ sáu góc ở 390px và 1440px, bấm từng chỉ số xem thước dây, rồi `node tools/3d/doi-hinh.mjs` và `tools/anh/og.mjs` để làm lại ảnh đội hình, ảnh chia sẻ.
 
 ## Vài điều đã mất công mới biết
 - **Đừng quay lại 3D lúc chạy.** Đã thử ba kiểu: đầu ghép (3/10), kéo giãn từng vòng (5/10: "móp"), chiếu tranh lên lưới 3D (xoay thì mặt nhòe, cổ răng cưa). Tranh phẳng sáu góc đẹp hơn hẳn, nhẹ hơn, và không có gì để móp.
+- **Đừng ép tranh theo sát viền lưới.** Bản trước ép cả viền cho lệch dưới 1,5 điểm ảnh: vai tròn thành vai dẹt, khuỷu gãy góc, tay như ống, ai nhìn cũng nói "méo". Tranh AI vẽ đẹp sẵn, chỉ cần đúng ở chỗ quấn thước dây. Đổi mỗi bước này, chấm mù từ thua bản cũ (1 trên 3 người chọn) thành thắng (3 trên 3).
 - **Đứng thẳng, hai bên cân nhau.** Thế đứng dồn chân, nghiêng vai nhìn thẳng thấy vẹo, chủ web chê "méo". `canDoi()` lấy trung bình hai nửa lưới.
 - **Vai phải ngang.** Lưới gốc vai xuôi 27 độ, nhìn như khoác áo choàng; `tiLe()` nâng mỏm vai lên.
 - **Mặt không được kéo riêng một chiều.** Lúc canh (`daunguyen()` trong `khop.py`) và trong bảng kéo giãn (`dauDeu()` trong `xuat.mjs`), đầu chỉ phóng đều, xoay và dời đi. Để tự do thì mũi nhọn ra, sọ dẹt, mặt bè 30%.
+- **Đồ phải ra đồ thể thao.** Quần bó sát thì ai nhìn cũng nói là quần lót; nam mặc quần rộng có dây rút, chân đi giày trắng tất ngắn.
+- **Tay thả lỏng và hở khỏi quần.** Tay áp vào đùi thì đứng như ma-nơ-canh, kéo giãn là ngón cắt vào quần.
+- **Người béo, người già phải tả rõ cả mặt lẫn thân** trong `lenh.py`, không thì AI gắn mặt gầy, thân trẻ lên người béo, người già.
+- **Da ngả cam, sáng gắt là ra nhựa.** `DA` để màu be nhạt, đèn đừng chênh nhiều.
 - **Khung có lỗi gì thì tranh có lỗi đó.** Tóc sau của lưới khuyết một mẩu là AI vẽ tóc khuyết y vậy; `khung.mjs` soi nửa đầu bên trái sang phải cho tròn.
 - **Mỗi lần vẽ AI ra một tông da.** Không đưa về một màu (`tongda()` trong `khop.py`) thì xoay người là da đổi màu.
 - **Lưới kéo giãn phải cứng** (`EM` trong `xuat.mjs`): mềm quá thì khớp từng chỗ nhưng ảnh gợn, ngón tay cắt vào đùi. Số đo gõ nhầm thì bị chặn ở `doi()` trong `body-2d.js`.

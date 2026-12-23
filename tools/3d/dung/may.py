@@ -34,7 +34,7 @@ def may(mo,**kt):
     for d in(1,-1): giu=np.maximum(giu,o([d*kn[0],C['knee']*H,0],[9,7,1e9],.3)*(1-mo.tay))
     giu=np.maximum(giu,o([0,RON[sx]*H,9],[2.6,2.6,6],.5)*(1-mo.tay))
     for d in(1,-1): giu=np.maximum(giu,o([d*12.3,.7377*H,7.6],[1.7,1.7,4],.5)*(sx=='nam')) # núm vú nam
-    giu=np.minimum(giu,mo.catnoi()); phu=np.zeros((2,len(noi),3)); phu[0,:,0]=giu[noi]; phu[0,:,1]=((1-np.clip(1.6*mo.dau,0,1)*(1-giu))*np.maximum(mo.catnoi(4,-1),giu))[noi]; phu[0,:,2]=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('hand','thumb','index','middle','ring','pinky'))]].sum(1)[noi]; phu[1,:,0]=mo.tay[noi]; phu[1,:,1:]=mo.uv; X=np.concatenate([X,phu]); xa=99.; T=lambda X:X[-1,:,0]>.5; p=lambda X:X[0].T; vung=np.zeros(len(F),int)
+    giu=np.minimum(giu,mo.catnoi()); phu=np.zeros((2,len(noi),3)); phu[0,:,0]=giu[noi]; phu[0,:,1]=mo.damvan((1-np.clip(1.6*mo.dau,0,1)*(1-giu))*np.maximum(mo.catnoi(4,-1),giu),giu)[noi]; phu[0,:,2]=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('hand','thumb','index','middle','ring','pinky'))]].sum(1)[noi]; phu[1,:,0]=mo.tay[noi]; phu[1,:,1:]=mo.uv; X=np.concatenate([X,phu]); xa=99.; T=lambda X:X[-1,:,0]>.5; p=lambda X:X[0].T; vung=np.zeros(len(F),int)
     def xet(so,fs,het=.5):
         nonlocal X,F,noi,vung; m=vung==0; P=F[m]; FF=[F[~m]]; VV=[vung[~m]]
         for f in fs: X,P,noi,s=xe(X,P,noi,f); FF.append(P[s<0]); VV.append(np.zeros((s<0).sum(),int)); P=P[s>0]

@@ -91,6 +91,7 @@ class NhanVat:
             for T,c,k in ve: r=((T-c)*er).sum(1); T[q]+=(w[q]*k*(M@r[g]-r[q]))[:,None]*er[q]
         Nv=npha(V,F); Nv*=np.sign(np.einsum('ij,ij->i',Nv,V-V.mean(0)).sum()); kh=((NOI*cao+s.tac(V,s.tay)+s.tacchi(V,s.tay))*than)[:,None]*Nv; h=V[:,1]/s.H; em=(tron((.45-h)/.05)*(1-s.tay)+tron((s.tay-.2)/.4))[:,None]*(1-hop(ban))[:,None]; goi=s.tacchi(V,s.tay,1)*than; mong=s.comong(V); s.V0=V=V+m0*kh-em*m0*hi+mong+(goi+s.xuong(V))[:,None]*Nv; s.net=s.net*(1-em)+kh+.4*mong; w=(tron((.6-h)/.05)*tron((h-.37)/.05)*(1-s.tay))[:,None]*.65
         for _ in range(24): s.net=s.net*(1-w)+w*(A@s.net) # dưới quần: khối cơ mượt, mông không nhọn
+        if nam: s.net+=(.8*np.exp(-.5*((abs(V[:,0])-7.5)/4.5)**2-.5*(((h-.495)*170-6.)/3.2)**2)*tron((-V[:,2]-1)/6)*(1-s.tay))[:,None]*[0,0,-1] # người nhiều cơ: đầy phần trên mông, thiếu thì nhìn ngang mông thành hình tam giác
         w=(np.exp(-.5*(V[:,0]/3.4)**2)*tron((h-.68)/.04)*tron((-V[:,2]-4)/3)*(1-hop(dau)))[:,None]*.6
         for _ in range(40): s.net=s.net*(1-w)+w*(A@s.net) # rãnh giữa lưng trên và gáy: khối cơ gốc khoét sâu 4–5 cm ở người nhiều cơ, người thật 2–3 cm
         s.dv=dv; s.y0=y0; s.X=X; s.dau=dau; s.dui(); s.cangchan(); s.cuoi(); s.dinhdau=s.V0[np.argmax(s.V0[:,1])]*[0,1,1]; s.V0=s.phongdau(s.V0,hop(dau)); s.beo=s.matbeo()*.88
@@ -101,6 +102,11 @@ class NhanVat:
         for f,u in zip(F.tolist(),Fu.tolist()):
             for i in range(3): a,b,p,q=f[i],f[(i+1)%3],u[i],u[(i+1)%3]; e.setdefault((min(a,b),max(a,b)),set()).add((p,q) if a<b else (q,p))
         zz=np.load(f'tex/mau-{s.sx}.npz')['a']/255.; q=np.clip((s.uv*1024).astype(int),0,1023); c=zz[q[:,1],q[:,0]]; lo=np.full((len(s.V0),3),9.); hi=-lo; np.minimum.at(lo,s.noi,c); np.maximum.at(hi,s.noi,c); V=s.V0; m=np.unique(np.array([k for k,v in e.items() if len(v)>1])); m=m[((hi-lo).max(1)>nguong)[m]]; mat=s.noi[(abs(s.uv[:,0]-.186)<.1)&(abs(s.uv[:,1]-.225)<.08)]; m=np.setdiff1d(m,mat); m=m[~s.sach[m]] if nguong<0 else m; m=np.union1d(m,s.noi[(s.uv[:,0]>.7)&(s.uv[:,1]<.3)]); return tron(dijkstra(dothi(s.F,V),indices=m,min_only=True)/xa)
+    def damvan(s,f,giu): # độ đậm của vân nổi: cân hai bên, nhạt ở chỗ ảnh bị kéo giãn (nách), chuyển dần. Để đổi gắt thì mép ngực, bắp tay có vệt nhăn như da rách
+        V,F=s.V0,s.noi[s.Fuv]; a,b=V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]; p,q=s.uv[s.Fuv[:,1]]-s.uv[s.Fuv[:,0]],s.uv[s.Fuv[:,2]]-s.uv[s.Fuv[:,0]]; J=np.stack([a*q[:,1:]-b*p[:,1:],b*p[:,:1]-a*q[:,:1]],2); r=np.linalg.svd(J,compute_uv=False); g=np.zeros(len(V)); [np.maximum.at(g,F[:,k],r[:,0]/np.maximum(r[:,1],1e-9)) for k in range(3)]
+        n=len(V); A=ke(F,n); g=1-tron((np.minimum(g,9)-1.8)/1.6)*(1-giu); f=np.minimum(f,g)*(1-.85*(1-giu)*(s.sx=='nam')*np.exp(-.5*(((abs(V[:,0])-14.5)/2.8)**2+((V[:,1]-.74*s.H)/3.)**2+((V[:,2]-3)/6)**2))); f=np.minimum(f,f[cKDTree(V).query(V*[-1,1,1])[1]]); f0=f
+        for _ in range(16): f=.5*f+.5*(A@f)
+        return np.maximum(np.minimum(f,f0*.4+f*.6),giu*f0)
     def tac(s,V,tay): # khối cơ thân nam (cm), tạc bằng công thức cho sạch và cân hai bên: ngực, sáu múi, lưng. anh.py tính lại trên từng điểm ảnh cho vân nổi
         if s.sx!='nam': return 0
         x,y,z=abs(V[:,0]),V[:,1]*169/s.H,V[:,2]; g=lambda t,a:np.exp(-.5*(t/a)**2); az=np.degrees(np.arctan2(x,z+2.7)); truoc=tron((92-az)/22); sau=tron((az-88)/24)
@@ -133,16 +139,16 @@ class NhanVat:
         V[:,0]=d*np.maximum(x+w*g*((x-cx)*-.09-1.),0); V[:,2]+=w*(V[:,2]-cz)*.07
     def cuoi(s): # nhếch nhẹ hai khóe miệng
         V=s.V0; c=(.152,.268) if s.sx=='nam' else (.153,.265); c=V[s.noi[np.argmin(((s.uv-c)**2).sum(1)+9*(s.dau[s.noi]<.5))]] # khóe trái; khóe phải lấy đối xứng để miệng không lệch
-        for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.25**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*.08,.7,-.05])
+        for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.25**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*(.08 if s.sx=='nam' else .3),.7 if s.sx=='nam' else .97,-.05])
         if s.sx=='nu': # hàm và cằm nữ thon lại: gốc hàm vuông như nam
             m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()]; t=(V[:,1]-cam[1])/(mui[1]-cam[1]); w=tron((1.25-t)/1.)*tron((t+1.3)/1.)*tron((s.dau-.05)/.5)*tron((V[:,2]-mui[2]+15)/6); V[:,0]*=1-.11*w; s.mui=mui; V=s.nanmat(V,tron((s.dau-.05)/.5))
         m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; X=abs(V[:,0]); xd=7. if s.sx=='nam' else 6.6; y,z=V[:,1]-mui[1]-1.,V[:,2]-mui[2]+13.5; w=tron((s.dau-.5)/.3)*tron((y+6.5)/1.5)*tron((6.2-y)/1.)*tron((z+6)/1.5)*tron((5-z)/1.5); r=np.maximum(X-xd,0); k=w*tron(r/.9) # tai nhỏ lại và nép vào đầu: gốc cao 9 cm, vểnh 2,3 cm, người thật cao hơn 6 cm. Nữ chỉ thu nhỏ chút: nép vào thì tai chìm nửa vời trong tóc
         tx,ty,tz=(.36,.2,.14) if s.sx=='nam' else (0,.1,.1); V=V+np.stack([-np.sign(V[:,0])*w*r*tx,-k*y*ty,-k*z*tz],1); s.V0=V
-    def nanmat(s,Y,dau=1.): # mặt nữ (cm): đoạn từ môi dưới tới cằm ngắn lại 1 cm, cằm lùi và dốc dần về cổ, mí trên mở thêm, chóp mũi gọn. Gốc cằm dài, mí sụp nên nhìn già và dữ. may.py nắn viền mi theo cùng hàm này
+    def nanmat(s,Y,dau=1.): # mặt nữ (cm): đoạn từ môi dưới tới cằm ngắn lại 1 cm, cằm lùi và dốc dần về cổ, mí trên mở thêm, chóp mũi gọn, môi dưới mỏng và bớt trề (trề thì nhìn xa thành dỗi). Gốc cằm dài, mí sụp nên nhìn già và dữ. may.py nắn viền mi theo cùng hàm này
         if s.sx!='nu': return Y
         x,y,z=Y.T; y=y-s.mui[1]; z=z-s.mui[2]; d=y-3.2; g=lambda t,a:np.exp(-.5*(t/a)**2)
         c=tron((-4.6-y)/3.4)*tron((z+10)/6)*dau; mi=g(abs(x)-3.55,1.15)*tron((d+.1)/.4)*(1-tron((d-.55)/1.))*tron((z+8)/2)*dau; m=g(x,1.3)*g(y,1.1)*g(z,1.6)*dau
-        moi=g(x,1.5)*tron((z+4)/2)*dau; return Y+np.stack([-.12*m*x,1.05*c+.27*mi,-.6*c-.07*mi-.35*m-.16*moi*g(y+4.25,.4)+.3*moi*g(y+5.3,.5)],1)
+        moi=g(x,1.5)*tron((z+4)/2)*dau; return Y+np.stack([-.12*m*x,1.05*c+.27*mi+.42*moi*g(y+4.75,.5),-.6*c-.07*mi-.35*m-.45*moi*g(y+4.2,.5)+.42*moi*g(y+5.3,.6)],1)
     def matbeo(s):
         V=s.V0; N=npha(V,s.F); N*=np.sign(np.einsum('ij,ij->i',np.cross(V[s.F[:,0]],V[s.F[:,1]]),V[s.F[:,2]]).sum()); m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()] if s.sx=='nam' else mui-[0,3.07,1.1]; s.moc=dict(mui=mui,cam=cam); L=mui[1]-cam[1]; o=np.array([0,mui[1],mui[2]-11.]); d=V-o; az=np.degrees(np.arctan2(abs(d[:,0]),d[:,2])); t=(V[:,1]-cam[1])/L # 0 cằm, 1 chóp mũi
         nu=s.sx=='nu'; ma=np.exp(-.5*((az-43)/20)**2)*np.exp(-.5*((t-(.9 if nu else .7))/(.55 if nu else .62))**2); ham=np.exp(-.5*((t+.12)/.42)**2)*tron((az-14)/22)*tron((112-az)/40); thai=np.exp(-.5*((az-72)/18)**2)*np.exp(-.5*((t-2.3)/.7)**2); duoi=tron((-N[:,1]-.15)/.5)*tron((t+1.2)/.6)*tron((.25-t)/.5)*tron((75-az)/40); w=np.clip(1.*ma+(.2 if nu else .42)*ham+(1.2 if nu else 1.9)*duoi+.35*thai,0,1.3)*tron((s.dau+.25)/.5); mieng=tron((40-az)/22)*tron((t+.25)/.4)*tron((1.55-t)/.4)*(s.dau>.5)

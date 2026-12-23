@@ -32,15 +32,15 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 |---|---|
 | Cạp quần, gấu quần, cổ áo, độ dày vải | `CAP`, `DOC` trong `nhanvat.py`; `KT`, `VAI`, `fa` trong `may.py`. Vải căng phẳng ở háng, giữa ngực: biến `ph` trong `may()` |
 | Màu vải, màu tóc, sọc bên quần | `uVai`, `uCap`, `vS`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
-| Sáng tối trên da, vải: mềm hay gắt | `QUANH()` (đèn chính ôm quá đường sáng tối), `key.shadow` trong `src/scripts/body-3d.js`. `normalScale` của da phải là `(1, -1)`: để `(1, 1)` thì bóng của khối cơ nằm sai bên, ngực phẳng, bụng loang như vết bầm |
+| Sáng tối trên da, vải: mềm hay gắt; lưng ngả nâu loang lổ | `QUANH()` (đèn chính ôm quá đường sáng tối; `vLung` cho mặt lưng ôm rộng hơn), bóng mờ sát mép vải: `dv` trong `xuat.py`, `key.shadow` trong `src/scripts/body-3d.js`. `normalScale` của da phải là `(1, -1)`: để `(1, 1)` thì bóng của khối cơ nằm sai bên, ngực phẳng, bụng loang như vết bầm |
 | Kiểu tóc, râu | các lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()`. Nam gói sẵn ba lớp (vùng 7 tóc trẻ, 8 tóc cắt ngắn, 9 râu), hiện lớp nào theo tuổi: `put()` trong `src/scripts/body-3d.js` (từ 60 tóc ngắn, từ 70 có râu) |
 | Hình khối cơ | `nhanvat.py`: `tac()` (ngực, sáu múi, lưng nam), `tacchi()` (vai, tay, đùi, bắp chân cả hai giới, nữ bằng nửa). Viết bằng công thức theo cm nên luôn sạch và cân hai bên; `them()` trong `anh.py` tính lại đúng khối đó trên từng điểm ảnh, sửa xong chạy cả bước 4 và 5 |
 | Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `src/scripts/body-shape.js` |
-| Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay) | `catnoi()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối |
+| Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay); vết nhăn ở nách, mép ngực, bắp tay | `catnoi()` rồi `damvan()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối, vân nhạt đi ở chỗ ảnh bị kéo giãn, cân hai bên |
 | Thân trơn, không nếp | `trondoc()` trong `nhanvat.py` làm trơn cả thân theo bán kính quanh trục người, khối cơ đặt lên sau |
 | Đùi nam; gối, bắp chân, cổ chân, chân thẳng hay cong | `dui()`; `cangchan()`, `tacchi(…, 1)` (xương bánh chè, bắp chân ai cũng có) trong `nhanvat.py` |
 | Rãnh giữa lưng, gáy ở người nhiều cơ | vòng làm mượt `s.net` thứ hai trong `__init__` của `nhanvat.py`: khối cơ gốc khoét sâu 4–5 cm, người thật 2–3 cm |
-| Mông (đầy, tròn) | `comong()` trong `nhanvat.py`, rãnh giữa trên vải ở `may()` trong `may.py` |
+| Mông (đầy, tròn) | `comong()` trong `nhanvat.py`, người nhiều cơ đầy thêm phần trên: dòng `if nam: s.net+=` trong `__init__`; rãnh giữa trên vải ở `may()` trong `may.py`. Đừng là phẳng vải ở chân mông: mông bị khoét, vòng đo hỏng |
 | Quầng mắt, mũi đỏ, râu | `suada()` trong `anh.py` |
 | Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `src/scripts/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |

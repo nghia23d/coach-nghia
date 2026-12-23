@@ -27,7 +27,7 @@ const anh = (r) => Buffer.from(r.png.split(',')[1], 'base64');
 
 // Người mẫu: cao (cm), BMI, % mỡ, góc quay, tỉ lệ chỉnh thêm vài vòng
 const nguoi = (sex) => (cm, bmi, bf, r, x) => ({ q: { sex, cm, kg: bmi * (cm / 100) ** 2, bf }, r, x }), nam = nguoi('nam'), nu = nguoi('nu');
-const AI = { gay: nam(174, 17.6, 10, 0.32), nuBeo: nu(161, 34, 45, 0.42), v: nam(177, 24.8, 11, 0.2, { vai: 1.05, chest: 1.05, waist: 0.95, arm: 1.05 }), do: nam(181, 30, 14, 0, { vai: 1.03, chest: 1.03, arm: 1.08 }), nuDep: nu(165, 21.5, 23, -0.2, { waist: 0.93, hip: 1.03 }), beo: nam(172, 35, 36, -0.42), nuGay: nu(160, 18.4, 21, -0.3) };
+const AI = { gay: nam(174, 17.6, 10, 0.32), nuBeo: nu(161, 34, 45, 0.42), v: nam(177, 25.8, 11, 0.2, { vai: 1.1, chest: 1.09, waist: 0.92, arm: 1.12, thigh: 1.05 }), do: nam(181, 30, 14, 0, { vai: 1.03, chest: 1.03, arm: 1.08 }), nuDep: nu(165, 21.5, 23, -0.2, { waist: 0.93, hip: 1.03 }), beo: nam(172, 35, 36, -0.42), nuGay: nu(160, 18.4, 21, -0.3) };
 const PM = 500, H = Math.round(1.98 * PM), san = H - Math.round(0.05 * PM), R = Object.fromEntries((await chup(Object.values(AI), PM)).map((r, i) => [Object.keys(AI)[i], r]));
 // Đội hình hai hàng: [ai, chỗ đứng (mét), 1 = hàng sau]. Hàng sau lùi lên 7 cm, nhỏ hơn chút và ngả màu trời đêm cho có chiều sâu
 async function doiHinh(ten, rong, L) {

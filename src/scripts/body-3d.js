@@ -156,7 +156,7 @@ export async function mount3D(box) {
     for (let h = 0; h <= H * 100 - 3; h += 10) { const b = h % 50 === 0; o += `<path d="M${f1(x0)} ${f1(y(h / 100))}h${b ? 9 : 5}"/>${b && h && H * 100 - h > 7 ? `<text x="${f1(x0 + 14)}" y="${f1(y(h / 100) + 4)}">${h}</text>` : ''}`; }
     axis.innerHTML = o + `<path class="top" d="M${f1(x0 - 5)} ${f1(top)}h20"/><text class="top" x="${f1(x0 + 20)}" y="${f1(top + 5)}">${n1(H * 100)} cm</text>`;
     const gap = Math.min(matchMedia('(pointer: coarse)').matches ? 42 : 36, (HH - 20) / LAB.length), Y = LAB.map(([k]) => { const r = P.ring(k, uT.value); let s = 0; for (let i = 1; i < r.length; i += 3) s += r[i]; return px(home, 0, (s * 3) / r.length, 0)[1]; });
-    const cho = xepNhan(Y, gap, matchMedia('(max-width: 999px)').matches ? 48 : gap / 2, HH - gap / 2); // màn nhỏ: chừa chỗ cho tiêu đề ở góc trên phải
+    const cho = xepNhan(Y, gap, matchMedia('(max-width: 999px)').matches ? 55 : gap / 2, HH - gap / 2); // màn nhỏ: chừa chỗ cho tiêu đề ở góc trên phải
     LAB.forEach(([k], i) => { tag[k].y = cho[i]; tag[k].w = tag[k].btn.offsetWidth; tag[k].btn.style.transform = `translateY(${f1(cho[i])}px) translateY(-50%)`; });
   };
   // Chấm nằm trên mặt trước của thân, cách mép một chút; đường kẻ chéo tới nhãn nên hai chỗ sát nhau (ngực, bắp tay) không chồng lên nhau

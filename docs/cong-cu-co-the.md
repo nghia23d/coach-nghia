@@ -12,6 +12,7 @@ Hiện nhân vật đúng dáng theo số đo (tranh phẳng, sáu góc), tính 
 | Dáng mục tiêu, số tuần | `goalBody()`, `plan()` cùng file |
 | Mặt, da, tóc, đồ, ánh sáng, bục | tranh ở `public/assets/nguoi/`, cách làm lại: `tools/3d/ve/README.md` |
 | Xoay, phóng gần, chỉ số quanh người, thước dây, quầng xanh dáng cũ | `src/scripts/body-2d.js` |
+| Chạm vào thanh là núm chạy tới (iPhone không tự làm), dùng cho mọi thanh kéo trong web | `src/scripts/truot.js` |
 | Người xem có số đo lạ thì hình co giãn ra sao | `doi()` trong `src/scripts/body-2d.js`; bảng số tính sẵn bằng `tools/3d/ve/xuat.mjs` |
 | Kết quả chữ và bảng ở dưới | `src/scripts/tools.js`, công thức ở `calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, đổi công thức chung thì sửa cả hai |
 | Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và `<select name="act">` trong `BodyTool.astro` |

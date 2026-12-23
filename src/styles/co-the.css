@@ -22,6 +22,7 @@
   .bd-top .bf-hinh{inset-inline:10px}
   body:has(.bd-top)::before{background:url(/assets/sao.svg)}
   .bf-rule .ld{opacity:.55}
+  .bf-rule .bf-xoay{right:auto;left:0} /* góc phải là chỗ của số đo */
 }
 /* Dính khi màn đủ cao và không đang gõ (bàn phím chiếm nửa màn, dính thì che mất ô nhập) */
 @media (max-width:999px) and (min-height:600px){.bd-top:not(:has(input[type=number]:focus,select:focus))>.bf-card>:is(.bf-hd,.bf-stage){position:sticky;top:72px}.bd-top:not(:has(input[type=number]:focus,select:focus)) .bf-stage{box-shadow:0 18px 22px -10px var(--bg)}}

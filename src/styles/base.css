@@ -8,6 +8,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .hl{font:italic 400 1.09em/1 var(--serif);letter-spacing:-.015em;color:var(--hl)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+input[type=range]{touch-action:pan-y} /* kéo ngang là chỉnh, vuốt dọc là cuộn: scripts/truot.js */
 h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.2;letter-spacing:-.022em;margin:0 0 .5em;text-wrap:balance}
 .cum{display:block} /* tiêu đề hai cụm, mỗi cụm một dòng */
 p{text-wrap:pretty}

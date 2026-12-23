@@ -49,10 +49,10 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `src/scripts/body-shape.js`: web tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày | `nghieng()` trong `may.py`; màu chân mày, viền mi: `vM` trong vật liệu `HAIR` ở `src/scripts/body-3d.js`. Lưới chân mày của Quaternius kèm cả viền mi mắt: viền mi phải nằm yên trên mí, dời theo mày là mặt dại đi |
 | Tròng mắt | dòng `T_Eye_Brown` trong `anh.py` |
-| Miệng cười, hàm nữ thon; cỡ đầu nam | `cuoi()`; `phongdau()` trong `nhanvat.py` |
+| Miệng cười, hàm nữ thon, tai nhỏ và nép vào đầu; cỡ đầu nam | `cuoi()`; `phongdau()` trong `nhanvat.py` |
 | Cằm, mí trên, mũi nữ | `nanmat()` trong `nhanvat.py`. Viền mi (`may.py`) đi qua cùng hàm này để luôn nằm trên mí |
 | Sợi tóc | `toc()` trong `anh.py` |
-| Da ửng hồng ở gối, khuỷu, vai | biến `do` cuối `may()` trong `may.py` |
+| Da ửng hồng ở gối, khuỷu, vai; cẳng tay, cẳng chân rám hơn thân | biến `do`, `nang` cuối `may()` trong `may.py`; bàn tay, bàn chân, rốn: `suada()` trong `anh.py` |
 | Da lốm đốm nhẹ, chỗ bóng chỗ lì; bóng trên da ấm hay xám | `loang` và dòng `end` của `SKIN` trong `src/scripts/body-3d.js`. Đậm hơn chút là giống bệnh ngoài da |
 | Bụng nhô, mỡ tràn trên cạp quần (`tran`), ngấn dưới ngực nam béo (`ngan`), lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
 | Cỡ bàn tay, bàn chân; bề ngang bàn chân | `THU` và dòng "bàn chân thon lại" trong `nhanvat.py` |

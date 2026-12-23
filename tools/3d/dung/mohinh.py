@@ -31,4 +31,4 @@ def cat(V,F,o,n,gan=None):
 K=72; GOC=np.arange(K)*2*np.pi/K; U=np.stack([np.cos(GOC),np.sin(GOC)],1)
 def nenmp(n): n=np.array(n,float); n/=np.linalg.norm(n); u=np.array([1.,0,0]) if abs(n[0])<.9 else np.array([0,1.,0]); u-=n*(u@n); u/=np.linalg.norm(u); return np.stack([u,np.cross(n,u)])
 def vong(P,B): "chu vi thước dây (bao lồi) theo công thức Cauchy: P (...,số điểm,3), B (2,3)"; q2=P@B.T; h=(q2@U.T).max(-2); return h.sum(-1)*2*np.pi/K*(1+(np.pi/K)**2/6*0)
-if __name__=='__main__': np.savez('mh15.npz',**dung(dang=16.5))
+if __name__=='__main__': np.savez('mh15.npz',**dung(dang=15.5,chan=8.6,mui=12.))

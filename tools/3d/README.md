@@ -12,7 +12,7 @@ Ghi công nằm ở `public/assets/3d/GIAY-PHEP.txt` và trang `/ban-quyen/`. Đ
 ## Chuẩn bị `tools/3d/.cache/` (không lên git)
 - `quaternius/ubc/`: giải nén gói Quaternius, giữ nguyên tên thư mục bên trong (`Base Characters/`, `Hairstyles/`).
 - `mhr/assets/`: giải nén hai file `mhr-assets-v1-common.zip`, `mhr-assets-v1-lod1.zip` ở trang Releases của MHR.
-- `mhr/venv/`: Python 3.12, `pip install mhr numpy scipy torch trimesh embreex`. Riêng `anh.py` cần `opencv-python`, `numpy`.
+- `mhr/venv/`: Python 3.12, `pip install mhr numpy scipy torch trimesh embreex opencv-python-headless`.
 
 ## Chạy theo thứ tự
 
@@ -22,16 +22,21 @@ Ghi công nằm ở `public/assets/3d/GIAY-PHEP.txt` và trang `/ban-quyen/`. Đ
 |---|---|---|---|
 | 1 | `mohinh.py` | đưa người MHR về tư thế đứng, ra `mh15.npz` | đổi tư thế |
 | 2 | `khop.py nam`, `khop.py nu` | khớp người MHR trùng lên nhân vật, ra `khop_<giới>.npz` (~20 giây) | đổi nhân vật |
-| 3 | `anh.py <thư mục ra>` | ảnh da, vân, mắt, tóc, nếp nhăn | đổi màu da, môi, rốn, nếp nhăn |
-| 4 | `xuat.py <thư mục ra>` | gắn nhân vật lên các hướng đổi dáng, may đồ, đóng hai gói (~6 giây) | sau mọi thay đổi |
+| 3 | `noi.py` | lọc bản đồ nổi của nhân vật: bỏ gân, thớ, giữ khối cơ; ra độ cao từng đỉnh `tex/cao-<giới>.npz` | đổi độ mịn của cơ |
+| 4 | `anh.py <thư mục ra>` | ảnh da, vân, mắt, tóc, nếp nhăn | đổi màu da, môi, rốn, nếp nhăn, sau bước 3 |
+| 5 | `xuat.py <thư mục ra>` | gắn nhân vật lên các hướng đổi dáng, may đồ, đóng hai gói (~6 giây) | sau mọi thay đổi |
 
-Chép kết quả bước 3 và 4 vào `public/assets/3d/`.
+Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 
 | Muốn đổi | Sửa ở |
 |---|---|
 | Cạp quần, gấu quần, cổ áo, độ dày vải | `KT`, `DOC`, `VAI`, `fa` trong `may.py` |
 | Màu vải, màu tóc | `uVai`, `uCap`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
-| Kiểu tóc, búi tóc | hai lệnh `toc(...)` cuối `may()` và `bui()` trong `may.py` |
+| Kiểu tóc | hai lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/` |
+| Cơ nổi nhiều hay ít | `NOI` trong `nhanvat.py` (khối thật), `net()` trong `src/scripts/body-shape.js` (theo % mỡ, tuổi); mịn hay gắt: `mem`, `nguc` của `doc()` trong `noi.py` |
+| Ngực, đùi nam | `conguc()`, `dui()` trong `nhanvat.py` |
+| Độ co ngón tay | `CONG` trong `nhanvat.py` |
+| Hai chân rộng hay khép, tay xa thân | `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày, miệng cười | `nghieng()` trong `may.py`, `cuoi()` trong `nhanvat.py` |
 | Bụng nhô, lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
 | Cỡ bàn tay, bàn chân | `THU` trong `nhanvat.py` |

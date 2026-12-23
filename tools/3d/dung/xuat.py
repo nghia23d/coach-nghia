@@ -6,7 +6,7 @@ def xep(m):
     thu=np.lexsort((np.arange(len(li)),hang[li])); moi=np.empty(len(li),int); moi[thu]=np.arange(len(li)); F=moi[F]; r=F.argmin(1); F=np.stack([F[np.arange(len(F)),(r+k)%3] for k in range(3)],1); return Xw[:,p],hang[li][thu],F,thu
 SAI=dict(neck=.15,chest=.2,waist=.2,hip=.2,thigh=.2,calf=.15,arm=.15,forearm=.8,cao=.1,eothat=.2,under=1.2,vai=.6)
 def vongngoai(mo,m,k): # vòng đi qua quần áo: lấy trên lớp ngoài cùng đang hiện (vải, chỗ hở thì da) để số trên nhãn đúng bằng hình
-    X=m['X']; F=m['F']; (o,n),r=mo.ring[k],mo.R[k]; F=F[(m['vung'][F[:,0]]<3)&(m['ban'][F].max(1)<.3)]; h=(X[0]-np.asarray(o,float))@np.asarray(n,float); E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0); a,b=E[(h[E[:,0]]<0)!=(h[E[:,1]]<0)].T; t=(h[a]/(h[a]-h[b]))[:,None]; P=X[0][a]*(1-t)+X[0][b]*t
+    X=m['X']; F=m['F']; (o,n),r=mo.ring[k],mo.R[k]; F=F[(m['vung'][F[:,0]]<3)&(m['tay'][F].max(1)<.45)]; h=(X[0]-np.asarray(o,float))@np.asarray(n,float); E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0); a,b=E[(h[E[:,0]]<0)!=(h[E[:,1]]<0)].T; t=(h[a]/(h[a]-h[b]))[:,None]; P=X[0][a]*(1-t)+X[0][b]*t
     g=(cKDTree(r['P']).query(P)[0]<2.5)&((P[:,0]>0)|(k!='thigh')); a,b,t,P=a[g],b[g],t[g],P[g]; q=(P-P.mean(0))@r['bas'].T; i=np.argsort(np.arctan2(q[:,1],q[:,0])); a,b,t=a[i],b[i],t[i]; return dict(P=P[i],B=X[1:][:,a]*(1-t)+X[1:][:,b]*t,bas=r['bas'])
 def goi(s):
     sx=('nam','nu')[s]

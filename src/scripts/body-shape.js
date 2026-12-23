@@ -29,10 +29,10 @@ export function hull(P, from = 0, n = P.length / 3) {
 }
 export function tape(P, from, n) { const { pts } = hull(P, from, n); return pts.reduce((s, a, i) => { const b = pts[(i + 1) % pts.length]; return s + Math.hypot(a[0] - b[0], a[1] - b[1]); }, 0); }
 
-// Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = độ nổi khối, van = độ đậm vân trên da (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
+// Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
 export function net({ nu, bf, FFMI, FMI, age = 30 }) {
-  const co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0.3, 1);
-  return { khoi: 0.5 * co + 0.15 * clamp(((nu ? 32 : 25) - bf) / 7, 0, 1) - 0.8 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1), van: 0.12 + 0.1 * clamp(((nu ? 32 : 25) - bf) / 7, 0, 1) + 0.58 * co, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.25), bung: (nu ? 4 : 5) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, 1.3), gu: clamp((age - 50) / 25, 0, 1.2), gia: clamp((age - 45) / 30, 0, 1.15) };
+  const gay = clamp(((nu ? 32 : 25) - bf) / 7, 0, 1), co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0.3, 1), gia = clamp((age - 45) / 30, 0, 1.15);
+  return { khoi: 0.45 * co + 0.1 * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.35 * gia, van: (0.12 + 0.4 * gay + 0.4 * co) * (1 - 0.4 * gia), mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35), bung: (nu ? 5 : 7) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, 1.2) + 1.5 * gia, gu: 2.4 * clamp((age - 35) / 40, 0, 1.1) - 1.1, gia };
 }
 
 const HUONG = 72, U = Array.from({ length: HUONG }, (_, i) => [Math.cos((i * 2 * Math.PI) / HUONG), Math.sin((i * 2 * Math.PI) / HUONG)]);
@@ -72,7 +72,7 @@ export function body(pack) {
     meta.xs.forEach((v, i) => { mu[24 + i] = (v * (M.cm - meta.H)) / 10; }); mu[meta.net] = e.khoi; mu[meta.beo] = e.mat; for (const k of ['bung', 'gu', 'gia']) mu[meta[k]] = e[k];
     for (const k of VONG) T[k] = M[k]; if (M.nu) { T.eothat = M.waist; delete T.waist; } // eo nữ đo ở chỗ nhỏ nhất, eo nam đo ngang rốn
     for (const k in meta.hs) { const h = meta.hs[k]; T[k] = Math.exp(h[0] + h[1] * Math.log(M.chest) + h[2] * Math.log(M.waist) + h[3] * Math.log(M.hip)); }
-    const S = {}; for (const k in meta.sau) { const [m, a, b, c, d] = meta.sau[k], L = Math.log(T[k] / m); S[k] = Math.exp(a + b * L + c * L * L + d * Math.log(M.cm / 170)); } // bề dày ngực, bụng, mông thường gặp ở vòng đó (ANSUR II)
+    const S = {}; for (const k in meta.sau) { const [m, a, b, c, d] = meta.sau[k], L = Math.log(T[k] / m); S[k] = Math.exp(a + b * L + c * L * L + d * Math.log(M.cm / 170)) * (k === 'waist' ? 1 + 0.013 * e.bung : 1); } // bề dày ngực, bụng, mông thường gặp ở vòng đó (ANSUR II), người béo bụng nhô thêm
     let x = mu.slice(), tot = x, it = Infinity;
     for (let lan = 0; lan < 20; lan++) {
       let lech = 0; A.fill(0); for (let i = 0; i < K; i++) { const p = 1 / meta.ps[i] ** 2; A[i * K + i] = p; g[i] = mu[i] * p; lech += p * (x[i] - mu[i]) ** 2; }

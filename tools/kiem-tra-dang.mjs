@@ -11,13 +11,14 @@ const theTich = (P, F, noi) => {
   for (let i = 0; i < F.length; i += 3) { const [A, B, C] = [noi[F[i]] * 3, noi[F[i + 1]] * 3, noi[F[i + 2]] * 3]; v += P[A] * (P[B + 1] * P[C + 2] - P[B + 2] * P[C + 1]) + P[A + 1] * (P[B + 2] * P[C] - P[B] * P[C + 2]) + P[A + 2] * (P[B] * P[C + 1] - P[B + 1] * P[C]); }
   return (Math.abs(v) / 6) * 1000;
 };
-// Quấn thước quanh lưới đang hiện (da lẫn vải): từ tâm vòng đo bắn tia trong mặt phẳng của nó, lấy điểm chạm đầu tiên. Không đo bắp tay kiểu này: tay to ép vào sườn, tia chạm sườn trước
+// Quấn thước quanh lưới đang hiện (da lẫn vải): từ tâm vòng đo bắn tia trong mặt phẳng của nó, lấy điểm chạm đầu tiên ở mặt quay ra ngoài (mặt trong cánh tay ép vào sườn thì bỏ qua). Không đo bắp tay kiểu này: tia chạm sườn trước
 const quan = (P, F, vong) => {
   const { n, c } = hull(vong), l = Math.hypot(n[1], n[2]) || 1, u = [0, n[2] / l, -n[1] / l], v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], TIA = 180, r = new Float64Array(TIA).fill(9), dot = (o, w) => (P[o] - c[0]) * w[0] + (P[o + 1] - c[1]) * w[1] + (P[o + 2] - c[2]) * w[2];
   for (let t = 0; t < F.length; t += 3) {
     const Q = [0, 1, 2].map((i) => F[t + i] * 3), h = Q.map((o) => dot(o, n)); if (h.every((x) => x > 0) || h.every((x) => x <= 0)) continue;
     const [a, b] = [0, 1, 2].filter((i) => h[i] > 0 !== h[(i + 1) % 3] > 0).map((i) => { const j = (i + 1) % 3, k = h[i] / (h[i] - h[j]); return [u, v].map((w) => dot(Q[i], w) * (1 - k) + dot(Q[j], w) * k); });
-    for (let i = 0; i < TIA; i++) { const x = Math.cos((i * 2 * Math.PI) / TIA), y = Math.sin((i * 2 * Math.PI) / TIA), p = x * a[1] - y * a[0], q = x * b[1] - y * b[0]; if (p > 0 === q > 0) continue; const k = p / (p - q), s = (a[0] + (b[0] - a[0]) * k) * x + (a[1] + (b[1] - a[1]) * k) * y; if (s > 0 && s < r[i]) r[i] = s; }
+    const [A, B, C] = Q, m = [0, 1, 2].map((i) => { const j = (i + 1) % 3, k = (i + 2) % 3; return (P[B + j] - P[A + j]) * (P[C + k] - P[A + k]) - (P[B + k] - P[A + k]) * (P[C + j] - P[A + j]); }), [mu, mv] = [u, v].map((w) => m[0] * w[0] + m[1] * w[1] + m[2] * w[2]);
+    for (let i = 0; i < TIA; i++) { const x = Math.cos((i * 2 * Math.PI) / TIA), y = Math.sin((i * 2 * Math.PI) / TIA); if (mu * x + mv * y <= 0) continue; const p = x * a[1] - y * a[0], q = x * b[1] - y * b[0]; if (p > 0 === q > 0) continue; const k = p / (p - q), s = (a[0] + (b[0] - a[0]) * k) * x + (a[1] + (b[1] - a[1]) * k) * y; if (s > 0 && s < r[i]) r[i] = s; }
   }
   return tape(Float64Array.from([...r].flatMap((s, i) => { const x = s * Math.cos((i * 2 * Math.PI) / TIA), y = s * Math.sin((i * 2 * Math.PI) / TIA); return [0, 1, 2].map((k) => c[k] + u[k] * x + v[k] * y); }))) * 100;
 };

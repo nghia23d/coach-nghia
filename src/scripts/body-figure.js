@@ -167,6 +167,13 @@ ${bare ? '' : `<text class="bf-cap" x="0" y="${FEET + 9}">NHÌN TRƯỚC</text><
 </svg>`;
 }
 
+// Dáng mẫu: [mã ảnh vẽ, tên trên nút (trống: không có nút, chỉ để pha hình), BMI, % mỡ (0: ước tính), tỉ lệ chỉnh thêm vài vòng, tuổi]. Mỗi dáng một ảnh vẽ public/assets/3d/ve/<giới>-<mã>.webp: đổi số ở đây thì phải dựng khung và vẽ lại ảnh đó
+export const MAU = {
+  nam: [['gay', 'Gầy', 17.5, 10], ['skinnyfat', 'Skinny fat', 21, 27, { waist: 1.05 }], ['candoi', 'Cân đối', 22.3, 15], ['vshape', 'V-shape', 25.8, 11, { vai: 1.12, chest: 1.1, waist: 0.92, arm: 1.13, thigh: 1.05, calf: 1.03 }], ['docon', 'Đô con', 29.5, 15, { vai: 1.1, chest: 1.1, waist: 0.94, arm: 1.17, thigh: 1.07 }], ['beophi', 'Béo phì', 38.5, 40], ['thuong', '', 23.5, 0], ['thuacan', '', 28.5, 30], ['gia', '', 22.1, 0, null, 75], ['giabeo', '', 31, 0, null, 72]],
+  nu: [['gay', 'Gầy', 17.5, 19], ['skinnyfat', 'Skinny fat', 21, 34, { waist: 1.08, arm: 1.03 }], ['candoi', 'Cân đối', 20.8, 24], ['sanchac', 'Săn chắc', 22, 19, { waist: 0.95 }], ['dongho', 'Đồng hồ cát', 21.5, 25, { waist: 0.89, hip: 1.07, chest: 1.04 }], ['beophi', 'Béo phì', 36, 46], ['thuong', '', 22.5, 0], ['thuacan', '', 27.5, 38], ['gia', '', 22.5, 0, null, 70], ['giabeo', '', 31, 0, null, 70]],
+};
+export const dangMau = (sex, [, , b, bf, x, age = 30], cm) => { const d = { sex, cm, age, kg: b * (cm / 100) ** 2 }, M = measures({ ...d, bf: bf || estBf(d) }); return Object.assign(x ? measures({ ...d, bf: M.bf, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, M[k] * v])) }) : M, { real: {} }); };
+
 // Trộn 2 bộ số đo (để chuyển dần hình)
 export const mix = (A, B, t) => { const o = { ...A }; for (const k in A) if (typeof A[k] === 'number' && typeof B[k] === 'number') o[k] = lerp(A[k], B[k], t); return o; };
 

@@ -1,6 +1,6 @@
 NGUỒN VÀ GIẤY PHÉP CỦA NHÂN VẬT 3D / CREDITS AND LICENSES FOR THE 3D FIGURE
 
-1. Nhân vật (lưới, ảnh da, tóc, mắt) / Character meshes and textures
+1. Lưới nhân vật / Character meshes
    "Universal Base Characters [Standard]" by Quaternius, https://quaternius.com
    CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
 
@@ -13,6 +13,10 @@ NGUỒN VÀ GIẤY PHÉP CỦA NHÂN VẬT 3D / CREDITS AND LICENSES FOR THE 3D 
    nhân vật ở mục 1, làm mượt, thêm vài hướng đổi dáng riêng, làm tròn số và nén lại.
    The data was reposed, transferred to the mesh in item 1, smoothed, extended with extra
    directions, quantized and compressed by Nghĩa PT.
+
+3. Hình vẽ người (thư mục ve/) / Painted figures (ve/ folder)
+   Nghĩa PT tạo bằng AI trên khung dựng từ lưới ở mục 1 và 2, không phải ảnh chụp người thật.
+   Made by Nghĩa PT with AI over guides rendered from items 1 and 2; not photos of real people.
 
 ------------------------------------------------------------------------------
 

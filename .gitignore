@@ -7,4 +7,5 @@ tools/anh/.cache/
 brand/thumb-goc/
 .mat-khau*
 tools/3d/.cache/
+tools/3d/ve/.cache/
 __pycache__/

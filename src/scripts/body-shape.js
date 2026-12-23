@@ -83,7 +83,7 @@ export function body(pack) {
     return { x: tot, van: e.van, xuong: e.xuong, gia: e.gia };
   }
 
-  const noi = get('d.han'), F0 = get('f'), vung = get('d.vung'), nv = noi.length, tam = chia();
+  const noi = get('d.han'), F0 = get('f'), nv = noi.length, tam = chia();
   // Chia đôi các cạnh dài của da và vải để viền người mượt: chỉ tính một lần, trên dáng gốc
   function chia() {
     const m = new Map(), key = (a, b) => (a < b ? a * 65536 + b : b * 65536 + a), dem = new Map(), het = meta.nhom[1][0] + meta.nhom[1][1]; for (let i = 0; i < het; i += 3) for (let j = 0; j < 3; j++) { const k = key(noi[F0[i + j]], noi[F0[i + ((j + 1) % 3)]]); dem.set(k, (dem.get(k) || 0) + 1); }
@@ -140,7 +140,10 @@ export function body(pack) {
     const rings = {}; for (const k in meta.vong) { const [a, len, bas] = meta.vong[k]; if (bas) { const pts = R.slice(a * 3, (a + len) * 3); rings[k] = { pts, cm: tape(pts) * 100 }; } } if (M.nu) [rings.waist, rings.rong] = [rings.eothat, rings.waist];
     return { P, N: H, V, rings, x, van, xuong, gia };
   }
-  return { meta, get, noi, F0, vung, faces: tam.F, nhom: tam.nhom, trai, shape, solve };
+  // Dáng cho số đo M kèm chỗ cổ ngoái đầu [cao, trước sau]; và dáng gốc (cm), nhóm (da, vải, mắt, chân mày, tóc) của mọi đỉnh sau khi chia
+  const dung = (M) => { const D = shape(M), c = D.rings.neck.pts; let y = 0, z = 0; for (let i = 0; i < c.length; i += 3) { y += (c[i + 1] * 3) / c.length; z += (c[i + 2] * 3) / c.length; } return { ...D, M, co: [y, z] }; };
+  const nen = () => { const g0 = new Float32Array(nv * 3), nhom = new Uint8Array(tam.n); for (let v = 0; v < nv; v++) for (let c = 0; c < 3; c++) g0[v * 3 + c] = goc[noi[v] * 3 + c]; tam.nhom.forEach(([a, len], k) => { for (let i = a; i < a + len; i++) nhom[tam.F[i]] = k; }); return { goc: trai(g0, 3), nhom }; };
+  return { meta, get, noi, F0, faces: tam.F, nhom: tam.nhom, trai, shape, solve, dung, nen };
 }
 
 // Pháp tuyến tính trên đỉnh đã hàn (noi) nên chỗ nối của ảnh da không lộ vệt. Trọng số của Nelson Max (chia cho bình phương hai cạnh): đúng tuyệt đối trên mặt cầu dù lưới chỗ dày chỗ thưa, lấy theo diện tích thì mép sáng tối bị gợn

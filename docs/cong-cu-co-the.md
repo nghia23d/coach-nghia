@@ -6,21 +6,22 @@ Vẽ dáng người 3D theo số đo, tính % mỡ, BMI, FFMI, TDEE, macro và d
 |---|---|
 | Form, thanh kéo, sân khấu, thanh thời gian | `src/components/BodyTool.astro` + `src/styles/co-the.css` |
 | Hỏi đáp dưới công cụ | `src/components/BodyFaq.astro` |
-| Dáng mẫu (Gầy, Skinny fat, V-shape, Đô con…) | bảng `MAU` ở `src/scripts/body-tool.js`: BMI, % mỡ, tỉ lệ chỉnh thêm từng vòng |
+| Dáng mẫu (Gầy, Skinny fat, V-shape, Đô con…) | bảng `MAU` ở `src/scripts/body-figure.js`: BMI, % mỡ, tỉ lệ chỉnh thêm từng vòng. Mỗi dáng có bộ ảnh vẽ riêng, đổi dáng thì vẽ lại (`tools/3d/ve/README.md`) |
 | Công thức % mỡ | `navyBf()` (có thước dây), `estBf()` (chỉ có cân nặng, chiều cao) ở `src/scripts/body-figure.js`; bảng `VONG` khớp theo đúng `estBf` nên không đổi riêng một trong hai |
 | Công thức vòng đo ước tính | bảng `VONG` ở `src/scripts/body-figure.js` (tự kiểm tra: `node src/scripts/body-figure.js`) |
 | Dáng mục tiêu, số tuần | `goalBody()`, `plan()` cùng file |
-| Ánh sáng, chất da, màu đồ, chỉ số quanh người, thước dây | `src/scripts/body-3d.js` (three.js) |
+| Mặt, da, tóc, đồ, ánh sáng trên người | ảnh AI vẽ ở `public/assets/3d/ve/`, cách vẽ lại: `tools/3d/ve/README.md` |
+| Xoay, bục, chỉ số quanh người, thước dây, quầng xanh dáng cũ | `src/scripts/body-3d.js` (three.js); máy quay, bốn góc nghỉ: `KHUNG` ở `src/scripts/body-view.js` |
 | Dáng người theo số đo | `src/scripts/body-shape.js` |
 | Kết quả chữ và bảng ở dưới | `src/scripts/tools.js`, công thức ở `calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, đổi công thức chung thì sửa cả hai |
 | Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và `<select name="act">` trong `BodyTool.astro` |
-| Tư thế, tóc, kiểu đồ, màu da của nhân vật | dựng lại gói, xem `tools/3d/README.md` |
+| Tư thế, tay chân, lưới tóc, đường may | dựng lại gói, xem `tools/3d/README.md` |
 | Trang danh sách `/cong-cu/` | `src/pages/cong-cu/index.astro`, `src/components/ToolCard.astro`, `src/styles/cong-cu.css` |
 
 ## Hình chạy thế nào
 1. `body-tool.js` đọc form, gọi `plan()` ra hai bộ số: hôm nay `M` và mục tiêu `G`.
 2. `body-shape.js` tìm dáng người. Gói `nguoi-*.bin.gz` chứa một người gốc và 46 hướng đổi dáng (cao, béo, vai rộng, tay to…), phần lớn lấy từ bộ dáng người MHR của Meta; chương trình giải ra bộ hệ số sao cho mọi vòng trên hình bằng đúng số trong `M`, `G`, bề dày ngực, bụng, mông như người thật ở vòng đó (ANSUR II), chỗ không đo thì gần người trung bình nhất. Độ nổi cơ, bụng nhô, mặt đầy, lưng còng và nếp nhăn theo tuổi đặt ở `net()`. Mỗi lần đổi số mất vài phần nghìn giây.
-3. `body-3d.js` vẽ; kéo thanh "Hôm nay → Mục tiêu" chỉ là pha hai dáng trên GPU nên mượt cả máy yếu.
+3. `body-3d.js` vẽ: chiếu ảnh AI của vài dáng mẫu gần nhất lên lưới. Đứng yên thì người ở một trong bốn góc đã vẽ (trước, sau, hai bên), hiện đúng y ảnh; đang xoay thì dùng tấm da ghép sẵn. Kéo thanh "Hôm nay → Mục tiêu" chỉ là pha hai dáng trên GPU nên mượt cả máy yếu. Lần đầu mở tải khoảng 1 MB, các góc khác tải khi người dùng chạm vào.
 4. Máy không có WebGL2 hoặc bật tiết kiệm dữ liệu thì giữ hình 2D (`bodySVG`), số liệu y như nhau.
 
 ## Số đo lấy từ đâu

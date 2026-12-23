@@ -12,7 +12,8 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 | Ảnh và clip động tác | `public/assets/bai-tap/` | `npm run bai-tap` (cần ffmpeg); nguồn free-exercise-db (Unlicense) hoặc video CC0 trong bảng `VIDEO`, `CUT` của `tools/anh/bai-tap.mjs` |
 | Banner mạng xã hội | `brand/banner/` | chữ ở mảng `BANNERS` trong `tools/banner/tao-banner.mjs`; `npm run banner`. Ảnh `public/assets/banner/web-*.webp` là bản cũ, web không dùng |
 | Ảnh chia sẻ `og.jpg`, `og-co-the.jpg` | `public/assets/` | `CHROME=<đường dẫn Chrome> node tools/anh/og.mjs`; chữ trên ảnh nằm trong file này. `og-co-the.jpg` lấy hình từ `tools/3d/snap.mjs`, đổi nhân vật thì chạy `snap.mjs` trước |
-| Nhân vật 3D, ảnh đội hình trang `/cong-cu/` | `public/assets/3d/` | `tools/3d/README.md` |
+| Nhân vật công cụ cơ thể (ảnh AI vẽ trên lưới 3D) | `public/assets/3d/ve/` | `tools/3d/ve/README.md` |
+| Ảnh đội hình trang `/cong-cu/` | `public/assets/3d/doi-hinh*.webp` | `CHROME=<đường dẫn Chrome> node tools/3d/snap.mjs` |
 
 ## Thêm dáng nhân vật mới
 1. Tạo ảnh bằng AI theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`, lưu `brand/nhan-vat-ai/nv-<tên>.webp`.

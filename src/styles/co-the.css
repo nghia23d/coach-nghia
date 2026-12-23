@@ -81,6 +81,8 @@
 .bf-so b{font:700 17px/36px var(--body);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .bf-so button:hover{background:rgba(139,160,255,.14)}.bf-so button[aria-pressed=true],.bf-so button[aria-pressed=true] b{background:var(--accent);color:#fff}
 @media (pointer:coarse){.bf-so button{min-height:42px;line-height:42px}.bf-so b{line-height:42px}}
+.bf-xoay{position:absolute;right:4px;bottom:4px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;background:rgba(10,16,52,.6);color:var(--text);cursor:pointer;pointer-events:auto;transition:border-color .2s,background .2s}.bf-xoay:hover{border-color:var(--hl);background:var(--surface-2)}
+.bf-rule .bf-xoay svg{position:static;width:22px;height:22px}.bf-rule .bf-xoay path{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Thanh Hôm nay → Mục tiêu */
 .bf-ctl{display:flex;align-items:center;gap:16px;padding:12px 20px 10px 14px;border-radius:20px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line)}
 .bf-play{flex:none;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);cursor:pointer;transition:background .2s,transform .2s}.bf-play:hover{background:var(--accent-d);transform:scale(1.05)}

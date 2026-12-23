@@ -87,6 +87,43 @@ Lượt 1 chê đúng ba chỗ, đã sửa: tóc nam như mũ bơi (giờ có m�
 
 Còn bị chê: mặt vẫn hơi đơ, bàn tay to (đo ra lớn hơn người thật khoảng 3%), người 95–110 kg béo ở bụng nhiều hơn ở chân. Chỗ cuối giữ nguyên vì vòng đùi, bắp chân lấy theo số đo người thật (ANSUR II).
 
+**Chủ web chấm bản đó 5/10** (23/12/2026, 8 giờ sáng): "nhìn nó móp, nhìn nó cứ kỳ sao á". Các phần khác của trang đã ổn, chỉ con người phải làm lại.
+
+Làm lại trong ngày: đổi sang nhân vật game của Quaternius (CC0), dáng gầy, béo, nhiều cơ học từ người thật (Meta MHR). Cách dựng ở `tools/3d/README.md`. Nguyên nhân tìm ra:
+- **Móp:** ảnh vân nổi bị lộn chiều dọc nên bóng của khối cơ nằm sai bên. Kéo giãn từng vòng cho khớp số đo cũng làm người bị thắt khúc.
+- **Mặt dị:** lưới chân mày kèm cả viền mi mắt, dời chân mày là viền mi chạy theo. Tai cao 9 cm, vểnh 2,3 cm (người thật cao hơn 6 cm).
+- **Lưng loang nâu, nách có vết nhăn:** đèn không với tới nửa lưng, ảnh vân bị kéo giãn ở nách.
+
+Chấm mù, thang 10. Mỗi ô là một người chấm lạ, xem cùng sáu người trên điện thoại, năm góc trên máy tính, không biết bản nào mới:
+
+| Giờ | Bản | Bản mới | Bản chủ web cho 5 |
+|---|---|---|---|
+| 09:45 | 2f280d6ae | 6,5 · 6,5 · 7,0 | 4,0 · 4,5 · 4,5 |
+| 10:17 | e3089b314 | 6,5 · 5,8 · 6,9 | 4,5 · 4,5 · 4,4 |
+| 10:47 | dfa632a2e | 6,2 · 6,0 · 7,0 | 4,3 · 4,0 · 4,5 |
+| 11:12 | e5625192c | 6,0 · 5,8 · 6,5 | 4,2 · 4,0 · 4,5 |
+| 11:29 | 30fa8de14 | 6,0 · 6,0 · 7,0 | 4,0 · 4,0 · 4,5 |
+| 12:00 | 00c7ef3ba | 6,0 · 6,0 · 7,0 | 4,5 · 4,5 · 4,5 |
+| 12:23 | 479643921 | 6,0 · 6,0 · 6,8 | 4,2 · 4,5 · 4,2 |
+| 12:45 | 50d2defd1 | 5,5 · 6,0 | 4,0 · 4,0 |
+| 13:01 | b72613882 | 6,3 · 6,0 | 4,5 · 4,0 |
+| 13:15 | 538d128ad | 6,5 · 6,5 | 4,3 · 4,5 |
+| 13:38 | f9a6decbb | 5,5 · 6,5 | 4,0 · 4,0 |
+| 13:46 | f562f06a2 | 6,5 · 6,0 | 4,5 · 4,5 |
+| 14:00 | afd6ba3d7 | 6,0 · 6,3 | 4,0 · 4,3 |
+| 14:12 | 496eff292 | 6,0 · 6,0 | 4,5 · 4,0 |
+| 14:16 | 82d92f96c | 6,3 · 6,0 | 4,5 · 4,0 |
+| 14:21 | ffdb5b555 | 6,3 · 6,5 | 4,5 · 5,0 |
+
+Người thứ ba mỗi lượt so bản mới với bản ngay trước nó, chênh thường chỉ 0,5 nên chỉ dùng để bắt lỗi:
+- Tóc bạc cắt sát như mũ bơi, vân da già lốm đốm: bỏ cả hai, dùng tóc vuốt thấp.
+- Râu nhìn như dán lên mặt: bỏ.
+- Mặt quay về người xem, tóc và da sạch hơn: 6,5 so với 6,0, là lần lên rõ nhất.
+- Tăng gấp đôi độ rõ cơ tay chân: tụt còn 5,8 so với 6,2 vì dưới vai, ở gối, ống chân hiện gờ như vẽ lên da. Đã giảm lại, lấp chỗ thắt gấp dưới nách của dáng V, hạ khóe miệng nữ cho hết chu: 6,7 so với 6,5, mục "không móp" lên 7.
+- Cả ba người đều chê ông 75 tuổi "chỉ là thanh niên đội tóc bạc": tóc trắng hơn, nếp nhăn rõ hơn, môi và da nhạt.
+
+**Còn yếu:** ai cũng chung một khuôn mặt mỗi giới, dáng đứng và tay còn cứng, bàn tay thô, da một tông, ngực nữ nhìn ngang hơi tròn cục. Người chấm lạ cho khoảng 6 đến 6,5, chưa tới mức nhân vật game trả phí.
+
 Lần sau chấm nhân vật 3D: xem cả mặt bên, sau lưng, lúc xoay và lúc kéo cân nặng.
 
 ### Còn thiếu để lên 9 trở lên (chỉ chủ web bổ sung được)

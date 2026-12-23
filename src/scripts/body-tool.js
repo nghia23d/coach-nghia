@@ -1,14 +1,9 @@
 // Hình người trong công cụ phân tích cơ thể: đổi dáng theo từng lần kéo, thanh "Hôm nay → Mục tiêu", dáng mẫu để so.
 // Ô bắt buộc còn trống thì vẽ theo số gợi ý (30 tuổi, 170 cm, 68 kg) để hình không bao giờ trống.
-import { plan, bodySVG, mix, measures } from './body-figure.js';
+import { plan, bodySVG, mix, MAU, dangMau } from './body-figure.js';
 import { bmi } from './calc.js';
 
 const DEF = { age: 30, cm: 170, kg: 68 };
-// Dáng mẫu: tên, BMI, % mỡ, tỉ lệ chỉnh thêm vài vòng. Vẽ theo chiều cao và giới tính đang chọn
-const MAU = {
-  nam: [['Gầy', 17.5, 10], ['Skinny fat', 21, 27, { waist: 1.05 }], ['Cân đối', 22.3, 15], ['V-shape', 25.8, 11, { vai: 1.12, chest: 1.1, waist: 0.92, arm: 1.13, thigh: 1.05, calf: 1.03 }], ['Đô con', 29.5, 15, { vai: 1.1, chest: 1.1, waist: 0.94, arm: 1.17, thigh: 1.07 }], ['Béo phì', 38.5, 40]],
-  nu: [['Gầy', 17.5, 19], ['Skinny fat', 21, 34, { waist: 1.08, arm: 1.03 }], ['Cân đối', 20.8, 24], ['Săn chắc', 22, 19, { waist: 0.95 }], ['Đồng hồ cát', 21.5, 25, { waist: 0.89, hip: 1.07, chest: 1.04 }], ['Béo phì', 36, 46]],
-};
 const n1 = (n) => (Math.round(n * 10) / 10).toLocaleString('vi-VN');
 
 export function initBodyFig() {
@@ -51,7 +46,7 @@ export function initBodyFig() {
     now.innerHTML = so.map((x, i) => (i ? `<span>${x}</span>` : `<b>${x}</b>`)).join(' '); tl.setAttribute('aria-valuetext', so.join(', '));
   };
   const chips = () => {
-    const sex = f.sex.value || 'nam'; if (row.dataset.sex !== sex) { row.dataset.sex = sex; row.innerHTML = ['Dáng của bạn', ...MAU[sex].map(([t]) => t)].map((t, i) => `<button type="button" data-i="${i - 1}">${t}</button>`).join(''); }
+    const sex = f.sex.value || 'nam'; if (row.dataset.sex !== sex) { row.dataset.sex = sex; row.innerHTML = ['Dáng của bạn', ...MAU[sex].flatMap(([, t]) => t || [])].map((t, i) => `<button type="button" data-i="${i - 1}">${t}</button>`).join(''); }
     for (const b of row.children) b.setAttribute('aria-pressed', +b.dataset.i === mau); card.classList.toggle('is-mau', mau >= 0);
   };
   const update = () => {
@@ -69,10 +64,8 @@ export function initBodyFig() {
   row.addEventListener('click', (e) => {
     const i = e.target.closest('button')?.dataset.i; if (i === undefined || +i === mau) return;
     cancelAnimationFrame(anim); if (+i < 0) return update();
-    const { sex, cm } = read(), [t, b, bf, x] = MAU[sex][(mau = +i)], d = { sex, cm, kg: b * (cm / 100) ** 2, bf }; let M = measures(d);
-    if (x) M = measures({ ...d, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, M[k] * v])) });
-    M.real = {}; chips();
-    title.textContent = `Dáng mẫu: ${t}`; src.textContent = `${n1(cm)} cm, ${n1(d.kg)} kg, ${bf}% mỡ`;
+    const { sex, cm } = read(), m = MAU[sex][(mau = +i)], M = dangMau(sex, m, cm); chips();
+    title.textContent = `Dáng mẫu: ${m[1]}`; src.textContent = `${n1(cm)} cm, ${n1(M.kg)} kg, ${n1(M.bf)}% mỡ`;
     v3?.at(0); set(M); go(M, true);
   });
 

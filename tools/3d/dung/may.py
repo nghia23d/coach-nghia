@@ -25,10 +25,10 @@ def vuot(t): # tóc nữ: các lọn trước mặt uốn về phía tai khi xu�
     x,y,z=t['V'].T*100; gh=np.interp(y,[157,162,168],[1.5,4,10.5]); d=np.maximum(z-gh,0)*.85; x=x+np.sign(x)*np.clip(d*.35,0,1.4); return {**t,'V':np.stack([x,y,z-d],1)/100}
 def may(mo,**kt):
     sx=mo.sx; H=mo.H; J=mo.J; j=mo.j; K={**KT[sx],**kt}; noi=mo.noi; F=mo.Fuv; F=F[(noi[F[:,0]]!=noi[F[:,1]])&(noi[F[:,1]]!=noi[F[:,2]])&(noi[F[:,0]]!=noi[F[:,2]])]
-    X=np.concatenate([mo.V0[None],mo.B])[:,noi]; giu=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('Head','hand','thumb','index','middle','ring','pinky','foot','ball'))]].sum(1); giu=tron((giu-.3)/.6); P=mo.V0; o=lambda c,r,a:a*np.exp(-.5*(((P-c)/r)**2).sum(1)); C=CAO[sx]; kn=mo.J[j['l_lowleg']]
-    for d in(1,-1): giu=np.maximum(giu,o([d*kn[0],C['knee']*H,0],[9,7,1e9],.5)*(1-mo.tay))
-    giu=np.maximum(giu,o([0,RON[sx]*H,9],[2.6,2.6,6],.85)*(1-mo.tay))
-    for d in(1,-1): giu=np.maximum(giu,o([d*12.3,.7377*H,7.6],[1.7,1.7,4],.8)*(sx=='nam')) # núm vú nam
+    X=np.concatenate([mo.V0[None],mo.B])[:,noi]; giu=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('Head','hand','thumb','index','middle','ring','pinky','foot','ball'))]].sum(1); giu=tron((giu-.3)/.6); P=mo.V0; o=lambda c,r,a:a*np.exp(-.5*(((P-c)/r)**2).sum(1)); C=CAO[sx]; kn=mo.J[j['l_lowleg']] # giu: 1 = mặt, bàn tay, bàn chân giữ cả màu lẫn vân; tới 0,5 = gối, rốn, núm vú chỉ giữ màu (vân ở đó làm người béo lộ bờ cơ)
+    for d in(1,-1): giu=np.maximum(giu,o([d*kn[0],C['knee']*H,0],[9,7,1e9],.3)*(1-mo.tay))
+    giu=np.maximum(giu,o([0,RON[sx]*H,9],[2.6,2.6,6],.5)*(1-mo.tay))
+    for d in(1,-1): giu=np.maximum(giu,o([d*12.3,.7377*H,7.6],[1.7,1.7,4],.5)*(sx=='nam')) # núm vú nam
     giu=np.minimum(giu,mo.catnoi()); phu=np.zeros((2,len(noi),3)); phu[0,:,0]=giu[noi]; phu[0,:,1]=((1-np.clip(1.6*mo.dau,0,1)*(1-giu))*np.maximum(mo.catnoi(4,-1),giu))[noi]; phu[0,:,2]=mo.W[:,[i for i,t in enumerate(mo.ten_x) if any(z in t for z in('hand','thumb','index','middle','ring','pinky'))]].sum(1)[noi]; phu[1,:,0]=mo.tay[noi]; phu[1,:,1:]=mo.uv; X=np.concatenate([X,phu]); xa=99.; T=lambda X:X[-1,:,0]>.5; p=lambda X:X[0].T; vung=np.zeros(len(F),int)
     def xet(so,fs,het=.5):
         nonlocal X,F,noi,vung; m=vung==0; P=F[m]; FF=[F[~m]]; VV=[vung[~m]]

@@ -32,7 +32,7 @@ export function tape(P, from, n) { const { pts } = hull(P, from, n); return pts.
 // Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
 export function net({ nu, bf, FFMI, FMI, age = 30 }) {
   const gay = clamp(((nu ? 32 : 25) - bf) / 7, 0, 1), nac = clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0, 1), co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * Math.max(0.2, nac), gia = clamp((age - 45) / 30, 0, 1.15);
-  return { khoi: 0.45 * co + 0.1 * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia, van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia), mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35), bung: (nu ? 5.5 : 8.5) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, 1.2) + 1.5 * gia, gu: 2.4 * clamp((age - 35) / 40, 0, 1.1) - 1.1, gia };
+  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.35) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.35), bung: (nu ? 5.5 : 8.5) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, 1.2) + 2.2 * gia, gu: 3.1 * clamp((age - 35) / 40, 0, 1.1) - 1.1, gia };
 }
 
 const HUONG = 72, U = Array.from({ length: HUONG }, (_, i) => [Math.cos((i * 2 * Math.PI) / HUONG), Math.sin((i * 2 * Math.PI) / HUONG)]);
@@ -109,10 +109,13 @@ export function body(pack) {
   return { meta, get, noi, F0, vung, faces: tam.F, nhom: tam.nhom, trai, shape, solve };
 }
 
-// Pháp tuyến tính trên đỉnh đã hàn (noi) nên chỗ nối của ảnh da không lộ vệt
+// Pháp tuyến tính trên đỉnh đã hàn (noi) nên chỗ nối của ảnh da không lộ vệt. Trọng số của Nelson Max (chia cho bình phương hai cạnh): đúng tuyệt đối trên mặt cầu dù lưới chỗ dày chỗ thưa, lấy theo diện tích thì mép sáng tối bị gợn
 export function normals(P, F, noi) {
   const N = new Float32Array(P.length);
-  for (let t = 0; t < F.length; t += 3) { const a = noi[F[t]] * 3, b = noi[F[t + 1]] * 3, c = noi[F[t + 2]] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; for (const o of [a, b, c]) { N[o] += x; N[o + 1] += y; N[o + 2] += z; } }
+  for (let t = 0; t < F.length; t += 3) {
+    const a = noi[F[t]] * 3, b = noi[F[t + 1]] * 3, c = noi[F[t + 2]] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    const u = ux * ux + uy * uy + uz * uz + 1e-12, v = vx * vx + vy * vy + vz * vz + 1e-12, s = (ux - vx) ** 2 + (uy - vy) ** 2 + (uz - vz) ** 2 + 1e-12; for (const [o, k] of [[a, 1 / (u * v)], [b, 1 / (u * s)], [c, 1 / (v * s)]]) { N[o] += x * k; N[o + 1] += y * k; N[o + 2] += z * k; }
+  }
   for (let i = 0; i < N.length; i += 3) { const l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1; N[i] /= l; N[i + 1] /= l; N[i + 2] /= l; }
   return N;
 }

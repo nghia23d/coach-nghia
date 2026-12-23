@@ -21,6 +21,8 @@ AI vẽ bốn góc: trước, sau (`-sau`), ngang (`-ben`), chếch (`-cheo`). H
 | Mặt, tóc, đồ, độ nổi cơ của một dáng | sửa câu tả trong `lenh.py`, chạy 3, 5, 6 |
 | Một tấm vẽ hỏng (tay, mặt) | `bash ve.sh <mã> "câu dặn thêm"`, rồi 5, 6 |
 | Tranh gần được, chỉ vướng vệt sườn, nếp nhăn, hàm vuông, dây rút chói | thêm vào `tia()`, `MIN` trong `khop.py`, chạy 5, 6. Khỏi vẽ lại |
+| Cổ chân mảnh, bắp chân phồng; gấu quần xoè; khuỷu tay người già có vạch | `cang()`, `gau()`, `khuyu()` trong `khop.py`, chạy 5, 6. `cang()` lấy bề ngang cẳng chân theo khung nên khớp số đo |
+| Muốn người có khối hơn hay dịu hơn | ba bộ số ở dòng `c=(c*(den(` trong `ghep.py`: chỗ tối, chỗ sáng, viền xanh; chạy 6 |
 | Thêm dáng mẫu | thêm vào `MAU`, tả dáng trong `lenh.py`, chạy từ 1 tới 6 |
 | Thế đứng, vai, chân | `theDung()`, `canDoi()`, `tiLe()`, `khepChan()`, `coChan()` trong `tools/3d/body-shape.js` |
 | Tay, ngón, khoảng hở giữa tay với quần | `buongTay()`, `congNgon()`, `khep()` (cùng file) |

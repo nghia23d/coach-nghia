@@ -39,10 +39,13 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay) | `catnoi()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối |
 | Thân trơn, không nếp | `trondoc()` trong `nhanvat.py` làm trơn cả thân theo bán kính quanh trục người, khối cơ đặt lên sau |
 | Đùi nam; gối, bắp chân, cổ chân, chân thẳng hay cong | `dui()`; `cangchan()`, `tacchi(…, 1)` (xương bánh chè, bắp chân ai cũng có) trong `nhanvat.py` |
-| Mông | `comong()` trong `nhanvat.py`, rãnh giữa trên vải ở `may()` trong `may.py` |
+| Mông (đầy, tròn) | `comong()` trong `nhanvat.py`, rãnh giữa trên vải ở `may()` trong `may.py` |
 | Quầng mắt, mũi đỏ, râu | `suada()` trong `anh.py` |
 | Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `src/scripts/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |
+| Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `src/scripts/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
+| Viền vai, viền mông gãy góc | `tronvai()` trong `nhanvat.py` (làm mượt không co) |
+| Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`) |
 | Hai chân rộng hay khép, tay xa thân | `khepChan()`, `khep()` trong `src/scripts/body-shape.js`: web tự khép theo từng dáng, không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày | `nghieng()` trong `may.py`. Lưới chân mày của Quaternius kèm cả viền mi mắt: viền mi phải nằm yên trên mí, dời theo mày là mặt dại đi |
 | Tròng mắt | dòng `T_Eye_Brown` trong `anh.py` |

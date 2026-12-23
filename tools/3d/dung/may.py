@@ -21,7 +21,7 @@ def nghieng(do,day,mi,tren): # mi: viền mi dài tới đâu (cm từ giữa m�
         Y=Y.copy()
         for d in(1,-1): m=(Y[:,0]*d>0)&tren; c=Y[m].mean(0); a=np.radians(-do)*d; x,y=Y[m,0]-c[0],Y[m,1]-c[1]; u=x*d/abs(x).max(); tb=np.polyval(np.polyfit(x,y,2),x); y=tb*.85+(y-tb)*day*(1-.5*tron((-u-.3)/.7)-.45*tron((u-.35)/.65)); Y[m,0]=c[0]+x*np.cos(a)-y*np.sin(a); Y[m,1]=c[1]+x*np.sin(a)+y*np.cos(a)
         for d in(1,-1): m=(Y[:,0]*d>0)&~tren; x=Y[m,0]*d; Y[m,0]=d*np.where(x>mi,mi+(x-mi)*.35,x); # đuôi mắt kẻ dài quá thì nhìn dữ
-        n=Y-Y.mean(0)+[0,0,7]; return Y+tren[:,None]*[0,.28,0]+.14*n/np.linalg.norm(n,axis=1,keepdims=True) # nhích khỏi da, kẻo người béo thì đuôi mày chìm vào thái dương
+        n=Y-Y.mean(0)+[0,0,7]; return Y+tren[:,None]*[0,.28,0]+(.14-.18*tren*(do>1)*np.exp(-((abs(Y[:,0])-2.7)/1.7)**4))[:,None]*n/np.linalg.norm(n,axis=1,keepdims=True) # nhích khỏi da, kẻo người béo thì đuôi mày chìm vào thái dương; giữa chân mày nam vốn dày 4 mm, ấn lại sát da kẻo nhìn nghiêng thấy vểnh ra
     return f
 def motbui(t): # tóc nữ: gói có sẵn hai búi hai bên, bỏ một, xoay búi kia ra sau đầu thành búi cao cho lộ cổ, gáy, vai
     V,F=t['V']*100,t['F']; q=np.unique(np.round(V,3),axis=0,return_inverse=True)[1].ravel(); f=q[F]; g=connected_components(sp.coo_matrix((np.ones(2*len(f)),(f[:,[0,1]].ravel(),f[:,[1,2]].ravel())),shape=(len(V),)*2),False)[1][q]; c={k:V[g==k].mean(0) for k in np.unique(g)}; a,b=max(c,key=lambda k:c[k][0]),min(c,key=lambda k:c[k][0]); m=g==a; r=np.arctan2(c[a][0],-c[a][2]); x,y,z=((V[m]-c[a])*.86).T; V[m]=np.stack([x*np.cos(r)+z*np.sin(r),y,z*np.cos(r)-x*np.sin(r)],1)+[0,179.2,-8.6]; bo=[b]; dai=[k for k in c if 100<(g==k).sum()<600 and k not in(a,b) and V[g==k][:,1].min()<163]
@@ -67,6 +67,9 @@ def may(mo,**kt):
         for _ in range(2 if so==1 else 0): Y[0]+=la(S0-Y[0]) # trả lại dáng lớn (hông, đùi), chỉ bỏ nếp nhỏ
         yh=Y[0,:,1]-mo.V0[mo.hang][1]-(5.5 if sx=='nam' else 3.); ph=np.exp(-.5*((Y[0,:,0]/8)**2+(yh/np.where((yh>0)&(sx=='nu'),3.6,7.5))**2+((Y[0,:,2]-7)/8)**2))*tron((D-3)/6) if so==1 else .9*np.exp(-.5*((Y[0,:,0]/4.5)**2+((Y[0,:,1]/H-.717)*30)**2))*tron(Y[0,:,2]/4)*tron((D-1.5)/4); T_=sp.identity(n)-sp.diags(ph*.6)+sp.diags(ph*.6)@A # háng, giữa ngực: vải căng phẳng, không bó theo cơ thể; nữ thì dừng dưới bụng dưới, lan lên nữa là vải lún thành bậc dưới cạp quần
         for _ in range(180 if so==1 else 50): Y[0]=T_@Y[0]
+        if so==1 and sx=='nu': # người béo: bụng dưới sệ trong quần rồi thụt gắt vào bẹn, nhìn nghiêng như độn đồ. Vải căng qua chỗ thụt: là phẳng phần béo thêm ở trước, dưới cạp
+            hh=S0[:,1]/H; pb=tron((hh-.45)/.03)*tron((.556-hh)/.03)*np.exp(-.5*(S0[:,0]/9.)**2)*tron(S0[:,2]/3)*tron((D-1)/3); Tb=sp.identity(n)-sp.diags(pb*.6)+sp.diags(pb*.6)@A
+            for _ in range(160): Y[1:]=np.stack([Tb@y for y in Y[1:]])
         if so==1: x,y,z=Y[0].T; Y[0,:,2]+=1.1*np.exp(-.5*(x/1.5)**2)*tron((.565-y/H)/.05)*tron((y/H-.468)/.03)*tron((-z-3)/4) # rãnh nhẹ giữa hai bên mông, không thì sau lưng quần phẳng như tấm ván
         t=tron(D/2.5)[:,None]; N=(npha(Y[0],f)*t+npha(S0,f)*(1-t))*huong; Lb=sp.coo_matrix((np.ones(2*len(b)),(np.r_[b[:,0],b[:,1]],np.r_[b[:,1],b[:,0]])),shape=(n,n)).tocsr(); Lb=sp.diags(1/np.maximum(1,np.asarray(Lb.sum(1)).ravel()))@Lb
         for _ in range(12): N[mep]=.4*N[mep]+.6*(Lb@N)[mep]
@@ -84,7 +87,9 @@ def may(mo,**kt):
         tren=V[:,1]>MAY[sx] # cờ gửi web: chân mày .5, viền mi 1 (web tự tô màu), còn lại 0
         Y=G['dinhdau'](V)[0]; Y=Y if sua is None else sua(Y); d,i=kd.query(Y,k=40); w=1/(d+.6)**2; w/=w.sum(1,keepdims=True); c=Y.mean(0); B=(Bd[:,i]*w[None,:,:,None]).sum(2); b0=(ddv[i]*w[:,:,None]).sum(1); v,no=np.unique(np.round(V,5),axis=0,return_inverse=True); them(np.concatenate([nan(mo.phongdau(Y+b0))[None],B]),Fm,so,np.c_[np.where(tren,.5,1.)*(so==6),0*d[:,0]],uv,no.ravel())
     L=G['L']; gandau(L['mat']['V'],L['mat']['F'],5,L['mat']['uv']); gandau(L['may']['V'],L['may']['F'],6,L['may']['uv'],nan=mo.nanmat,sua=nghieng(*((3.4,.46,5.2,L['may']['V'][:,1]>MAY[sx]) if sx=='nam' else (.6,.5,5.2,L['may']['V'][:,1]>MAY[sx])))); t=toc('Hair_SimpleParted') if sx=='nam' else motbui(toc('Hair_Buns')); gandau(t['V'],t['F'],7,t['uv'])
-    if sx=='nam': t=toc('Hair_Buzzed'); gandau(t['V'],t['F'],8,t['uv'],sua=lambda Y:Y+.22*(Y-Y.mean(0))/np.linalg.norm(Y-Y.mean(0),axis=1,keepdims=True)) # tóc cắt ngắn cho người lớn tuổi, web đổi theo tuổi; đẩy ra 2 mm cho da đầu khỏi lòi qua
+    def ep(Y,k=.5): # ép tóc xuống sát đầu: chỉ giữ một phần khoảng cách từ da đầu ra, tính theo tia từ giữa mái tóc
+        c=Y.mean(0); u=Y-c; r=np.linalg.norm(u,axis=1); u/=r[:,None]; U=Pd-c; R=np.linalg.norm(U,axis=1); d,i=cKDTree(U/R[:,None]).query(u,k=12); w=1/(d+.03)**2; s=(R[i]*w).sum(1)/w.sum(1); return c+u*np.where(r>s,s+(r-s)*k,r)[:,None]
+    if sx=='nam': t=toc('Hair_SimpleParted'); gandau(t['V'],t['F'],8,t['uv'],sua=ep) # người lớn tuổi: cũng mái tóc đó, ép thấp xuống; web đổi theo tuổi
     # màu da nền: lấy từ ảnh da, bỏ chỗ quần áo vẽ sẵn, loang mượt trên mặt da (không lộ đường nối uv)
     zz=np.load(f'tex/mau-{sx}.npz'); a=zz['a']/255.; a=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4); xam=zz['xam']; g=noi[u0]; q=np.clip((uv0*1024).astype(int),0,1023); cs=a[q[:,1],q[:,0]]; w0=1.-xam[q[:,1],q[:,0]]; lk,li=np.unique(g,return_inverse=True); li=li.ravel(); nl=len(lk); W0=np.bincount(li,w0,nl); C=np.stack([np.bincount(li,cs[:,c]*w0,nl) for c in range(3)],1); fl=li[f0]; Ak=ke(fl,nl); ok=W0>0; C[ok]/=W0[ok,None]; C[~ok]=C[ok].mean(0); w1=ok*1.
     for _ in range(80): C=.35*C+.65*(Ak@(C*w1[:,None]))/np.maximum(Ak@w1,1e-3)[:,None]; w1=np.maximum(w1,(Ak@w1>0)*1.)

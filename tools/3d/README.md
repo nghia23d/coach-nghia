@@ -33,7 +33,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Cạp quần, gấu quần, cổ áo, độ dày vải | `CAP`, `DOC` trong `nhanvat.py`; `KT`, `VAI`, `fa` trong `may.py`. Vải căng phẳng ở háng, giữa ngực: biến `ph` trong `may()` |
 | Màu vải, màu tóc, sọc bên quần | `uVai`, `uCap`, `vS`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
 | Sáng tối trên da, vải: mềm hay gắt; lưng ngả nâu loang lổ | `QUANH()` (đèn chính ôm quá đường sáng tối; `vLung` cho mặt lưng ôm rộng hơn), bóng mờ sát mép vải: `dv` trong `xuat.py`, `key.shadow` trong `src/scripts/body-3d.js`. `normalScale` của da phải là `(1, -1)`: để `(1, 1)` thì bóng của khối cơ nằm sai bên, ngực phẳng, bụng loang như vết bầm |
-| Kiểu tóc | các lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()`. Nam gói sẵn hai kiểu (vùng 7 tóc trẻ, 8 tóc cắt ngắn), từ 60 tuổi hiện tóc cắt ngắn: `put()` trong `src/scripts/body-3d.js`. Râu có sẵn trong gói gốc nhưng đã thử và bỏ: nhìn như dán lên |
+| Kiểu tóc | các lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()`. Nam gói sẵn hai kiểu (vùng 7 tóc trẻ, 8 cũng mái đó ép thấp xuống bằng `ep()`), từ 60 tuổi hiện kiểu ép thấp: `put()` trong `src/scripts/body-3d.js`. Đã thử và bỏ: râu có sẵn trong gói gốc (như dán lên), `Hair_Buzzed` (như mũ bơi) |
 | Hình khối cơ | `nhanvat.py`: `tac()` (ngực, sáu múi, lưng nam), `tacchi()` (vai, tay, đùi, bắp chân cả hai giới, nữ bằng nửa). Viết bằng công thức theo cm nên luôn sạch và cân hai bên; `them()` trong `anh.py` tính lại đúng khối đó trên từng điểm ảnh, sửa xong chạy cả bước 4 và 5 |
 | Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `src/scripts/body-shape.js` |
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay); vết nhăn ở nách, mép ngực, bắp tay | `catnoi()` rồi `damvan()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối, vân nhạt đi ở chỗ ảnh bị kéo giãn, cân hai bên |
@@ -45,6 +45,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `src/scripts/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |
 | Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `src/scripts/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
+| Đầu ngoái về phía người xem khi xoay thân | `uDau` trong `src/scripts/body-3d.js`: vặn dần từ gốc cổ tới cằm, làm ở GPU nên không tốn thêm; vòng cổ ngoái theo trong `ring()` |
 | Viền vai, viền mông gãy góc | `tronvai()` trong `nhanvat.py` (làm mượt không co) |
 | Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`) |
 | Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `src/scripts/body-shape.js`: web tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
@@ -56,6 +57,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Sợi tóc | `toc()` trong `anh.py` |
 | Da ửng hồng ở gối, khuỷu, vai; cẳng tay, cẳng chân rám hơn thân | biến `do`, `nang` cuối `may()` trong `may.py`; bàn tay, bàn chân, rốn: `suada()` trong `anh.py` |
 | Da lốm đốm nhẹ, chỗ bóng chỗ lì; da người lớn tuổi hơi nhăn (`uGia`); bóng trên da ấm hay xám | `loang` và dòng `end` của `SKIN` trong `src/scripts/body-3d.js`. Đậm hơn chút là giống bệnh ngoài da |
+| Bụng dưới người béo thụt gắt vào bẹn trong quần | `pb` trong `may.py` (chỉ nữ: áp cho nam thì vòng mông lệch quá 0,5 cm) |
 | Bụng nhô, mỡ tràn trên cạp quần (`tran`), ngấn dưới ngực nam béo (`ngan`), lưng còng, nét mặt theo tuổi, mặt béo | `theotuoi()`, `matbeo()` trong `nhanvat.py`; mạnh hay nhẹ: `net()` trong `src/scripts/body-shape.js` |
 | Cỡ bàn tay, bàn chân; bề ngang bàn chân | `THU` và dòng "bàn chân thon lại" trong `nhanvat.py` |
 | Chỗ lưới bị gập (nách, đũng, vai) | `lam()` trong `nhanvat.py` |

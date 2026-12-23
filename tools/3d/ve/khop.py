@@ -98,8 +98,9 @@ def anhve(i): # ảnh đã canh; máy không còn .cache/g thì lấy lại từ
 def noinao(i): # lưới của dáng i: chỗ từng đỉnh trên ảnh (x, y theo 0–1, độ sâu), cao tới đâu (0 là sàn, 1 là đỉnh đầu), mặt lưới, dáng gốc
     N=C+'/n/'+i.split('-')[0]; J=json.load(open(N+'.json')); D=J['khung']['duoi']; q=max((k for k in range(len(D)) if i.endswith(D[k])),key=lambda k:len(D[k])); goc=np.fromfile(N+'-goc.f32','<f4').reshape(-1,3)
     A=np.fromfile(f"{C}/n/{i[:len(i)-len(D[q])]}.f32",'<f4').reshape(len(goc),-1); return A[:,6+q*4:9+q*4],A[:,1]/A[np.fromfile(N+'-nhom.u8',np.uint8)==0,1].max(),np.fromfile(N+'-f.u16','<u2').reshape(-1,3).astype(int),goc
+DAU={'nam-gia-cheo':.87} # góc nào AI vẽ đầu to hơn mặt trước thì thu lại, để lúc xoay đầu không phình ra
 def daunguyen(T,i,a): # đầu chỉ được xoay, dời và phóng đều cả khối nên mặt y như tranh; ép theo viền lưới thì mũi nhọn ra, sọ dẹt đi. Từ cằm xuống gốc cổ thì chuyển dần sang độ dời thường
-    A,cao,_,_=noinao(i); h,w=a.shape; cam=A[(cao>.868)&(cao<.95),1].max()*h; y,x=np.nonzero(a[:int(cam)]>.5); p=x+1j*y; q=p+T[y,x,0]+1j*T[y,x,1]; m,n=p.mean(),q.mean(); k=(np.conj(p-m)*(q-n)).sum()/(np.abs(p-m)**2).sum()
+    A,cao,_,_=noinao(i); h,w=a.shape; cam=A[(cao>.868)&(cao<.95),1].max()*h; y,x=np.nonzero(a[:int(cam)]>.5); p=x+1j*y; q=p+T[y,x,0]+1j*T[y,x,1]; m,n=p.mean(),q.mean(); k=(np.conj(p-m)*(q-n)).sum()/(np.abs(p-m)**2).sum(); z=k/DAU.get(i,1); n+=(k-z)*1j*(cam-m.imag); k=z # thu cả đầu, cằm đứng yên
     y,x=np.mgrid[0:h,0:w].astype(np.float32); t=n+k*(x+1j*y-m)-x-1j*y; u=em(y,cam-5,cam+75)[...,None]; print('  đầu phóng %.3f, xoay %.1f độ'%(abs(k),np.degrees(np.angle(k)))); return (T*u+np.dstack([t.real,t.imag])*(1-u)).astype(np.float32)
 def taygan(i,h,w,xa=False): # chỗ thấy cánh tay phía gần (đè lên thân) trên khung ngang; xa: cánh tay bên kia ló ra
     A,_,F,goc=noinao(i); tay=np.fromfile(f"{C}/n/{i.split('-')[0]}-tay.f32",'<f4'); T=to(np.stack([A[:,0]*RONG+X0,A[:,1]*h],1)[F],h,w,np.argsort(-A[F,2].mean(1))); k=(tay[F].mean(1)>.5)&(goc[F,0].mean(1)*(-1 if xa else 1)>0); return (T>=0)&k[np.maximum(T,0)]

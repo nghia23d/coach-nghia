@@ -35,7 +35,7 @@ export function measures({ sex, age = 30, cm, kg, bf, waist, hip, neck, chest, a
   for (const k in V) { const [a, b, c, d, u, v, g] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log(B * m2) + d * lech + u * t + v * t * t + g * Math.log(B / 25) ** 2); }
   const got = { waist, hip, neck, chest, arm, thigh, calf, vai }, real = {}, tay = e.arm;
   for (const k in got) if ((real[k] = !!got[k])) e[k] = got[k];
-  e.sh = e.vai / 2; e.cangTay *= (e.arm / tay) ** 0.6; // cẳng tay: chỉ để dựng hình, theo bắp tay
+  e.sh = e.vai / 2; e.cangTay *= 0.93 * (e.arm / tay) ** 0.6; // cẳng tay: chỉ để dựng hình, theo bắp tay; thon hơn thống kê một chút, không thì tay nhìn như tay Popeye
   return { ...e, age, cm, kg, bf, FMI, FFMI, nu: nu ? 1 : 0, real };
 }
 
@@ -63,7 +63,7 @@ export const MAU = {
   nu: [['gay', 'Gầy', 17.5, 19], ['skinnyfat', 'Skinny fat', 21, 34, { waist: 1.08, arm: 1.03 }], ['candoi', 'Cân đối', 20.8, 24], ['sanchac', 'Săn chắc', 22, 19, { waist: 0.95 }], ['dongho', 'Đồng hồ cát', 21.5, 25, { waist: 0.89, hip: 1.07, chest: 1.04 }], ['beophi', 'Béo phì', 36, 46], ['thuong', '', 22.5, 0], ['thuacan', '', 27.5, 38], ['gia', '', 22.5, 0, null, 70], ['giabeo', '', 31, 0, null, 70]],
 };
 // Ảnh nhân vật: mỗi ảnh là khung x, y, w, h cắt từ khung hình 1164 × 1745 của máy quay (cả người cao chừng 1.436 điểm). cot × hang: lưới nút của bảng co giãn. DO: các số đo làm ảnh co giãn, đúng thứ tự trong bảng. buc: ảnh cái bục nằm từ dòng nào, cao bao nhiêu; cm: chiều cao của dáng mẫu lúc vẽ
-export const ANH = { W: 1164, H: 1745, x: 242, y: 30, w: 680, h: 1680, cot: 13, hang: 29, buc: [1425, 320], cm: { nam: 172, nu: 160 } }, DO = ['neck', 'arm', 'chest', 'waist', 'hip', 'thigh', 'calf', 'vai', 'cangTay', 'cm', 'FMI', 'FFMI'];
+export const ANH = { W: 1164, H: 1745, x: 242, y: 14, w: 680, h: 1696, cot: 13, hang: 29, buc: [1425, 320], cm: { nam: 172, nu: 160 } }, DO = ['neck', 'arm', 'chest', 'waist', 'hip', 'thigh', 'calf', 'vai', 'cangTay', 'cm', 'FMI', 'FFMI'];
 export const dangMau = (sex, [, , b, bf, x, age = 30], cm) => { const d = { sex, cm, age, kg: b * (cm / 100) ** 2 }, M = measures({ ...d, bf: bf || estBf(d) }); return Object.assign(x ? measures({ ...d, bf: M.bf, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, M[k] * v])) }) : M, { real: {} }); };
 
 // Trộn 2 bộ số đo (để chuyển dần hình)

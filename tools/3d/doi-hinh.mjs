@@ -2,7 +2,7 @@
 // Ra: doi-hinh.webp (bảy dáng: trang /cong-cu/, ảnh chia sẻ og-co-the.jpg), doi-hinh-nho.webp (năm dáng, cho điện thoại), cùng thư mục đó
 import sharp from 'sharp';
 const A = new URL('../../public/assets/nguoi/', import.meta.url).pathname, PM = 500, H = 990, SAN = 930; // PM: điểm ảnh mỗi mét; SAN: mặt sàn ở hàng nào
-const CAO = 1436, GIUA = 340, CHAN = 1503; // trong mỗi tranh: người cao bao nhiêu điểm ảnh, đứng ở cột nào, gót chân ở hàng nào
+const CAO = 1436, GIUA = 340, CHAN = 1519; // trong mỗi tranh: người cao bao nhiêu điểm ảnh, đứng ở cột nào, gót chân ở hàng nào
 // Mỗi người: [tranh, cao (m), chỗ đứng (m), 1 = hàng sau]. Hàng sau lùi lên 7 cm, nhỏ hơn chút, ngả màu trời đêm. Người bên phải lấy góc chếch trái để quay mặt vào giữa
 async function doiHinh(ten, rong, L) {
   const W = Math.round(rong * PM), lop = [];

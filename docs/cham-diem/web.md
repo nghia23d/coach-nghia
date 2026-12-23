@@ -124,7 +124,18 @@ Người thứ ba mỗi lượt so bản mới với bản ngay trước nó, ch
 
 **Còn yếu:** ai cũng chung một khuôn mặt mỗi giới, dáng đứng và tay còn cứng, bàn tay thô, da một tông, ngực nữ nhìn ngang hơi tròn cục. Người chấm lạ cho khoảng 6 đến 6,5, chưa tới mức nhân vật game trả phí.
 
-Lần sau chấm nhân vật 3D: xem cả mặt bên, sau lưng, lúc xoay và lúc kéo cân nặng.
+Chiều 23/12 chủ web quyết bỏ 3D trên web, chuyển sang **tranh phẳng sáu góc** (`tools/3d/ve/README.md`). Chấm mù như cũ, mỗi số là một người chấm lạ:
+
+| Lần | Bản tranh | Điểm | Bản đang trên web | Người chấm chê gì nhất |
+|---|---|---|---|---|
+| 18 | V1 | 7,0 · 6,8 · 7,4 | 4,0 · 4,2 | |
+| 19 | V2 | 7,0 · 6,2 · 6,5 | | |
+| 20 | V3 | 7,0 · 6,2 · 6,5 | 3,5 | |
+| 21 | V4 | 7,3 · 6,7 · 6,5 · 6,5 | 3,5 | chủ web xem: "vẫn thấy hơi méo", vì người đứng xoay nhẹ, dồn chân, nghiêng vai |
+| 22 | V5: đứng thẳng, cân hai bên, vẽ lại cả bộ | 6,4 · 6,5 · 7,0 · 7,0 | 4,0 | vai xuôi như khoác áo choàng, lưng người đô phẳng, da ngả cam |
+| 23 | V6: vai ngang, đầu to lại, lưng nam vẽ lại, da một màu | 6,2 · 6,3 · 7,0 · 7,0 | 4,0 | dáng cứng như ma-nơ-canh, múi bụng đều như đúc, mặt người béo chưa béo theo thân |
+
+Lần sau chấm nhân vật: xem cả mặt bên, sau lưng, lúc xoay và lúc kéo cân nặng.
 
 ### Còn thiếu để lên 9 trở lên (chỉ chủ web bổ sung được)
 - Ảnh chụp thật của Nghĩa, chứng chỉ, làm PT từ khi nào, tên phòng gym hay tập.

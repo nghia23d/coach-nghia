@@ -48,8 +48,7 @@ Chép kết quả bước 4 và 5 vào `tools/3d/ve/goc/`, rồi làm tiếp the
 | Quầng mắt, mũi đỏ, râu | `suada()` trong `anh.py` |
 | Da gợn, mép sáng tối lượn sóng | `khugon()` trong `nhanvat.py` bỏ gợn của lưới MHR; `normals()` trong `tools/3d/body-shape.js` tính pháp tuyến theo trọng số Max, đổi về trọng số diện tích là gợn lại |
 | Độ co ngón tay | `CONG` trong `nhanvat.py` |
-| Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `tools/3d/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
-| Đầu ngoái về phía người xem khi xoay thân | `goDau()`, `vungCo()` trong `tools/3d/body-view.js`: vặn dần từ gốc cổ tới cằm, làm ở GPU nên không tốn thêm; vòng cổ ngoái theo trong `ring()` |
+| Đứng thẳng, hai bên cân nhau; vai ngang, chân dài thêm 4%; cổ chân bớt thắt | `canDoi()`; `tiLe()`; `coChan()` trong `tools/3d/body-shape.js`. Hai hàm đầu chỉ chạy lúc dựng hình (`dung`), lúc kiểm số đo thì không |
 | Viền vai, viền mông gãy góc | `tronvai()` trong `nhanvat.py` (làm mượt không co) |
 | Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`); lộ rõ tới đâu theo lượng mỡ: `xuong` trong `net()` ở `tools/3d/body-shape.js` |
 | Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `tools/3d/body-shape.js`: lưới tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |

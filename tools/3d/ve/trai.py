@@ -1,6 +1,6 @@
 # Rút gọn gói lưới: ~/pt-coach/tools/3d/.cache/mhr/venv/bin/python tools/3d/ve/trai.py   (cần numpy, xatlas)
 # Đọc goc/nguoi-*.bin.gz (gói đầy đủ do tools/3d/dung/xuat.py đóng), trải lại da, vải, mắt, tóc thành một tấm không chỗ nào chồng nhau, bỏ dữ liệu vật liệu cũ, ghi tools/3d/nguoi-*.bin.gz. Chạy lại thì mọi ảnh *-da.webp phải nướng lại (nuong.py)
-# goc/toc-bo-<giới>.json: những mặt tóc nằm đè lên chỗ ảnh vẽ là da (tóc mái của lưới, trong khi người trong ảnh chải ra sau), bỏ đi cho khỏi thấy lọn tóc màu da lúc xoay; tìm bằng toc.py
+# goc/toc-bo-<giới>.json: những mặt tóc nằm đè lên chỗ ảnh vẽ là da (tóc mái của lưới, trong khi người trong ảnh chải ra sau), bỏ đi. Danh sách làm một lần, đổi kiểu tóc của lưới thì phải tìm lại
 import json,gzip,struct,os,numpy as np,xatlas
 D=os.path.dirname(os.path.abspath(__file__)); RA=D+'/..'
 def doc(f):

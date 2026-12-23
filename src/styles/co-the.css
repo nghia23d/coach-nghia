@@ -66,7 +66,7 @@
 .bf-src{margin:0;font-size:14px;color:var(--muted)}
 .bf-stage{position:relative;background:radial-gradient(50% 47% at 50% 47%,rgba(47,107,246,.42),rgba(38,70,210,.15) 54%,transparent 100%),var(--nen,transparent)}
 /* Hình tĩnh hiện ngay khi mở trang, đặt đúng chỗ body-2d.js sẽ vẽ (khung 1164 × 1745); vẽ xong thì cất */
-.bf-hinh{position:absolute;inset:0;container-type:size}.bf-san{position:absolute;top:50%;left:50%;height:min(100cqh,161.3cqw);aspect-ratio:1164/1745;transform:translate(-50%,-50%)}.bf-san img{position:absolute;height:auto}.bf-buc{left:0;top:81.66%;width:100%}.bf-nv{left:20.79%;top:1.72%;width:58.42%}.bf-hinh.co .bf-san{display:none}
+.bf-hinh{position:absolute;inset:0;container-type:size}.bf-san{position:absolute;top:50%;left:50%;height:min(100cqh,161.3cqw);aspect-ratio:1164/1745;transform:translate(-50%,-50%)}.bf-san img{position:absolute;height:auto}.bf-buc{left:0;top:81.66%;width:100%}.bf-nv{left:20.79%;top:.8%;width:58.42%}.bf-hinh.co .bf-san{display:none}
 .bf-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-4px}.bf-cv:active{cursor:grabbing}
 .bf-hinh:has(.sel) .bf-cv{-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .bf-rule{position:absolute;inset:0;pointer-events:none;overflow:hidden}.bf-rule svg{position:absolute;inset:0;width:100%;height:100%}

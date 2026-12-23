@@ -43,7 +43,7 @@ const tai = (e, g) => ((e.tranh[g] ||= {}).tai ||= Promise.all([anhMoi(e.ma + GO
 
 // Độ dời của từng nút (phần của ảnh) khi dáng mẫu e nhìn ở góc g phải mang số đo M
 function doi(e, g, M) {
-  const { s, d } = e.so[GOC[g][1]], o = new Float32Array(NUT * 2), L = [1, ...DO.map((k) => (k === 'FMI' || k === 'FFMI' ? clamp(M[k] - e.M[k], -6, 6) : k === 'cm' ? clamp(Math.log(M.cm / e.M.cm), -0.2, 0.2) : clamp(Math.log(M[k] / M.cm / (e.M[k] / e.M.cm)), ...(k === 'hip' ? [-0.15, 0.15] : [-0.25, 0.25]))))]; // chặn số đo gõ nhầm: hông 60 cm thì vẫn ra người
+  const { s, d } = e.so[GOC[g][1]], o = new Float32Array(NUT * 2), L = DO.map((k) => (k === 'FMI' || k === 'FFMI' ? clamp(M[k] - e.M[k], -6, 6) : k === 'cm' ? clamp(Math.log(M.cm / e.M.cm), -0.2, 0.2) : clamp(Math.log(M[k] / M.cm / (e.M[k] / e.M.cm)), ...(k === 'hip' ? [-0.15, 0.15] : [-0.25, 0.25])))); // chặn số đo gõ nhầm: hông 60 cm thì vẫn ra người
   L.forEach((l, k) => { const a = (l * s[k * 2]) / ANH.w, b = (l * s[k * 2 + 1]) / ANH.h, p = k * 2 * NUT; for (let i = 0; i < NUT; i++) { o[i * 2] += a * d[p + i]; o[i * 2 + 1] += b * d[p + NUT + i]; } });
   return o;
 }
@@ -78,9 +78,10 @@ export function mount2D(box) {
     const gap = Math.min(matchMedia('(pointer: coarse)').matches ? 42 : 36, (hh - 20) / LAB.length), Y = LAB.map(([k]) => { const v = vong(e, 0, k, d0); return K.y(v.reduce((s, p) => s + p[1], 0) / v.length); });
     xepNhan(Y, gap, matchMedia('(max-width: 999px)').matches ? 55 : gap / 2, hh - gap / 2).forEach((v, i) => { const n = tag[LAB[i][0]]; n.y = v; n.w = n.btn.offsetWidth; n.btn.style.transform = `translateY(${f1(v)}px) translateY(-50%)`; }); // màn nhỏ: chừa chỗ cho tiêu đề ở góc trên phải
   };
+  // Chấm đo: cánh tay che ngang vòng thì vòng đứt thành nhiều đoạn, chấm vào giữa đoạn bên phải đủ dài để không rơi trúng bàn tay
   const lines = (e, g, d, K) => { for (const [k] of LAB) {
     const n = tag[k]; if (sel && sel !== k) continue; const P = vong(e, g, k, d); n.g.classList.toggle('an', !P.length); if (!P.length) continue;
-    const lo = P[0][0], to = lo + (P.at(-1)[0] - lo) * ({ neck: 0.72, chest: 0.66, hip: 0.85, thigh: 0.6 }[k] ?? 0.9), p = P.reduce((m, q) => (Math.abs(q[0] - to) < Math.abs(m[0] - to) ? q : m)), x = K.x(p[0]), y = K.y(p[1]), xe = ww - n.w - 6;
+    const dai = (D) => D.at(-1)[0] - D[0][0], hon = Math.max(...P.doan.map(dai)), S = P.doan.filter((D) => dai(D) > hon * 0.4).at(-1), lo = S[0][0], to = lo + dai(S) * (P.doan.length > 1 ? 0.5 : { neck: 0.72, chest: 0.66, hip: 0.85, thigh: 0.6 }[k] ?? 0.9), p = S.reduce((m, q) => (Math.abs(q[0] - to) < Math.abs(m[0] - to) ? q : m)), x = K.x(p[0]), y = K.y(p[1]), xe = ww - n.w - 6;
     n.line.setAttribute('d', `M${f1(x)} ${f1(y)}L${f1(Math.max(x, xe - 12))} ${f1(n.y)}H${f1(Math.max(x, xe))}`); n.dot.setAttribute('cx', f1(x)); n.dot.setAttribute('cy', f1(y)); } };
   // Thước dây: dải rộng 2 cm, vạch mỗi 1 cm đúng theo số đo thật
   const quan = (e, g, d, K, M) => {

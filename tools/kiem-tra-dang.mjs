@@ -39,7 +39,7 @@ for (const sex of ['nam', 'nu']) {
 }
 // Tranh web đang dùng: sáu góc mỗi dáng, bảng co giãn đúng số cột, số nút mà body-2d.js đọc
 for (const sex in MAU) for (const [ma] of MAU[sex]) {
-  const goc = new URL(`../public/assets/nguoi/${sex}-${ma}`, import.meta.url).pathname, so = existsSync(`${goc}.json`) ? JSON.parse(readFileSync(`${goc}.json`)) : [], thieu = KHUNG.duoi.filter((q) => !existsSync(`${goc}${q}.webp`)), cot = 2 * (DO.length + 1);
+  const goc = new URL(`../public/assets/nguoi/${sex}-${ma}`, import.meta.url).pathname, so = existsSync(`${goc}.json`) ? JSON.parse(readFileSync(`${goc}.json`)) : [], thieu = KHUNG.duoi.filter((q) => !existsSync(`${goc}${q}.webp`)), cot = 2 * DO.length;
   if (thieu.length || so.length !== KHUNG.duoi.length || so.some((g) => g.s.length !== cot || Buffer.from(g.d, 'base64').length !== cot * ANH.cot * ANH.hang)) { loi++; console.log(`  ✗ ${sex}-${ma}: thiếu tranh ${thieu.join(' ') || 'không'}, hoặc bảng số cũ: chạy lại tools/3d/ve/xuat.mjs, ghep.py`); }
 }
 console.log(`Dáng người: ${dem} dáng, vòng lệch nhiều nhất ${lon.toFixed(2)} cm (quấn thước ngoài quần áo: ${lonT.toFixed(1)}), thể tích so với cân nặng ${tl.map((x) => x.toFixed(2)).join('–')}${loi ? `, ${loi} LỖI` : ', đạt'}`);

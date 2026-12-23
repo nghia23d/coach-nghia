@@ -4,7 +4,7 @@
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, Group, Vector2, Vector3, Vector4, Color, MeshPhysicalMaterial, MeshStandardMaterial, MeshBasicMaterial, MeshDepthMaterial, ShaderMaterial, ShaderChunk, TextureLoader, SRGBColorSpace, NoColorSpace, RGBADepthPacking, DirectionalLight, PMREMGenerator, CylinderGeometry, TorusGeometry, SphereGeometry, BoxGeometry, PlaneGeometry, PCFShadowMap, NeutralToneMapping, BackSide, DoubleSide, AdditiveBlending, MathUtils } from 'three';
 import { unpack, body, hull } from '../body-shape.js';
 import { xepNhan } from '../../../src/scripts/body-figure.js';
-import { goDau, vungCo } from '../body-view.js';
+import { vungCo } from '../body-view.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const B = (document.documentElement.dataset.base || '').replace(/\/$/, '');
@@ -197,7 +197,7 @@ export async function mount3D(box) {
     if (tween) { tween.k += dt / 0.42; if (tween.k >= 1) settle(); else uT.value = 1 - (1 - tween.k) ** 3; } if (!tween) uT.value = t;
     if (intro) { rot += (0.35 - rot) * Math.min(1, dt * 2.6); if (Math.abs(0.35 - rot) < 0.004) intro = false; } else if (drag === null && spin) { rot += spin * dt; spin *= Math.exp(-4 * dt); if (Math.abs(spin) < 0.02) spin = 0; }
     turn.rotation.y = rot; turn.updateMatrixWorld(); uVan.value = lerp(P.slot[0].van, P.slot[1].van, uT.value); uXuong.value = lerp(P.slot[0].xuong, P.slot[1].xuong, uT.value); uGia.value = lerp(P.slot[0].gia, P.slot[1].gia, uT.value); uTho.value = still ? 0 : 0.0022 * Math.sin(clock * 1.5) * calm; uNguc.value = H * 0.72;
-    const [y, z] = P.slot[0].co.map((v, i) => lerp(v, P.slot[1].co[i], uT.value)); uDau.value.set(goDau(rot), ...vungCo(H, [y, z]));
+    const [y, z] = P.slot[0].co.map((v, i) => lerp(v, P.slot[1].co[i], uT.value)); uDau.value.set(0, ...vungCo(H, [y, z]));
     uA.value = tween ? 0 : clamp(t * 4, 0, 1); P.aura.visible = uA.value > 0;
     if (sel) wrap = Math.min(1, wrap + dt / 0.6); band.visible = !!sel; if (sel) { band.wrap(P.ring(sel, uT.value), 0.02); band.material.uniforms.uW.value = 1 - (1 - wrap) ** 2; }
     if (dirty || tween) { place(); dirty = false; } lines(); ren.render(scene, cam);

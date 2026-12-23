@@ -10,12 +10,11 @@ def ve(uv,F,w): # vẽ một đại lượng theo đỉnh lên ảnh da
     for f,c in zip(F,w[F].mean(1)):
         if c>.01: cv2.fillConvexPoly(m,np.round(uv[f]*R).astype(np.int32),float(c))
     return cv2.GaussianBlur(m,(0,0),4)
-def doc(sx,tay=5.,nguc=11.,bung=2.,lung=3.2,chan=8.):
-    "độ dốc (sang phải, xuống dưới) đã lọc nét mảnh (số càng lớn càng mượt), bản gốc, số hiệu mảnh, lưới"
+def doc(sx,tay=5.,bung=2.,lung=3.2):
+    "độ dốc (sang phải, xuống dưới) đã lọc nét mảnh (số càng lớn càng mượt), bản gốc, số hiệu mảnh, lưới. Thân nam và tay chân cả hai giới không lấy ở đây: tạc bằng công thức, xem tac(), tacchi() ở nhanvat.py"
     a=cv2.resize(cv2.imread(Q+f"Base Characters/Godot - UE/T_Superhero_{'Male' if sx=='nam' else 'Female'}_Normal.png").astype(np.float32),(R,R),interpolation=cv2.INTER_AREA)/127.5-1; z=np.maximum(a[...,0],.25); S=np.stack([-a[...,2]/z,a[...,1]/z],2); T=nguoi(sx)[0]['than']; d=dao(T['uv'],T['F'])
-    X,Y=np.meshgrid(np.arange(R),np.arange(R)); w=(np.exp(-((X-137)/112.)**8-((Y-618)/52.)**6)*(1-np.exp(-((X-137)/11.)**4)) if sx=='nam' else 0*X)[...,None] # ngực nam: bỏ các rãnh chéo trong lòng ngực, khối ngực dựng riêng (conguc)
-    V=T['V']; h=V[:,1]/V[:,1].max(); u=lambda t:np.clip(t,0,1); than=u((h-.5)/.03)*u((.85-h)/.03)*u((.19-abs(V[:,0]))/.03); sau=u((.02-V[:,2])/.03); g=lambda q:ve(T['uv'],T['F'],q)[...,None]; l,b,c=g(than*sau),g(than*(1-sau)),g(u((.42-h)/.06)*u((h-.07)/.03)*(abs(V[:,0])<.3)); m=(1/(1+(abs(X-136)/43.)**10))[...,None] if sx=='nam' else 1.; l,b=l*(1-w),b*(1-w) # m: giữa bụng sắc nét, hai bên sườn mượt hơn
-    return loc(S,d,tay)*(1-w-l-b-c)+loc(S,d,nguc)*w+loc(S,d,lung)*l*.82+(loc(S,d,bung)*m+loc(S,d,2.6*bung)*(1-m)*.8)*b+loc(S,d,chan)*c,S,d,T
+    V=T['V']; h=V[:,1]/V[:,1].max(); u=lambda t:np.clip(t,0,1); than=u((h-.5)/.03)*u((.85-h)/.03)*u((.19-abs(V[:,0]))/.03); sau=u((.02-V[:,2])/.03); g=lambda q:ve(T['uv'],T['F'],q)[...,None]; l,b=g(than*sau),g(than*(1-sau))
+    return loc(S,d,tay)*(1-l-b)+loc(S,d,lung)*l*.82+loc(S,d,bung)*b,S,d,T
 def loc(S,d,s): # làm mờ riêng từng mảnh uv, không lấy lẫn mảnh bên cạnh
     O=np.zeros_like(S); G=lambda x:cv2.GaussianBlur(x,(0,0),s)
     for k in np.unique(d)[1:]: m=(d==k).astype(np.float32); O+=(G(S*m[...,None])/np.maximum(G(m),.02)[...,None])*m[...,None]

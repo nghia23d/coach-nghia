@@ -6,7 +6,7 @@ import { bmi } from './calc.js';
 const DEF = { age: 30, cm: 170, kg: 68 };
 // Dáng mẫu: tên, BMI, % mỡ, tỉ lệ chỉnh thêm vài vòng. Vẽ theo chiều cao và giới tính đang chọn
 const MAU = {
-  nam: [['Gầy', 17.5, 10], ['Skinny fat', 21, 27, { waist: 1.05 }], ['Cân đối', 22.3, 15], ['V-shape', 25.8, 11, { vai: 1.12, chest: 1.11, waist: 0.9, arm: 1.14, thigh: 1.06, calf: 1.04 }], ['Đô con', 29.5, 15, { vai: 1.1, chest: 1.1, waist: 0.94, arm: 1.17, thigh: 1.07 }], ['Béo phì', 38.5, 40]],
+  nam: [['Gầy', 17.5, 10], ['Skinny fat', 21, 27, { waist: 1.05 }], ['Cân đối', 22.3, 15], ['V-shape', 25.8, 11, { vai: 1.12, chest: 1.1, waist: 0.92, arm: 1.13, thigh: 1.05, calf: 1.03 }], ['Đô con', 29.5, 15, { vai: 1.1, chest: 1.1, waist: 0.94, arm: 1.17, thigh: 1.07 }], ['Béo phì', 38.5, 40]],
   nu: [['Gầy', 17.5, 19], ['Skinny fat', 21, 34, { waist: 1.08, arm: 1.03 }], ['Cân đối', 20.8, 24], ['Săn chắc', 22, 19, { waist: 0.95 }], ['Đồng hồ cát', 21.5, 25, { waist: 0.89, hip: 1.07, chest: 1.04 }], ['Béo phì', 36, 46]],
 };
 const n1 = (n) => (Math.round(n * 10) / 10).toLocaleString('vi-VN');

@@ -35,7 +35,8 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Sáng tối trên da, vải: mềm hay gắt; lưng ngả nâu loang lổ | `QUANH()` (đèn chính ôm quá đường sáng tối; `vLung` cho mặt lưng ôm rộng hơn), bóng mờ sát mép vải: `dv` trong `xuat.py`, `key.shadow` trong `src/scripts/body-3d.js`. `normalScale` của da phải là `(1, -1)`: để `(1, 1)` thì bóng của khối cơ nằm sai bên, ngực phẳng, bụng loang như vết bầm |
 | Kiểu tóc | các lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()`. Nam gói sẵn hai kiểu (vùng 7 tóc trẻ, 8 cũng mái đó ép thấp xuống bằng `ep()`), từ 60 tuổi hiện kiểu ép thấp: `put()` trong `src/scripts/body-3d.js`. Đã thử và bỏ: râu có sẵn trong gói gốc (như dán lên), `Hair_Buzzed` (như mũ bơi) |
 | Hình khối cơ | `nhanvat.py`: `tac()` (ngực, sáu múi, lưng nam), `tacchi()` (vai, tay, đùi, bắp chân cả hai giới, nữ bằng nửa). Viết bằng công thức theo cm nên luôn sạch và cân hai bên; `them()` trong `anh.py` tính lại đúng khối đó trên từng điểm ảnh, sửa xong chạy cả bước 4 và 5 |
-| Độ rõ của cơ tay, chân trên ảnh vân | `anh.py`, chỗ gọi `mo.tacchi(…, nhe=.7)`: nam nhân 2, nữ nhân 1; `nhe` làm nhạt mép sau của cơ vai, không có nó sau vai hiện vệt nâu |
+| Độ rõ của cơ tay, chân trên ảnh vân | `anh.py`, chỗ gọi `mo.tacchi(…, nhe=.7)`: tay nam nhân 1,4, còn lại nhân 1. Nhân 2 thì dưới vai, ở gối, ống chân hiện gờ như vẽ lên da; `nhe` làm thoải mép cơ vai, không có nó sau vai hiện vệt nâu |
+| Thân nam thon từ nách xuống eo | biến `xo` (cơ xô) trong `tac()`; thiếu nó dáng V bị thắt gấp dưới nách |
 | Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `src/scripts/body-shape.js` |
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay); vết nhăn ở nách, mép ngực, bắp tay | `catnoi()` rồi `damvan()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối, vân nhạt đi ở chỗ ảnh bị kéo giãn, cân hai bên |
 | Thân trơn, không nếp | `trondoc()` trong `nhanvat.py` làm trơn cả thân theo bán kính quanh trục người, khối cơ đặt lên sau |
@@ -54,7 +55,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Tròng mắt | dòng `T_Eye_Brown` trong `anh.py` |
 | Nếp cong úp dưới môi dưới (nhìn xa thành miệng mếu) | dòng `S*=1-…` ngay trước `them(n)` trong `van()` của `anh.py` |
 | Miệng cười, hàm nữ thon, tai nhỏ và nép vào đầu; cỡ đầu nam | `cuoi()`; `phongdau()` trong `nhanvat.py` |
-| Cằm, mí trên, mũi nữ; khép miệng nữ (biến `khe`, mẫu gốc hé 5 mm) | `nanmat()` trong `nhanvat.py`. Viền mi (`may.py`) đi qua cùng hàm này để luôn nằm trên mí |
+| Cằm, mí trên, mũi nữ; khép miệng nữ (biến `khe`, mẫu gốc hé 5 mm), hạ khóe miệng (`kho`, cong quá thì thành chu môi) | `nanmat()` trong `nhanvat.py`. Viền mi (`may.py`) đi qua cùng hàm này để luôn nằm trên mí |
 | Sợi tóc | `toc()` trong `anh.py` |
 | Da ửng hồng ở gối, khuỷu, vai; cẳng tay, cẳng chân rám hơn thân | biến `do`, `nang` cuối `may()` trong `may.py`; bàn tay, bàn chân, rốn: `suada()` trong `anh.py` |
 | Da lốm đốm nhẹ, chỗ bóng chỗ lì; da người lớn tuổi hơi nhăn (`uGia`); bóng trên da ấm hay xám | `loang` và dòng `end` của `SKIN` trong `src/scripts/body-3d.js`. Đậm hơn chút là giống bệnh ngoài da |

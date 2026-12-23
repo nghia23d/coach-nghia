@@ -1,5 +1,5 @@
 # May đồ cho nhân vật Quaternius: da giữ uv (đỉnh tách theo đường nối), vải là lớp riêng; mọi đỉnh tuyến tính theo tham số
-import numpy as np,scipy.sparse as sp; from scipy.sparse.csgraph import dijkstra,connected_components; from scipy.spatial import cKDTree; from nhanvat import ISX,CAO,tron; from luoi import npha,ke,vien,dothi; from docq import toc
+import numpy as np,scipy.sparse as sp; from scipy.sparse.csgraph import dijkstra,connected_components; from scipy.spatial import cKDTree; from nhanvat import ISX,CAO,CAP,DOC,tron; from luoi import npha,ke,vien,dothi; from docq import toc
 def xe(X,F,noi,f):
     "cắt lưới dọc f=0, giữ hai bên đường nối uv khớp nhau. noi: số hiệu đỉnh đã hàn"
     h=f(X); E=np.unique(np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1),axis=0); nw=noi.max()+1; ho=np.zeros(nw); ho[noi]=h; h=ho[noi]
@@ -12,8 +12,9 @@ def xe(X,F,noi,f):
             if h[a]==0 and h[b]*h[d]<0: p=g(b,d); them+=[(a,b,p),(a,p,d)]; break
             a,b,d=b,d,a
     F=np.concatenate([F[~qua],np.array(them,int).reshape(-1,3)]); m=h[F]; return X,F,noi,np.where(m.max(1)>0,1,-1)
-KT={'nam':dict(cap=.574,ong=.393),'nu':dict(cap=.588,ong=.408)}; DOC=.21 # cạp quần, gấu quần (phần chiều cao); DOC: cạp hạ thấp phía trước để bụng nằm trên cạp
-VAI={1:dict(la=40,day=.24,mep=.12),2:dict(la=10,day=.24,mep=.12)}
+KT={k:dict(cap=CAP[k],ong=o) for k,o in(('nam',.393),('nu',.408))} # cạp quần, gấu quần (phần chiều cao)
+VAI={1:dict(la=40,day=.24,mep=.12),2:dict(la=24,day=.24,mep=.12)}
+MAY={'nam':1.7049,'nu':1.666} # trong mảng chân mày: đỉnh cao hơn mức này là chân mày, thấp hơn là viền mi
 RON={'nam':.624,'nu':.619} # độ cao rốn trong ảnh da; đầu gối và rốn luôn giữ chút nét vẽ
 def nghieng(do,day,mi,tren): # mi: viền mi dài tới đâu (cm từ giữa mặt). tren: đỉnh thuộc chân mày; còn lại là viền mi, phải nằm yên trên mí mắt. chân mày: đầu trong nâng lên một chút cho nét mặt hiền (nâng nhiều thì thành buồn); day: độ dày, thon dần về hai đầu
     def f(Y):
@@ -64,8 +65,8 @@ def may(mo,**kt):
             return Z
         Y[0]=la(S0) # chỉ là phẳng dáng gốc: là cả các trường thì người béo có vòng mông trên quần nhỏ hơn số đo
         for _ in range(2 if so==1 else 0): Y[0]+=la(S0-Y[0]) # trả lại dáng lớn (hông, đùi), chỉ bỏ nếp nhỏ
-        yh=Y[0,:,1]-mo.V0[mo.hang][1]-(5.5 if sx=='nam' else 3.); ph=np.exp(-.5*((Y[0,:,0]/8)**2+(yh/np.where((yh>0)&(sx=='nu'),3.6,7.5))**2+((Y[0,:,2]-7)/8)**2))*tron((D-3)/6) if so==1 else np.zeros(n); T_=sp.identity(n)-sp.diags(ph*.6)+sp.diags(ph*.6)@A # háng: vải căng phẳng, không bó theo cơ thể; nữ thì dừng dưới bụng dưới, lan lên nữa là vải lún thành bậc dưới cạp quần
-        for _ in range(180 if so==1 else 0): Y[0]=T_@Y[0]
+        yh=Y[0,:,1]-mo.V0[mo.hang][1]-(5.5 if sx=='nam' else 3.); ph=np.exp(-.5*((Y[0,:,0]/8)**2+(yh/np.where((yh>0)&(sx=='nu'),3.6,7.5))**2+((Y[0,:,2]-7)/8)**2))*tron((D-3)/6) if so==1 else .9*np.exp(-.5*((Y[0,:,0]/4.5)**2+((Y[0,:,1]/H-.717)*30)**2))*tron(Y[0,:,2]/4)*tron((D-1.5)/4); T_=sp.identity(n)-sp.diags(ph*.6)+sp.diags(ph*.6)@A # háng, giữa ngực: vải căng phẳng, không bó theo cơ thể; nữ thì dừng dưới bụng dưới, lan lên nữa là vải lún thành bậc dưới cạp quần
+        for _ in range(180 if so==1 else 50): Y[0]=T_@Y[0]
         if so==1: x,y,z=Y[0].T; Y[0,:,2]+=1.1*np.exp(-.5*(x/1.5)**2)*tron((.565-y/H)/.05)*tron((y/H-.468)/.03)*tron((-z-3)/4) # rãnh nhẹ giữa hai bên mông, không thì sau lưng quần phẳng như tấm ván
         t=tron(D/2.5)[:,None]; N=(npha(Y[0],f)*t+npha(S0,f)*(1-t))*huong; Lb=sp.coo_matrix((np.ones(2*len(b)),(np.r_[b[:,0],b[:,1]],np.r_[b[:,1],b[:,0]])),shape=(n,n)).tocsr(); Lb=sp.diags(1/np.maximum(1,np.asarray(Lb.sum(1)).ravel()))@Lb
         for _ in range(12): N[mep]=.4*N[mep]+.6*(Lb@N)[mep]
@@ -79,9 +80,10 @@ def may(mo,**kt):
         m=np.unique(b); vt={int(v):i for i,v in enumerate(m)}; q=len(m); Xi=G0[:,m].copy(); Xi[0]-=N[m]*.12; bb=np.array([(vt[a],vt[c]) for a,c in b.tolist()]); them(np.concatenate([Y[:,m],Xi],1),np.concatenate([np.stack([bb[:,0],bb[:,0]+q,bb[:,1]],1),np.stack([bb[:,1],bb[:,0]+q,bb[:,1]+q],1)]),so+10,np.r_[mE[m],mE[m]],ct=np.r_[ct[m],ct[m]])
     than=len(np.concatenate(VG)) # tới đây là thân; sau đây là mắt, mày, tóc: đi theo đầu
     G=mo.G; dv0=mo.dv-(0,mo.y0,0); Bm=np.concatenate([G['MD'][:mo.nd],G['ME'][ISX]]); hs=mo.dau>.9; Pd=mo.X[hs]; ddv=dv0[hs]; kd=cKDTree(Pd); Bd=mo.B[:,hs]
-    def gandau(V,Fm,so,uv,N=None,sua=None):
-        Y=G['dinhdau'](V)[0]; Y=Y if sua is None else sua(Y); d,i=kd.query(Y,k=40); w=1/(d+.6)**2; w/=w.sum(1,keepdims=True); c=Y.mean(0); B=(Bd[:,i]*w[None,:,:,None]).sum(2); b0=(ddv[i]*w[:,:,None]).sum(1); v,no=np.unique(np.round(V,5),axis=0,return_inverse=True); them(np.concatenate([mo.phongdau(Y+b0)[None],B]),Fm,so,np.zeros((len(Y),2)),uv,no.ravel())
-    L=G['L']; gandau(L['mat']['V'],L['mat']['F'],5,L['mat']['uv']); gandau(L['may']['V'],L['may']['F'],6,L['may']['uv'],sua=nghieng(*((3.4,.46,5.2,L['may']['V'][:,1]>1.7049) if sx=='nam' else (.6,.5,5.2,L['may']['V'][:,1]>1.666)))); t=toc('Hair_SimpleParted') if sx=='nam' else motbui(toc('Hair_Buns')); gandau(t['V'],t['F'],7,t['uv'])
+    def gandau(V,Fm,so,uv,sua=None,nan=lambda Y:Y):
+        tren=V[:,1]>MAY[sx] # cờ gửi web: chân mày .5, viền mi 1 (web tự tô màu), còn lại 0
+        Y=G['dinhdau'](V)[0]; Y=Y if sua is None else sua(Y); d,i=kd.query(Y,k=40); w=1/(d+.6)**2; w/=w.sum(1,keepdims=True); c=Y.mean(0); B=(Bd[:,i]*w[None,:,:,None]).sum(2); b0=(ddv[i]*w[:,:,None]).sum(1); v,no=np.unique(np.round(V,5),axis=0,return_inverse=True); them(np.concatenate([nan(mo.phongdau(Y+b0))[None],B]),Fm,so,np.c_[np.where(tren,.5,1.)*(so==6),0*d[:,0]],uv,no.ravel())
+    L=G['L']; gandau(L['mat']['V'],L['mat']['F'],5,L['mat']['uv']); gandau(L['may']['V'],L['may']['F'],6,L['may']['uv'],nan=mo.nanmat,sua=nghieng(*((3.4,.46,5.2,L['may']['V'][:,1]>MAY[sx]) if sx=='nam' else (.6,.5,5.2,L['may']['V'][:,1]>MAY[sx])))); t=toc('Hair_SimpleParted') if sx=='nam' else motbui(toc('Hair_Buns')); gandau(t['V'],t['F'],7,t['uv'])
     # màu da nền: lấy từ ảnh da, bỏ chỗ quần áo vẽ sẵn, loang mượt trên mặt da (không lộ đường nối uv)
     zz=np.load(f'tex/mau-{sx}.npz'); a=zz['a']/255.; a=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4); xam=zz['xam']; g=noi[u0]; q=np.clip((uv0*1024).astype(int),0,1023); cs=a[q[:,1],q[:,0]]; w0=1.-xam[q[:,1],q[:,0]]; lk,li=np.unique(g,return_inverse=True); li=li.ravel(); nl=len(lk); W0=np.bincount(li,w0,nl); C=np.stack([np.bincount(li,cs[:,c]*w0,nl) for c in range(3)],1); fl=li[f0]; Ak=ke(fl,nl); ok=W0>0; C[ok]/=W0[ok,None]; C[~ok]=C[ok].mean(0); w1=ok*1.
     for _ in range(80): C=.35*C+.65*(Ak@(C*w1[:,None]))/np.maximum(Ak@w1,1e-3)[:,None]; w1=np.maximum(w1,(Ak@w1>0)*1.)

@@ -12,11 +12,11 @@ def mem(a,n): # nam: bờ ngoài múi bụng vẽ quá gắt, đèn chiếu ché
 def suada(a,n): # bàn tay, bàn chân cùng tông với cẳng tay, bắp chân; rốn rõ hơn; mảng râu nam nhạt bớt; môi nữ hồng hơn
     a=a.astype(np.float32); tb=lambda m:np.median(a[m>0],0)
     for x,y in((('hand','thumb','index','middle','ring','pinky'),('lowerarm',)),(('foot','ball'),('calf',))): m=cho(n,*x); g=(m>0).astype(np.float32); mo=lambda z:cv2.GaussianBlur(z,(0,0),13); thap=mo(a*g[...,None])/np.maximum(mo(g),.02)[...,None]; k=tb(cho(n,*y))/np.maximum(thap,20); w=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),4)[...,None]/255.; a*=1+(k-1)*w*.75
-    a=mem(a,n); x,y=RON[n]; a*=1-.5*np.exp(-.5*(((X-x)/2.6)**2+((Y-y)/3.8)**2))[...,None]*[1.1,1,.85]
+    a=mem(a,n); x,y=RON[n]; a*=(1-.62*np.exp(-.5*(((X-x)/1.7)**2+((Y-y)/2.9)**2))[...,None]*[1.1,1,.8])*(1+.09*np.exp(-.5*(((X-x)/3.6)**2+((Y-y-6)/1.8)**2)))[...,None]
     L=lambda z:z@np.array([.11,.59,.3],np.float32); o=lambda x,y,p,q:np.exp(-((X-x)/p)**4-((Y-y)/q)**4)
-    def ve(a,w,ma,k): w=cv2.GaussianBlur(w.astype(np.float32),(0,0),5)[...,None]*k; return a*(1-w)+w*ma*(L(cv2.GaussianBlur(a,(0,0),2))/L(ma))[...,None]**.45 # kéo vùng w về màu da ma, giữ lại một phần sáng tối
+    def ve(a,w,ma,k,giu=.45): w=cv2.GaussianBlur(w.astype(np.float32),(0,0),5)[...,None]*k; return a*(1-w)+w*ma*(L(cv2.GaussianBlur(a,(0,0),2))/L(ma))[...,None]**giu # kéo vùng w về màu da ma, giữ lại một phần sáng tối
     if n=='nam': ma=np.median(a[222:240,110:130].reshape(-1,3),0); a=ve(a,np.exp(-((X-190)/112.)**6-((Y-300)/52.)**6)*(1-o(187,273,40.,12.)),ma,.62); a=ve(a,o(190,235,36.,17.),ma,.5); a=ve(a,o(190,172,40.,14.),ma,.6); a=ve(a,(o(138,164,34.,15.)+o(240,164,34.,15.)).clip(0,1)*(1-o(138,183,21.,14.)-o(240,183,21.,14.)).clip(0,1),ma,.7) # râu, mũi đỏ, hốc mắt trong, mí trên
-    else: ma=np.median(a[196:212,95:120].reshape(-1,3),0); a=ve(a,o(188,182,34.,34.),ma,.6); a=ve(a,(o(135,176,52.,26.)+o(241,176,52.,26.)).clip(0,1)*(1-o(135,181,27.,14.)-o(241,181,27.,14.)).clip(0,1),ma,.8); a*=1+np.exp(-.5*(((X-189)/21)**4+((Y-270)/8.5)**4))[...,None]*(np.array([.92,.88,1.05])-1); a*=1+(np.exp(-.5*(((X-189)/18)**4+((Y-263)/4.5)**4))*.28)[...,None]; w=o(189,273,30.,9.)[...,None]; a=a*(1-w)+cv2.GaussianBlur(a,(0,0),sigmaX=7,sigmaY=1.2)*w*.9; a=ve(a,(o(147,270,11.,9.)+o(231,270,11.,9.)).clip(0,1),np.median(a[262:276,120:134].reshape(-1,3),0),.8) # hai vệt tối dọc sống mũi, quầng mắt; môi hồng hơn, bỏ vạch bóng son (nhìn xa như răng), bỏ vệt sậm ở khóe
+    else: ma=np.median(a[196:212,95:120].reshape(-1,3),0); a=ve(a,o(188,182,34.,34.),ma,.6); a=ve(a,(o(135,178,54.,32.)+o(241,178,54.,32.)).clip(0,1)*(1-o(135,181,26.,13.)-o(241,181,26.,13.)).clip(0,1),ma,.92,.12); a=ve(a,o(188,226,34.,12.),ma,.45); a*=1+np.exp(-.5*(((X-189)/21)**4+((Y-270)/8.5)**4))[...,None]*(np.array([.92,.88,1.05])-1); a*=1+(np.exp(-.5*(((X-189)/18)**4+((Y-263)/4.5)**4))*.28)[...,None]; w=o(189,273,30.,9.)[...,None]; a=a*(1-w)+cv2.GaussianBlur(a,(0,0),sigmaX=7,sigmaY=1.2)*w*.9; a=ve(a,(o(147,270,11.,9.)+o(231,270,11.,9.)).clip(0,1),np.median(a[262:276,120:134].reshape(-1,3),0),.8) # hai vệt tối dọc sống mũi, quầng mắt; môi hồng hơn, bỏ vạch bóng son (nhìn xa như răng), bỏ vệt sậm ở khóe
     return np.clip(a,0,255).astype(np.uint8)
 def rai(uv,F,A): # rải các đại lượng của đỉnh lên ảnh da, nội suy trong từng tam giác
     O=np.zeros((1024,1024,A.shape[1]),np.float32); co=np.zeros((1024,1024),bool); p=uv*1024-.5
@@ -41,12 +41,11 @@ for n,p in(('nam','Textures/T_Superhero_Male_Ligh.png'),('nu','Textures/T_Superh
     O('van-'+n,van(n),93)
 m=cv2.resize(cv2.imread(Q+'Godot - UE/T_Eye_Brown.png'),(256,256),interpolation=cv2.INTER_AREA).astype(np.float32); x,y=np.meshgrid(np.arange(256)-127.5,np.arange(256)-128.); r=np.hypot(x,y)/31.; h=lambda a,b:tron((a-r)/b)[...,None] # tròng mắt vẽ lại, to hơn 15%: ảnh gốc có đốm trắng ngay giữa, nhìn xa thì mắt bạc và đục
 nau=np.array([16,34,66.])*(.75+.75*tron((y/31.+.6)/1.4))[...,None]; tr=nau*(1-.72*tron((r-.78)/.2))[...,None]; tr=tr*(1-h(.5,.14))+5*h(.5,.14); m=m*.9*(1-h(1.06,.12))+tr*h(1.06,.12); m+=(225-m)*.9*np.exp(-(((x+9)**2+(y+11)**2)/20.)**2)[...,None]; O('mat',m.clip(0,255).astype(np.uint8),90)
-def toc(k,n): # tóc: thêm sợi chạy dọc theo lọn (lọn xếp đứng trong ảnh), khe giữa các lọn tối hơn theo bản đồ nổi; không có thì nhìn như nhựa
+def toc(k): # tóc: thêm sợi chạy dọc theo lọn (lọn xếp đứng trong ảnh), khe giữa các lọn tối hơn theo bản đồ nổi; không có thì nhìn như nhựa
     P=Q+f'../Hairstyles/Origin at 0/glTF (Godot)/T_Hair_{k}_'; doc_=lambda t:cv2.resize(cv2.imread(P+t+'.png')[...,:3],(1024,1024),interpolation=cv2.INTER_AREA).astype(np.float32); a=doc_('BaseColor'); z=doc_('Normal')[...,:1]/127.5-1; r=np.random.default_rng(5)
     def h(x,y): n=cv2.GaussianBlur(r.standard_normal((1024,1024)).astype(np.float32),(0,0),sigmaX=x,sigmaY=y); return (n/n.std())[...,None]
-    may=nguoi(n)[0]['may']; m=np.zeros((1024,1024),np.uint8); [cv2.fillConvexPoly(m,np.round(may['uv'][f]*1024).astype(np.int32),255) for f in may['F']]; m=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9))),(0,0),2)[...,None]/255. # chân mày dùng chung ảnh này: giữ nguyên, kẻo vằn sọc
-    b=a*((.55+.45*np.clip(z,0,1)**2)*np.exp(.17*h(1.7,60)+.09*h(5,90))*(1-m)+m*.8); return cv2.resize(np.clip(b*a.mean()/b.mean(),0,255),(512,512),interpolation=cv2.INTER_AREA).astype(np.uint8)
-for k,n in((1,'nam'),(2,'nu')): O(f'toc-{n}',toc(k,n),84)
+    b=a*(.55+.45*np.clip(z,0,1)**2)*np.exp(.17*h(1.7,60)+.09*h(5,90)); return cv2.resize(np.clip(b*a.mean()/b.mean(),0,255),(512,512),interpolation=cv2.INTER_AREA).astype(np.uint8)
+for k,n in((1,'nam'),(2,'nu')): O(f'toc-{n}',toc(k),84)
 
 # nếp nhăn người lớn tuổi, dùng chung hai giới (hai ảnh da xếp mặt gần trùng nhau): nhân vào màu da, 128 = giữ nguyên. Tọa độ là điểm ảnh trên ảnh da 1024, vùng x 20–368, y 51–379
 def nep():

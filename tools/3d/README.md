@@ -49,7 +49,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Dáng đứng thả lỏng (dồn chân, nghiêng vai, quay đầu) | `theDung()` trong `src/scripts/body-shape.js`: mỗi lát ngang chỉ xoay và dời cứng nên không đổi số đo |
 | Đầu ngoái về phía người xem khi xoay thân | `uDau` trong `src/scripts/body-3d.js`: vặn dần từ gốc cổ tới cằm, làm ở GPU nên không tốn thêm; vòng cổ ngoái theo trong `ring()` |
 | Viền vai, viền mông gãy góc | `tronvai()` trong `nhanvat.py` (làm mượt không co) |
-| Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`) |
+| Xương đòn, hõm cổ | `xuong()` trong `nhanvat.py`, nét mảnh trong `anh.py` (biến `don`); lộ rõ tới đâu theo lượng mỡ: `xuong` trong `net()` ở `src/scripts/body-shape.js` |
 | Hai chân rộng hay khép, gối người béo không bè thành chân chữ O, tay xa thân | `khepChan()` (gối: `chanGiua`), `khep()` trong `src/scripts/body-shape.js`: web tự khép theo từng dáng, dời từng lát ngang nên không đổi số đo. Tư thế gốc: `dung()` trong `mohinh.py`, chạy lại từ bước 1 |
 | Chân mày | `nghieng()` trong `may.py`; màu chân mày, viền mi: `vM` trong vật liệu `HAIR` ở `src/scripts/body-3d.js`. Lưới chân mày của Quaternius kèm cả viền mi mắt: viền mi phải nằm yên trên mí, dời theo mày là mặt dại đi |
 | Tròng mắt | dòng `T_Eye_Brown` trong `anh.py` |

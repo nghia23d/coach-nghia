@@ -29,10 +29,10 @@ export function hull(P, from = 0, n = P.length / 3) {
 }
 export function tape(P, from, n) { const { pts } = hull(P, from, n); return pts.reduce((s, a, i) => { const b = pts[(i + 1) % pts.length]; return s + Math.hypot(a[0] - b[0], a[1] - b[1]); }, 0); }
 
-// Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
+// Những nét không đo bằng thước. Độ rõ cơ chỉ hiện khi vừa ít mỡ vừa có cơ: khoi = khối cơ phồng thật trên hình, van = khe giữa các khối cơ rõ tới đâu (0–1), xuong = xương đòn lộ tới đâu (0–1). mat: mặt đầy thêm, bung: bụng nhô (cm). gu, gia: lưng hơi còng, nét mặt theo tuổi
 export function net({ nu, bf, FFMI, FMI, age = 30 }) {
   const gay = clamp(((nu ? 32 : 25) - bf) / 7, 0, 1), nac = clamp((FFMI - (nu ? 14 : 18)) / (nu ? 3.2 : 4.5), 0, 1), co = clamp(((nu ? 25 : 18.5) - bf) / 9, 0, 1) * Math.max(0.2, nac), gia = clamp((age - 45) / 30, 0, 1.15);
-  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.75) * (nu ? 0.75 : 1), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.7 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
+  return { khoi: Math.max(-0.5, (nu ? 0.45 : 0.9) * co + (0.1 + (nu ? 0 : 0.3 * nac)) * gay - 0.6 * clamp((bf - (nu ? 28 : 21)) / 15, 0, 1) - 0.5 * gia), van: (0.12 + (0.15 + 0.25 * nac) * gay + 0.4 * co) * (1 - 0.4 * gia) + 0.1 * gia * gay, xuong: clamp(((nu ? 11 : 9) - FMI) / 5, 0, 1), mat: clamp((FFMI + FMI - 23.5) / 8, -0.35, 1.75) * (nu ? 0.75 : 1), bung: (nu ? 5.5 : 11) * clamp((FMI - (nu ? 8 : 5)) / 9, 0, nu ? 1.2 : 1) + 2.2 * gia, gu: 3.7 * clamp((age - 35) / 40, 0, 1.1) - 2.4, gia };
 }
 
 const HUONG = 72, U = Array.from({ length: HUONG }, (_, i) => [Math.cos((i * 2 * Math.PI) / HUONG), Math.sin((i * 2 * Math.PI) / HUONG)]);
@@ -80,7 +80,7 @@ export function body(pack) {
       if (lech > it) { x = x.map((v, i) => (v + tot[i]) / 2); continue; } // số đo chỏi nhau (đùi to hơn mông…): bước quá đà thì lùi nửa bước
       it = lech; tot = x; x = cholesky(A, g.slice(), K); let d = 0; for (let i = 0; i < K; i++) d = Math.max(d, Math.abs(x[i] - tot[i])); if (d < 2e-3) break;
     }
-    return { x: tot, van: e.van, gia: e.gia };
+    return { x: tot, van: e.van, xuong: e.xuong, gia: e.gia };
   }
 
   const noi = get('d.han'), F0 = get('f'), vung = get('d.vung'), nv = noi.length, tam = chia();
@@ -133,12 +133,12 @@ export function body(pack) {
 
   // Dựng người cho bộ số đo M: đỉnh, pháp tuyến (m, chân chạm y = 0), các vòng đo
   function shape(M) {
-    const { x, van, gia } = solve(M), V = cong(goc, dang, x), R = cong(r0, rB, x); khepChan(V, R); theDung(V, goc, (i) => canh[i]); theDung(R, r0, (i) => (i >= meta.vong.arm[0] && i < meta.vong.arm[0] + meta.vong.arm[1]) || (i >= meta.vong.forearm[0] && i < meta.vong.forearm[0] + meta.vong.forearm[1]) ? 1 : 0); khep(V, R); let y0 = 1e9; for (let i = 1; i < V.length; i += 3) y0 = Math.min(y0, V[i]); for (const Q of [V, R]) for (let i = 0; i < Q.length; i += 3) { Q[i] /= 100; Q[i + 1] = (Q[i + 1] - y0) / 100; Q[i + 2] /= 100; }
+    const { x, van, xuong, gia } = solve(M), V = cong(goc, dang, x), R = cong(r0, rB, x); khepChan(V, R); theDung(V, goc, (i) => canh[i]); theDung(R, r0, (i) => (i >= meta.vong.arm[0] && i < meta.vong.arm[0] + meta.vong.arm[1]) || (i >= meta.vong.forearm[0] && i < meta.vong.forearm[0] + meta.vong.forearm[1]) ? 1 : 0); khep(V, R); let y0 = 1e9; for (let i = 1; i < V.length; i += 3) y0 = Math.min(y0, V[i]); for (const Q of [V, R]) for (let i = 0; i < Q.length; i += 3) { Q[i] /= 100; Q[i + 1] = (Q[i + 1] - y0) / 100; Q[i + 2] /= 100; }
     const N = normals(V, F0, noi), { doi, n: het } = tam, P = new Float32Array(het * 3), H = new Float32Array(het * 3); for (let v = 0; v < nv; v++) for (let c = 0; c < 3; c++) { P[v * 3 + c] = V[noi[v] * 3 + c]; H[v * 3 + c] = N[noi[v] * 3 + c]; }
     // Trung điểm phồng theo pháp tuyến hai đầu (Phong tessellation) nên cung tròn không bị gãy khúc
     for (let i = 0, o = nv * 3; i < doi.length; i += 2, o += 3) { const a = doi[i] * 3, b = doi[i + 1] * 3; let s = 0, t = 0; for (let c = 0; c < 3; c++) { const h = (P[b + c] - P[a + c]) / 2; s += h * H[a + c]; t -= h * H[b + c]; } let l = 0; for (let c = 0; c < 3; c++) { P[o + c] = (P[a + c] + P[b + c]) / 2 - 0.375 * (s * H[a + c] + t * H[b + c]); H[o + c] = H[a + c] + H[b + c]; l += H[o + c] ** 2; } l = Math.sqrt(l) || 1; for (let c = 0; c < 3; c++) H[o + c] /= l; }
     const rings = {}; for (const k in meta.vong) { const [a, len, bas] = meta.vong[k]; if (bas) { const pts = R.slice(a * 3, (a + len) * 3); rings[k] = { pts, cm: tape(pts) * 100 }; } } if (M.nu) [rings.waist, rings.rong] = [rings.eothat, rings.waist];
-    return { P, N: H, V, rings, x, van, gia };
+    return { P, N: H, V, rings, x, van, xuong, gia };
   }
   return { meta, get, noi, F0, vung, faces: tam.F, nhom: tam.nhom, trai, shape, solve };
 }

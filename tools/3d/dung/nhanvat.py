@@ -136,8 +136,8 @@ class NhanVat:
         for x in(1,-1): w=np.exp(-.5*((s.V0-c*[x,1,1])**2).sum(1)/1.25**2); V=V+w[:,None]*np.array([x*np.sign(c[0])*.08,.7,-.05])
         if s.sx=='nu': # hàm và cằm nữ thon lại: gốc hàm vuông như nam
             m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; g=m&(abs(V[:,0])<1.2)&(V[:,1]<mui[1]-3); cam=V[g][V[g][:,2].argmax()]; t=(V[:,1]-cam[1])/(mui[1]-cam[1]); w=tron((1.25-t)/1.)*tron((t+1.3)/1.)*tron((s.dau-.05)/.5)*tron((V[:,2]-mui[2]+15)/6); V[:,0]*=1-.11*w; s.mui=mui; V=s.nanmat(V,tron((s.dau-.05)/.5))
-        m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; X=abs(V[:,0]); xd=7. if s.sx=='nam' else 6.6; y,z=V[:,1]-mui[1]-1.,V[:,2]-mui[2]+13.5; w=tron((s.dau-.5)/.3)*tron((y+6.5)/1.5)*tron((6.2-y)/1.)*tron((z+6)/1.5)*tron((5-z)/1.5); r=np.maximum(X-xd,0); k=w*tron(r/.9) # tai nhỏ lại và nép vào đầu: gốc cao 9 cm, vểnh 2,3 cm, người thật cao hơn 6 cm
-        V=V+np.stack([-np.sign(V[:,0])*w*r*.36,-k*y*.2,-k*z*.14],1); s.V0=V
+        m=s.dau>.5; mui=V[m][V[m][:,2].argmax()]; X=abs(V[:,0]); xd=7. if s.sx=='nam' else 6.6; y,z=V[:,1]-mui[1]-1.,V[:,2]-mui[2]+13.5; w=tron((s.dau-.5)/.3)*tron((y+6.5)/1.5)*tron((6.2-y)/1.)*tron((z+6)/1.5)*tron((5-z)/1.5); r=np.maximum(X-xd,0); k=w*tron(r/.9) # tai nhỏ lại và nép vào đầu: gốc cao 9 cm, vểnh 2,3 cm, người thật cao hơn 6 cm. Nữ chỉ thu nhỏ chút: nép vào thì tai chìm nửa vời trong tóc
+        tx,ty,tz=(.36,.2,.14) if s.sx=='nam' else (0,.1,.1); V=V+np.stack([-np.sign(V[:,0])*w*r*tx,-k*y*ty,-k*z*tz],1); s.V0=V
     def nanmat(s,Y,dau=1.): # mặt nữ (cm): đoạn từ môi dưới tới cằm ngắn lại 1 cm, cằm lùi và dốc dần về cổ, mí trên mở thêm, chóp mũi gọn. Gốc cằm dài, mí sụp nên nhìn già và dữ. may.py nắn viền mi theo cùng hàm này
         if s.sx!='nu': return Y
         x,y,z=Y.T; y=y-s.mui[1]; z=z-s.mui[2]; d=y-3.2; g=lambda t,a:np.exp(-.5*(t/a)**2)

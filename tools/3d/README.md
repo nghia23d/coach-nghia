@@ -33,7 +33,7 @@ Chép kết quả bước 4 và 5 vào `public/assets/3d/`.
 | Cạp quần, gấu quần, cổ áo, độ dày vải | `CAP`, `DOC` trong `nhanvat.py`; `KT`, `VAI`, `fa` trong `may.py`. Vải căng phẳng ở háng, giữa ngực: biến `ph` trong `may()` |
 | Màu vải, màu tóc, sọc bên quần | `uVai`, `uCap`, `vS`, `DEN`, `BAC` trong `src/scripts/body-3d.js` |
 | Sáng tối trên da, vải: mềm hay gắt | `QUANH()` (đèn chính ôm quá đường sáng tối), `key.shadow` trong `src/scripts/body-3d.js`. `normalScale` của da phải là `(1, -1)`: để `(1, 1)` thì bóng của khối cơ nằm sai bên, ngực phẳng, bụng loang như vết bầm |
-| Kiểu tóc | hai lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()` |
+| Kiểu tóc, râu | các lệnh `toc(...)` cuối `may()` trong `may.py`, tên lấy trong `Hairstyles/`; nữ búi cao: `motbui()`. Nam gói sẵn ba lớp (vùng 7 tóc trẻ, 8 tóc cắt ngắn, 9 râu), hiện lớp nào theo tuổi: `put()` trong `src/scripts/body-3d.js` (từ 60 tóc ngắn, từ 70 có râu) |
 | Hình khối cơ | `nhanvat.py`: `tac()` (ngực, sáu múi, lưng nam), `tacchi()` (vai, tay, đùi, bắp chân cả hai giới, nữ bằng nửa). Viết bằng công thức theo cm nên luôn sạch và cân hai bên; `them()` trong `anh.py` tính lại đúng khối đó trên từng điểm ảnh, sửa xong chạy cả bước 4 và 5 |
 | Cơ nổi nhiều hay ít theo % mỡ, tuổi | `net()` trong `src/scripts/body-shape.js` |
 | Vệt ghép ở chỗ nối ảnh da (cổ, vai, cổ tay) | `catnoi()` trong `nhanvat.py`: vân và ảnh da tắt dần ở đường nối |

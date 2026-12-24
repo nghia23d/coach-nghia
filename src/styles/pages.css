@@ -63,3 +63,4 @@ a.c-item:hover{border-color:var(--accent)}
 @media (max-width:900px){.khu{columns:1}}@media (max-width:560px){.khu div{grid-template-columns:1fr;gap:2px;padding:14px 0}}
 .kq-do-cta{margin-top:28px}
 @media (max-width:560px){.kq-do-cta{width:100%;justify-content:center}}
+.about-hd .hero-cta{margin-top:26px}.ab-mxh{margin:14px 0 0;color:var(--muted);font-size:15.5px}.ab-mxh a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px}

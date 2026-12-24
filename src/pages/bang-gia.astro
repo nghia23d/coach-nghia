@@ -27,7 +27,7 @@ const ld = {
   provider: { '@type': 'Person', '@id': new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + '/gioi-thieu/#nghia', Astro.site).href, name: 'Lê Trọng Nghĩa (Nghĩa PT)', telephone: '+84' + SITE.phone.slice(1) },
   areaServed: SITE.areas.map((a) => ({ '@type': 'AdministrativeArea', name: `${a}, TP. Hồ Chí Minh` })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Gói tập', itemListElement: [
-    offer(`${K.ten}: buổi lẻ`, K.buoiLe, 'Check form, sửa kỹ thuật từng bài'),
+    offer(`${K.ten}: buổi lẻ`, K.buoiLe, 'Xem và sửa tư thế từng bài'),
     ...K.moc.flatMap((m, r) => m.giaThang.map((g, c) => offer(`${K.ten}: ${K.buoiTuan[c]} buổi/tuần, ${khoang(m, r)}`, g, `${gon(g)} mỗi tháng, khoảng ${vnd(g / (K.buoiTuan[c] * 4))} mỗi buổi`))),
     ...O.goi.map((g) => offer(`${O.ten}: ${g.ten}`, g.gia, `${gon(g.gia)} cho ${g.thang} tháng`)),
   ] },
@@ -52,12 +52,12 @@ const ld = {
           <p class="pr-loai">{hot ? <span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span> : NHAN[i]}</p>
           <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1').replace(' –', '\u00a0–')}</h2></div>
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
-          <p class="pr-goi">{g.thang} tháng, {g.buoi} buổi/tuần</p>
+          <p class="pr-goi">{g.thang} tháng, <span>{g.buoi} buổi/tuần</span></p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
           <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi</p>
           <ul class="pr-list">
             <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
-            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Rẻ hơn đóng từng tháng {gon(r.tietKiem)}</li>}
+            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đóng từng tháng: {gon(tinh(g.buoi, 1).giaThang)}. Cả gói rẻ hơn {gon(r.tietKiem)}</li>}
           </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Chọn gói này</a>
         </article>
@@ -65,7 +65,7 @@ const ld = {
     </div>
     <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói. Giá chưa gồm vé phòng gym.</span></p>
     <div class="pr-strip">
-      <p><Icon name="scan-search" size={20} /><span>Chỉ cần check form? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
+      <p><Icon name="scan-search" size={20} /><span>Chỉ cần sửa tư thế? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
       <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {vnd(Math.min(...O.goi.map((x) => x.gia / x.thang)))} đến {vnd(Math.max(...O.goi.map((x) => x.gia / x.thang)))}/tháng</a></span></p>
     </div>
   </section>
@@ -105,7 +105,6 @@ const ld = {
           <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đóng từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
-        <p class="bg-ck bg-bh"><Icon name="life-buoy" size={18} /><span>Bảo hành 1 tháng sau khi hết gói</span></p>
         <p class="bg-ck bg-bh"><Icon name="info" size={18} /><span>Chưa gồm vé phòng gym</span></p>
         <p class="bg-gom-t bg-out-gom">Gói nào cũng có</p>
         <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>

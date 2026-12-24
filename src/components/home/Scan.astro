@@ -2,7 +2,7 @@
 // "10 năm tích tụ": câu chuyện thật của Nghĩa (10+ năm ngồi code → béo, gù, đau lưng → quyết định tập → làm PT).
 // Ảnh AI minh họa theo nhân vật Nghĩa (brand/tich-tu/f*.png → public/assets/anh/tich-tu-*.webp, npm run nap-anh).
 // Cuộn tới đâu ảnh đổi tới đó, "lỗi" mọc dần trên người. Logic ở src/scripts/scan.js.
-import Icon from '../Icon.astro';
+import { SITE } from '../../config.mjs';
 import '../../styles/home/Scan.css';
 // load: tải lên cột sống cổ theo góc cúi trong ảnh (Hansraj 2014)
 const STAGES = [
@@ -39,6 +39,7 @@ const BUGS = [
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
           <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
         </div>
+        <p class="scan-cta"><a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a><a href={SITE.zalo} target="_blank" rel="noopener">hoặc nhắn Zalo hỏi mình</a></p>
       </div>
       <div class="scan-vis">
         <div class="scan-frame">
@@ -46,7 +47,6 @@ const BUGS = [
           {STAGES.map((st, i) => (
             <img src={`/assets/anh/tich-tu-${i}.webp`} alt={`Ảnh minh họa, ${st.t.toLowerCase()}: ${st.h}`} width="900" height="900" decoding="async" loading={i ? 'lazy' : 'eager'} style={`z-index:${i};opacity:${i ? 0 : 1}`}>
           ))}
-          <i class="scan-beam" aria-hidden="true"></i>
           <div class="scan-bugs" id="scBugTags" aria-hidden="true">
             {BUGS.map((b) => <span class:list={['bug', b.side]}><i></i><b>{b.t}</b></span>)}
           </div>

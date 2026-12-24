@@ -16,7 +16,7 @@ Ngồi bàn cả ngày, nghe đến deadlift là chùn: "bài đó hại lưng l
 > - Hip hinge: hông đẩy ra sau, lưng giữ trung tính, đòn sát đùi. Không phải cúi lưng nhặt đồ.
 > - Siết bụng và hít sâu trước mỗi rep. Giữ đòn gần cơ thể.
 > - Người mới: bắt đầu bằng RDL hoặc kéo từ bục (rack pull), rồi mới kéo từ sàn.
-> - 3 hiệp x 5–8 reps, nghỉ 2–3 phút, tăng tạ nhỏ mỗi tuần. Hiệp nào lưng cong thì dừng.
+> - Rack pull: 3 hiệp x 5–8 reps. Kéo từ sàn: 2–3 hiệp x 3–6 reps. Nghỉ 2–3 phút, tăng tạ nhỏ mỗi tuần. Hiệp nào lưng cong thì dừng.
 
 ## Deadlift dùng những cơ nào, và vì sao lưng hay bị đổ lỗi
 

@@ -42,9 +42,8 @@
 .reel-paused .reel-slide img{animation-play-state:paused}
 @media (max-width:900px){.reel-wrap{--n:4;--gap:16px}}
 @media (max-width:760px){.reel-nav{display:none}}
-@media (max-width:640px){.reel-wrap{--n:3.3;--gap:12px}.reel-arr{display:none}.reel-bub b{font-size:14.5px;white-space:normal}
+@media (max-width:640px){.reel-wrap{--n:3;--gap:14px}.reel-row{flex-wrap:wrap;justify-content:center;gap:20px var(--gap);overflow:visible}.reel-arr{display:none}.reel-bub b{font-size:14.5px;white-space:normal}
   .reel-stage{height:100%;width:100%;margin:0;aspect-ratio:auto}.reel-user{border-radius:0}.reel-bars{top:calc(12px + env(safe-area-inset-top))}.reel-top{top:calc(24px + env(safe-area-inset-top))}.reel-nav{display:none}}
 @media (prefers-reduced-motion:reduce){.reel-slide img{animation:none}}
 
 .reel-tap{position:absolute;left:50%;top:84px;translate:-50% 0;z-index:3;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;color:#fff;margin:0;white-space:nowrap}
-@media (max-width:560px){.reel-row{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}} /* điện thoại: hàng thẻ chạy tới mép màn hình */

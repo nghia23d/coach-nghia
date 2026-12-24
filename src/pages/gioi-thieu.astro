@@ -18,10 +18,10 @@ const AI = [
     <div>
       <h1>Lập trình viên AI.<br>Giờ là <span class="hl">PT</span>.</h1>
       <p class="lead">Hơn 10 năm viết code, 8 tiếng mỗi ngày trên ghế. Mình không sinh ra trong phòng gym, nên giáo án viết cho người có deadline, có họp, có bữa phải ăn ngoài.</p>
-      <div class="proof">
-        {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram của mình</a>}
-        {SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
+      <div class="hero-cta">
+        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Kể mình nghe tình trạng của bạn</a>
       </div>
+      <p class="ab-mxh">Xem mình tập ở {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>}{SITE.instagram && SITE.facebook && ' và '}{SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>}</p>
     </div>
     <figure class="nv-o"><img src="/assets/nhan-vat/khoanh-tay.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay" width="700" height="788"><figcaption class="mh">Hình minh họa</figcaption></figure>
   </section>

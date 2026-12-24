@@ -18,7 +18,7 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 
 ## Thêm dáng nhân vật mới
 1. Tạo ảnh bằng AI theo nhân vật mẫu `brand/nhan-vat-ai/ref.webp`, lưu `brand/nhan-vat-ai/nv-<tên>.webp`.
-2. `npm run nap-anh`. Lệnh này không ghi đè ảnh đã có trong `public/`; muốn nạp lại thì xóa file cũ trước.
+2. `npm run nap-anh`. Lệnh này không ghi đè ảnh đã có trong `public/`; muốn nạp lại thì xóa file cũ trước. Nạp lại nhân vật thì chạy thêm `python3 tools/anh/toc-nau.py` để khử viền vàng, lục ở mép tóc.
 3. Cần nền trong suốt (macOS 14 trở lên, Python có `pillow`, `numpy`), lưu cả bản gốc đã tách vào `brand/nhan-vat-cat/`:
    ```bash
    clang -fobjc-arc -framework Foundation -framework Vision -framework CoreImage -framework CoreVideo -framework CoreGraphics tools/nhan-vat/cat-nen.m -o /tmp/catnen

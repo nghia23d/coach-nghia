@@ -57,6 +57,7 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 2 | 8,79 · 8,12 · 8,26 | không |
 | 3 | 8,71 · 8,55 · 8,29 | không |
 | 4 | 8,78 · 8,26 · 8,44 | không |
+| 5 | 8,93 · 8,35 · 8,48 | không |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -70,7 +71,9 @@ Trung bình từng tiêu chí ở vòng 4: ấn tượng 8,7 · màu 8,7 · ch�
 
 Sau vòng 4 đã sửa: thanh tab trang giá thành dải đặc, chỉ dính trong khu gói tập; form gửi lời nhắn còn một bước (bấm là chép tin và mở Zalo); nhãn lỗi ở mục cuộn mờ hẳn sau khi sửa xong; nút ở mục "đau mỏi" nói tên chỗ đau vừa chọn; bài blog trên điện thoại có mục lục gập; mọi nút giáo án chung một tên "Nhận giáo án miễn phí"; cuối mỗi mục hỏi đáp có chỗ hỏi thêm qua Zalo. Đầu trang chủ trên máy tính: thử đưa tiêu đề lên trên cùng, bốn người chấm mù đều chọn bố cục đang có, nên giữ và chỉ đặt chữ "tiếng", "phút" cạnh con số cho đọc liền.
 
-Niềm tin là mục kéo điểm cả bốn vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
+Sau vòng 5 đã sửa: cảnh "Bây giờ" không còn nhãn tí hon, hết số thì hiện nút nhận giáo án; bỏ tia quét ở cảnh tập; ba thẻ giá trên điện thoại gọn lại để so được trong một màn, ghi rõ giá đóng từng tháng; "rep", "check form" ở chỗ bán hàng đổi thành "lần nâng", "sửa tư thế"; Về Nghĩa có nút nhắn Zalo trước mạng xã hội; trang công cụ canh trái; tóc nhân vật hết viền vàng (`tools/anh/toc-nau.py`); ảnh kho hạ màu. Có thử gom đồng hồ đầu trang về một bên: bốn người chấm mù, tổng điểm vẫn nghiêng về bản số nằm hai bên đầu, nên giữ.
+
+Niềm tin là mục kéo điểm cả năm vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 
 ### Trang công cụ 3D: bản mới so với bản cũ (23/12/2026)
 

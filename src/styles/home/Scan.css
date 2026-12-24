@@ -20,7 +20,7 @@
 /* Cảnh cuối: ba con số đổi thành việc bạn làm được, bên dưới là lời mời */
 .hud-cuoi{position:absolute;inset:0 0 auto;display:flex;gap:12px 40px;visibility:hidden}.hud-cuoi p{margin:0}.hud .hud-cuoi b{font-size:clamp(20px,1.9vw,27px);color:var(--accent-ink)}
 .hud{position:relative}.scan-cta{position:absolute;inset:calc(100% + 20px) 0 auto;visibility:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin:0}.scan-cta a:last-child{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px}
-.scan.sua .hud>div:not(.hud-cuoi),.scan.sua .hud-note,.scan.done .scan-bugs{visibility:hidden}.scan.sua .hud-cuoi,.scan.done .scan-cta{visibility:visible} /* nằm chồng đúng chỗ các con số để khỏi xê dịch */
+.scan.sua .hud>div:not(.hud-cuoi),.scan.done :is(.hud-note,.scan-bugs){visibility:hidden}.scan.sua:not(.done) .hud-sau,.scan.done :is(.hud-gio,.scan-cta){visibility:visible} /* nằm chồng đúng chỗ các con số để khỏi xê dịch */
 /* Khung ảnh */
 .scan-vis{position:relative}
 .scan-frame{position:relative;aspect-ratio:1;width:100%;max-height:calc(100vh - 140px);max-width:calc(100vh - 140px);margin:0 auto;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--bg);isolation:isolate}
@@ -40,12 +40,12 @@
 .bug i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #E5566B}
 .bug b{font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(120,24,42,.9)}
 .scan:not(.sua) .bug.on.fixed{opacity:0;transition:opacity .3s .4s} /* đứng thẳng dậy là hết lỗi dáng: tích xanh rồi mờ đi */
-.bug.het{visibility:hidden}
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--accent)}.bug.fixed b::before{content:"✓ "}
 /* Lối tắt cho người muốn xem gói tập trước, ngang hàng tên năm */
 .scan-nam{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.scan-nam .scan-clock{margin:0}
+@media (min-width:901px){.scan-bo{display:none!important}}
 .scan-bo{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;color:var(--muted);font:600 14.5px/1 var(--body);text-decoration:none;transition:border-color .2s,color .2s}.scan-bo:hover{border-color:var(--text);color:var(--text)}.scan.done .scan-bo{visibility:hidden}
 .scan-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:23;background:rgba(255,255,255,.08)}
 .scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}

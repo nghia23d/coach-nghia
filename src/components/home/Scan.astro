@@ -16,9 +16,9 @@ const STAGES = [
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; kg = nhãn ghi số kg cổ đang gánh; sua = chữ ở ảnh "Những tháng sau" (nhãn xanh, đang đỡ); dang = lỗi dáng, hết ngay khi người đứng thẳng (ảnh 4); pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [
-  { t: 'Cổ chúi', kg: true, dang: true, from: 1, pos: [[35, 29], [38, 36], [44, 40], [44, 37.5], [37, 18.5], [38, 31], [37, 18]] },
+  { t: 'Cổ chúi', kg: true, sua: 'Cổ 5 kg', dang: true, from: 1, pos: [[35, 29], [38, 36], [44, 40], [44, 37.5], [37, 18.5], [38, 31], [37, 18]] },
   { t: 'Bụng to', sua: 'Bụng nhỏ dần', from: 2, pos: [[38, 55], [40, 57], [42, 58], [43, 54], [43.5, 48.7], [39.5, 56], [37, 38]] },
-  { t: 'Vai cuộn', side: 'l', dang: true, from: 2, pos: [[32, 36], [31, 38], [29, 35], [33, 33], [29, 22], [31, 37], [31, 22]] },
+  { t: 'Vai cuộn', sua: 'Vai mở ra', side: 'l', dang: true, from: 2, pos: [[32, 36], [31, 38], [29, 35], [33, 33], [29, 22], [31, 37], [31, 22]] },
   { t: 'Mỏi lưng', sua: 'Đỡ mỏi', side: 'l', from: 3, pos: [[27, 58], [25, 58], [24, 58], [25, 53], [27.5, 44], [24.5, 51], [30, 40]] },
 ];
 ---
@@ -27,15 +27,16 @@ const BUGS = [
     <div class="wrap scan-grid">
       <div class="scan-txt">
         <h2 class="scan-h">Một ngày là vậy. Mười năm ngồi ghế thì sao?</h2>
-        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#goi-tap">Bỏ qua<span class="sr-only">, tới gói tập</span></a></div>
+        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#goi-tap">Xem giá<span class="sr-only"> các gói tập</span></a></div>
         <ol class="scan-stages" id="scStages">
           {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
         </ol>
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
-          <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
-          <div class="hud-cuoi"><p><span>Mỗi tuần</span><b>3 buổi</b></p><p><span>Mỗi buổi</span><b>60–75 phút</b></p><p><span>Tuần bận</span><b>bản 20 phút</b></p></div>
+          <div><span>Cúi vậy, cổ gánh*</span><b id="scLoad">5 kg</b></div>
+          <div class="hud-cuoi hud-sau"><p><span>Tập</span><b>3 buổi/tuần</b></p><p><span>Trà sữa, snack</span><b>cuối tuần</b></p><p><span>Cổ còn gánh*</span><b>5 kg</b></p></div>
+          <div class="hud-cuoi hud-gio"><p><span>Mỗi tuần</span><b>3 buổi</b></p><p><span>Mỗi buổi</span><b>60–75 phút</b></p><p><span>Tuần bận</span><b>bản 20 phút</b></p></div>
           <p class="scan-cta"><a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a><a href={SITE.zalo} target="_blank" rel="noopener">hoặc nhắn Zalo hỏi mình</a></p>
         </div>
       </div>

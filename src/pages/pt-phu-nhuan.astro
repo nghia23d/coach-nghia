@@ -62,7 +62,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec faq">
     <div class="wrap faq-grid">
-      <div><h2 class="h2">Hỏi nhanh</h2><HoiThem /></div>
+      <div><h2 class="h2">Hỏi về chỗ&nbsp;tập</h2><HoiThem /></div>
       <div class="faq-list">{FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>

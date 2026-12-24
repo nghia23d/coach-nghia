@@ -69,7 +69,7 @@ Bạn sẽ thấy đùi sau và mông căng, không phải lưng dưới.
 - **Hông nhô lên trước vai.** Khiến lưng chịu hết lực. Nghĩ "đẩy sàn" thay vì "nhấc đòn".
 - **Giật đòn.** Phải căng đòn trước khi kéo, kéo từ từ cho đòn rời sàn.
 - **Ngả lưng ở đỉnh.** Hông đã khóa thì đủ rồi, ưỡn lưng thêm chỉ chèn ép cột sống.
-- **Tập đến mỏi vì tạ.** Khi mỏi, lưng là chỗ cong đầu tiên. Dừng hiệp khi tư thế xấu đi.
+- **Cố thêm khi đã mỏi.** Khi mỏi, lưng là chỗ cong đầu tiên. Dừng hiệp khi tư thế xấu đi.
 - **Tăng tạ quá nhanh.** Tăng 2,5–5 kg mỗi tuần là đủ.
 
 ## Số hiệp, số reps và nghỉ

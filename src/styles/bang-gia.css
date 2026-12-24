@@ -21,7 +21,6 @@
 .bg-fit ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}.bg-fit li{display:flex;gap:10px;font-weight:600}.bg-fit li .icon{color:var(--accent-ink);flex:none}
 .bg-fit p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 14px}
 .bg-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--accent-ink);font-weight:700;text-decoration:none}.bg-link:hover{text-decoration:underline}
-.bg-cta{display:flex;justify-content:center;padding:8px 0 96px}
 /* Bộ tính giá kèm 1-1 */
 .bg-calc{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
 .bg-in{padding:26px 26px 22px;display:grid;gap:26px;align-content:start}
@@ -102,7 +101,6 @@
 .bg-sub b{color:var(--text)}
 .bg-on-gom{grid-column:1/-1;margin-top:8px}.bg-on-gom .bg-gom{margin-top:8px}
 .bg-fit-x li{font-weight:500;color:var(--muted)}.bg-fit .bg-fit-x .icon{color:var(--bad)}
-.bg-cta{flex-direction:column;align-items:center;text-align:center;gap:16px}.bg-cta p{margin:0;max-width:560px;text-wrap:balance;color:var(--muted)}
 .bg-on-side{display:grid;gap:14px}
 .bg-chat{padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:10px}
 .bg-chat-t{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14px}.bg-chat-t .icon{color:var(--accent-ink)}

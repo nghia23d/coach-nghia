@@ -5,6 +5,35 @@
     {
       "hien": true,
       "minhHoa": true,
+      "ten": "Đau lưng, ngồi nhiều",
+      "moTa": "mẫu 12 tuần",
+      "anh": "/assets/anh/dau-lung-tron.webp",
+      "slides": [
+        {
+          "anh": "/assets/anh/tich-tu-3.webp",
+          "caption": "Tuần 1 · tự chấm mức đau 0–10, xem tư thế ngồi"
+        },
+        {
+          "anh": "/assets/nhan-vat/ngoi-thang.webp",
+          "caption": "Tuần 2 · chỉnh bàn ghế, mỗi giờ đứng dậy một lần"
+        },
+        {
+          "anh": "/assets/nhan-vat/gian-co-co.webp",
+          "caption": "Tuần 3 · bài nhẹ cho lưng, cổ, vai"
+        },
+        {
+          "anh": "/assets/anh/tich-tu-5.webp",
+          "caption": "Tuần 6 · tập squat đúng tư thế, chưa vội thêm tạ"
+        },
+        {
+          "anh": "/assets/anh/tich-tu-6.webp",
+          "caption": "Tuần 12 · chấm lại mức đau, so với tuần đầu"
+        }
+      ]
+    },
+    {
+      "hien": true,
+      "minhHoa": true,
       "ten": "Giảm mỡ bụng",
       "moTa": "mẫu 16 tuần",
       "anh": "/assets/nhan-vat/truoc.webp",

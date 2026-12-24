@@ -1,9 +1,9 @@
 /* Story học viên (components/StoryReel.astro) */
 /* Hàng vòng tròn: 5 cái trên máy tính, 4 máy tính bảng, ~3,3 điện thoại (lộ một phần để biết còn nữa) */
-.reel-wrap{position:relative;--n:5;--gap:22px}
+.reel-wrap{position:relative;--n:6;--gap:18px}
 .reel-row{display:flex;gap:var(--gap);list-style:none;margin:0;padding:6px 2px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel-row::-webkit-scrollbar{display:none}
-.reel-row:not(:has(li:nth-child(5))){justify-content:center}
+.reel-row:not(:has(li:nth-child(6))){justify-content:center}
 .reel-row li{flex:none;scroll-snap-align:start;width:calc((100% - (var(--n) - 1) * var(--gap)) / var(--n))}
 .reel-bub{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0;background:none;border:0;color:var(--text);cursor:pointer;font:inherit}
 .reel-ring{display:block;width:min(100%,168px);aspect-ratio:1;padding:4px;border-radius:50%;background:var(--accent-ink);transition:transform .25s var(--ease)}

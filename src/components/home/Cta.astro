@@ -9,20 +9,22 @@ import '../../styles/tools.css';
   <div class="wrap cta-in">
     <div class="cta-tx">
       <h2>Đứng dậy khỏi ghế. <span class="hl">Nhắn mình</span>.</h2>
-      <ol class="cta-steps"><li>Nhắn Zalo, hoặc chọn sẵn vài ý bên dưới</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>
+      <ol class="cta-steps"><li>Nhắn Zalo, kể mục tiêu và giờ rảnh</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>
+      {!SITE.sheetEndpoint && <a class="btn btn-main cta-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo cho Nghĩa</a>}
+      <details class="cta-mo" open={!!SITE.sheetEndpoint}><summary>Chưa biết mở lời? Chọn vài ý, web soạn tin cho</summary>
       <form id="lead" class="cta-form" data-sms={SITE.phone} novalidate>
         {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
         {SITE.sheetEndpoint && <><label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
         <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label></>}
-        <label class="num"><span>Hình thức</span><select name="mode"><option value="">Chọn hình thức</option><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
-        <label class="num"><span>Mục tiêu</span><select name="goal"><option value="">Chọn mục tiêu</option><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <fieldset class="chon"><legend>Mục tiêu</legend><div class="opt-row"><label class="opt"><input type="radio" name="goal" value="Bớt đau lưng, mỏi cổ"><span>Đau lưng, mỏi cổ</span></label><label class="opt"><input type="radio" name="goal" value="Giảm mỡ"><span>Giảm mỡ</span></label><label class="opt"><input type="radio" name="goal" value="Tăng cơ"><span>Tăng cơ</span></label><label class="opt"><input type="radio" name="goal" value="Khỏe tổng thể"><span>Khỏe hơn</span></label></div></fieldset>
+        <fieldset class="chon"><legend>Hình thức</legend><div class="opt-row"><label class="opt"><input type="radio" name="mode" value="Kèm 1-1 tại phòng gym"><span>Kèm 1-1</span></label><label class="opt"><input type="radio" name="mode" value="Coaching online"><span>Online</span></label><label class="opt"><input type="radio" name="mode" value="Chưa biết, cần tư vấn"><span>Chưa biết</span></label></div></fieldset>
         <label class="num rong"><span>Giờ rảnh, khu bạn ở (không bắt buộc)</span><input name="note" autocomplete="off" maxlength="200" placeholder="Ví dụ: sau 19h, Gò Vấp"></label>
-        {!SITE.sheetEndpoint && <div class="form-tin"><p>Bấm nút là tin này được chép sẵn. Zalo mở ra, bạn giữ ô chat rồi chọn Dán:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn tập luyện."}</p></div>}
-        <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Chép tin và mở Zalo'}</button>
+        {!SITE.sheetEndpoint && <div class="form-tin"><p>Tin soạn sẵn, qua Zalo chỉ cần dán:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình ngồi văn phòng cả ngày, muốn hỏi lịch tập."}</p></div>}
+        <button class:list={['btn', SITE.sheetEndpoint ? 'btn-main' : 'btn-ghost']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Chép tin và mở Zalo'}</button>
         <p class="form-err" id="leadErr" role="alert"></p><div class="form-ok" id="leadOk" role="status"></div>
-        {!SITE.sheetEndpoint && <p class="form-sms"><a href={SITE.zalo} target="_blank" rel="noopener">Nhắn thẳng Zalo, khỏi chọn</a><a href={`sms:${SITE.phone}`} id="leadSms">Gửi bằng SMS</a></p>}
+        {!SITE.sheetEndpoint && <p class="form-sms"><a href={`sms:${SITE.phone}`} id="leadSms">Gửi bằng SMS</a></p>}
         <p class="form-note">{SITE.sheetEndpoint && 'Mình gọi lại trong ngày. '}Thông tin chỉ dùng để tư vấn, xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
-      </form>
+      </form></details>
     </div>
     <figure class="cta-anh"><img src="/assets/nhan-vat/chi-tay.webp" alt="" width="700" height="889" loading="lazy" class="cta-peep"><small class="mh">Minh họa</small></figure>
   </div>

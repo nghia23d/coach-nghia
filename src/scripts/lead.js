@@ -11,7 +11,7 @@ export function initLead() {
   // Chỉ ghi những ý khách đã chọn
   const soan = (f, phone) => {
     const y = [...(f.phone ? [['Tên', f.name.value.trim()], ['SĐT', phone]] : []), ['Mục tiêu', f.goal.value], ['Hình thức', f.mode.value], ['Ghi chú', f.note.value.trim()]].filter(([, v]) => v);
-    return y.length ? `Chào Nghĩa, mình muốn được tư vấn:${y.map(([k, v]) => `\n- ${k}: ${v}`).join('')}` : 'Chào Nghĩa, mình muốn được tư vấn tập luyện.';
+    return y.length ? `Chào Nghĩa, mình muốn được tư vấn:${y.map(([k, v]) => `\n- ${k}: ${v}`).join('')}` : 'Chào Nghĩa, mình ngồi văn phòng cả ngày, muốn hỏi lịch tập.';
   };
   // "?&body=" chạy được trên cả iPhone lẫn Android
   document.getElementById('leadSms')?.addEventListener('click', (e) => { e.currentTarget.href = `sms:${form.dataset.sms}?&body=${encodeURIComponent(soan(form.elements))}`; });

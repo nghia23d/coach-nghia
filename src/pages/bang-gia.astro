@@ -1,6 +1,5 @@
 ---
 // Bảng giá. Giá và quyền lợi ở src/data/bang-gia.json (sửa trong Pages CMS), định dạng ở src/data/gia.js.
-import HoiThem from '../components/HoiThem.astro';
 import Khung from '../components/Khung.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -9,6 +8,7 @@ import { G, vnd, gon, tinh, tuBuoi } from '../data/gia.js';
 import '../styles/pages.css';
 import '../styles/bang-gia.css';
 import '../styles/home/Faq.css';
+import '../styles/moi.css';
 const K = G.kem11, O = G.online;
 // Chủ web chốt: không buổi nào dưới sàn (mặc định 300.000đ). Sửa giá trong CMS sai là build báo lỗi.
 const BUOI = K.moc.flatMap((m) => m.giaThang.map((g, c) => g / (K.buoiTuan[c] * 4)));
@@ -38,7 +38,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <h1>Biết trước giá.<br>Biết rõ mình <span class="hl">được&nbsp;gì</span>.</h1>
-    <p class="lead">Không phí ẩn, không ép gói. Cùng số buổi, gói càng dài giá mỗi tháng càng giảm.</p>
+    <p class="lead">Giá chưa gồm vé phòng gym, ngoài ra không thu gì thêm. Đăng ký từ 6 tháng là được mức giá tốt nhất.</p>
   </section>
   {/* Điện thoại: trang dài, chia hai phần để người xem gói online khỏi cuộn qua hết phần 1-1 (scripts/bang-gia.js) */}
   <div class="bg-khu">
@@ -207,12 +207,12 @@ const ld = {
   </section>
 
   <section class="wrap bg-sec bg-faq">
-    <div><h2 class="h2">Hỏi nhanh</h2><HoiThem /></div>
+    <div><h2 class="h2">Đổi buổi, dừng gói, trả tiền</h2></div>
     <div class="faq-list">{K.hoiDap.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </section>
 
-  <section class="wrap bg-cta">
-    <p>Chưa biết chọn gói nào? Nhắn mục tiêu và lịch làm việc, mình gợi ý gói vừa đủ, không vẽ thêm.</p>
-    <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
-  </section>
+  <section class="wrap moi"><div class="calc-cta card blue">
+    <div><b>Chưa biết chọn gói nào?</b><p>Nhắn mục tiêu và lịch làm việc, mình gợi ý gói vừa đủ, không vẽ thêm.</p></div>
+    <div class="calc-cta-btns"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo hỏi gói</a><a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener">Thử một buổi lẻ {vnd(K.buoiLe)}</a></div>
+  </div></section>
 </Base>

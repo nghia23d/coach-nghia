@@ -14,15 +14,15 @@ const giay = [...KQ.giaiThuong, ...KQ.chungChi].filter((c) => c.ten).slice(0, 6)
   <section class="sec kq-home kq-gon" id="ket-qua">
     <div class="wrap">
       <img src="/assets/anh/tich-tu-5.webp" alt="" width="900" height="900" loading="lazy">
-      <div><h2>Tập rồi sẽ đi qua những gì?</h2><p>Năm lộ trình mẫu: giảm mỡ bụng, đau lưng, bận ngủ ít, gầy khó lên cân, hay bỏ giữa chừng. Xem từng tuần làm gì, đo gì.</p></div>
-      <a class="btn btn-ghost" href="/ket-qua/">Xem năm lộ trình<Icon name="arrow-right" size={18} /></a>
+      <div><h2>Tập rồi sẽ đi qua những gì?</h2><p>Sáu lộ trình mẫu: đau lưng vì ngồi nhiều, giảm mỡ bụng, nữ mới tập tạ, bận ngủ ít, gầy khó lên cân, hay bỏ giữa chừng. Xem từng tuần làm gì, đo gì.</p></div>
+      <a class="btn btn-ghost" href="/ket-qua/">Xem sáu lộ trình<Icon name="arrow-right" size={18} /></a>
     </div>
   </section>
 ) : (coStory || giay.length > 0) && (
   <section class="sec kq-home" id="ket-qua">
     <div class="wrap">
       <h2 class="h2">{mau ? 'Tập rồi sẽ đi qua những gì?' : 'Mỗi người một hành trình'}</h2>
-      {mau && <p class="lead">Năm lộ trình mẫu, hình minh họa. Bấm để xem từng tuần. Học viên thật chỉ lên web khi có số đo và người đó đồng ý.</p>}
+      {mau && <p class="lead">Sáu lộ trình mẫu, hình minh họa. Bấm để xem từng tuần. Học viên thật chỉ lên web khi có số đo và người đó đồng ý.</p>}
       <StoryReel id="reelHome" />
       {giay.length > 0 && (
         <ul class="kqh-awards">

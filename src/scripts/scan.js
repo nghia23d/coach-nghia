@@ -1,5 +1,5 @@
 // "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi.
-// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (đứng thẳng, chỉ hết lỗi dáng); 5: đang tập (lỗi còn lại đổi sang nhãn xanh: đang đỡ dần, ba con số đổi thành việc mỗi tuần); 6: bây giờ, sạch lỗi.
+// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (đứng thẳng, chỉ hết lỗi dáng); 5: đang tập (lỗi còn lại đổi sang nhãn xanh: đang đỡ dần, ba ô số giữ chỗ, đổi giá trị); 6: bây giờ, sạch lỗi.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
@@ -15,7 +15,17 @@ export function initScan() {
   const imgs = [...sec.querySelectorAll('.scan-frame img')], tags = [...$('scBugTags').children];
   const stages = [...$('scStages').children], clock = $('scClock'), zoom = $('scZoom');
   const frame = sec.querySelector('.scan-frame'), hours = $('scHours'), snack = $('scSnack'), load = $('scLoad'), bar = $('scBar');
-  let last = -1;
+  let last = -1, moc = -1, dem = 0; const so = { y: 1, l: LOAD[0] };
+  // Số khóa theo mốc đang hiện (dừng cuộn chỗ nào cũng khớp "Năm 3"), chỉ chạy nhanh .4s lúc vừa đổi mốc
+  const chay = (y, l, s) => {
+    const a = { ...so }, t0 = performance.now(), luot = ++dem;
+    const buoc = () => {
+      if (luot !== dem) return;
+      const k = still ? 1 : clamp((performance.now() - t0) / 400), e = ease(k); so.y = a.y + (y - a.y) * e; so.l = a.l + (l - a.l) * e;
+      put(hours, fmt(so.y * 2000)); put(snack, `${fmt(so.y * 250)} lần`, s > 0 && s < 4 ? 'bad' : ''); put(load, `${Math.round(so.l)} kg`, l > 10 ? 'bad' : '');
+      if (k < 1) requestAnimationFrame(buoc);
+    }; buoc();
+  };
   // Giải mã ảnh trước, tránh khựng ở lần đầu ảnh hiện lên
   imgs.forEach((im) => im.decode?.().catch(() => {}));
 
@@ -24,7 +34,7 @@ export function initScan() {
     const raw = k * N, i0 = Math.min(N - 1, Math.floor(raw)), t = ease(clamp((raw - i0 - 0.25) / 0.55)), f = i0 + t, s = Math.round(f);
     imgs.forEach((im, i) => { const o = i <= s ? '1' : '0'; if (im.style.opacity !== o) im.style.opacity = o; }); // đổi hẳn ở mốc (CSS mờ nhanh .35s): dừng cuộn chỗ nào cũng chỉ thấy một người
     stages.forEach((li, i) => li.classList.toggle('on', i === s));
-    const q = Math.min(f, 2.999), a = Math.floor(q), yrs = Math.round(NAM[a] + (NAM[a + 1] - NAM[a]) * clamp((q - a - 0.35) / 0.3)); // số giờ chạy nhanh đúng lúc đổi ảnh, còn lại đứng yên khớp với mốc
+    if (s !== moc) { moc = s; chay(NAM[Math.min(s, 3)], LOAD[s], s); }
     const nhan = s < 4 ? `Năm ${NAM[s]}` : LABELS[s]; // chỉ hiện năm có trong chuyện, trang Về Nghĩa cũng dùng các mốc này
     put(clock, nhan, 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (nhan.length > 7 ? ' long' : ''));
     // Năm càng lâu: ảnh càng sát vào người, viền đỏ càng dày; quyết định xong thì trả lại
@@ -36,18 +46,14 @@ export function initScan() {
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
     sec.classList.toggle('sua', s > 4);
     sec.classList.toggle('done', s === N);
-    const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
     BUGS.forEach((b, j) => {
       const el = tags[j], [x, y] = b.pos[s], L = `${x}%`, T = `${y}%`;
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
-      el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
+      el.classList.toggle('l', !!(b.side === 'l' || (b.kg && s === 5)) && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt; ảnh squat: nhãn cổ ra sau gáy cho khỏi che tay
       const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.45, fixed = s > 4 || (!!b.dang && s === 4); // !!: toggle(…, undefined) sẽ tự đảo lớp
-      put(el.lastElementChild, b.kg && s < 4 ? `Cổ gánh ${Math.round(ld)} kg` : s > 4 && b.sua ? b.sua : b.t);
-      el.classList.toggle('on', on); el.classList.toggle('fixed', fixed); el.classList.toggle('het', !!b.dang && s > 4);
+      put(el.lastElementChild, b.kg && s < 4 ? `Cổ gánh ${LOAD[s]} kg` : s > 4 && b.sua ? b.sua : b.t);
+      el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
     });
-    put(hours, fmt(yrs * 2000));
-    put(snack, `${fmt(yrs * 250)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
-    put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4.6 ? 'good' : '');
     bar.style.transform = `scaleX(${k.toFixed(4)})`;
   };
 

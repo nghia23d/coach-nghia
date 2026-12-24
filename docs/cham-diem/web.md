@@ -63,6 +63,8 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 8 | 8,77 · 8,62 · 8,28, không ai tính trần | đồng hồ đầu trang tách hai góc, trang chủ dài 15 màn trên điện thoại, form phải tự dán |
 | 9 | 8,91 · 8,72 · 8,75, không ai tính trần | cả ba: đồng hồ đầu trang to gấp ba tiêu đề; giữa trang một màu tối; buổi đầu có tốn tiền không; ảnh động tác và bìa blog lạc tông |
 | 10 | 6 · 6 · 6 vì dính trần (trước khi áp trần: 8,48 · 8,27 · 8,04) | cả ba: logo đè lên tiêu đề bài nổi bật trang Blog, lỗi do lần sửa sau vòng 9; nhãn "Hình minh họa" bị đầu nhân vật che ở trang Công cụ trên điện thoại; mốc "Năm 3" và "Năm 4" lệch nhau giữa hai trang |
+| 11 | 8,94 · 8,58 · 8,84, không ai tính trần | nhãn "tải lên cổ" đọc như con số cộng dồn theo năm; trang Giá, Liên hệ còn chung chung; thiếu ảnh thật |
+| 12 | 6 · 6 · 6 vì dính trần (trước khi áp trần: 8,58 · 8,42 · 8,38) | cả ba: thẻ "Đọc tiếp" cuối bài mất tên bài trên điện thoại, lỗi do lần sửa sau vòng 11; nút cuối trang chủ bắt chọn form trước rồi mới nhắn được |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -91,6 +93,8 @@ Sau vòng 8 đã sửa: đầu trang gom đồng hồ thành một dòng lớn d
 Sau vòng 9 đã sửa: đồng hồ nhỏ bằng tiêu đề, đứng sau nút; trang chủ có mảng xanh ở "Những ngày khó" kèm nút nhắn, trang Về Nghĩa và PT Phú Nhuận cũng có một mảng; cảnh cuộn còn bốn nhãn, khung cuối ghi ba việc làm được; điện thoại bỏ bảng so sánh, còn 12 màn; form hiện sẵn tin sẽ gửi và có lối nhắn thẳng; mọi chỗ nói về buổi đầu đều ghi "buổi lẻ 600.000đ"; bỏ cặp hình trước và sau ở trang Về Nghĩa; "Tóm nhanh" lên đầu bài; bảng bốn cột trong bài xếp khối trên điện thoại; thử phím Tab đủ mười trang.
 
 Sau vòng 10 đã sửa: thẻ có tiêu đề không in logo nữa; nhãn trang Công cụ đứng riêng một dòng; cảnh cuộn chỉ hiện đúng các năm có trong chuyện; nút chính màu trắng ở mọi trang, xanh chỉ là nền và trạng thái đang chọn; đồng hồ ghi rõ "nếu vào làm lúc 8:30"; bài nổi bật là chuyện dân văn phòng; lời mời cuối bài viết theo từng loại bài; trang PT Phú Nhuận thay phần chép từ bảng giá bằng cách chọn phòng tập; trang Công cụ có lối nhắn ở cuối; thẻ 1-1 có lối thử một buổi. Bài học: đổi cỡ tiêu đề bìa thì phải chụp thử tiêu đề dài nhất ở 360, 390 và 1440 trước khi chấm.
+
+Sau vòng 12 đã sửa: tên bài trở lại ở thẻ "Đọc tiếp". Trang chủ điện thoại: người đứng ngay dưới nút, đồng hồ xuống dưới nối sang cảnh cuộn; số trong cảnh cuộn khớp đúng từng mốc. Nút Zalo cuối trang bấm là nhắn, phần soạn tin gập lại và chọn bằng thẻ thay ô xổ. Trang Về Nghĩa đặt "Mình từng" cạnh "Nên khi kèm bạn". Thêm lộ trình mẫu cho người đau lưng. Viền sáng quanh nhân vật đã sạch (`tools/anh/sach-vien.py`). Bài học: chụp đúng chỗ vừa sửa ở 360, 390, 1440 trước khi đưa lên, cả những thẻ dùng chung ở trang khác.
 
 Niềm tin là mục kéo điểm cả bảy vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 

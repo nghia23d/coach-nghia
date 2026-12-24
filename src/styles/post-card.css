@@ -14,9 +14,9 @@
 .cover-art img{position:absolute;right:0;bottom:0;height:96%;width:auto;object-position:50% 0}
 .cover-art:not(.photo) img:is([src*="ta-vai"],[src*="ban-lam-viec"]){mask-image:linear-gradient(90deg,transparent,#000 4%)}.cover-art:not(.photo) img[src*="ta-vai"]{height:86%} /* hai hình này bị cắt thẳng ở mép trái */
 /* Ảnh nền chụp (nen.webp): phủ kín, tối dần sang trái để đọc tiêu đề */
-.cover-art.photo img.cover-bg{inset:0;width:100%;height:100%;object-fit:cover}
+.cover-art.photo img.cover-bg{inset:0 auto 0 6%;width:100%;height:100%;object-fit:cover}
 .cover-art.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 36%,transparent 64%)}
-.cover-art-t{position:absolute;z-index:1;left:5%;bottom:9%;width:45%;font:700 clamp(16px,5.9cqi,28px)/1.18 var(--display);letter-spacing:-.02em;color:var(--text);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cover-art-t{position:absolute;z-index:1;left:5%;bottom:9%;width:44%;text-wrap:balance;font:700 clamp(16px,5.7cqi,28px)/1.18 var(--display);letter-spacing:-.02em;color:var(--text);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .cover-art.big .cover-art-t{font-size:clamp(20px,4.9cqi,40px)}
 .cover-art-b{position:absolute;z-index:1;left:5%;bottom:7%;display:flex;align-items:center;gap:6px;font:700 clamp(13px,2.6cqi,14px) var(--display);color:var(--text)}.cover-art-b b{color:var(--warm)}
 .cover-art-b .cover-logo{width:1.6em;height:1.6em;border-radius:.4em}

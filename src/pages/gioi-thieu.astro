@@ -6,11 +6,10 @@ import Cta from '../components/home/Cta.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
 import '../styles/pages.css';
+// Hai cột đối nhau, đúng như tiêu đề: việc của AI, việc của PT
 const AI = [
-  { t: 'Soạn giáo án nhanh hơn', d: 'AI dựng khung lịch tập và thực đơn trong vài phút. Mình duyệt và sửa từng bài trước khi gửi.' },
-  { t: 'Thực đơn theo món bạn ăn', d: 'Bạn kể món hay ăn ở công ty, AI tính nhanh calo và đạm ước lượng, mình chỉnh lại phần ăn cho vừa mục tiêu.' },
-  { t: 'Theo dõi bằng dữ liệu', d: 'Cân nặng trung bình tuần, vòng eo, mức tạ, giấc ngủ. Nhìn số là biết chỗ nào cần sửa.' },
-  { t: 'Người quyết định là PT', d: 'AI không xem được tư thế bạn, không biết bạn đau chỗ nào. Mọi quyết định về tập và ăn đều qua mình.' },
+  { t: 'AI làm', v: ['Dựng khung lịch tập và thực đơn trong vài phút', 'Tính nhanh calo và đạm từ món bạn hay ăn ở công ty', 'Gom số mỗi tuần: cân trung bình, vòng eo, mức tạ, giấc ngủ'] },
+  { t: 'Mình làm', v: ['Duyệt và sửa từng bài trước khi gửi cho bạn', 'Xem tư thế, hỏi bạn đau chỗ nào: hai việc AI không làm được', 'Chỉnh phần ăn, đổi bài theo số tuần đó. Quyết định nào cũng qua mình'] },
 ];
 // Chỉ ghi điều đã nói ở trang khác (bảng giá, công cụ, trang chủ), không thêm cam kết mới
 const TRUOC = [
@@ -30,13 +29,13 @@ const TRUOC = [
       </div>
       <p class="ab-mxh">Xem mình tập ở {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>}{SITE.instagram && SITE.facebook && ' và '}{SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>}</p>
     </div>
-    <figure class="nv-o"><img src="/assets/nhan-vat/khoanh-tay.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay" width="700" height="788"><figcaption class="mh">Hình minh họa</figcaption></figure>
+    <figure class="nv-o"><img src="/assets/nhan-vat/khoanh-tay.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay" width="700" height="816"><figcaption class="mh">Hình minh họa</figcaption></figure>
   </section>
   <Story />
   <section class="sec ai">
     <div class="wrap">
       <h2 class="h2">AI làm phần tính toán.<br>Mình làm phần còn&nbsp;lại.</h2>
-      <div class="ai-grid vach">{AI.map((a, i) => <article class="ai-item"><h3>{a.t}</h3><p>{a.d}</p></article>)}</div>
+      <div class="ai-grid">{AI.map((a, i) => <article class:list={['ai-item', { minh: i }]}><h3>{a.t}</h3><ul>{a.v.map((v) => <li><Icon name="check" size={18} strokeWidth={3} />{v}</li>)}</ul></article>)}</div>
     </div>
   </section>
   <section class="sec blue">

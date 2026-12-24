@@ -127,4 +127,5 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .art-body>blockquote:first-child{margin-top:0}@media (max-width:1024px){.art-grid{row-gap:20px}}
 /* Cuối bài: máy tính là ảnh bìa có chữ; điện thoại là hàng ảnh nhỏ bên trái, tên bài bên phải */
 .art-end .pcard-t{display:none}
+@media (max-width:560px){.art-end h2{font-size:25px}}
 @media (max-width:560px){.art-end .pgrid{gap:14px}.art-end .pcard{flex-direction:row;align-items:center;gap:14px;min-height:84px}.art-end .pcard-img{flex:none;width:112px;aspect-ratio:4/3}.art-end .cover-art{aspect-ratio:auto}.art-end .cover-art-t{display:none}.art-end .cover-art:not(.photo) img{right:50%;translate:50% 0}.art-end .pcard-t{flex:1;display:-webkit-box;font-size:16.5px;margin:0;-webkit-line-clamp:3}}

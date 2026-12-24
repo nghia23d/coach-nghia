@@ -14,7 +14,7 @@ const AI = [
 // Chỉ ghi điều đã nói ở trang khác (bảng giá, công cụ, trang chủ), không thêm cam kết mới
 const TRUOC = [
   { t: 'Đang đau', d: 'Đau lan xuống chân, tê, hoặc đau sau chấn thương thì đi khám trước. Có kết quả rồi mình mới xếp bài.' },
-  { t: 'Muốn giảm nhanh', d: 'Mình đi nhịp 0,5–1% cân nặng mỗi tuần. Giảm gấp hơn dễ mất cơ và bật cân lại.' },
+  { t: 'Muốn giảm nhanh', d: 'Mình đi nhịp <a href="https://pubmed.ncbi.nlm.nih.gov/24864135/" target="_blank" rel="noopener">0,5–1% cân nặng mỗi tuần</a>. Giảm gấp hơn dễ mất cơ và bật cân lại.' },
   { t: 'Cần người nhắc', d: 'Chọn kèm 1-1. Gói online chỉ hợp khi bạn tự đi tập được 3 buổi mỗi tuần.' },
   { t: 'Hình trên web', d: 'Đều là minh họa. Học viên thật chỉ lên web khi có số đo và người đó đồng ý.' },
 ];
@@ -25,7 +25,7 @@ const TRUOC = [
       <h1>Lập trình viên AI.<br>Giờ là <span class="hl">PT</span>.</h1>
       <p class="lead">Hơn 10 năm viết code, 8 tiếng mỗi ngày trên ghế. Mình không sinh ra trong phòng gym, nên giáo án viết cho người có deadline, có họp, có bữa phải ăn ngoài.</p>
       <div class="hero-cta">
-        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Kể mình nghe tình trạng của bạn</a>
+        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
       </div>
       <p class="ab-mxh">Xem mình tập ở {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>}{SITE.instagram && SITE.facebook && ' và '}{SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a>}</p>
     </div>
@@ -41,7 +41,7 @@ const TRUOC = [
   <section class="sec blue">
     <div class="wrap">
       <h2 class="h2">Mình nói trước mấy điều</h2>
-      <dl class="khu">{TRUOC.map((n) => <div><dt>{n.t}</dt><dd>{n.d}</dd></div>)}</dl>
+      <dl class="khu">{TRUOC.map((n) => <div><dt>{n.t}</dt><dd set:html={n.d} /></div>)}</dl>
     </div>
   </section>
   <Method /><Cta />

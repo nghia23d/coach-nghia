@@ -13,10 +13,10 @@ Deadlift không tự gây đau lưng. Đau đến từ tạ quá sức, lưng m�
 Ngồi bàn cả ngày, nghe đến deadlift là chùn: "bài đó hại lưng lắm". Hồi còn ngồi code 8 tiếng mỗi ngày, mình cũng nghĩ vậy. Nhưng bạn cần lưng và mông khỏe, và deadlift làm đúng việc đó.
 
 > **Tóm nhanh:**
-> - Hip hinge: hông đẩy ra sau, lưng giữ trung tính, đòn sát đùi. Không phải cúi lưng nhặt đồ.
-> - Siết bụng và hít sâu trước mỗi rep. Giữ đòn gần cơ thể.
-> - Người mới: bắt đầu bằng RDL hoặc kéo từ bục (rack pull), rồi mới kéo từ sàn.
-> - Rack pull: 3 hiệp x 5–8 reps. Kéo từ sàn: 2–3 hiệp x 3–6 reps. Nghỉ 2–3 phút, tăng tạ nhỏ mỗi tuần. Hiệp nào lưng cong thì dừng.
+> - Gập hông (hip hinge): hông đẩy ra sau, lưng giữ thẳng tự nhiên, đòn sát đùi. Không phải cúi lưng nhặt đồ.
+> - Siết bụng và hít sâu trước mỗi lần kéo. Giữ đòn gần người.
+> - Người mới: tập kéo từ trên xuống (RDL) hoặc kéo từ bục (rack pull) trước, rồi mới kéo từ sàn.
+> - Kéo từ bục: 3 hiệp, mỗi hiệp 5–8 lần. Kéo từ sàn: 2–3 hiệp, mỗi hiệp 3–6 lần. Nghỉ 2–3 phút, tăng tạ nhỏ mỗi tuần. Hiệp nào lưng cong thì dừng.
 
 ## Deadlift dùng những cơ nào, và vì sao lưng hay bị đổ lỗi
 
@@ -100,8 +100,6 @@ Thêm hiệp mỗi tuần thì cơ lên nhiều hơn một chút (Schoenfeld và
 - Deadlift có dừng ở đầu gối 2 giây.
 - Deadlift một chân kiểu RDL (chân sau nâng lên) để cải thiện thăng bằng.
 
-**Sumo có an toàn cho lưng hơn không?** Chưa có cơ sở để nói vậy. Escamilla và cộng sự (2000) so 12 người kéo sumo với 12 người kéo truyền thống: sumo giữ thân đứng hơn, quãng kéo ngắn hơn, nhưng nghiên cứu không đo lực lên lưng dưới. Chọn sumo khi hông bạn thấy thuận, đừng chọn vì sợ đau lưng.
-
 Nếu bạn từng bị thoát vị đĩa đệm, đau thần kinh tọa hoặc đau lưng kéo dài, hãy hỏi bác sĩ trước khi tập deadlift. Nếu đau lan xuống chân, tê chân hoặc đau nhói khi kéo, dừng ngay và đi khám. Bài viết này không thay thế tư vấn y tế.
 
 Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tập theo mình, bạn có thể [xem bảng giá PT 1-1](/bang-gia/).
@@ -110,6 +108,9 @@ Nếu bạn muốn có người xem kỹ thuật và điều chỉnh lịch tậ
 
 ### Lưng hơi cong khi deadlift có sao không?
 Một chút uốn nhẹ ở vùng ngực thường không sao. Lưng dưới cong rõ khi tạ nặng thì không nên. Giảm tạ và học lại tư thế thay vì cố kéo cho xong.
+
+### Sumo có an toàn cho lưng hơn không?
+Chưa có cơ sở để nói vậy. Escamilla và cộng sự (2000) so 12 người kéo sumo với 12 người kéo truyền thống: sumo giữ thân đứng hơn, quãng kéo ngắn hơn, nhưng nghiên cứu không đo lực lên lưng dưới. Chọn sumo khi hông bạn thấy thuận, đừng chọn vì sợ đau lưng.
 
 ### Đai lưng có cần không?
 Với người mới, chưa cần. Học siết bụng trước. Khi tạ nặng và kỹ thuật vững, đai có thể giúp bạn siết bụng mạnh hơn, nhưng nó không thay cho kỹ thuật.

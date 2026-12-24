@@ -59,7 +59,7 @@ const table = (head, rows, hi) => {
   return t;
 };
 // Thẻ kết quả chính: nhãn, số lớn, diễn giải, thêm phần hình (thang, thanh)
-const hero = (k, v, sub, cls, ...extra) => { const d = el('div', `res-main ${cls || ''}`); d.append(el('span', 'res-k', k), el('b', 'res-v', v)); if (sub) d.append(el('i', 'res-sub', sub)); d.append(...extra); return d; };
+const hero = (k, v, sub, cls, ...extra) => { const d = el('div', `res-main ${cls || ''}`); d.append(el('span', 'res-k', k), el('b', 'res-v', v)); if (sub) { const i = el('i', 'res-sub'); i.append(...[sub].flat()); d.append(i); } d.append(...extra); return d; };
 // Thang màu có vạch chỉ vị trí v. zones: [[mốc trên, nhãn, màu CSS]], mốc cuối là max.
 const scale = (v, min, zones, fmtTick = (n) => String(n).replace('.', ',')) => {
   const max = zones.at(-1)[0], at = (n) => `${((Math.min(max, Math.max(min, n)) - min) / (max - min)) * 100}%`;
@@ -142,9 +142,10 @@ function body(d) {
   moS.append(scale(bf, 0, [[bf, 'Mỡ', Z.lo], [100, 'Nạc', Z.ok]], () => ''));
   const eoS = stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn');
   eoS.append(scale(whtr, 0.35, [[0.5, 'Ổn', Z.ok], [0.6, 'Nên giảm', Z.mid], [0.7, 'Cao', Z.hi]]));
+  const ace = Object.assign(el('a', '', 'Hội đồng Thể dục Mỹ'), { href: 'https://www.acefitness.org/about-ace/press-room/in-the-news/8602/body-fat-percentage-chart', target: '_blank', rel: 'noopener' });
   const nodes = [
     el('p', 'bd-chot', chot),
-    hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} so với ${nu ? 'nữ' : 'nam'} nói chung (bảng của Hội đồng Thể dục Mỹ), ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
+    hero('% mỡ cơ thể', `${n1(bf)}%`, [`Mức ${lvl} so với ${nu ? 'nữ' : 'nam'} nói chung (bảng của `, ace, `), ${srcT}.`], '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
     ul,
     grid(bmiS, moS, eoS),
     el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),

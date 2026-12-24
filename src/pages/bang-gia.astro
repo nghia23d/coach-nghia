@@ -64,7 +64,7 @@ const ld = {
         </article>
       ); })}
     </div>
-    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: mỗi buổi 60–75 phút, giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói. Giá chưa gồm vé phòng gym.</span></p>
+    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: mỗi buổi 60–75 phút, giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói.</span></p>
     <div class="pr-strip">
       <p><Icon name="scan-search" size={20} /><span>Muốn thử trước? <a href={SITE.zalo} target="_blank" rel="noopener">Đặt một buổi lẻ {vnd(K.buoiLe)}</a></span></p>
       <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {gon(O.goi[0].gia)} cho {O.goi[0].thang} tháng</a></span></p>
@@ -207,7 +207,7 @@ const ld = {
   </section>
 
   <section class="wrap bg-sec bg-faq">
-    <div><h2 class="h2">Đổi buổi, dừng gói, trả tiền</h2></div>
+    <div><h2 class="h2">Đổi buổi, hết gói, trả tiền</h2></div>
     <div class="faq-list">{K.hoiDap.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </section>
 

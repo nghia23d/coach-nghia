@@ -6,7 +6,7 @@ export function initHome() {
   them?.addEventListener('click', () => { const c = them.closest('.chat'), li = c.querySelector('li:nth-child(3)'); c.classList.add('mo'); li.tabIndex = -1; li.focus({ preventScroll: true }); });
 }
 
-// Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, trừ một tiếng nghỉ trưa (12–13 giờ đứng yên), đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
+// Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, trừ một tiếng nghỉ trưa (12–13 giờ đứng yên), ngồi đủ 8 tiếng, cuối tuần hoặc trước giờ làm: đếm ngược tới 8:30 của ngày làm kế tiếp, để số luôn chạy.
 // Bấm "Vừa đứng dậy? Đếm lại": đếm lại từ lúc bấm, nhớ tới hết ngày (localStorage).
 function sitClock() {
   const $ = (id) => document.getElementById(id), h = $('sitH'), m = $('sitM'), note = $('sitNote'), btn = $('sitReset');
@@ -17,11 +17,14 @@ function sitClock() {
   try { const [d, t] = (localStorage.getItem(KEY) || '').split('|'); if (d === today() && +t <= now()) up = +t; } catch {}
   const put = (t) => { h.textContent = Math.floor(t / 60); m.textContent = String(Math.floor(t % 60)).padStart(2, '0'); };
   const read = () => {
-    const p = now(), off = [0, 6].includes(new Date().getDay()) || p < START;
+    const p = now(), thu = new Date().getDay();
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
-    if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
-    const t = p - START - Math.min(60, Math.max(0, p - TRUA));
-    return t >= DAY ? [DAY, 'Nếu vào làm lúc 8:30, hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Nếu vào làm lúc 8:30, trừ giờ trưa, bạn đã ngồi' : 'Nếu vào làm lúc 8:30, bạn đã ngồi'];
+    const t = p - START - Math.min(60, Math.max(0, p - TRUA)), nghi = thu === 0 || thu === 6;
+    if (nghi || t >= DAY || p < START) {
+      const ngay = !nghi && p < START ? 0 : thu === 5 ? 3 : thu === 6 ? 2 : 1; // còn mấy ngày nữa tới buổi làm kế tiếp
+      return [ngay * 1440 + START - p, nghi ? 'Cuối tuần. 8:30 thứ Hai lại vào ghế, còn' : ngay ? `Hôm nay ngồi đủ 8 tiếng rồi. 8:30 ${ngay > 1 ? 'thứ Hai' : 'mai'} lại vào ghế, còn` : '8:30 sáng nay lại vào ghế, còn'];
+    }
+    return [t, p > TRUA ? 'Nếu vào làm lúc 8:30, trừ giờ trưa, bạn đã ngồi' : 'Nếu vào làm lúc 8:30, bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;

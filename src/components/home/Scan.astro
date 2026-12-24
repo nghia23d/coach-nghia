@@ -14,11 +14,12 @@ const STAGES = [
   { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Trà sữa để dành cuối tuần, ăn vặt đổi sang trái cây. Tập đúng trước, tạ nặng tính sau.', load: 5 },
   { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Con đường bạn đang đi, mình đi rồi. Giờ mình đi cùng để bạn khỏi mất 10 năm.', load: 5 },
 ];
+const MOC = ['Năm 1', 'Năm 3', 'Năm 6', 'Năm 10', 'Đứng dậy', 'Tập', 'Nay']; // hàng mốc bấm được dưới ảnh, khớp STAGES
 // Lỗi trên người: from = hiện từ ảnh nào; kg = nhãn ghi số kg cổ đang gánh; sua = chữ ở ảnh "Những tháng sau" (nhãn xanh, đang đỡ); dang = lỗi dáng, hết ngay khi người đứng thẳng (ảnh 4); pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [
-  { t: 'Cổ chúi', kg: true, sua: 'Cổ 5 kg', dang: true, from: 1, pos: [[35, 29], [38, 36], [44, 40], [44, 37.5], [37, 18.5], [38, 31], [37, 18]] },
+  { t: 'Cổ chúi', kg: true, sua: 'Cổ 5 kg', side: 'l', dang: true, from: 1, pos: [[28.5, 29.5], [33.5, 30], [38.5, 30.5], [42, 30.5], [31, 16.5], [31.5, 32.5], [33, 17]] },
   { t: 'Bụng to', sua: 'Bụng nhỏ dần', from: 2, pos: [[38, 55], [40, 57], [42, 58], [43, 54], [43.5, 48.7], [39.5, 56], [37, 38]] },
-  { t: 'Vai cuộn', sua: 'Vai mở ra', side: 'l', dang: true, from: 2, pos: [[32, 36], [31, 38], [29, 35], [33, 33], [29, 22], [31, 37], [31, 22]] },
+  { t: 'Vai cuộn', sua: 'Vai mở ra', side: 'l', dang: true, from: 2, pos: [[32, 36], [31, 38], [27, 41], [30.5, 40], [29, 22], [29, 41], [31, 22]] },
   { t: 'Mỏi lưng', sua: 'Đỡ mỏi', side: 'l', from: 3, pos: [[27, 58], [25, 58], [24, 58], [25, 53], [27.5, 44], [24.5, 51], [30, 40]] },
 ];
 ---
@@ -27,7 +28,7 @@ const BUGS = [
     <div class="wrap scan-grid">
       <div class="scan-txt">
         <h2 class="scan-h">Một ngày là vậy. Mười năm ngồi ghế thì sao?</h2>
-        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#goi-tap">Xem giá<span class="sr-only"> các gói tập</span></a></div>
+        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#van-de">Bỏ qua</a></div>
         <ol class="scan-stages" id="scStages">
           {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
         </ol>
@@ -51,9 +52,9 @@ const BUGS = [
           </div>
           </div>
           <small class="mh">Minh họa</small>
-          <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
-        <p class="hud-note">*Ước tính theo 250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình, không cộng dồn theo năm: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>. <a href="/blog/cui-dien-thoai-co-ganh-27-kg/">Con số này đúng tới đâu?</a></p>
+        <nav class="scan-moc" id="scMoc" aria-label="Các mốc trong mười năm">{MOC.map((m, i) => <button type="button" aria-current={i ? undefined : 'step'}>{m}</button>)}</nav>
+        <details class="hud-note"><summary>*Ước tính, không cộng dồn theo năm. <u>Cách tính</u></summary><p>250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>. <a href="/blog/cui-dien-thoai-co-ganh-27-kg/">Con số này đúng tới đâu?</a></p></details>
       </div>
     </div>
   </div>

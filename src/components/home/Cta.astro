@@ -10,8 +10,8 @@ import '../../styles/tools.css';
     <div class="cta-tx">
       <h2>Đứng dậy khỏi ghế. <span class="hl">Nhắn mình</span>.</h2>
       <ol class="cta-steps"><li>Nhắn Zalo, kể mục tiêu và giờ rảnh</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>
-      {!SITE.sheetEndpoint && <a class="btn btn-main cta-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo cho Nghĩa</a>}
-      <details class="cta-mo" open={!!SITE.sheetEndpoint}><summary>Chưa biết mở lời? Chọn vài ý, web soạn tin cho</summary>
+      {!SITE.sheetEndpoint && <a class="btn btn-main cta-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>}
+      <details class="cta-mo" open={!!SITE.sheetEndpoint}><summary>Chưa biết nhắn gì? Chọn vài ý, web soạn sẵn</summary>
       <form id="lead" class="cta-form" data-sms={SITE.phone} novalidate>
         {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
         {SITE.sheetEndpoint && <><label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>

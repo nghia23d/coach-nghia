@@ -14,7 +14,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     <a class="card c-item c-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Nhắn Zalo</b>{phone}</span><img class="c-qr" src="/assets/qr-zalo.svg" alt="" width="116" height="116"><small class="c-qr-chu">Đang ở máy tính? Mở camera điện thoại quét mã này.</small></a>
     <form id="lead" class="card calc" data-sms={SITE.phone} novalidate>
       {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
-      {!SITE.sheetEndpoint && <h2 class="c-hoi">Chưa biết mở lời sao? Chọn vài ý.</h2>}
+      {!SITE.sheetEndpoint && <h2 class="c-hoi">Chưa biết nhắn gì? Chọn vài ý.</h2>}
       {SITE.sheetEndpoint && <div class="num-row two">
         <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
         <label class="num"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>

@@ -9,5 +9,5 @@
 .kqh-awards span{display:grid;font-size:13.5px;color:var(--muted)}.kqh-awards b{color:var(--text);font-size:15px}
 .kqh-more{margin-top:28px}
 /* Chưa có học viên thật: một dải dẫn sang trang Đo kết quả, khỏi lặp năm lộ trình ở hai trang */
-.kq-gon .wrap{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:center}.kq-gon img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line)}.kq-gon h2{font-size:clamp(26px,3vw,38px);margin:0 0 10px}.kq-gon p{margin:0;color:var(--muted);font-size:17px;max-width:56ch}
-@media (max-width:760px){.kq-gon .wrap{grid-template-columns:1fr;gap:18px}.kq-gon img{display:none}.kq-gon .btn{justify-content:center}}
+.kq-gon .wrap{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:center}.kq-gon-a{position:relative;margin:0}.kq-gon img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-lg);border:1px solid var(--line)}.kq-gon h2{font-size:clamp(26px,3vw,38px);margin:0 0 10px}.kq-gon p{margin:0;color:var(--muted);font-size:17px;max-width:56ch}
+@media (max-width:760px){.kq-gon .wrap{grid-template-columns:1fr;gap:18px}.kq-gon-a{display:none}.kq-gon .btn{justify-content:center}}

@@ -13,12 +13,12 @@
 .pg li{display:flex;gap:12px;font-size:16px;line-height:1.5}
 .pg li .icon{color:var(--ok);flex:none;margin-top:3px}
 .pg-price{margin:auto 0 18px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
-.pg-price b{font:700 clamp(30px,3vw,40px)/1 var(--display);letter-spacing:-.03em;color:var(--text);margin:0 .12em 0 0}.pg-price small{display:block;margin-top:8px;font-size:15px}
+.pg-price b{font:700 clamp(30px,3vw,40px)/1 var(--display);letter-spacing:-.03em;color:var(--text);margin:0 .12em 0 0}.pg-price small{display:block;margin-top:8px;font-size:15px;line-height:1.5}@media (min-width:901px){.pg-price small{min-height:3em}}
 .pg-act{display:flex;gap:10px;flex-wrap:wrap}.pg-act .btn{flex:1;white-space:nowrap}.pg-gia{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:var(--text);font-weight:600;text-underline-offset:4px}
 .pg-free{display:grid;grid-template-columns:200px 1fr auto;gap:28px;align-items:center;margin-top:20px;padding:16px 28px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg)}
 .pg-free img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
 .pg-free h3{font-size:22px;margin:0 0 6px}.pg-free p{margin:0;color:var(--muted);font-size:16px}
-.pg-ck{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:18px;line-height:1.6;color:var(--muted)}.pg-ck b{color:var(--text)}.pg-ck a{color:var(--accent-ink);display:inline-block;padding:8px 0;margin:-8px 14px -8px 0}
+.pg-ck{margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:18px;line-height:1.6;color:var(--muted)}.pg-ck b{color:var(--text)}.pg-ck{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 28px}.pg-ck>span:first-child{flex:1 1 480px}.pg-ck-l{flex:none;display:flex;gap:20px;white-space:nowrap}.pg-ck a{color:var(--accent-ink);display:inline-flex;align-items:center;min-height:44px;margin:-8px 0}@media (max-width:900px){.pg-ck a{margin:0}}
 .pg-thu{flex:1 0 100%;padding:0}
 @media (max-width:900px){.pg-grid{grid-template-columns:1fr}.pg-free{grid-template-columns:1fr;gap:16px;padding:16px 16px 22px}.pg-free img{width:100%;aspect-ratio:16/8}}
 @media (max-width:560px){.pg-tx{padding:24px 20px 22px}.pg-act{flex-direction:column}.pg-act :is(.btn,.pg-thu){flex:none}}

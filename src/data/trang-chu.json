@@ -66,20 +66,20 @@
   ],
   "method": [
     {
-      "title": "Đánh giá",
-      "text": "Xem tư thế, vận động, giờ làm và cách bạn đang ăn, rồi mới tính đường đi."
+      "title": "Buổi 1: xem bạn ngồi, đứng, cúi",
+      "text": "Mình xem tư thế, hỏi giờ làm, giờ họp và bữa nào hay ăn ngoài, rồi mới tính đường đi."
     },
     {
-      "title": "Giáo án vừa sức",
-      "text": "3 đến 5 buổi mỗi tuần, tăng tạ có kế hoạch, có bài sửa riêng cho lưng, cổ, vai."
+      "title": "Tuần 1: xếp buổi tập né lịch họp",
+      "text": "3 đến 5 buổi mỗi tuần. Mở đầu buổi nào cũng có bài sửa cho lưng, cổ, vai."
     },
     {
-      "title": "Ăn theo đời thật",
-      "text": "Đủ calo và đạm từ món bạn hay ăn, có cách gọi món khi ăn ngoài."
+      "title": "Bữa trưa: vẫn cơm tấm, phở, bún",
+      "text": "Mình tính calo, đạm từ món bạn hay ăn và chỉ cách gọi món khi ăn ngoài."
     },
     {
-      "title": "Theo dõi và chỉnh",
-      "text": "Check-in hằng tuần qua Zalo. Số đo không đi đúng hướng thì mình đổi giáo án, không đổ lỗi cho bạn."
+      "title": "Mỗi tuần: nhìn số rồi chỉnh",
+      "text": "Bạn gửi số đo qua Zalo. Số không đi đúng hướng thì mình đổi giáo án, không đổ lỗi cho bạn."
     }
   ],
   "programs": [
@@ -89,7 +89,7 @@
       "name": "Kèm 1-1 tại phòng gym",
       "where": "Phú Nhuận và quận lân cận, 60–75 phút mỗi buổi",
       "items": [
-        "Đứng cạnh cả buổi, sửa tư thế từng lần nâng tới khi bạn tự làm đúng",
+        "Đứng cạnh cả buổi, sửa tư thế từng lần nâng",
         "Giáo án xếp theo giờ làm, thực đơn từ chính món bạn đang ăn",
         "Hỏi bài, hỏi món qua Zalo, đo lại mỗi tháng"
       ],

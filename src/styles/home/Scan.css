@@ -1,6 +1,6 @@
 /* "10 năm tích tụ": khung ảnh dính màn hình, cuộn để đổi năm */
 .scan{height:400vh;position:relative}
-.scan-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;}
+.scan-pin{position:sticky;top:0;height:100vh;padding-top:72px;display:flex;align-items:center;overflow:hidden}
 .scan-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
 .scan-h{font:600 18px/1.4 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 18px}
 .scan-clock{font:700 clamp(52px,7vw,100px)/1 var(--display);letter-spacing:-.035em;margin:0 0 20px;font-variant-numeric:tabular-nums;transition:color .3s}
@@ -23,7 +23,7 @@
 .scan.sua .hud>div:not(.hud-cuoi),.scan.done :is(.hud-note,.scan-bugs){visibility:hidden}.scan.sua:not(.done) .hud-sau,.scan.done :is(.hud-gio,.scan-cta){visibility:visible} /* nằm chồng đúng chỗ các con số để khỏi xê dịch */
 /* Khung ảnh */
 .scan-vis{position:relative}
-.scan-frame{position:relative;aspect-ratio:1;width:100%;max-height:calc(100vh - 140px);max-width:calc(100vh - 140px);margin:0 auto;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--bg);isolation:isolate}
+.scan-frame{position:relative;aspect-ratio:1;width:100%;max-height:calc(100vh - 190px);max-width:calc(100vh - 190px);margin:0 auto;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);background:var(--bg);isolation:isolate}
 .scan-zoom{position:absolute;inset:0;transform-origin:36% 40%;will-change:transform}
 .scan-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 /* Góc dưới: phía trên là chỗ của các nhãn lỗi */
@@ -43,12 +43,14 @@
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--accent)}.bug.fixed b::before{content:"✓ "}
-/* Lối tắt cho người muốn xem gói tập trước, ngang hàng tên năm */
+/* Lối tắt cho người không muốn xem hết, ngang hàng tên năm */
 .scan-nam{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.scan-nam .scan-clock{margin:0}
-@media (min-width:901px){.scan-bo{display:none!important}}
-.scan-bo{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;color:var(--muted);font:600 14.5px/1 var(--body);text-decoration:none;transition:border-color .2s,color .2s}.scan-bo:hover{border-color:var(--text);color:var(--text)}.scan.done .scan-bo{visibility:hidden}
-.scan-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:23;background:rgba(255,255,255,.08)}
-.scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}
-.scan.bad .scan-bar i{background:#FF5C7A}
-.hud-note a{color:inherit}.hud-note{font-size:13px;color:var(--muted);margin:10px auto 0;max-width:calc(100vh - 140px)}
+.scan-bo{flex:none;display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:15px;text-underline-offset:4px;transition:color .2s}.scan-bo:hover{color:var(--text)}.scan.done .scan-bo{visibility:hidden}
+/* Bảy mốc bấm được: vạch sáng tới đâu là đang ở đó */
+.scan-moc{display:flex;gap:6px;max-width:calc(100vh - 190px);margin:8px auto 0}
+.scan-moc button{flex:1 1 auto;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:600 13.5px/1 var(--body);white-space:nowrap;cursor:pointer;display:grid;align-content:center;gap:9px;transition:color .2s}
+.scan-moc button::before{content:"";height:4px;border-radius:4px;background:var(--line-2);transition:background .3s}
+.scan-moc button.qua::before{background:var(--accent)}.scan.bad .scan-moc button.qua::before{background:#FF5C7A}
+.scan-moc :is(button:hover,[aria-current]){color:var(--text)}
+.hud-note{font-size:13.5px;line-height:1.55;color:var(--muted);margin:2px auto 0;max-width:calc(100vh - 190px)}.hud-note a{color:inherit}.hud-note summary{cursor:pointer;list-style:none;padding:10px 0}.hud-note summary::-webkit-details-marker{display:none}.hud-note p{margin:0}
 @media (prefers-reduced-motion:reduce){.scan-stages li.on{animation:none}.scan-frame img{transition:none}.bug{transition:opacity .2s}}

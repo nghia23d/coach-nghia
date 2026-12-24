@@ -42,11 +42,11 @@ for (const id of ids) {
       const [a, z] = CUT[id] || [0, 6];
       ff(['-ss', String(a), '-i', src, '-t', String(z - a), '-vf', 'scale=480:-2,fps=24', '-crf', '30', ...H264, clip]);
     } else {
-      // Ghép 2 tư thế: giữ 0,7 giây, chuyển mượt 0,45 giây, quay về tư thế đầu để lặp không giật.
+      // Ghép 2 tư thế: giữ khoảng 1 giây, đổi trong 0,08 giây (chuyển mờ chậm nhìn ra hai người chồng nhau), quay về tư thế đầu để lặp không giật.
       const f1 = await get(`${FDB}${id}/1.jpg`, `${CACHE}/${id}-1.jpg`);
       const sc = 'scale=480:320:force_original_aspect_ratio=increase,crop=480:320,setsar=1,fps=24,format=yuv420p';
       ff(['-loop', '1', '-t', '1.15', '-i', f0, '-loop', '1', '-t', '1.6', '-i', f1, '-loop', '1', '-t', '1.15', '-i', f0,
-        '-filter_complex', `[0]${sc}[a];[1]${sc}[b];[2]${sc}[c];[a][b]xfade=transition=fade:duration=0.45:offset=0.7[ab];[ab][c]xfade=transition=fade:duration=0.45:offset=1.85`,
+        '-filter_complex', `[0]${sc}[a];[1]${sc}[b];[2]${sc}[c];[a][b]xfade=transition=fade:duration=0.08:offset=1.0[ab];[ab][c]xfade=transition=fade:duration=0.08:offset=2.4`,
         '-crf', '28', ...H264, clip]);
     }
     v++;

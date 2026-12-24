@@ -10,7 +10,7 @@ const C = D.coach;
     <div>
       <h2 class="h2">Những ngày khó, mình trả lời thế này</h2>
       <p class="lead">Ai tập cũng có hôm muốn nghỉ. Nhắn mình, mình chỉnh cho vừa sức.</p>
-      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Kể mình nghe ngày khó của bạn</a>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a>
     </div>
     <div class="chat">
       <ol id="chatOl">{C.hard.map((h) => <li><p class="me"><span class="sr-only">Bạn: </span>{h.q}</p><p class="pt"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><span class="sr-only">Nghĩa: </span>{h.a}</span></p></li>)}</ol>

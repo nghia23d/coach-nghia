@@ -24,8 +24,8 @@ export function initScan() {
     const raw = k * N, i0 = Math.min(N - 1, Math.floor(raw)), t = ease(clamp((raw - i0 - 0.25) / 0.55)), f = i0 + t, s = Math.round(f);
     imgs.forEach((im, i) => { const o = i <= s ? '1' : '0'; if (im.style.opacity !== o) im.style.opacity = o; }); // đổi hẳn ở mốc (CSS mờ nhanh .35s): dừng cuộn chỗ nào cũng chỉ thấy một người
     stages.forEach((li, i) => li.classList.toggle('on', i === s));
-    const q = Math.min(f, 2.999), a = Math.floor(q), yrs = Math.round(NAM[a] + (NAM[a + 1] - NAM[a]) * (q - a));
-    const nhan = s < 4 ? `Năm ${yrs}` : LABELS[s]; // năm chạy cùng số giờ, luôn khớp nhau
+    const q = Math.min(f, 2.999), a = Math.floor(q), yrs = Math.round(NAM[a] + (NAM[a + 1] - NAM[a]) * clamp((q - a - 0.35) / 0.3)); // số giờ chạy nhanh đúng lúc đổi ảnh, còn lại đứng yên khớp với mốc
+    const nhan = s < 4 ? `Năm ${NAM[s]}` : LABELS[s]; // chỉ hiện năm có trong chuyện, trang Về Nghĩa cũng dùng các mốc này
     put(clock, nhan, 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (nhan.length > 7 ? ' long' : ''));
     // Năm càng lâu: ảnh càng sát vào người, viền đỏ càng dày; quyết định xong thì trả lại
     const heavy = f < 3.6 ? clamp(f / 3) : clamp(1 - (raw - 3.6) / 0.4);

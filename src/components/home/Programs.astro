@@ -26,6 +26,8 @@ import '../../styles/home/Programs.css';
             <div class="pg-act">
               <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />{i ? 'Nhắn Zalo hỏi gói online' : 'Nhắn Zalo hỏi lịch 1-1'}</a>
               <a class="pg-gia" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
+              {i ? <a class="pg-gia pg-thu" href="/bang-gia/#online">Chưa chắc? Xem online hợp với ai</a>
+                 : <a class="pg-gia pg-thu" href={SITE.zalo} target="_blank" rel="noopener">Chưa chắc? Thử một buổi lẻ, {vnd(G.kem11.buoiLe)}</a>}
             </div>
           </div>
         </article>

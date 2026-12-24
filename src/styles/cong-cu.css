@@ -1,5 +1,5 @@
 /* Trang /cong-cu/: các dáng người đứng trên sân khấu, mặt trước sân khấu là thẻ của công cụ cơ thể */
-.cc{padding-bottom:110px}
+.cc{padding-bottom:28px}
 .cc-hd.tool-hd{padding-bottom:0}.cc-hd .lead{text-wrap:balance}
 @media (min-width:901px){.cc-hd.tool-hd{padding-top:104px}.cc-hd h1{margin-bottom:12px}}
 .cc-top{position:relative;display:block;text-decoration:none}
@@ -9,10 +9,11 @@
 .cc-san{position:relative;z-index:1;display:block;height:72px;margin-top:-28px;background:linear-gradient(#0F184F,#22358E);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
 .cc-bar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 32px;border-radius:0 0 24px 24px;background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--hl)}
 .cc-bar h2{margin:0 0 4px;font-size:clamp(24px,2.4vw,31px)}.cc-bar p{margin:0;font-size:17px;color:var(--muted)}.cc-bar .btn{flex:none}
-.cc-top:hover .btn-main{background:var(--accent-d)}
+.cc-top:hover .btn-main{background:#E4ECFF}
 @media (max-width:700px){
   .cc-top img{width:100%;margin:10px auto -20px}
   .cc-san{height:34px;margin-top:-14px}
+  .cc-top{display:flex;flex-direction:column}.cc-top>.mh{position:static;order:-1;align-self:flex-end} /* nhãn đứng riêng một dòng trên hình, khỏi bị đầu người che */
   .cc-bar{flex-direction:column;align-items:stretch;gap:18px;padding:20px 18px 18px}
 }
 

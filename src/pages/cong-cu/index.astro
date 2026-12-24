@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { TOOLS } from '../../data/tools.js';
+import { SITE } from '../../config.mjs';
 import '../../styles/tools.css';
+import '../../styles/moi.css';
 import '../../styles/cong-cu.css';
 
 const chinh = TOOLS.find((t) => t.feat);
@@ -28,4 +30,8 @@ const chinh = TOOLS.find((t) => t.feat);
     </a>
     <div class="tc-grid">{TOOLS.filter((t) => t !== chinh).map((t) => <ToolCard t={t} />)}</div>
   </section>
+  <section class="wrap moi"><div class="calc-cta card blue">
+    <div><b>Chưa biết nên bắt đầu từ cái nào?</b><p>Kể mình nghe bạn đang vướng gì, mình trả lời trong ngày.</p></div>
+    <div class="calc-cta-btns"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a></div>
+  </div></section>
 </Base>

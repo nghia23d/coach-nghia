@@ -70,9 +70,8 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
           <img src="/assets/nhan-vat/chi-tay.webp" alt="" width="700" height="788" loading="lazy">
           <small class="mh">Minh họa</small>
           <div>
-            <p class="eyebrow">Áp dụng ngay</p>
-            <h2>Muốn có lịch tập và thực đơn cho riêng bạn?</h2>
-            <p>Trả lời 8 câu, nhận giáo án 3, 6 hoặc 9 tháng kèm calo, đạm và thực đơn mẫu. Miễn phí, tải PDF được.</p>
+            <h2>{pc.moi || 'Muốn có lịch tập và thực đơn cho riêng bạn?'}</h2>
+            <p>{pc.moiChu || 'Trả lời 8 câu, nhận giáo án 3, 6 hoặc 9 tháng kèm calo, đạm và thực đơn mẫu. Miễn phí, tải PDF được.'}</p>
             <div class="hero-cta">
               <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
               <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi Nghĩa qua Zalo</a>

@@ -138,12 +138,15 @@ function body(d) {
   const ul = el('ul', 'bd-say'); say.forEach((t) => ul.append(el('li', '', t)));
 
   const bmiS = stat('BMI chuẩn châu Á', n1(b), bc); bmiS.append(scale(b, 15, [[18.5, 'Thiếu', Z.lo], [23, 'Ổn', Z.ok], [25, 'Thừa', Z.mid], [32, 'Béo phì', Z.hi]]));
+  const moS = stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước');
+  moS.append(scale(bf, 0, [[bf, 'Mỡ', Z.lo], [100, 'Nạc', Z.ok]], () => ''));
+  const eoS = stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn');
+  eoS.append(scale(whtr, 0.35, [[0.5, 'Ổn', Z.ok], [0.6, 'Nên giảm', Z.mid], [0.7, 'Cao', Z.hi]]));
   const nodes = [
     el('p', 'bd-chot', chot),
     hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} theo bảng ACE cho ${nu ? 'nữ' : 'nam'}, ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
     ul,
-    grid(bmiS, stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước'),
-      stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn')),
+    grid(bmiS, moS, eoS),
     el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),
     note('Hình và số đo có dấu ~ là ước tính, không phải ảnh chụp.'),
   ];

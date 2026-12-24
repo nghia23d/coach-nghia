@@ -15,7 +15,7 @@ const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', c
       <div class="pain-fix mo" id="painFix">
         {D.pains.map((p, i) => { const f = FIX[p.id][0]; return (
           <figure data-id={p.id} hidden={i > 0}>
-            <span class="clip"><img src={`/assets/bai-tap/${f.img}.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${f.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
+            <span class="clip"><img src={`/assets/bai-tap/${f.img}.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${f.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video><small class="mh">Minh họa</small></span>
             <figcaption><span class="pf-t">{p.title}</span><b>{f.vi[0].toUpperCase() + f.vi.slice(1)}</b><span>{f.d}</span>{KHAM[p.id] && <small>{KHAM[p.id]}</small>}</figcaption>
           </figure>); })}
       </div>

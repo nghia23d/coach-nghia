@@ -36,7 +36,7 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .prose img{width:100%;border-radius:var(--r);border:1px solid var(--line);margin:1.8em 0}
 .prose .khung{margin:2em 0}
 .prose .khung img{margin:0;border:0;border-radius:0}
-.dt-2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.dt-2>div{position:relative}.dt-2 img{display:block;width:100%;height:auto}
+.dt-2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.dt-2>div{position:relative}.dt-2 img{display:block;width:100%;height:auto;filter:saturate(.7) contrast(1.05)}
 .dt-2 b{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:6px;background:rgba(10,13,18,.78);color:#fff;font:600 13.5px/1.45 var(--body)}
 .khung.dt figcaption{display:block;padding:16px 18px;font-size:15.5px;line-height:1.5}.dt figcaption>b{display:block;font-size:18px;color:var(--text)}
 .prose .dt ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 8px;padding:0}.prose .dt li{margin:0;display:flex;gap:8px;color:#DDE3EE}.dt li::before{content:"";flex:none;width:12px;height:7px;margin-top:7px;border:solid var(--accent-ink);border-width:0 0 2px 2px;rotate:-45deg}

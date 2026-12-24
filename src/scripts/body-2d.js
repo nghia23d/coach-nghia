@@ -82,7 +82,7 @@ export function mount2D(box) {
   const lines = (e, g, d, K) => { for (const [k] of LAB) {
     const n = tag[k]; if (sel && sel !== k) continue; const P = vong(e, g, k, d); n.g.classList.toggle('an', !P.length); if (!P.length) continue;
     const dai = (D) => D.at(-1)[0] - D[0][0], hon = Math.max(...P.doan.map(dai)), S = P.doan.filter((D) => dai(D) > hon * 0.4).at(-1), lo = S[0][0], to = lo + dai(S) * (P.doan.length > 1 ? 0.5 : { neck: 0.72, chest: 0.82, hip: 0.85, thigh: 0.6 }[k] ?? 0.9), p = S.reduce((m, q) => (Math.abs(q[0] - to) < Math.abs(m[0] - to) ? q : m)), x = K.x(p[0]), y = K.y(p[1]), xe = ww - n.w - 6;
-    n.line.setAttribute('d', `M${f1(x)} ${f1(y)}L${f1(Math.max(x, xe - 12))} ${f1(n.y)}H${f1(Math.max(x, xe))}`); n.dot.setAttribute('cx', f1(x)); n.dot.setAttribute('cy', f1(y)); } };
+    n.line.setAttribute('d', `M${f1(x)} ${f1(y)}L${f1(Math.max(x, Math.min(xe - 12, x + 50)))} ${f1(n.y)}H${f1(Math.max(x, xe))}`); n.dot.setAttribute('cx', f1(x)); n.dot.setAttribute('cy', f1(y)); } };
   // Thước dây: dải rộng 2 cm, vạch mỗi 1 cm đúng theo số đo thật
   const quan = (e, g, d, K, M) => {
     const Q = sel ? vong(e, g, sel, d) : []; day.style.display = Q.length ? '' : 'none'; if (!Q.length) return; const s = Q.doan.map((P) => cong(P.map(([x, y]) => [K.x(x), K.y(y)]))).join(''), dai = f1(M[sel] * Q.phan), r = ((2 * 1436) / M.cm) * K.s, G = rule.querySelector('#bfDay'), m = rule.querySelector('#bfQuan path');

@@ -64,7 +64,14 @@ const ld = {
         </article>
       ); })}
     </div>
-    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: mỗi buổi 60–75 phút, giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói.</span></p>
+    <div class="pr-gom">
+      <h2>Gói nào cũng có</h2>
+      <ul class="bg-gom">
+        <li><Icon name="check" size={18} strokeWidth={3} /><span>Mỗi buổi 60–75 phút, kèm riêng 1-1</span></li>
+        <li><Icon name="shield-check" size={18} /><span><a href="#cam-ket">Cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói</span></li>
+        {K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}
+      </ul>
+    </div>
     <div class="pr-strip">
       <p><Icon name="scan-search" size={20} /><span>Muốn thử trước? <a href={SITE.zalo} target="_blank" rel="noopener">Đặt một buổi lẻ {vnd(K.buoiLe)}</a></span></p>
       <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {gon(O.goi[0].gia)} cho {O.goi[0].thang} tháng</a></span></p>
@@ -92,11 +99,6 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{[...new Set([...K.moc.map((m) => m.tuThang), ...K.mucTieu.map((g) => g.thang)])].sort((a, b) => a - b).map((t) => <span style={`--x:${pos(t)}`}>{t}</span>)}</div>
         </div>
-        {/* Máy tính: nằm cuối khung trái. Điện thoại, máy bảng: nằm dưới bảng tính, luôn hiện */}
-        <div class="bg-in-gom">
-          <p class="bg-gom-t">Gói nào cũng có</p>
-          <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-        </div>
       </div>
       <div class="bg-out card blue" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
@@ -122,10 +124,6 @@ const ld = {
           <details class="bg-xem"><summary>Xem cách ăn, cách tập và từng giai đoạn<i aria-hidden="true"></i></summary><ol class="bg-ct">{g.chiTiet.map((x) => <li>{x}</li>)}</ol>{g.phase?.length > 0 && <ol class="bg-phases">{g.phase.map((x) => <li><span>{x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol>}</details>
         </article>
       ))}
-    </div>
-    <div class="bg-out-gom">
-      <p class="bg-gom-t">Gói nào cũng có</p>
-      <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
     </div>
   </section>
   </div>

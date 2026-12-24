@@ -16,12 +16,9 @@ const STAGES = [
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; dang = lỗi dáng, hết ngay khi người đứng thẳng (ảnh 4); pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [
-  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [42, 16], [49, 19], [53, 20], [38, 3.6], [39.5, 19.5], [38, 11]] },
   { t: 'Cổ chúi', dang: true, from: 1, pos: [[35, 29], [38, 36], [44, 40], [44, 37.5], [37, 18.5], [38, 31], [37, 18]] },
   { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [42, 58], [43, 54], [43.5, 48.7], [39.5, 56], [37, 38]] },
-  { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [37, 30], [39.5, 26.5], [29, 14], [30.5, 33], [31, 14]] },
   { t: 'Vai cuộn', side: 'l', dang: true, from: 2, pos: [[32, 36], [31, 38], [33, 40], [27, 39], [29, 22], [31, 37], [31, 22]] },
-  { t: 'Gù lưng', side: 'l', dang: true, from: 3, pos: [[25, 40], [23, 41], [23, 42], [33, 32.5], [26, 30], [28, 45], [28, 30]] },
   { t: 'Mỏi lưng', side: 'l', from: 3, pos: [[27, 58], [25, 58], [24, 58], [25, 53], [27.5, 44], [24.5, 51], [30, 40]] },
 ];
 ---
@@ -38,6 +35,7 @@ const BUGS = [
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
           <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
+          <div class="hud-cuoi"><p><span>Mỗi tuần</span><b>3 buổi</b></p><p><span>Mỗi buổi</span><b>60–75 phút</b></p><p><span>Tuần bận</span><b>bản 20 phút</b></p></div>
           <p class="scan-cta"><a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a><a href={SITE.zalo} target="_blank" rel="noopener">hoặc nhắn Zalo hỏi mình</a></p>
         </div>
       </div>

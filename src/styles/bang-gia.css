@@ -71,19 +71,19 @@
 /* Kế hoạch theo mục tiêu (đổi khi chọn mục tiêu) */
 .bg-plans{margin-top:18px}
 .bg-plan{padding:24px 0 0}
-.bg-plan-tx{display:grid;grid-template-columns:1.15fr .85fr;gap:20px 32px;align-items:start;margin-bottom:14px}
-.bg-plan-hook{margin:0;font-size:18px;line-height:1.6;color:var(--text)}
+.bg-plan-tx{margin-bottom:14px}
 .bg-plan[hidden]{display:none}
 .bg-plan-img{align-self:start}
 .bg-plan-img img{aspect-ratio:1;object-fit:cover;object-position:50% 15%}
 .bg-plan ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:b;display:grid;gap:14px}
 .bg-plan li{counter-increment:b;position:relative;padding-left:44px;color:var(--muted);font-size:15.5px;line-height:1.6}
 .bg-plan li::before{content:counter(b);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink);font-weight:700;font-size:14px}
-.bg-plan-nhip{display:flex;gap:10px;margin:0;padding:14px 16px;border-radius:12px;background:var(--surface-2);font-size:16px;line-height:1.55}.bg-plan-nhip .icon{color:var(--accent-ink);flex:none;margin-top:2px}
+.bg-plan-nhip{display:flex;gap:12px;margin:0;padding:16px 20px;border-radius:12px;background:var(--surface-2);font-size:16px;line-height:1.55}.bg-plan-nhip .icon{color:var(--accent-ink);flex:none;margin-top:2px}
 /* Một buổi tập */
 .bg-h3{font-size:clamp(28px,3.4vw,42px);margin:72px 0 22px}
 /* Cam kết: dải xanh tràn hai mép, hai cột chữ không khung, là chỗ nghỉ mắt giữa các thẻ */
 #cam-ket{margin-top:88px;padding:72px 0 76px}
+#cam-ket~.bg-sec{padding-top:112px}@media (max-width:760px){#cam-ket~.bg-sec{padding-top:72px}}
 .bg-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.1fr 2.2fr 1.3fr 1fr;gap:28px}.bg-flow>li:nth-child(2){border-color:var(--accent)} /* bề ngang theo số phút từng phần */
 .bg-flow span{display:inline-block;font:700 15px var(--display);color:var(--accent-ink);margin-bottom:8px}
 .bg-flow b{display:block;font-size:17px;margin-bottom:6px}
@@ -146,7 +146,7 @@
 .pr-price{display:flex;align-items:baseline;gap:6px;margin:0}
 .pr-price b{font:700 clamp(38px,3.6vw,50px)/1 var(--display);letter-spacing:-.04em}
 .pr-price span{color:var(--muted);font-weight:600}
-.pr-sub{font-size:15px;color:var(--muted);margin:10px 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pr-sub{font-size:15.5px;color:color-mix(in srgb,var(--text) 72%,var(--muted));margin:10px 0 20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .pr-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:15.5px;line-height:1.45}
 .pr-list li{display:flex;gap:10px}.pr-list .icon{flex:none;margin-top:3px;color:var(--ok)}
 .pr-sub b,.pr-strip b{color:var(--text);white-space:nowrap}

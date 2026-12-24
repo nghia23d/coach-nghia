@@ -1,15 +1,15 @@
-/* Trái: lời hứa. Phải: đoạn chat, đọc thẳng được câu trả lời (không giấu sau thẻ lật) */
-.coach{background:var(--bg-2)}
+/* Trái: lời hứa. Phải: đoạn chat, đọc thẳng được câu trả lời (không giấu sau thẻ lật). Mảng xanh đặc để giữa trang có chỗ nghỉ mắt */
+.coach .lead{color:#fff;margin-bottom:26px}
 .coach-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
 .chat ol{list-style:none;margin:0;padding:0;display:grid;gap:22px}
 .chat p{margin:0;font-size:16.5px;line-height:1.5}
-.chat .me{width:fit-content;max-width:82%;margin-left:auto;padding:12px 18px;border-radius:20px 20px 5px 20px;background:var(--surface-2)}
+.chat .me{width:fit-content;max-width:82%;margin-left:auto;padding:12px 18px;border-radius:20px 20px 5px 20px;background:rgba(255,255,255,.16)}
 .chat .pt{display:flex;align-items:flex-end;gap:10px;margin-top:10px;max-width:92%}
 .chat .pt img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#6789E8}
-.chat .pt>span{padding:12px 18px;border-radius:20px 20px 20px 5px;background:var(--block);color:#fff}
+.chat .pt>span{padding:12px 18px;border-radius:20px 20px 20px 5px;background:#fff;color:var(--ink)}
 .chat .chat-n{margin-top:20px;font-size:14px;color:var(--muted);padding-left:50px}
 @media (min-width:1001px){.coach-grid>div:first-child{position:sticky;top:112px}}
-@media (max-width:1000px){.coach-grid{grid-template-columns:1fr;gap:56px}}
+@media (max-width:1000px){.coach-grid{display:flex;flex-direction:column;align-items:stretch;gap:30px}.coach-grid>div:first-child{display:contents}.coach-grid :is(.h2,.lead){margin:0}.coach-grid .h2+.lead{margin-top:-18px}.coach-grid .btn{order:2}}
 /* Điện thoại: hiện hai tình huống, bấm mới mở phần còn lại (scripts/home.js) */
 .chat-them{display:none}
 @media (max-width:900px){.chat:not(.mo) li:nth-child(n+3){display:none}.chat:not(.mo) .chat-them{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 0 50px;padding:0 18px;border:1px solid var(--line-2);border-radius:99px;background:none;color:var(--text);font:600 15px/1 var(--body);cursor:pointer}}

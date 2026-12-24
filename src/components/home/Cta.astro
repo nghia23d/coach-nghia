@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
+import { G, vnd } from '../../data/gia.js';
 import '../../styles/home/Cta.css';
 import '../../styles/tools.css';
 ---
@@ -8,7 +9,7 @@ import '../../styles/tools.css';
   <div class="wrap cta-in">
     <div class="cta-tx">
       <h2>Đứng dậy khỏi ghế. <span class="hl">Nhắn mình</span>.</h2>
-      <ol class="cta-steps"><li>Nhắn Zalo, hoặc chọn sẵn vài ý bên dưới</li><li>Buổi đầu: xem tư thế, chốt mục tiêu, nói rõ chi phí</li><li>Hợp thì tập tiếp, không hợp thì thôi</li></ol>
+      <ol class="cta-steps"><li>Nhắn Zalo, hoặc chọn sẵn vài ý bên dưới</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>
       <form id="lead" class="cta-form" data-sms={SITE.phone} novalidate>
         {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
         {SITE.sheetEndpoint && <><label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
@@ -16,10 +17,10 @@ import '../../styles/tools.css';
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
         <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
         <label class="num rong"><span>Giờ rảnh, khu bạn ở (không bắt buộc)</span><input name="note" autocomplete="off" maxlength="200" placeholder="Ví dụ: sau 19h, Gò Vấp"></label>
-        {!SITE.sheetEndpoint && <p class="form-cach">Tin được soạn và chép sẵn, qua Zalo chỉ cần dán rồi gửi.</p>}
+        {!SITE.sheetEndpoint && <div class="form-tin"><p>Tin sẽ gửi, bấm nút là chép sẵn:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn:\n- Mục tiêu: Giảm mỡ\n- Hình thức: Kèm 1-1 tại phòng gym"}</p></div>}
         <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Chép tin và mở Zalo'}</button>
         <p class="form-err" id="leadErr" role="alert"></p><div class="form-ok" id="leadOk" role="status"></div>
-        {!SITE.sheetEndpoint && <p class="form-sms"><a href={`sms:${SITE.phone}`} id="leadSms">Không dùng Zalo? Gửi bằng tin nhắn SMS</a></p>}
+        {!SITE.sheetEndpoint && <p class="form-sms"><a href={SITE.zalo} target="_blank" rel="noopener">Nhắn thẳng Zalo, khỏi chọn</a><a href={`sms:${SITE.phone}`} id="leadSms">Gửi bằng SMS</a></p>}
         <p class="form-note">{SITE.sheetEndpoint && 'Mình gọi lại trong ngày. '}Thông tin chỉ dùng để tư vấn, xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
       </form>
     </div>

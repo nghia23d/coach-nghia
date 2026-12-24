@@ -1,14 +1,11 @@
-/* Trái: hai hình trước và bây giờ. Phải: năm mốc theo thứ tự thời gian */
-.nk-khung{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
-.nk-anh{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.nk-anh figure{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
-.nk-anh img{display:block;width:100%;aspect-ratio:3/5;object-fit:cover;object-position:22% 50%}.nk-anh figure:last-of-type img{object-position:26% 50%}
-.nk-anh figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,var(--bg));font:700 20px/1.2 var(--display)}
-.nk-mh{grid-column:1/-1;font-size:13px;color:var(--muted)}
+/* Trái: một hình, ngày gập laptop (không đặt cặp trước và sau bằng hình vẽ). Phải: năm mốc theo thứ tự thời gian */
+.nk-khung{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:stretch;margin-top:40px}
+.nk-anh{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);min-height:320px}
+.nk-anh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
 .nk{list-style:none;margin:0;padding:0}
-.nk li{display:grid;grid-template-columns:116px 1fr;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}.nk li:last-child{border-bottom:1px solid var(--line)}
+.nk li{display:grid;grid-template-columns:132px 1fr;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}.nk li:last-child{border-bottom:1px solid var(--line)}
 .nk span{font-size:15px;font-weight:600;line-height:1.7;color:var(--accent-ink)}
 .nk h3{font-size:21px;margin:0 0 6px}.nk p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
-@media (max-width:900px){.nk-khung{grid-template-columns:minmax(0,1fr);gap:28px}.nk-anh{gap:10px}.nk-anh figcaption{padding:32px 14px 12px;font-size:17px}}
+@media (max-width:900px){.nk-khung{grid-template-columns:minmax(0,1fr);gap:24px}.nk-anh{min-height:0;aspect-ratio:1}}
 @media (max-width:560px){.nk li{grid-template-columns:1fr;padding:16px 0}}
 .proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}.proof p{margin:0 6px 0 0;color:var(--muted);font-size:15px}.proof a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;font-size:14.5px}.proof a:hover{border-color:var(--accent)}.proof .icon{color:var(--accent-ink)}

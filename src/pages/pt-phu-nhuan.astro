@@ -49,15 +49,10 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     <p class="khu-chu">Mình đến phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Giá chưa gồm vé phòng gym.</p>
   </section>
 
-  <section class="sec wrap">
-    <h2 class="h2">Một buổi 60–75 phút, đi cùng từng tuần</h2>
-    <div class="area-grid vach">
-      <article class="area"><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
-      <article class="area"><h3>Tập cùng tại phòng gym</h3><p>Sửa tư thế từng lần nâng, tăng tạ có kế hoạch.</p></article>
-      <article class="area"><h3>Thực đơn theo món bạn ăn</h3><p>Cơm văn phòng, ăn ngoài vẫn đủ đạm.</p></article>
-      <article class="area"><h3>Xem kết quả mỗi tuần</h3><p>Số đo, mức tạ, giấc ngủ. Không đúng hướng thì chỉnh.</p></article>
-    </div>
-  </section>
+  <section class="sec blue"><div class="wrap">
+    <h2 class="h2">Một buổi 60–75 phút có gì</h2>
+    <ol class="buoi vach">{G.kem11.motBuoi.map((b) => <li><span>{b.phut}</span><h3>{b.ten}</h3><p>{b.noiDung}</p></li>)}</ol>
+  </div></section>
 
   <section class="sec faq">
     <div class="wrap faq-grid">

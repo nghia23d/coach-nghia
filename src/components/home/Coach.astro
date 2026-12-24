@@ -1,13 +1,16 @@
 ---
+import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
+import { SITE } from '../../config.mjs';
 import '../../styles/home/Coach.css';
 const C = D.coach;
 ---
-<section class="sec coach" id="kem-1-1">
+<section class="sec coach blue" id="kem-1-1">
   <div class="wrap coach-grid">
     <div>
       <h2 class="h2">Những ngày khó, mình trả lời thế này</h2>
       <p class="lead">Ai tập cũng có hôm muốn nghỉ. Nhắn mình, mình chỉnh cho vừa sức.</p>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Kể mình nghe ngày khó của bạn</a>
     </div>
     <div class="chat">
       <ol id="chatOl">{C.hard.map((h) => <li><p class="me"><span class="sr-only">Bạn: </span>{h.q}</p><p class="pt"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><span class="sr-only">Nghĩa: </span>{h.a}</span></p></li>)}</ol>

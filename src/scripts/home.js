@@ -7,7 +7,7 @@ export function initHome() {
 }
 
 // Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, trừ một tiếng nghỉ trưa (12–13 giờ đứng yên), đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
-// Bấm "Vừa đứng dậy": đếm lại từ lúc bấm, nhớ tới hết ngày (localStorage).
+// Bấm "Vừa đứng dậy? Đếm lại": đếm lại từ lúc bấm, nhớ tới hết ngày (localStorage).
 function sitClock() {
   const $ = (id) => document.getElementById(id), h = $('sitH'), m = $('sitM'), note = $('sitNote'), btn = $('sitReset');
   if (!h) return;

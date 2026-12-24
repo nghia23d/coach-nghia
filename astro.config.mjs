@@ -15,7 +15,9 @@ await writeFile('public/assets/favicon.svg', faviconSvg(tokens));
 // Ảnh động tác (tools/anh/specs, type exercise): thay ảnh in sẵn chữ bằng hai ảnh sạch ở assets/dong-tac (tools/anh/dong-tac.py), tên bài và lưu ý là chữ thật, ghi rõ nguồn.
 const SPEC = 'tools/anh/specs';
 const dongTac = new Map((await Promise.all((await readdir(SPEC)).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(join(SPEC, f), 'utf8')).filter((x) => x.type === 'exercise').map((x) => [`/assets/blog/${f.slice(0, -5)}/${x.file}`, x])))).flat());
-const khungAnh = (html) => html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img) => {
+// Bài viết: khung "Tóm nhanh" lên đầu bài, trước đoạn mở (trong file .md nó nằm sau đoạn mở để đoạn đó làm trích dẫn cho Google)
+const tomLenDau = (html) => html.replace(/(<div class="art-body prose">)([\s\S]*?)(<blockquote>\s*<p><strong>Tóm nhanh[\s\S]*?<\/blockquote>)/, '$1$3$2');
+const khungAnh = (html) => tomLenDau(html).replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img) => {
   const dt = dongTac.get(img.match(/\bsrc="([^"?]+)/)?.[1]);
   if (dt) return `<figure class="khung dt"><div class="dt-2">${['Bắt đầu', 'Kết thúc'].map((t, i) => `<div><img src="/assets/dong-tac/${dt.id}-${i + 1}.webp" alt="${dt.label}: ${t.toLowerCase()}"><b>${t}</b></div>`).join('')}</div><figcaption><b>${dt.label}</b><ul>${(dt.cues || []).map((c) => `<li>${c}</li>`).join('')}</ul><small>Ảnh: free-exercise-db</small></figcaption></figure>`;
   if (!/\balt="Ảnh minh họa/.test(img)) return `<figure class="khung">${img}</figure>`; // bảng, biểu đồ, hình các bước: không cần chân khung

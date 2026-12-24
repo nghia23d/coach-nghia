@@ -20,6 +20,6 @@ const posts = (await sortedPosts()).sort((a, b) => Number(b.data.featured) - Num
     {posts.map((p) => <PostCard post={p} />)}
   </div>
   <div class="wrap"><div class="track-bar" aria-hidden="true"><i></i></div>
-    <a class="btn btn-ghost all-posts" href="/blog/">Xem tất cả bài viết <Icon name="arrow-right" /></a>
+    <a class="btn btn-ghost all-posts" href="/blog/">Xem tất cả bài viết <Icon name="arrow-right" /></a><small class="posts-mh">Hình bìa là minh họa</small>
   </div>
 </section>

@@ -124,3 +124,4 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 @media (max-width:900px){.prows{grid-template-columns:1fr}}
 @media (max-width:520px){.prow{grid-template-columns:104px 1fr;gap:12px;padding:10px}.prow-t{font-size:16px}.prow-img{aspect-ratio:1}}
 @media (max-width:520px){.prow-meta span:first-of-type{display:none}}
+.art-body>blockquote:first-child{margin-top:0}@media (max-width:1024px){.art-grid{row-gap:20px}}

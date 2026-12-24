@@ -11,6 +11,7 @@ export function initLead() {
   const soan = (f, phone) => `Chào Nghĩa, mình muốn được tư vấn:${f.phone ? `\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}` : ''}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
   // "?&body=" chạy được trên cả iPhone lẫn Android
   document.getElementById('leadSms')?.addEventListener('click', (e) => { e.currentTarget.href = `sms:${form.dataset.sms}?&body=${encodeURIComponent(soan(form.elements))}`; });
+  const xem = document.getElementById('leadXem'), hien = () => { xem.textContent = soan(form.elements); }; if (xem) { hien(); form.addEventListener('input', hien); }
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = form.elements, phone = f.phone?.value.replace(/[\s.\-()]/g, ''); // chưa có Google Sheet thì form không hỏi tên, số: Zalo đã có sẵn
@@ -31,10 +32,9 @@ export function initLead() {
     const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở lại Zalo' });
     (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => {
       const cach = matchMedia('(hover:hover) and (pointer:fine)').matches ? `bấm vào ô chat, nhấn ${/Mac/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'}` : 'nhấn giữ ô chat, chọn Dán';
-      const xem = Object.assign(document.createElement('p'), { className: 'form-xem', textContent: msg });
-      ok.replaceChildren(`Đã chép tin này. Trong Zalo, ${cach} rồi bấm Gửi.`, xem, nut);
+      ok.replaceChildren(`Đã chép tin ở trên. Trong Zalo, ${cach} rồi bấm Gửi.`, nut);
       const w = window.open(SITE.zalo, '_blank'); if (w) w.opener = null; else { nut.textContent = 'Mở Zalo để dán'; nut.focus(); }
-    }, () => { nut.textContent = 'Mở Zalo'; ok.replaceChildren(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`, nut); });
+    }, () => { nut.textContent = 'Mở Zalo'; ok.replaceChildren('Trình duyệt không cho chép tự động: chép giúp mình tin ở trên rồi gửi qua Zalo.', nut); });
   });
 }
 

@@ -35,7 +35,7 @@ export function initScan() {
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
     sec.classList.toggle('done', s === N);
-    // Lúc ảnh "đang tập" đứng yên (raw 4.62 → 5.2): lỗi được gạch lần lượt từ trên xuống
+    // Lúc ảnh "đang tập" đứng yên (raw 4.62 → 5.2): lỗi được tích xanh lần lượt từ trên xuống
     const beam = clamp((raw - 4.62) / 0.58), beaming = beam > 0 && beam < 1;
     BUGS.forEach((b, j) => {
       const el = tags[j], [x, y] = b.pos[s], L = `${x}%`, T = `${y}%`;
@@ -47,7 +47,7 @@ export function initScan() {
     put(hours, fmt(yrs * 2000));
     put(snack, `${fmt(yrs * 250)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
     const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
-    put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4 ? 'good' : '');
+    put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4.6 ? 'good' : '');
     bar.style.transform = `scaleX(${k.toFixed(4)})`;
   };
 

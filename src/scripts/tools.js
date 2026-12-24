@@ -76,7 +76,7 @@ const scale = (v, min, zones, fmtTick = (n) => String(n).replace('.', ',')) => {
   const mk = el('b', 'scale-mk'); mk.style.left = at(v); bar.append(mk);
   box.append(tick, bar, lab); return box;
 };
-const Z = { lo: 'var(--gold)', ok: 'var(--accent)', ok2: 'color-mix(in srgb,var(--accent) 55%,var(--gold))', mid: 'var(--warn)', hi: 'var(--bad)' };
+const Z = { lo: 'var(--gold)', ok: 'var(--accent)', mid: 'var(--warn)', hi: 'var(--bad)' };
 
 // TDEE & macro. Có % mỡ thì dùng Katch-McArdle, không thì Mifflin-St Jeor.
 function tdee(d) {
@@ -107,7 +107,7 @@ function body(d) {
   const nu = d.sex === 'nu', P = plan(d), { bf, g } = P, b = bmi(d.kg, d.cm), [bc] = bmiClass(b);
   const fat = (d.kg * bf) / 100, lean = d.kg - fat, ffmi = lean / (d.cm / 100) ** 2, whtr = P.M.waist / d.cm;
   const cuts = nu ? [[14, 'Rất thấp'], [21, 'Vận động viên'], [25, 'Săn chắc'], [32, 'Trung bình'], [99, 'Cao']] : [[6, 'Rất thấp'], [14, 'Vận động viên'], [18, 'Săn chắc'], [25, 'Trung bình'], [99, 'Cao']];
-  const i = cuts.findIndex(([m]) => bf < m), lvl = cuts[i][1].toLowerCase(), tone = [Z.lo, Z.ok, Z.ok2, '#7C86B8', Z.hi] /* "Trung bình" là bình thường, không tô màu cảnh báo */;
+  const i = cuts.findIndex(([m]) => bf < m), lvl = cuts[i][1].toLowerCase(), tone = ['#C3D0FB', '#8EA9F5', '#5B82EA', '#5A679F', Z.hi] /* nhạt tới đậm theo mức mỡ; "Trung bình" là bình thường, không tô màu cảnh báo */;
   // FFMI: nam theo Kouri 1995; nữ là ngưỡng tham khảo thường dùng
   const fc = nu ? [[14, 'thấp'], [16, 'trung bình'], [18, 'khá'], [99, 'rất tốt']] : [[18, 'thấp'], [20, 'trung bình'], [22, 'khá'], [99, 'rất tốt']], mi = fc.findIndex(([m]) => ffmi < m);
   const T = tdee({ ...d, goal: P.goal, bf: P.src === 'bmi' ? '' : bf, target: '' });
@@ -143,8 +143,7 @@ function body(d) {
     hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} theo bảng ACE cho ${nu ? 'nữ' : 'nam'}, ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
     ul,
     grid(bmiS, stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước'),
-      stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn'),
-      stat('Cân nặng mục tiêu', `${n1(g.kg)} kg`, P.weeks === null ? 'Chưa ước tính được số tuần' : `khoảng ${P.weeks} tuần`)),
+      stat('Eo / chiều cao', `${P.M.real.waist ? '' : '~'}${whtr.toFixed(2).replace('.', ',')}`, whtr < 0.5 ? 'Ổn, dưới 0,5' : whtr < 0.6 ? 'Nên giảm vòng eo' : 'Nguy cơ cao', whtr < 0.5 ? 'ok' : 'warn')),
     el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),
     note('Hình và số đo có dấu ~ là ước tính, không phải ảnh chụp.'),
   ];

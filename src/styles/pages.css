@@ -22,7 +22,6 @@
 .num textarea{border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);padding:14px 16px;font:16px var(--body);resize:vertical}
 .num [aria-invalid=true]{border-color:var(--accent)}
 .form-err{color:var(--accent-ink);min-height:1.2em;margin:6px 0 0;font-size:15px}.form-ok{color:var(--ok);margin:10px 0 0}.contact .form-ok .btn{display:flex;margin-top:14px}
-.form-cach{margin:14px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted)}.form-cach b{color:var(--text)}
 .contact-side{display:grid;gap:12px}
 .c-hoi{margin:0 0 18px;font:700 21px/1.3 var(--display)}
 .c-item{display:flex;align-items:center;gap:16px;padding:20px;text-decoration:none;transition:border-color .2s}
@@ -71,3 +70,7 @@ a.c-item:hover{border-color:var(--accent)}
 .kq-do-cta{margin-top:28px}
 @media (max-width:560px){.kq-do-cta{width:100%;justify-content:center}}
 .about-hd .hero-cta{margin-top:26px}.ab-mxh{margin:14px 0 0;color:var(--muted);font-size:15.5px}.ab-mxh a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px}
+/* Một buổi tập theo phút (trang PT Phú Nhuận): bề ngang cột theo số phút */
+.buoi{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1.1fr 2.2fr 1.3fr 1.1fr;gap:28px}.buoi>li:nth-child(2){border-color:#fff}
+.buoi span{font:700 16px/1.4 var(--display)}.buoi h3{font-size:20px;margin:6px 0}.buoi p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}
+@media (max-width:900px){.buoi{grid-template-columns:1fr 1fr}}@media (max-width:560px){.buoi{grid-template-columns:1fr;gap:20px}}

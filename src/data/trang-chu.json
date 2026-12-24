@@ -35,8 +35,8 @@
   "story": [
     {
       "type": "init",
-      "title": "Năm đầu đi làm",
-      "text": "Ngồi code 8 tiếng, lưng còn thẳng."
+      "title": "Lưng còn thẳng",
+      "text": "Ngồi code 8 tiếng, ba giờ chiều một ly trà sữa cho tỉnh."
     },
     {
       "type": "feat",
@@ -45,18 +45,18 @@
     },
     {
       "type": "bug",
-      "title": "Cơ thể báo lỗi",
+      "title": "Đứng dậy phải vịn lưng",
       "text": "Lưng mỏi, cổ cứng, bụng to."
     },
     {
       "type": "fix",
-      "title": "Sửa từng dòng nhỏ",
-      "text": "Mỗi lần một thói quen nhỏ."
+      "title": "Gập laptop, đi tập",
+      "text": "Không đợi xong dự án. Tập đúng trước, tạ nặng tính sau."
     },
     {
       "type": "refactor",
-      "title": "Đổi môi trường, thành PT",
-      "text": "Mình rời bàn phím, làm PT."
+      "title": "Rời bàn phím, làm PT",
+      "text": "Giáo án mình viết là cho người vẫn còn deadline, còn họp."
     }
   ],
   "method": [

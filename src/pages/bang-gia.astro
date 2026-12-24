@@ -117,8 +117,7 @@ const ld = {
         <article class="bg-plan" data-i={i} hidden={i !== CHINH}>
           <div class="bg-plan-tx">
             <h3 class="sr-only">{g.ten}</h3>
-            <p class="bg-plan-hook">{g.moDau.split(/(?<=\.)\s/).slice(1).join(' ') || g.moDau}</p>
-            <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p>
+            <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.moDau.split(/(?<=\.)\s/).slice(1).join(' ')} {g.nhip}</span></p>
           </div>
           <details class="bg-xem"><summary>Xem cách ăn, cách tập và từng giai đoạn<i aria-hidden="true"></i></summary><ol class="bg-ct">{g.chiTiet.map((x) => <li>{x}</li>)}</ol>{g.phase?.length > 0 && <ol class="bg-phases">{g.phase.map((x) => <li><span>{x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol>}</details>
         </article>

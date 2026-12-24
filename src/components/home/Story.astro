@@ -2,13 +2,13 @@
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
 import '../../styles/home/Story.css';
-const LOAI = { init: 'Khởi đầu', feat: 'Thói quen mới', bug: 'Báo lỗi', fix: 'Sửa', refactor: 'Làm lại' };
+const LOAI = { init: 'Năm 1', feat: 'Năm 3', bug: 'Năm 10', fix: 'Ngày quyết định', refactor: 'Bây giờ' }; // khớp các mốc ở cảnh cuộn trang chủ (Scan.astro)
 ---
 <section class="sec story" id="cau-chuyen">
   <div class="wrap">
     <h2 class="h2">Nhật ký cơ thể của một dân code</h2>
     <div class="nk-khung">
-      <div class="nk-anh">{[[3, 'Năm 10'], [6, 'Bây giờ']].map(([i, t]) => <figure><img src={`/assets/anh/tich-tu-${i}.webp`} alt={`Minh họa: ${t.toLowerCase()}`} width="900" height="900" loading="lazy"><figcaption>{t}</figcaption></figure>)}<small class="nk-mh">Hai hình là minh họa</small></div>
+      <figure class="nk-anh"><img src="/assets/anh/tich-tu-4.webp" alt="Minh họa: ngày quyết định, đứng dậy gập laptop" width="900" height="900" loading="lazy"><figcaption class="mh">Minh họa</figcaption></figure>
       <ol class="nk">{D.story.map((s) => <li><span>{LOAI[s.type]}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
     </div>
     <div class="proof">

@@ -6,10 +6,10 @@ const LOAI = { init: 'Năm 1', feat: 'Năm 3', bug: 'Năm 10', fix: 'Ngày quy�
 ---
 <section class="sec story" id="cau-chuyen">
   <div class="wrap">
-    <h2 class="h2">Nhật ký cơ thể của một dân code</h2>
+    <h2 class="h2">Mười năm ngồi ghế dạy mình cách kèm bạn</h2>
     <div class="nk-khung">
       <figure class="nk-anh"><img src="/assets/anh/tich-tu-4.webp" alt="Minh họa: ngày quyết định, đứng dậy gập laptop" width="900" height="900" loading="lazy"><figcaption class="mh">Minh họa</figcaption></figure>
-      <ol class="nk">{D.story.map((s) => <li><span>{LOAI[s.type]}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
+      <ol class="nk">{D.story.map((s) => <li><span>{LOAI[s.type]}</span><div><h3>{s.title}</h3><p>{s.text}</p></div><p class="nk-day"><b>Nên giờ:</b> {s.day}</p></li>)}</ol>
     </div>
     <div class="proof">
       <a href="/ket-qua/"><Icon name="chart-line" size={18} />Cách mình đo kết quả</a>

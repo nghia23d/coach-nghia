@@ -26,7 +26,7 @@ const { h1, lead } = Astro.props;
     <label for={`bd-${x.k}`}><span>{x.t}</span></label>
     <span class="fld"><input id={`bd-${x.k}`} name={x.k} type="number" inputmode={x.step ? 'decimal' : 'numeric'} step={x.step} min={x.min} max={x.max} required={x.req} placeholder={x.ph}><em aria-hidden="true">{x.u}</em></span>
     <input type="range" class="truot" data-for={x.k} min={x.lo} max={x.hi} value={x.ph || 19} style={`--n:${(x.hi - x.lo) / 5}`} aria-label={`Kéo để chỉnh ${x.t.toLowerCase()}`}>
-    {x.k === 'bf' && <p class="calc-tip"><span id="bfAuto">Chưa đo thì để trống, công cụ tự ước tính.</span><button type="button" id="bfClear" hidden>Bỏ số này, tự ước tính</button></p>}
+    {x.k === 'bf' && <p class="calc-tip"><span id="bfAuto">Số mờ là công cụ ước tính. Đã đo thì gõ số thật vào.</span><button type="button" id="bfClear" hidden>Bỏ số này, tự ước tính</button></p>}
   </div>)}
   <h2 class="calc-h" id="goal-label">Bạn muốn</h2>
   <div class="opt-row" role="radiogroup" aria-labelledby="goal-label">{GOAL.map(([v, t]) => <label class="opt"><input type="radio" name="goal" value={v} checked={v === 'giam'}><span>{t}</span></label>)}</div>

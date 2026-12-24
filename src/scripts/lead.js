@@ -8,7 +8,11 @@ export function initLead() {
   const form = document.getElementById('lead'); if (!form) return;
   const err = document.getElementById('leadErr'), ok = document.getElementById('leadOk');
   const goal = new URLSearchParams(location.search).get('muc-tieu'); if (goal && form.goal) form.goal.value = goal;
-  const soan = (f, phone) => `Chào Nghĩa, mình muốn được tư vấn:${f.phone ? `\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}` : ''}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
+  // Chỉ ghi những ý khách đã chọn
+  const soan = (f, phone) => {
+    const y = [...(f.phone ? [['Tên', f.name.value.trim()], ['SĐT', phone]] : []), ['Mục tiêu', f.goal.value], ['Hình thức', f.mode.value], ['Ghi chú', f.note.value.trim()]].filter(([, v]) => v);
+    return y.length ? `Chào Nghĩa, mình muốn được tư vấn:${y.map(([k, v]) => `\n- ${k}: ${v}`).join('')}` : 'Chào Nghĩa, mình muốn được tư vấn tập luyện.';
+  };
   // "?&body=" chạy được trên cả iPhone lẫn Android
   document.getElementById('leadSms')?.addEventListener('click', (e) => { e.currentTarget.href = `sms:${form.dataset.sms}?&body=${encodeURIComponent(soan(form.elements))}`; });
   const xem = document.getElementById('leadXem'), hien = () => { xem.textContent = soan(form.elements); }; if (xem) { hien(); form.addEventListener('input', hien); }

@@ -14,10 +14,10 @@ import '../../styles/tools.css';
         {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
         {SITE.sheetEndpoint && <><label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
         <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label></>}
-        <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
-        <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <label class="num"><span>Hình thức</span><select name="mode"><option value="">Chọn hình thức</option><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
+        <label class="num"><span>Mục tiêu</span><select name="goal"><option value="">Chọn mục tiêu</option><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
         <label class="num rong"><span>Giờ rảnh, khu bạn ở (không bắt buộc)</span><input name="note" autocomplete="off" maxlength="200" placeholder="Ví dụ: sau 19h, Gò Vấp"></label>
-        {!SITE.sheetEndpoint && <div class="form-tin"><p>Tin sẽ gửi, bấm nút là chép sẵn:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn:\n- Mục tiêu: Giảm mỡ\n- Hình thức: Kèm 1-1 tại phòng gym"}</p></div>}
+        {!SITE.sheetEndpoint && <div class="form-tin"><p>Bấm nút là tin này được chép sẵn. Zalo mở ra, bạn giữ ô chat rồi chọn Dán:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn tập luyện."}</p></div>}
         <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Chép tin và mở Zalo'}</button>
         <p class="form-err" id="leadErr" role="alert"></p><div class="form-ok" id="leadOk" role="status"></div>
         {!SITE.sheetEndpoint && <p class="form-sms"><a href={SITE.zalo} target="_blank" rel="noopener">Nhắn thẳng Zalo, khỏi chọn</a><a href={`sms:${SITE.phone}`} id="leadSms">Gửi bằng SMS</a></p>}

@@ -184,8 +184,8 @@ const ld = {
         {O.goi.map((g, i) => (
           <article class:list={['bg-card card', { hot: i === O.goi.length - 1 }]}>
             <h3>{g.ten}{g.nhan && <span class="bg-tag">{g.nhan}</span>}</h3>
-            <p class="bg-price"><b>{gon(g.gia)}</b></p>
-            <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
+            <p class="bg-price"><b>{vnd(g.gia / g.thang)}</b><span>/tháng</span></p>
+            <p class="bg-sub">Đóng theo gói {g.thang} tháng: <b>{gon(g.gia)}</b>{g.gia / g.thang < K.buoiLe && <>. Mỗi tháng chưa bằng một buổi tập lẻ</>}.</p>
             <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi gói {g.ten}</a>
           </article>
         ))}

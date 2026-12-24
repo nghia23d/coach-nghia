@@ -1,5 +1,5 @@
 // "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi.
-// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (đứng thẳng, chỉ hết lỗi dáng); 5: đang tập (lỗi còn lại lần lượt đổi sang xanh = đã sửa); 6: bây giờ, sạch lỗi.
+// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (đứng thẳng, chỉ hết lỗi dáng); 5: đang tập (lỗi còn lại đổi sang nhãn xanh: đang đỡ dần, ba con số đổi thành việc mỗi tuần); 6: bây giờ, sạch lỗi.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
@@ -34,19 +34,19 @@ export function initScan() {
     frame.style.setProperty('--danger', (0.42 * heavy).toFixed(3));
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
+    sec.classList.toggle('sua', s > 4);
     sec.classList.toggle('done', s === N);
-    // Lúc ảnh "đang tập" đứng yên (raw 4.62 → 5.2): lỗi được tích xanh lần lượt từ trên xuống
-    const beam = clamp((raw - 4.62) / 0.58), beaming = beam > 0 && beam < 1;
+    const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
     BUGS.forEach((b, j) => {
       const el = tags[j], [x, y] = b.pos[s], L = `${x}%`, T = `${y}%`;
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
-      const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.28 + j * 0.03, fixed = raw >= 5.2 || (b.dang && s >= 4) || (beaming && beam * 105 - 3 > y);
+      const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.45, fixed = s > 4 || (!!b.dang && s === 4); // !!: toggle(…, undefined) sẽ tự đảo lớp
+      put(el.lastElementChild, b.kg && s < 4 ? `Cổ gánh ${Math.round(ld)} kg` : s > 4 && b.sua ? b.sua : b.t);
       el.classList.toggle('on', on); el.classList.toggle('fixed', fixed); el.classList.toggle('het', !!b.dang && s > 4);
     });
     put(hours, fmt(yrs * 2000));
     put(snack, `${fmt(yrs * 250)} lần`, f > 0.5 && f < 4 ? 'bad' : '');
-    const ld = LOAD[i0] + (LOAD[Math.min(N, i0 + 1)] - LOAD[i0]) * t;
     put(load, `${Math.round(ld)} kg`, ld > 10 ? 'bad' : f > 4.6 ? 'good' : '');
     bar.style.transform = `scaleX(${k.toFixed(4)})`;
   };

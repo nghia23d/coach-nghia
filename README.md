@@ -41,7 +41,7 @@ Bản mới bị hỏng: `git revert <commit>` trên `main` rồi `npm run deplo
 
 | Phần | File |
 |---|---|
-| SĐT, Zalo, Facebook, Instagram, khu vực, menu, link Google Sheet | `src/config.mjs`; SĐT còn hai chỗ viết cứng, xem `CLAUDE.md` |
+| SĐT, Zalo, Facebook, Instagram, khu vực, menu, link Google Sheet | `src/config.mjs`; SĐT còn hai chỗ viết cứng, xem `CLAUDE.md`. Đổi số Zalo thì tạo lại mã QR ở trang Liên hệ: `uv run --with segno python -c "import segno; segno.make('https://zalo.me/<số>', micro=False).save('public/assets/qr-zalo.svg', dark='#0b1130', border=0, omitsize=True, xmldecl=False)"` |
 | Head, SEO, font, CSP | `src/layouts/Base.astro` (thêm script ngoài thì thêm tên miền vào thẻ Content-Security-Policy) |
 | Menu, chân trang | `src/components/Header.astro`, `Footer.astro`; menu điện thoại: `src/scripts/nav.js` |
 | Màu, bo góc | `src/styles/tokens.css`; font: `src/styles/fonts.css`; nền sao: `public/assets/sao.svg` |

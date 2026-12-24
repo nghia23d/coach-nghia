@@ -11,7 +11,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     <h1><span class="cum">Nói rõ mục tiêu,</span> <span class="cum">mình trả&nbsp;lời <span class="hl">trong&nbsp;ngày</span>.</span></h1>
   </section>
   <section class="wrap contact">
-    <a class="card c-item c-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Nhắn Zalo</b>{phone}</span></a>
+    <a class="card c-item c-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Nhắn Zalo</b>{phone}</span><img class="c-qr" src="/assets/qr-zalo.svg" alt="" width="116" height="116"><small class="c-qr-chu">Đang ở máy tính? Mở camera điện thoại quét mã này.</small></a>
     <form id="lead" class="card calc" data-sms={SITE.phone} novalidate>
       {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
       {!SITE.sheetEndpoint && <h2 class="c-hoi">Chưa biết mở lời sao? Chọn vài ý.</h2>}
@@ -20,11 +20,11 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
         <label class="num"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
       </div>}
       <div class="num-row two">
-        <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
-        <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
+        <label class="num"><span>Mục tiêu</span><select name="goal"><option value="">Chọn mục tiêu</option><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <label class="num"><span>Hình thức</span><select name="mode"><option value="">Chọn hình thức</option><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
-      {!SITE.sheetEndpoint && <div class="form-tin"><p>Tin sẽ gửi, bấm nút là chép sẵn:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn:\n- Mục tiêu: Giảm mỡ\n- Hình thức: Kèm 1-1 tại phòng gym"}</p></div>}
+      {!SITE.sheetEndpoint && <div class="form-tin"><p>Bấm nút là tin này được chép sẵn. Zalo mở ra, bạn giữ ô chat rồi chọn Dán:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình muốn được tư vấn tập luyện."}</p></div>}
       <p class="form-err" id="leadErr" role="alert"></p>
       <button class:list={['btn', 'btn-main']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép tin và mở Zalo'}</button>
       <div class="form-ok" id="leadOk" role="status"></div>
@@ -33,8 +33,8 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     </form>
     <aside class="contact-side">
       <a class="card c-item" href={`tel:${SITE.phone}`}><Icon name="phone" /><span><b>Gọi điện</b>{phone}</span></a>
-      {SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" /><span><b>Facebook</b>Nghĩa PT</span></a>}
-      {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" /><span><b>Instagram</b>Nghĩa PT</span></a>}
+      <div class="c-mxh">{SITE.facebook && <a class="card c-item" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={20} /><span><b>Facebook</b></span></a>}
+      {SITE.instagram && <a class="card c-item" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={20} /><span><b>Instagram</b></span></a>}</div>
       <div class="card c-item"><Icon name="map-pin" /><span><b>Khu vực</b>Kèm 1-1 tại {SITE.areas.join(", ")}. Online toàn quốc.</span></div>
     </aside>
   </section>

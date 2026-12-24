@@ -36,27 +36,32 @@
     {
       "type": "init",
       "title": "Lưng còn thẳng",
-      "text": "Ngồi code 8 tiếng, ba giờ chiều một ly trà sữa cho tỉnh."
+      "text": "Ngồi code 8 tiếng, ba giờ chiều một ly trà sữa cho tỉnh.",
+      "day": "Không bắt bạn bỏ trà sữa. Để dành cuối tuần, ngày thường đổi sang món nhẹ hơn."
     },
     {
       "type": "feat",
       "title": "Tan làm là nằm",
-      "text": "Tối lướt TikTok, sáng vẫn mệt."
+      "text": "Tối lướt TikTok, sáng vẫn mệt.",
+      "day": "Ngày OT về trễ vẫn có bản 20 phút, khỏi đứt nhịp rồi nghỉ luôn."
     },
     {
       "type": "bug",
       "title": "Đứng dậy phải vịn lưng",
-      "text": "Lưng mỏi, cổ cứng, bụng to."
+      "text": "Lưng mỏi, cổ cứng, bụng to.",
+      "day": "Giáo án nào cũng có bài sửa riêng cho lưng, cổ, vai."
     },
     {
       "type": "fix",
       "title": "Gập laptop, đi tập",
-      "text": "Không đợi xong dự án. Tập đúng trước, tạ nặng tính sau."
+      "text": "Không đợi xong dự án. Tập đúng trước, tạ nặng tính sau.",
+      "day": "Tháng đầu học đúng 6 động tác chính, rồi mới tăng tạ."
     },
     {
       "type": "refactor",
       "title": "Rời bàn phím, làm PT",
-      "text": "Giáo án mình viết là cho người vẫn còn deadline, còn họp."
+      "text": "Giáo án mình viết là cho người vẫn còn deadline, còn họp.",
+      "day": "Lịch tập xếp theo giờ họp và deadline của bạn."
     }
   ],
   "method": [

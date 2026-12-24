@@ -124,7 +124,7 @@ function body(d) {
   if (b < 23 && i >= 4) say.push('BMI bình thường nhưng % mỡ ước tính cao, có thể thuộc kiểu “gầy béo”. Nên kiểm tra thêm số đo.');
   else if (b >= 25 && i <= 2) say.push('BMI cao nhưng % mỡ ước tính thấp, có thể do khối cơ nhiều. Nên kiểm tra thêm số đo.');
   if (whtr >= 0.5) say.push(`Eo ${P.M.real.waist ? '' : '~'}${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc nửa chiều cao: ưu tiên giảm mỡ bụng.`);
-  say.push(`Lượng cơ so với chiều cao: mức ${fc[mi][1]} (chỉ số FFMI ${n1(ffmi)})${mi <= 1 ? '. Tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
+  say.push(`Lượng cơ so với chiều cao: mức ${fc[mi][1]} ${mi <= 1 ? '. Tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
   say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.`
     : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg khối nạc, lên ${n1(g.kg)} kg${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
   // Một câu chốt cho cả bảng: BMI, % mỡ, vòng eo có thể nói ba kiểu, người mới cần biết nên làm gì trước
@@ -144,7 +144,7 @@ function body(d) {
   eoS.append(scale(whtr, 0.35, [[0.5, 'Ổn', Z.ok], [0.6, 'Nên giảm', Z.mid], [0.7, 'Cao', Z.hi]]));
   const nodes = [
     el('p', 'bd-chot', chot),
-    hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} theo bảng ACE cho ${nu ? 'nữ' : 'nam'}, ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
+    hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} so với ${nu ? 'nữ' : 'nam'} nói chung (bảng của Hội đồng Thể dục Mỹ), ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
     ul,
     grid(bmiS, moS, eoS),
     el('h3', 'go-sub', 'Ăn mỗi ngày'), ...T.nodes.slice(0, T.nodes.findIndex((x) => x.tagName === 'H3')),

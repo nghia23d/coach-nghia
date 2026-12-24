@@ -7,7 +7,7 @@ import { G, vnd, gon, tinh } from '../../data/gia.js';
 const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1, o2] = G.online.goi;
 const GIA = {
   offline: [gon(r1.giaThang), '/tháng', `Gói ${g1.thang} tháng, ${g1.buoi} buổi mỗi tuần: tổng ${gon(r1.tong)}, khoảng ${vnd(r1.giaBuoi)} một buổi`],
-  online: [gon(o1.gia), ` cho ${o1.thang} tháng`, `Khoảng ${vnd(o1.gia / o1.thang)} mỗi tháng. Gói ${o2.thang} tháng: ${gon(o2.gia)}`],
+  online: [vnd(o1.gia / o1.thang), '/tháng', `Đóng theo gói ${o1.thang} tháng: ${gon(o1.gia)}. Gói ${o2.thang} tháng: ${gon(o2.gia)}, còn ${vnd(o2.gia / o2.thang)}/tháng`],
 };
 import '../../styles/home/Programs.css';
 ---
@@ -25,7 +25,6 @@ import '../../styles/home/Programs.css';
             <p class="pg-price"><b>{GIA[p.id][0]}</b>{GIA[p.id][1]}<small>{GIA[p.id][2]}</small></p>
             <div class="pg-act">
               <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />{i ? 'Nhắn Zalo hỏi gói online' : 'Nhắn Zalo hỏi lịch 1-1'}</a>
-              <a class="pg-gia" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
               {i ? <a class="pg-gia pg-thu" href="/bang-gia/#online">Chưa chắc? Xem online hợp với ai</a>
                  : <a class="pg-gia pg-thu" href={SITE.zalo} target="_blank" rel="noopener">Chưa chắc? Thử một buổi lẻ, {vnd(G.kem11.buoiLe)}</a>}
             </div>
@@ -38,6 +37,6 @@ import '../../styles/home/Programs.css';
       <div><h3>Chưa sẵn sàng? Lấy giáo án miễn phí trước.</h3><p>Trả lời 8 câu, có lịch tập từng buổi, calo và thực đơn mẫu. Không cần đăng ký.</p></div>
       <a class="btn btn-ghost" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a>
     </div>
-    <p class="pg-ck"><b>Gói từ 3 tháng có cam kết.</b> Bạn làm đủ phần mình mà số đo không tiến bộ, mình kèm thêm 1 tháng miễn phí. <a href="/bang-gia/#cam-ket">Xem điều kiện</a></p>
+    <p class="pg-ck"><b>Gói từ 3 tháng có cam kết.</b> Bạn làm đủ phần mình mà số đo không tiến bộ, mình kèm thêm 1 tháng miễn phí. <a href="/bang-gia/#cam-ket">Xem điều kiện</a>, hoặc <a href="/bang-gia/">xem cả bảng giá</a>.</p>
   </div>
 </section>

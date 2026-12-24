@@ -25,7 +25,7 @@ p{margin:0 0 1em}
 .lead{font-size:18.5px;color:var(--muted);max-width:620px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s,border-color .3s}
 .btn .icon{width:19px;height:19px}
-.btn-main,.btn-pop{background:var(--pop);color:var(--on-pop)} /* nút chính luôn trắng; xanh là nền và trạng thái đang chọn */
+.btn-main,.btn-pop{background:var(--pop);color:var(--on-pop)}:is(.btn-main,.btn-pop,.hd:not(.vien) .hd-zalo) .icon [opacity]{display:none} /* nút chính luôn trắng; xanh là nền và trạng thái đang chọn */
 .btn-dark{background:var(--ink);color:#fff;border-color:var(--line-2)}.btn-dark:hover{transform:translateY(-2px)}
 .btn-main:hover,.btn-pop:hover{background:#E4ECFF;transform:translateY(-2px)}
 .btn-ghost{border-color:var(--line-2);color:var(--text);background:rgba(255,255,255,.04)}

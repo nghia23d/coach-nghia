@@ -20,4 +20,5 @@ for i in range(7):
     toi = (1 - buoc(mx, .13, .3)) * (1 - buoc(s, .3, .5)) * (1 - toc)
     dem = np.stack([L * .66, L * .8, L * 1.42 + .008], 2)
     o = o * (1 - toi[..., None]) + dem * toi[..., None]
-    Image.fromarray((o * 255).round().clip(0, 255).astype(np.uint8)).save(RA / f'tich-tu-{i}.webp', quality=84, method=6)
+    hat = np.random.default_rng(7).normal(0, 1.1, (900, 900, 1)) * (1 - buoc(mx, .2, .4))[..., None] # hạt mịn ở vùng tối: nền chuyển màu không bị nén thành từng mảng
+    Image.fromarray((o * 255 + hat).round().clip(0, 255).astype(np.uint8)).save(RA / f'tich-tu-{i}.webp', quality=90, method=6)

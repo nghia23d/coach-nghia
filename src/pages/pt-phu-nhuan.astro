@@ -9,10 +9,10 @@ import '../styles/home/Faq.css';
 import '../styles/moi.css';
 const NEAR = [
   { d: 'Phú Nhuận', s: 'Khu chính. Quanh Phan Xích Long, Phan Đăng Lưu, Hoàng Văn Thụ, Nguyễn Văn Trỗi.' },
-  { d: 'Tân Bình', s: 'Giáp Phú Nhuận phía tây, gần khu văn phòng Cộng Hòa, Trường Sơn.' },
-  { d: 'Bình Thạnh', s: 'Giáp phía đông, khu Phan Đăng Lưu, Đinh Tiên Hoàng, Bạch Đằng.' },
-  { d: 'Gò Vấp', s: 'Giáp phía bắc, khu Nguyễn Kiệm, Nguyễn Thái Sơn.' },
-  { d: 'Quận 3', s: 'Giáp phía nam, khu Nam Kỳ Khởi Nghĩa, Lê Văn Sỹ.' },
+  { d: 'Tân Bình', s: 'Gần khu văn phòng Cộng Hòa, Trường Sơn.' },
+  { d: 'Bình Thạnh', s: 'Quanh Phan Đăng Lưu, Đinh Tiên Hoàng, Bạch Đằng.' },
+  { d: 'Gò Vấp', s: 'Quanh Nguyễn Kiệm, Nguyễn Thái Sơn.' },
+  { d: 'Quận 3', s: 'Quanh Nam Kỳ Khởi Nghĩa, Lê Văn Sỹ.' },
   { d: 'Quận 1', s: 'Khu Tân Định, Đa Kao, thuận cho dân văn phòng trung tâm.' },
 ];
 const FAQ = [
@@ -38,7 +38,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec wrap">
     <h2 class="h2">Phú Nhuận và các quận giáp ranh</h2>
-    <dl class="khu">{NEAR.map((n) => <div><dt>PT {n.d}</dt><dd>{n.s}</dd></div>)}</dl>
+    <dl class="khu">{NEAR.map((n) => <div><dt>{n.d}</dt><dd>{n.s}</dd></div>)}</dl>
     <p class="khu-chu">Mình đến phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Giá chưa gồm vé phòng gym.</p>
   </section>
 
@@ -54,7 +54,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec faq">
     <div class="wrap faq-grid">
-      <div><h2 class="h2">PT Phú Nhuận: hỏi nhanh</h2></div>
+      <div><h2 class="h2">Hỏi nhanh</h2></div>
       <div class="faq-list">{FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>

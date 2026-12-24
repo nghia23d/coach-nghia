@@ -6,14 +6,14 @@ import '../styles/pages.css';
 import '../styles/tools.css';
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 ---
-<Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc chọn mục tiêu, web soạn sẵn tin. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
+<Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc chọn mục tiêu, web chép sẵn tin nhắn. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
   <section class="page-hd page-ph wrap">
     <h1><span class="cum">Nói rõ mục tiêu,</span> <span class="cum">mình trả&nbsp;lời <span class="hl">trong&nbsp;ngày</span>.</span></h1>
   </section>
   <section class="wrap contact">
     <a class="card c-item c-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Nhắn Zalo</b>{phone}</span></a>
     <form id="lead" class="card calc" novalidate>
-      <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+      {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
       {!SITE.sheetEndpoint && <h2 class="c-hoi">Chưa biết mở lời sao? Chọn vài ý.</h2>}
       {SITE.sheetEndpoint && <div class="num-row two">
         <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
@@ -25,7 +25,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
       <p class="form-err" id="leadErr" role="alert"></p>
-      <button class:list={['btn', SITE.sheetEndpoint ? 'btn-main' : 'btn-ghost']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép tin và mở Zalo'}</button>
+      <button class:list={['btn', SITE.sheetEndpoint ? 'btn-main' : 'btn-ghost']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép sẵn tin nhắn'}</button>
       <p class="form-ok" id="leadOk" role="status"></p>
       <p class="form-note">{!SITE.sheetEndpoint && 'Web chép sẵn tin nhắn, bạn mở Zalo, dán vào rồi gửi. '}Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
     </form>

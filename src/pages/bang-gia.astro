@@ -116,7 +116,7 @@ const ld = {
         <article class="bg-plan card" data-i={i} hidden={i !== 0}>
           <div class="bg-plan-tx">
             <h3 class="sr-only">{g.ten}</h3>
-            <p class="bg-plan-hook">{g.moDau}</p>
+            <p class="bg-plan-hook">{g.moDau.split(/(?<=\.)\s/).slice(1).join(' ') || g.moDau}</p>
             <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p>
           </div>
           <details class="bg-xem"><summary>Xem cách ăn, cách tập và từng giai đoạn<i aria-hidden="true"></i></summary><ol class="bg-ct">{g.chiTiet.map((x) => <li>{x}</li>)}</ol>{g.phase?.length > 0 && <ol class="bg-phases">{g.phase.map((x) => <li><span>{x.thoiGian}</span><b>{x.tieuDe}</b><p>{x.noiDung}</p></li>)}</ol>}</details>
@@ -185,7 +185,7 @@ const ld = {
         ))}
         <p class="bg-on-why"><Icon name="info" size={16} /><span>{O.viSao6Thang}</span></p>
         <div class="bg-on-gom">
-          <p class="bg-gom-t">Gói nào cũng có</p>
+          <p class="bg-gom-t">Cả hai gói đều có</p>
           <ul class="bg-gom bg-gom-col">{O.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         </div>
       </div>

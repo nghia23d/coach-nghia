@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Story from '../components/home/Story.astro';
 import Method from '../components/home/Method.astro';
 import Cta from '../components/home/Cta.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../config.mjs';
 import '../styles/pages.css';
 const AI = [
   { t: 'Soạn giáo án nhanh hơn', d: 'AI dựng khung lịch tập và thực đơn trong vài phút. Mình duyệt và sửa từng bài trước khi gửi.' },
@@ -16,6 +18,10 @@ const AI = [
     <div>
       <h1>Lập trình viên AI.<br>Giờ là <span class="hl">PT</span>.</h1>
       <p class="lead">Hơn 10 năm viết code, 8 tiếng mỗi ngày trên ghế. Mình không sinh ra trong phòng gym, nên giáo án viết cho người có deadline, có họp, có bữa phải ăn ngoài.</p>
+      <div class="proof">
+        {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram của mình</a>}
+        {SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
+      </div>
     </div>
     <figure class="nv-o"><img src="/assets/nhan-vat/khoanh-tay.webp" alt="Nhân vật minh họa Nghĩa PT khoanh tay" width="700" height="788"><figcaption class="mh">Hình minh họa</figcaption></figure>
   </section>

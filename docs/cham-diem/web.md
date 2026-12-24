@@ -63,7 +63,7 @@ Sau vòng 2 đã sửa: ảnh động tác trong bài về tông xanh và có ch
 
 Trung bình từng tiêu chí ở vòng 3: ấn tượng 8,6 · màu 8,6 · chữ và bố cục 8,5 · điểm nhấn 8,7 · nội dung 8,5 · niềm tin 7,3 · hành động 8,6 · điện thoại 8,5 · kỹ thuật 9,5.
 
-Sau vòng 3 đã sửa: trên điện thoại câu "PT cho người ngồi 8 tiếng một ngày" lên trước đồng hồ; trang giá có hai tab Kèm 1-1 và Coaching online (điện thoại); trang liên hệ để nút Zalo trên cùng; mỗi tiêu đề chỉ một cụm chữ nghiêng; câu hỏi đầu của mục hỏi đáp mở sẵn; tia quét ở mục cuộn hết làm nhảy bố cục (CLS trang chủ 0,046 xuống 0,011).
+Sau vòng 3 đã sửa: trên điện thoại câu "PT cho người ngồi 8 tiếng một ngày" lên trước đồng hồ; trang giá có hai tab Kèm 1-1 và Coaching online (điện thoại); trang liên hệ để nút Zalo trên cùng; mỗi tiêu đề chỉ một cụm chữ nghiêng; câu hỏi đầu của mục hỏi đáp mở sẵn; tia quét ở mục cuộn hết làm nhảy bố cục (CLS trang chủ 0,046 xuống 0,011). Thêm 15 việc nhỏ từ người đối chiếu code: tab Coaching online đưa giá lên trước, nút form ghi đúng việc nó làm ("Chép sẵn tin nhắn"), bảng so sánh dùng chi tiết riêng của Nghĩa, công cụ cơ thể nói "đốt mỗi ngày" trước rồi mới ghi TDEE, nút Instagram lên đầu trang Về Nghĩa.
 
 Niềm tin là mục kéo điểm cả ba vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 

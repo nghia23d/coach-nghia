@@ -1,6 +1,5 @@
 ---
 import Icon from '../Icon.astro';
-import { SITE } from '../../config.mjs';
 import D from '../../data/trang-chu.json';
 import '../../styles/home/Story.css';
 const LOAI = { init: 'Khởi đầu', feat: 'Thói quen mới', bug: 'Báo lỗi', fix: 'Sửa', refactor: 'Làm lại' };
@@ -11,8 +10,6 @@ const LOAI = { init: 'Khởi đầu', feat: 'Thói quen mới', bug: 'Báo lỗi
     <ol class="nk">{D.story.map((s, i) => <li><figure><img src={`/assets/anh/tich-tu-${[0, 1, 3, 5, 6][i]}.webp`} alt="" width="900" height="900" loading="lazy"></figure><span>{LOAI[s.type]}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
     <small class="nk-mh">Hình minh họa</small>
     <div class="proof">
-      {SITE.instagram && <a href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram</a>}
-      {SITE.facebook && <a href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
       <a href="/ket-qua/"><Icon name="chart-line" size={18} />Cách mình đo kết quả</a>
     </div>
   </div>

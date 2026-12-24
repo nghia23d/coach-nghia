@@ -20,7 +20,12 @@ const khungAnh = (html) => html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img
   if (dt) return `<figure class="khung dt"><div class="dt-2">${['Bắt đầu', 'Kết thúc'].map((t, i) => `<div><img src="/assets/dong-tac/${dt.id}-${i + 1}.webp" alt="${dt.label}: ${t.toLowerCase()}"><b>${t}</b></div>`).join('')}</div><figcaption><b>${dt.label}</b><ul>${(dt.cues || []).map((c) => `<li>${c}</li>`).join('')}</ul><small>Ảnh: free-exercise-db</small></figcaption></figure>`;
   if (!/\balt="Ảnh minh họa/.test(img)) return `<figure class="khung">${img}</figure>`; // bảng, biểu đồ, hình các bước: không cần chân khung
   return `<figure class="khung">${img}<figcaption aria-hidden="true">${logoSvg(20, 'khung-logo')}<span>Ảnh minh họa</span></figcaption></figure>`;
-}).replace(/<td>(\d[^<]{0,11})<\/td>/g, '<td class="so">$1</td>'); // ô số ngắn ("3 x 8–10", "2 phút"): không gãy dòng
+}).replace(/<table>[\s\S]*?<\/table>/g, (bang) => {
+  // Bảng từ bốn cột: ghi tên cột vào từng ô để điện thoại xếp mỗi hàng thành một khối (blog.css .nhieu-cot)
+  const cot = [...bang.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim());
+  if (cot.length < 4) return bang;
+  return bang.replace('<table>', '<table class="nhieu-cot">').replace(/<tr>([\s\S]*?)<\/tr>/g, (hang, trong) => { let i = 0; return `<tr>${trong.replace(/<td\b/g, () => `<td data-nhan="${cot[i++] || ''}"`)}</tr>`; });
+}).replace(/<td( data-nhan="[^"]*")?>(\d[^<]{0,11})<\/td>/g, '<td$1 class="so">$2</td>'); // ô số ngắn ("3 x 8–10", "2 phút"): không gãy dòng
 // lastmod cho sitemap: ngày cập nhật (updated) hoặc ngày đăng (date) trong frontmatter từng bài blog
 const BLOG = 'src/content/blog';
 const blogDates = Object.fromEntries(await Promise.all((await readdir(BLOG)).filter((f) => f.endsWith('.md')).map(async (f) => {

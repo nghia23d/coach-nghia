@@ -12,7 +12,7 @@ const nen = `/assets/blog/${post.id}/nen.webp`, photo = existsSync(`public${nen}
 <span class:list={['cover-art', { big, photo }]}>
   {photo
     ? <img class="cover-bg" src={nen} alt="" loading={big ? 'eager' : 'lazy'} width="1200" height="675">
-    : <img src={`/assets/nhan-vat/${poseOf(post)}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="760">}
+    : <img src={`/assets/nhan-vat/${poseOf(post)}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="889">}
   {big && <small class="mh">Minh họa</small>}
   {title && <span class="cover-art-t">{post.data.title}</span>}
   <span class="cover-art-b"><Fragment set:html={logoSvg(18, 'cover-logo')} /><span>NGHĨA PT<b>.</b></span></span>

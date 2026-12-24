@@ -8,13 +8,16 @@ export function initLead() {
   const form = document.getElementById('lead'); if (!form) return;
   const err = document.getElementById('leadErr'), ok = document.getElementById('leadOk');
   const goal = new URLSearchParams(location.search).get('muc-tieu'); if (goal && form.goal) form.goal.value = goal;
+  const soan = (f, phone) => `Chào Nghĩa, mình muốn được tư vấn:${f.phone ? `\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}` : ''}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
+  // "?&body=" chạy được trên cả iPhone lẫn Android
+  document.getElementById('leadSms')?.addEventListener('click', (e) => { e.currentTarget.href = `sms:${form.dataset.sms}?&body=${encodeURIComponent(soan(form.elements))}`; });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = form.elements, phone = f.phone?.value.replace(/[\s.\-()]/g, ''); // chưa có Google Sheet thì form không hỏi tên, số: Zalo đã có sẵn
     const bad = !f.phone ? [] : [['name', f.name.value.trim().length >= 2], ['phone', /^(0|\+?84)\d{9}$/.test(phone)]].filter(([k, v]) => (f[k].setAttribute('aria-invalid', !v), !v));
     if (bad.length) { err.textContent = bad[0][0] === 'phone' ? 'Số điện thoại chưa đúng: đủ 10 số, bắt đầu bằng 0.' : 'Điền họ tên giúp mình.'; f[bad[0][0]].focus(); return; }
     err.textContent = '';
-    const msg = `Chào Nghĩa, mình muốn được tư vấn:${f.phone ? `\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}` : ''}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
+    const msg = soan(f, phone);
     if (SITE.sheetEndpoint) {
       const btn = form.querySelector('[type=submit]'); btn.disabled = true;
       const data = new URLSearchParams(new FormData(form)); data.set('phone', phone); data.set('page', location.pathname);
@@ -27,7 +30,7 @@ export function initLead() {
     // Một lần bấm: chép xong thì mở Zalo luôn. Lời dặn và nút vẫn nằm lại ở đây, phòng khi trình duyệt chặn mở tab hoặc khách quay lại
     const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở lại Zalo' });
     (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => {
-      ok.replaceChildren('Đã chép. Trong Zalo, nhấn giữ ô chat, chọn Dán rồi bấm Gửi.', nut);
+      ok.replaceChildren(`Đã chép. Trong Zalo, ${matchMedia('(hover:hover) and (pointer:fine)').matches ? 'bấm vào ô chat, nhấn Ctrl+V' : 'nhấn giữ ô chat, chọn Dán'} rồi bấm Gửi.`, nut);
       const w = window.open(SITE.zalo, '_blank'); if (w) w.opener = null; else { nut.textContent = 'Mở Zalo để dán'; nut.focus(); }
     }, () => { nut.textContent = 'Mở Zalo'; ok.replaceChildren(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`, nut); });
   });

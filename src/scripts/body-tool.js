@@ -11,6 +11,12 @@ export function initBodyFig() {
   const $ = (id) => document.getElementById(id), f = $('calc'), box = $('bfHinh'); if (!f || !box) return;
   const tl = $('bfT'), play = $('bfPlay'), now = $('bfNow'), end = $('bfEnd'), src = $('bfSrc'), title = $('bfTitle'), row = $('bfMau'), card = box.closest('.bf-card');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bars = [...f.querySelectorAll('.truot')], nv = mount2D(box);
+  // Điện thoại: hình dính ở trên lúc kéo số; tới phần chọn mục tiêu thì trượt lên, trả lại nửa màn cho form (CSS: .bd-top.qua). Tới thanh thời gian, hoặc bấm vào nó, thì hiện lại vì thanh đó làm hình đổi dáng
+  const top = box.closest('.bd-top'), ctl = play.closest('.bf-ctl'), qua = new Map(); let xem = false;
+  const xet = () => top.classList.toggle('qua', !!qua.get($('goal-label')) && !qua.get(ctl) && !xem);
+  const io = new IntersectionObserver((xs) => { for (const x of xs) qua.set(x.target, x.isIntersecting); xet(); }, { rootMargin: '9999px 0px -48% 0px' }); // đã lên quá giữa màn
+  io.observe($('goal-label')); io.observe(ctl);
+  for (const e of ['pointerdown', 'focusin']) top.addEventListener(e, ({ target: t }) => { xem = !!t.closest('.bf-ctl,.bf-mau'); xet(); });
   let P, anim, mau = -1; // mau: dáng mẫu đang xem, -1 = dáng của người dùng
 
   const read = () => {

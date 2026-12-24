@@ -2,6 +2,8 @@
 import { initClips } from './clip.js';
 export function initHome() {
   sitClock(); pains();
+  const them = document.getElementById('chatThem');
+  them?.addEventListener('click', () => { const c = them.closest('.chat'), li = c.querySelector('li:nth-child(3)'); c.classList.add('mo'); li.tabIndex = -1; li.focus({ preventScroll: true }); });
 }
 
 // Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, trừ một tiếng nghỉ trưa (12–13 giờ đứng yên), đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
@@ -19,7 +21,7 @@ function sitClock() {
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
     if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
     const t = p - START - Math.min(60, Math.max(0, p - TRUA));
-    return t >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Vào làm 8:30, trừ nghỉ trưa, bạn đã ngồi' : 'Vào làm 8:30 thì bạn đã ngồi'];
+    return t >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Từ 8:30, trừ giờ trưa, bạn ngồi' : 'Vào làm 8:30 thì bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;

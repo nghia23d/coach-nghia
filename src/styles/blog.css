@@ -1,4 +1,5 @@
 .blog-list{padding-bottom:120px}.blog-list:has(.moi){padding-bottom:24px}
+body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,66,196,.26),transparent 70%)} /* bài dài: bỏ sao, chấm li ti sát chữ trông như bụi */
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 28px;margin-bottom:12px}
 @media (min-width:901px){.chips{flex-wrap:wrap}}
 .chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);transition:.25s}

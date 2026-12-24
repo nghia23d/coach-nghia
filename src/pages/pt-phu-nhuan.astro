@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import KhuVuc from '../components/KhuVuc.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
-import { G, vnd, gon, tuBuoi } from '../data/gia.js';
+import { G, vnd, gon, tinh, tuBuoi } from '../data/gia.js';
 import '../styles/pages.css';
 import '../styles/home/Faq.css';
 import '../styles/moi.css';
@@ -19,12 +19,13 @@ const NEAR = [
 ];
 const FAQ = [
   { q: 'Thuê PT ở Phú Nhuận thì tập ở đâu?', a: 'Tập tại phòng gym trong khu Phú Nhuận hoặc gần nơi bạn làm việc, hai bên thống nhất khi tư vấn. Mình ưu tiên chỗ bạn đi lại tiện nhất, vì tiện mới tập đều được.' },
-  { q: 'Mình ở Tân Bình, Bình Thạnh, Gò Vấp, Quận 3 có kèm được không?', a: 'Được. Đây là các quận giáp Phú Nhuận, đi lại ngắn. Nhắn Zalo cho mình biết khu bạn ở và giờ rảnh để xếp lịch.' },
+  { q: 'Ở Tân Bình, Bình Thạnh, Gò Vấp, Quận 3 có kèm được không?', a: 'Được. Đây là các quận giáp Phú Nhuận, đi lại ngắn. Nhắn Zalo cho mình biết khu bạn ở và giờ rảnh để xếp lịch.' },
   { q: 'Ở xa Phú Nhuận thì sao?', a: 'Chọn coaching online: giáo án theo tuần, gửi video để mình sửa kỹ thuật, check-in qua Zalo. Ở đâu cũng tập được.' },
   { q: 'Một buổi kèm 1-1 kéo dài bao lâu?', a: 'Khoảng 60–75 phút: khởi động, bài chính, bài phụ, giãn cơ, rồi xem lại chuyện ăn uống. Người mới tập 3 buổi mỗi tuần là đủ bắt đầu.' },
   { q: 'Thuê PT 1-1 ở Phú Nhuận giá bao nhiêu?', a: `Buổi lẻ ${vnd(G.kem11.buoiLe)}, chủ yếu để sửa tư thế. Gói 1 tháng, 3 buổi/tuần là ${gon(G.kem11.moc[0].giaThang[0])}. Cam kết càng dài giá càng giảm, thấp nhất ${vnd(tuBuoi)} mỗi buổi. Trang Bảng giá có thanh kéo để tự tính. Không ép mua gói dài.` },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const g1 = G.kem11.mucTieu[0];
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 ---
 <Base page="pt-phu-nhuan" title="PT kèm 1-1 Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3" description="Thuê PT kèm 1-1 tại Phú Nhuận và quận lân cận: Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1. PT từng là dân văn phòng, giáo án theo giờ làm. Nhắn Zalo tư vấn." crumbs={[{ name: 'PT Phú Nhuận', url: '/pt-phu-nhuan/' }]}>
@@ -32,11 +33,12 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
   <section class="page-hd wrap pn-hd">
     <div>
     <h1><span class="cum">PT kèm 1&#8288;-&#8288;1</span> <span class="cum">Phú&nbsp;Nhuận</span></h1>
-    <p class="lead">Dân văn phòng ở Phú Nhuận và 5 quận lân cận: tập sau giờ làm, có người đứng cạnh sửa từng động tác.</p>
+    <p class="lead">Dân văn phòng ở Phú Nhuận và 5 quận lân cận: tập sau giờ làm, có người đứng cạnh sửa từng động tác. Mình là Nghĩa, ngồi code hơn 10 năm rồi mới thành PT.</p>
     <div class="hero-cta">
       <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
       <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
     </div>
+    <p class="pn-gia"><a href="/bang-gia/">Gói {g1.thang} tháng, {g1.buoi} buổi mỗi tuần: {gon(tinh(g1.buoi, g1.thang).giaThang)}/tháng</a></p>
     </div>
     <KhuVuc />
   </section>

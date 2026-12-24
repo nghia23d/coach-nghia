@@ -11,7 +11,7 @@
 .pcard.big .pcard-t{font-size:clamp(22px,2.4vw,30px);-webkit-line-clamp:3}
 .pcard.big .pcard-x{font-size:16px;-webkit-line-clamp:3}
 .cover-art{position:relative;display:block;width:100%;height:100%;container-type:inline-size;background:color-mix(in srgb,var(--block) 65%,var(--bg));overflow:hidden;aspect-ratio:16/9}
-.cover-art img{position:absolute;right:0;bottom:0;height:96%;width:auto}
+.cover-art img{position:absolute;right:0;bottom:0;height:96%;width:auto;object-position:50% 0}
 .cover-art:not(.photo) img:is([src*="ta-vai"],[src*="ban-lam-viec"]){mask-image:linear-gradient(90deg,transparent,#000 4%)}.cover-art:not(.photo) img[src*="ta-vai"]{height:86%} /* hai hình này bị cắt thẳng ở mép trái */
 /* Ảnh nền chụp (nen.webp): phủ kín, tối dần sang trái để đọc tiêu đề */
 .cover-art.photo img.cover-bg{inset:0;width:100%;height:100%;object-fit:cover}
@@ -25,5 +25,5 @@
 .art-cover .cover-art img{width:auto;border:0;border-radius:0}
 .art-cover .cover-art .cover-art-t{display:none} /* tiêu đề đã có ở h1 ngay trên */
 .art-cover .cover-art .cover-art-b{font-size:14px}
-@media (max-width:600px){.art-cover .cover-art .cover-art-b{display:none}.art-cover .cover-art.photo img.cover-bg{object-fit:cover;width:150%;max-width:none;left:-50%}.art-cover .cover-art.photo::after{content:none}
+@media (max-width:600px){.art-cover .cover-art .cover-art-b{display:none}.art-cover .cover-art:not(.photo) img{right:50%;translate:50% 0}.art-cover .cover-art.photo{aspect-ratio:1}.art-cover .cover-art.photo img.cover-bg{width:100%;object-position:100% 50%}.art-cover .cover-art.photo::after{content:none}
   .cover-art .mh{top:auto;bottom:10px;right:10px}}

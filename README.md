@@ -73,7 +73,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 | Trang | Code (`src/pages/`) | Dữ liệu (`src/data/`) |
 |---|---|---|
 | `/gioi-thieu/` | `gioi-thieu.astro` | `trang-chu.json` → `story`, `method` |
-| `/ket-qua/` trước/sau, chứng chỉ | `ket-qua.astro`, `components/Compare.astro` | `ket-qua.json` (dữ liệu thật), `story.json` (mẫu) |
+| `/ket-qua/` trước/sau, chứng chỉ | `ket-qua.astro`, `components/Compare.astro`; biểu đồ mẫu đầu trang: `components/BieuDoMau.astro` + `styles/bieu-do.css` | `ket-qua.json` (dữ liệu thật), `story.json` (mẫu) |
 | `/bang-gia/` | `bang-gia.astro`, `scripts/bang-gia.js` | `bang-gia.json`; công thức ở `gia.js`. Điện thoại có hai tab Kèm 1-1 / Coaching online (`#bgChia`, bảng `PHAN` trong script), bảng tự tính giá đóng sẵn (class `dong`) |
 | `/pt-phu-nhuan/` trang SEO theo khu vực | `pt-phu-nhuan.astro` | giá từ `gia.js`; bản đồ 8km: `components/KhuVuc.astro` + `styles/khu-vuc.css` (ranh giới quận rút gọn từ OCHA/geoBoundaries) |
 | `/lien-he/` | `lien-he.astro`, `scripts/lead.js` | gửi Google Sheet, chưa nối thì mở Zalo |

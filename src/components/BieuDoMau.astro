@@ -1,0 +1,32 @@
+---
+// Biểu đồ MẪU ở đầu trang Kết quả: cho thấy vì sao phải đo cả cân lẫn eo. Số liệu bịa để minh họa nên câu "Số liệu mẫu" nằm ngay trên hình, đừng bỏ.
+// Hai đại lượng khác thang nên vẽ hai khung chồng nhau, không dùng hai trục tung trong một khung.
+import '../styles/bieu-do.css';
+const TUAN = 12, W = 520, H = 136, L = 8, P = 74; // P: chỗ cho số cuối ở mép phải
+const HANG = [
+  { t: 'Cân nặng, trung bình tuần', u: 'kg', so: [78, 77.4, 76.9, 76.3, 75.9, 75.8, 75.9, 75.7, 75.2, 74.7, 74.3, 73.9, 73.6] },
+  { t: 'Vòng eo', u: 'cm', so: [92, 91.4, 90.7, 90, 89.3, 88.6, 88, 87.3, 86.7, 86.2, 85.7, 85.2, 84.8] },
+].map((h) => {
+  const max = Math.max(...h.so), min = Math.min(...h.so);
+  return { ...h, d: h.so.map((v, i) => [L + (i / TUAN) * (W - L - P), 34 + ((max - v) / (max - min)) * (H - 48), v]) };
+});
+const n1 = (v) => v.toLocaleString('vi-VN', { minimumFractionDigits: 1 });
+const x = (t) => L + (t / TUAN) * (W - L - P);
+---
+<figure class="bdm">
+  <figcaption><b>Cân đứng yên 3 tuần, eo vẫn giảm 2&nbsp;cm.</b> Chỉ nhìn cân thì tuần 7 dễ bỏ cuộc.</figcaption>
+  {HANG.map((h) => (
+    <div class="bdm-o">
+      <p>{h.t} <span>({h.u})</span></p>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${h.t}, số liệu mẫu 12 tuần: từ ${n1(h.so[0])} xuống ${n1(h.so[TUAN])} ${h.u}. Tuần 4 ${n1(h.so[4])}, tuần 7 ${n1(h.so[7])}.`}>
+        <rect class="bdm-ky" x={x(4)} y="0" width={x(7) - x(4)} height={H} />
+        <polyline points={h.d.map(([a, b]) => `${a},${b}`).join(' ')} />
+        {[0, 4, 7, TUAN].map((i) => <circle cx={h.d[i][0]} cy={h.d[i][1]} r="5" />)}
+        <text x={L - 4} y={h.d[0][1] - 13}>{n1(h.so[0])}</text>
+        <text class="cuoi" x={x(TUAN) + 14} y={h.d[TUAN][1] + 6}>{n1(h.so[TUAN])}</text>
+      </svg>
+    </div>
+  ))}
+  <div class="bdm-truc" aria-hidden="true">{[0, 4, 7, 12].map((t) => <span style={`left:${(x(t) / W) * 100}%`}>{t ? `Tuần ${t}` : 'Bắt đầu'}</span>)}</div>
+  <p class="bdm-mau">Số liệu mẫu để dễ hình dung, không phải kết quả của ai.</p>
+</figure>

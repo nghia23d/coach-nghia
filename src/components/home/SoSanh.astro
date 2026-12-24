@@ -1,5 +1,6 @@
 ---
 // So sánh tự tập và tập cùng PT: trung thực, không chê tự tập, chỉ ra chỗ PT giúp nhanh hơn
+import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import '../../styles/home/SoSanh.css';
 const ROWS = [
@@ -18,7 +19,7 @@ const ROWS = [
     </table>
     <div class="ss-end">
       <p>Tập có người hướng dẫn thường lên sức mạnh tốt hơn tự tập (<a href="https://doi.org/10.47206/ijsc.v2i1.101" target="_blank" rel="noopener">Fisher và cộng sự</a>).</p>
-      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener">Hỏi lịch tập 1-1</a>
+      <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo hỏi lịch 1-1</a>
     </div>
   </div>
 </section>

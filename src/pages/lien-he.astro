@@ -12,7 +12,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
   </section>
   <section class="wrap contact">
     <a class="card c-item c-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Nhắn Zalo</b>{phone}</span></a>
-    <form id="lead" class="card calc" novalidate>
+    <form id="lead" class="card calc" data-sms={SITE.phone} novalidate>
       {SITE.sheetEndpoint && <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">}
       {!SITE.sheetEndpoint && <h2 class="c-hoi">Chưa biết mở lời sao? Chọn vài ý.</h2>}
       {SITE.sheetEndpoint && <div class="num-row two">
@@ -24,10 +24,11 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
-      {!SITE.sheetEndpoint && <p class="form-cach">Bấm nút, web chép sẵn tin rồi mở Zalo. Bạn <b>giữ ô chat, chọn Dán</b> rồi gửi.</p>}
+      {!SITE.sheetEndpoint && <p class="form-cach">Bấm nút, web chép sẵn tin rồi mở Zalo. Bạn <b><span class="ngon">giữ ô chat, chọn Dán</span><span class="chuot">bấm vào ô chat, nhấn Ctrl+V</span></b> rồi gửi.</p>}
       <p class="form-err" id="leadErr" role="alert"></p>
       <button class:list={['btn', 'btn-main']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép tin và mở Zalo'}</button>
       <p class="form-ok" id="leadOk" role="status"></p>
+      {!SITE.sheetEndpoint && <p class="form-sms"><a href={`sms:${SITE.phone}`} id="leadSms">Không dùng Zalo? Gửi bằng tin nhắn SMS</a></p>}
       <p class="form-note">Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
     </form>
     <aside class="contact-side">

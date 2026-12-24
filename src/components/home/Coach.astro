@@ -10,7 +10,8 @@ const C = D.coach;
       <p class="lead">Ai tập cũng có hôm muốn nghỉ. Nhắn mình, mình chỉnh cho vừa sức.</p>
     </div>
     <div class="chat">
-      <ol>{C.hard.map((h) => <li><p class="me"><span class="sr-only">Bạn: </span>{h.q}</p><p class="pt"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><span class="sr-only">Nghĩa: </span>{h.a}</span></p></li>)}</ol>
+      <ol id="chatOl">{C.hard.map((h) => <li><p class="me"><span class="sr-only">Bạn: </span>{h.q}</p><p class="pt"><img src="/assets/nhan-vat/avatar.webp" alt="" width="40" height="40" loading="lazy"><span><span class="sr-only">Nghĩa: </span>{h.a}</span></p></li>)}</ol>
+      <button type="button" class="chat-them" id="chatThem" aria-controls="chatOl">Xem thêm {C.hard.length - 2} tình huống</button>
       <p class="chat-n">Tin nhắn minh họa</p>
     </div>
   </div>

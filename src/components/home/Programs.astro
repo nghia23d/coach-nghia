@@ -7,7 +7,7 @@ import { G, vnd, gon, tinh } from '../../data/gia.js';
 const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1, o2] = G.online.goi;
 const GIA = {
   offline: [gon(r1.giaThang), '/tháng', `Gói ${g1.thang} tháng, ${g1.buoi} buổi mỗi tuần: tổng ${gon(r1.tong)}, khoảng ${vnd(r1.giaBuoi)} một buổi`],
-  online: [vnd(o1.gia / o1.thang), '/tháng', `Gói ${o1.thang} tháng: tổng ${gon(o1.gia)}. Gói ${o2.thang} tháng: tổng ${gon(o2.gia)}`],
+  online: [gon(o1.gia), ` cho ${o1.thang} tháng`, `Khoảng ${vnd(o1.gia / o1.thang)} mỗi tháng. Gói ${o2.thang} tháng: ${gon(o2.gia)}`],
 };
 import '../../styles/home/Programs.css';
 ---
@@ -24,7 +24,7 @@ import '../../styles/home/Programs.css';
             <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
             <p class="pg-price"><b>{GIA[p.id][0]}</b>{GIA[p.id][1]}<small>{GIA[p.id][2]}</small></p>
             <div class="pg-act">
-              <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />{i ? 'Hỏi gói online' : 'Hỏi lịch kèm 1-1'}</a>
+              <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />{i ? 'Nhắn Zalo hỏi gói online' : 'Nhắn Zalo hỏi lịch 1-1'}</a>
               <a class="pg-gia" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
             </div>
           </div>

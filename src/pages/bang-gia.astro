@@ -16,7 +16,7 @@ const duoiSan = K.moc.flatMap((m) => m.giaThang.map((g, c) => ({ m: m.ten, b: K.
 if (duoiSan.length) throw new Error(`Bảng giá: có buổi dưới ${K.sanBuoi}đ: ${duoiSan.map((x) => `${x.m}, ${x.b} buổi/tuần = ${Math.round(x.gia)}đ`).join('; ')}`);
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: K.hoiDap.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 // Mặc định theo gói đầu tiên; scripts/bang-gia.js cập nhật khi kéo
-const M0 = K.mucTieu[0], R0 = tinh(M0.buoi, M0.thang);
+const CHINH = 1, M0 = K.mucTieu[CHINH], R0 = tinh(M0.buoi, M0.thang);
 const NHAN = ['Vừa sức người đi làm', 'Thay đổi rõ nhất', 'Học cho đúng'];
 const pos = (t) => (t - 1) / (K.thangToiDa - 1);
 const khoang = (m, i) => { const n = K.moc[i + 1]?.tuThang; const het = n ? n - 1 : K.thangToiDa; return het > m.tuThang ? `${m.tuThang}–${het} tháng` : `${m.tuThang} tháng`; };
@@ -46,7 +46,7 @@ const ld = {
 
   <section class="wrap pr" id="goi" aria-label="Ba gói kèm 1-1">
     <div class="pr-grid">
-      {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
+      {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === CHINH; return (
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
           <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
           <p class="pr-loai">{hot ? <span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span> : NHAN[i]}</p>
@@ -59,14 +59,15 @@ const ld = {
             <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
             {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đóng từng tháng: {gon(tinh(g.buoi, 1).giaThang)}. Cả gói rẻ hơn {gon(r.tietKiem)}</li>}
           </ul>
-          <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Xem chi tiết gói</a>
+          <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói này</a>
+          <a class="pr-ct" href="#kem-1-1" data-chon={i}>Xem chi tiết gói</a>
         </article>
       ); })}
     </div>
     <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói. Giá chưa gồm vé phòng gym.</span></p>
     <div class="pr-strip">
       <p><Icon name="scan-search" size={20} /><span>Chỉ cần sửa tư thế? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
-      <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {vnd(Math.min(...O.goi.map((x) => x.gia / x.thang)))} đến {vnd(Math.max(...O.goi.map((x) => x.gia / x.thang)))}/tháng</a></span></p>
+      <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {gon(O.goi[0].gia)} cho {O.goi[0].thang} tháng</a></span></p>
     </div>
   </section>
 
@@ -79,7 +80,7 @@ const ld = {
       <div class="bg-in card">
         <fieldset class="bg-goals">
           <legend>Chọn gói</legend>
-          {K.mucTieu.map((g, i) => <label class="bg-goal"><input type="radio" name="muc" autocomplete="off" value={i} checked={i === 0} data-buoi={g.buoi} data-thang={g.thang}><Icon name={g.icon} size={18} /><span>{g.ten}</span></label>)}
+          {K.mucTieu.map((g, i) => <label class="bg-goal"><input type="radio" name="muc" autocomplete="off" value={i} checked={i === CHINH} data-buoi={g.buoi} data-thang={g.thang}><Icon name={g.icon} size={18} /><span>{g.ten}</span></label>)}
         </fieldset>
         <div class="bg-range">
           <label for="rBuoi">Số buổi mỗi tuần <output id="oBuoi">{M0.buoi} buổi</output></label>
@@ -113,7 +114,7 @@ const ld = {
 
     <div class="bg-plans" id="bgPlans">
       {K.mucTieu.map((g, i) => (
-        <article class="bg-plan card" data-i={i} hidden={i !== 0}>
+        <article class="bg-plan card" data-i={i} hidden={i !== CHINH}>
           <div class="bg-plan-tx">
             <h3 class="sr-only">{g.ten}</h3>
             <p class="bg-plan-hook">{g.moDau.split(/(?<=\.)\s/).slice(1).join(' ') || g.moDau}</p>
@@ -186,7 +187,7 @@ const ld = {
             <h3>{g.ten}{g.nhan && <span class="bg-tag">{g.nhan}</span>}</h3>
             <p class="bg-price"><b>{gon(g.gia)}</b></p>
             <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
-            <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Chọn gói {g.ten}</a>
+            <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói {g.ten}</a>
           </article>
         ))}
         <p class="bg-on-why"><Icon name="info" size={16} /><span>{O.viSao6Thang}</span></p>

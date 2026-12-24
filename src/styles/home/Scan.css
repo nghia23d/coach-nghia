@@ -38,13 +38,13 @@
 .bug i{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:#E5566B}
 .bug i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #E5566B}
 .bug b{font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(120,24,42,.9)}
-.bug.on.fixed{opacity:0;transition:opacity .5s .7s} /* gạch xong thì mờ đi, trên người chỉ còn lỗi chưa sửa */
+.bug.on.fixed{opacity:0;transition:opacity .3s .4s} /* gạch xong thì mờ đi, trên người chỉ còn lỗi chưa sửa */
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--block);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.75)}
 /* Điện thoại: lối tắt cho người muốn xem giá trước */
 .scan-bo{display:none}
-@media (max-width:900px){.scan-bo{position:absolute;left:14px;bottom:8px;z-index:22;display:flex;align-items:center;min-height:44px;color:#fff;font:600 14px/1 var(--body);text-underline-offset:4px}.scan.done .scan-bo{visibility:hidden}.bug.on.fixed{transition:opacity .2s}}
+@media (max-width:900px){.scan-bo{position:absolute;left:10px;bottom:12px;z-index:22;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(8,13,42,.72);color:#fff;font:600 14px/1 var(--body);text-decoration:none}.scan.done .scan-bo{visibility:hidden}.bug.on.fixed{transition:opacity .2s}}
 .scan-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:23;background:rgba(255,255,255,.08)}
 .scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}
 .scan.bad .scan-bar i{background:#FF5C7A}

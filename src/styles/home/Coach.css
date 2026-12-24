@@ -10,3 +10,6 @@
 .chat .chat-n{margin-top:20px;font-size:14px;color:var(--muted);padding-left:50px}
 @media (min-width:1001px){.coach-grid>div:first-child{position:sticky;top:112px}}
 @media (max-width:1000px){.coach-grid{grid-template-columns:1fr;gap:56px}}
+/* Điện thoại: hiện hai tình huống, bấm mới mở phần còn lại (scripts/home.js) */
+.chat-them{display:none}
+@media (max-width:900px){.chat:not(.mo) li:nth-child(n+3){display:none}.chat:not(.mo) .chat-them{display:inline-flex;align-items:center;min-height:44px;margin:14px 0 0 50px;padding:0 18px;border:1px solid var(--line-2);border-radius:99px;background:none;color:var(--text);font:600 15px/1 var(--body);cursor:pointer}}

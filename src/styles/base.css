@@ -41,7 +41,7 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){#scrollBar{display:none}}
 /* Đầu trang con có ảnh nền phòng tập (thêm class .page-ph vào .page-hd) */
 .page-ph{position:relative;isolation:isolate}
-.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(6,10,30,.42),var(--bg) 96%),linear-gradient(90deg,var(--bg) 22%,rgba(6,10,30,.2)),linear-gradient(rgba(20,42,150,.34),rgba(20,42,150,.34)),url(/assets/anh/phong-tap.webp) center/cover}
+@media (min-width:901px){.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,var(--bg) 60px,transparent 40%,transparent 58%,var(--bg) 97%),linear-gradient(90deg,var(--bg) 34%,transparent 74%),url(/assets/anh/phong-tap.webp) right center/auto 128% no-repeat;filter:brightness(1.12)}} /* chỉ nửa phải trên máy tính, đủ sáng để nhận ra phòng tập; điện thoại thì nằm sau chữ nên bỏ */
 /* Đầu trang con (dùng chung mọi trang) */
 .page-hd{padding:150px 0 40px}
 .page-hd h1{font-size:clamp(38px,5vw,66px);line-height:1.18}
@@ -65,6 +65,7 @@ html{scroll-padding-top:88px}
 .crumbs a,.eyebrow a{display:inline-block;padding-block:12px;margin-block:-12px}
 /* Chữ chỉ cho trình đọc màn hình và Google (giữ thứ tự tiêu đề), không hiện ra */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chuot{display:none}@media (hover:hover) and (pointer:fine){.chuot{display:inline}.ngon{display:none}}
 .form-note{color:var(--muted);font-size:13.5px;line-height:1.5;margin:8px 0 0}.form-note a{color:var(--accent-ink);text-decoration:underline;display:inline-block;padding:12px 0;margin:-12px 0}
 /* Ô nền xanh cho ảnh nhân vật đã tách nền (ảnh trong suốt ở /assets/nhan-vat/) */
 .nv-o{background:var(--block)}
@@ -74,8 +75,8 @@ html{scroll-padding-top:88px}
 /* Nhãn cho mọi hình không phải ảnh chụp thật; cha cần position:relative */
 .mh{position:absolute;right:12px;top:12px;z-index:1;font:600 13px/1.4 var(--body);padding:3px 9px;border-radius:6px;background:rgba(10,13,18,.72);color:#fff}
 /* Clip động tác phủ lên ảnh tĩnh (scripts/clip.js): trang chủ, giáo án, thư viện bài tập */
-/* Ảnh, clip động tác chụp ở nhiều phòng tập khác màu: hạ màu rồi phủ một lớp xanh đêm cho cùng tông */
-.clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden;isolation:isolate}.clip :is(img,video){filter:saturate(.5)}.clip::after{content:"";position:absolute;inset:0;background:#47569B;mix-blend-mode:color;opacity:.45;pointer-events:none}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
+/* Ảnh, clip động tác chụp ở nhiều phòng tập khác màu: chỉ hạ màu nhẹ. Đừng phủ lớp xanh, da người ngả tím ngay */
+.clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden;isolation:isolate}.clip :is(img,video){filter:saturate(.8)}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
 @media print{.clip video{display:none!important}}
 .card.blue{background:var(--block)}
 img[src*="/nhan-vat/"]{filter:saturate(.86)} /* da trong ảnh gốc ngả cam, đặt trên nền xanh càng gắt */

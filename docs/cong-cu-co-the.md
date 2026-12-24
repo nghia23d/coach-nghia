@@ -14,6 +14,7 @@ Hiện nhân vật đúng dáng theo số đo (tranh phẳng, sáu góc), tính 
 | Xoay, phóng gần, chỉ số quanh người, thước dây, quầng xanh dáng cũ | `src/scripts/body-2d.js` |
 | Chạm vào thanh là núm chạy tới (iPhone không tự làm), dùng cho mọi thanh kéo trong web | `src/scripts/truot.js` |
 | Người xem có số đo lạ thì hình co giãn ra sao | `doi()` trong `src/scripts/body-2d.js`; bảng số tính sẵn bằng `tools/3d/ve/xuat.mjs` |
+| Người nhiều cơ trông nhỏ hơn hay to hơn dáng mẫu ở gần | `net()` trong `src/scripts/body-2d.js`: vòng chỉ ước tính thì hình mượn tỉ lệ chỉnh thêm của các dáng mẫu ở gần, vòng đã đo thì giữ đúng số. Chữ số không đi qua đây |
 | Kết quả chữ và bảng ở dưới | `src/scripts/tools.js`, công thức ở `calc.js`: `energy()` cho công cụ này, `targets()` cho trang tạo giáo án, đổi công thức chung thì sửa cả hai |
 | Mức vận động | hai chỗ phải khớp: `ACT` trong `src/scripts/tools.js` và `<select name="act">` trong `BodyTool.astro` |
 | Tư thế, tay chân, lưới tóc, đường may | dựng lại gói, xem `tools/3d/README.md` |
@@ -32,7 +33,8 @@ Hiện nhân vật đúng dáng theo số đo (tranh phẳng, sáu góc), tính 
 - Dạng công thức: `vòng = e^(a + b·ln(cao) + c·ln(nặng) + d·lệch mỡ + e·t + f·t² + g·ln²(BMI/25))`, `t = (tuổi − 30)/10`, `lệch mỡ = % mỡ đang dùng − estBf`. Không nhập % mỡ thì lệch mỡ bằng 0.
 - Eo nhân 0,98: các khảo sát người Việt đã công bố (STEPS 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC10400857/; STEPS 2015, https://doi.org/10.1371/journal.pone.0198202; TP.HCM, https://pmc.ncbi.nlm.nih.gov/articles/PMC7718968/) có eo nhỏ hơn công thức trung bình 2,6%.
 - Kiểm trên đợt đo 2021–2023 không dùng để khớp: lệch trung bình cả nhóm dưới 1 cm ở mọi nhóm tuổi. Từng người: eo lệch cỡ 5 cm, mông 4–5, ngực 3–4, đùi 2–3, bắp tay, bắp chân 2, cổ 1,5.
-- Chỗ yếu: ngực, cổ, vai của người trên 58 tuổi là suy ra, không có số đo; người rất ít mỡ (12% trở xuống) mà nặng thì eo ước tính to hơn thật chừng 2–3 cm.
+- Nam tập lâu năm (ít mỡ hơn mức thường gặp ở cùng cân nặng từ 6 điểm trở lên) được cộng thêm phần `NAC`: tay, ngực, mông, đùi to dần, eo nhỏ dần, đủ mức khi ít hơn 15 điểm. Lấy từ hai nhóm nam thi đấu thể hình: 29 người (170,3 cm, 74,6 kg, 6,4% mỡ, bắp tay thả lỏng 35,55, ngực 102,0; Gaines, Virginia Tech 2001, https://vtechworks.lib.vt.edu/server/api/core/bitstreams/a4958955-1cfe-462e-adce-a11e6a40eebe/content) và 24 người (173 cm, 80 kg, 6,6% mỡ, ngực 111, eo 78,5, mông 100,6, đùi 64,2, bắp chân 40,6; de Moraes 2019, https://www.jssm.org/jssm-18-772.xml-Fulltext). Nhóm sau có bắp tay 42,2 nhưng bài không ghi đo lúc gồng hay thả lỏng nên không dùng.
+- Chỗ yếu: ngực, cổ, vai của người trên 58 tuổi là suy ra, không có số đo; nữ tập lâu năm chưa có nguồn đo tin được nên vẫn dùng mức trung bình.
 - `estBf`: khớp trên 28.876 người đo máy quét DXA (NHANES 1999–2018), trừ 2,3 điểm (nam), 3,3 điểm (nữ) cho cùng mức với máy đo điện trở ở phòng tập.
 - Bắp tay, cẳng tay là số đo lúc thả lỏng.
 

@@ -124,7 +124,7 @@ function body(d) {
   if (b < 23 && i >= 4) say.push('BMI bình thường nhưng % mỡ ước tính cao, có thể thuộc kiểu “gầy béo”. Nên kiểm tra thêm số đo.');
   else if (b >= 25 && i <= 2) say.push('BMI cao nhưng % mỡ ước tính thấp, có thể do khối cơ nhiều. Nên kiểm tra thêm số đo.');
   if (whtr >= 0.5) say.push(`Eo ${P.M.real.waist ? '' : '~'}${Math.round(P.M.waist)} cm, ${whtr >= 0.6 ? 'vượt xa' : 'đã chạm'} mốc nửa chiều cao: ưu tiên giảm mỡ bụng.`);
-  say.push(`Lượng cơ so với chiều cao: mức ${fc[mi][1]} ${mi <= 1 ? '. Tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
+  say.push(`Lượng cơ so với chiều cao: mức ${fc[mi][1]}${mi <= 1 ? '. Tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
   say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.`
     : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg khối nạc, lên ${n1(g.kg)} kg${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
   // Một câu chốt cho cả bảng: BMI, % mỡ, vòng eo có thể nói ba kiểu, người mới cần biết nên làm gì trước

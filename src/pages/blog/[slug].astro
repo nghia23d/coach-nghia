@@ -82,7 +82,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
           <img src="/assets/nhan-vat/avatar.webp" alt="" width="400" height="450" loading="lazy">
           <div><b>Nghĩa PT</b><p>Hơn 10 năm làm lập trình viên AI, từng ngồi bàn 8 tiếng mỗi ngày như bạn. Giờ là PT, kèm 1-1 tại TP.HCM và online. <a href="/gioi-thieu/">Đọc câu chuyện</a> · <a href="/bang-gia/">Xem bảng giá PT 1-1</a></p></div>
         </div>
-        {related.length > 0 && <><h2 class="rel-h">Đọc tiếp</h2><div class="pgrid">{related.map((p) => <PostCard post={p} />)}</div></>}
+        {related.length > 0 && <><h2 class="rel-h">Đọc tiếp</h2><div class="pgrid">{related.map((p) => <PostCard post={p} hang />)}</div></>}
       </div>
     </article>
   </Base>

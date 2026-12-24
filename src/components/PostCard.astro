@@ -2,9 +2,11 @@
 // Thẻ bài viết: chỉ ảnh bìa 16:9 dựng bằng CoverArt (ảnh nền + tiêu đề + logo; chủ web muốn gọn). Tiêu đề nằm ở alt cho SEO và trình đọc màn hình. (chủ web muốn gọn, không mô tả, ngày, danh mục). big = thẻ nổi bật.
 import CoverArt from './CoverArt.astro';
 import '../styles/post-card.css';
-const { post, big = false } = Astro.props;
+// hang = điện thoại thì thành hàng ảnh nhỏ + tên bài (mục Đọc tiếp cuối bài, kiểu ở blog.css); máy tính vẫn là ảnh bìa.
+const { post, big = false, hang = false } = Astro.props;
 // sizes cố ý để điện thoại màn 3x lấy ảnh cỡ 2x (mắt không phân biệt ở thẻ nhỏ, nhẹ hơn ~40%). srcset do tools/anh/toi-uu-build.mjs tự thêm.
 ---
 <a class:list={['pcard', { big }]} href={`/blog/${post.id}/`} title={post.data.title}>
   <span class="pcard-img"><CoverArt post={post} big={big} /></span>
+  {hang && <span class="pcard-t">{post.data.title}</span>}
 </a>

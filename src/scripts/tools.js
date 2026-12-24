@@ -38,7 +38,7 @@ export function initCalc() {
       res.summary = '';
     }
     out.replaceChildren(...res.nodes); out.hidden = false;
-    document.getElementById('calcCta')?.toggleAttribute('hidden', !res.summary);
+    document.getElementById('calcCta')?.toggleAttribute('hidden', !res.summary && !mau);
     out.dataset.summary = res.summary;
   };
   f.addEventListener('input', run); f.addEventListener('change', run); f.addEventListener('submit', (e) => { e.preventDefault(); run(); });

@@ -37,7 +37,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <h1>Biết trước giá.<br><span class="hl">Biết rõ mình được&nbsp;gì</span>.</h1>
-    <p class="lead">Không phí ẩn, không ép gói. Gói càng dài, giá mỗi tháng càng giảm.</p>
+    <p class="lead">Không phí ẩn, không ép gói. Cùng số buổi, gói càng dài giá mỗi tháng càng giảm.</p>
   </section>
 
 
@@ -46,13 +46,14 @@ const ld = {
       {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
           <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
-          {!hot && <p class="pr-loai">{NHAN[i]}</p>}
-          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1').replace(' –', '\u00a0–')}</h2>{hot && <>{' '}<span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span></>}</div>
+          <p class="pr-loai">{hot ? <span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span> : NHAN[i]}</p>
+          <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1').replace(' –', '\u00a0–')}</h2></div>
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
+          <p class="pr-goi">{g.thang} tháng, {g.buoi} buổi/tuần</p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
-          <p class="pr-sub">Gói {g.thang} tháng, tổng <b>{gon(r.tong)}</b></p>
+          <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi</p>
           <ul class="pr-list">
-            <li><Icon name="check" size={16} strokeWidth={3} />{g.buoi} buổi/tuần, khoảng {vnd(r.giaBuoi)}/buổi</li>
+            <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
             {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đăng ký từng tháng là {gon(r.giaThang + r.tietKiem / g.thang)}/tháng</li>}
           </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Chọn gói này</a>
@@ -102,6 +103,7 @@ const ld = {
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
         <p class="bg-ck bg-bh"><Icon name="life-buoy" size={18} /><span>Bảo hành 1 tháng sau khi hết gói</span></p>
+        <p class="bg-ck bg-bh"><Icon name="info" size={18} /><span>Chưa gồm vé phòng gym</span></p>
         <p class="bg-gom-t bg-out-gom">Gói nào cũng có</p>
         <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
@@ -111,9 +113,8 @@ const ld = {
     <div class="bg-plans" id="bgPlans">
       {K.mucTieu.map((g, i) => (
         <article class="bg-plan card" data-i={i} hidden={i !== 0}>
-          <Khung class="bg-plan-img" caption="Ảnh minh họa"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100"></Khung>
           <div class="bg-plan-tx">
-            <h3>{g.ten}</h3>
+            <h3 class="sr-only">{g.ten}</h3>
             <p class="bg-plan-hook">{g.moDau}</p>
             <p class="bg-plan-nhip"><Icon name="target" size={18} /><span>{g.nhip}</span></p>
           </div>

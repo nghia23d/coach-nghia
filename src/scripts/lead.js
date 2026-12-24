@@ -10,11 +10,11 @@ export function initLead() {
   const goal = new URLSearchParams(location.search).get('muc-tieu'); if (goal && form.goal) form.goal.value = goal;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const f = form.elements, phone = f.phone.value.replace(/[\s.\-()]/g, '');
-    const bad = [['name', f.name.value.trim().length >= 2], ['phone', /^(0|\+?84)\d{9}$/.test(phone)]].filter(([k, v]) => (f[k].setAttribute('aria-invalid', !v), !v));
+    const f = form.elements, phone = f.phone?.value.replace(/[\s.\-()]/g, ''); // chưa có Google Sheet thì form không hỏi tên, số: Zalo đã có sẵn
+    const bad = !f.phone ? [] : [['name', f.name.value.trim().length >= 2], ['phone', /^(0|\+?84)\d{9}$/.test(phone)]].filter(([k, v]) => (f[k].setAttribute('aria-invalid', !v), !v));
     if (bad.length) { err.textContent = bad[0][0] === 'phone' ? 'Số điện thoại chưa đúng: đủ 10 số, bắt đầu bằng 0.' : 'Điền họ tên giúp mình.'; f[bad[0][0]].focus(); return; }
     err.textContent = '';
-    const msg = `Chào Nghĩa, mình muốn được tư vấn:\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
+    const msg = `Chào Nghĩa, mình muốn được tư vấn:${f.phone ? `\n- Tên: ${f.name.value.trim()}\n- SĐT: ${phone}` : ''}\n- Mục tiêu: ${f.goal.value}\n- Hình thức: ${f.mode.value}${f.note.value.trim() ? `\n- Ghi chú: ${f.note.value.trim()}` : ''}`;
     if (SITE.sheetEndpoint) {
       const btn = form.querySelector('[type=submit]'); btn.disabled = true;
       const data = new URLSearchParams(new FormData(form)); data.set('phone', phone); data.set('page', location.pathname);

@@ -6,17 +6,17 @@ import '../styles/pages.css';
 import '../styles/tools.css';
 const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 ---
-<Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc để lại số điện thoại. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
+<Base page="lien-he" title="Liên hệ Nghĩa PT: tư vấn tập luyện" description={`Nhắn Zalo ${phone} hoặc chọn mục tiêu, web soạn sẵn tin. Nghĩa PT trả lời trong ngày, tư vấn lịch tập 1-1 tại ${SITE.area} và online.`}>
   <section class="page-hd page-ph wrap">
     <h1><span class="cum">Nói rõ mục tiêu,</span> <span class="cum"><span class="hl">mình trả lời trong ngày</span>.</span></h1>
   </section>
   <section class="wrap contact">
     <form id="lead" class="card calc" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-      <div class="num-row two">
+      {SITE.sheetEndpoint && <div class="num-row two">
         <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
         <label class="num"><span>Số điện thoại / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-      </div>
+      </div>}
       <div class="num-row two">
         <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>

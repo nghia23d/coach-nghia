@@ -8,14 +8,14 @@ import '../../styles/tools.css';
   <div class="wrap cta-in">
     <div class="cta-tx">
       <h2>Đứng dậy khỏi ghế. <span class="hl">Nhắn mình</span>.</h2>
-      <ol class="cta-steps"><li>Nhắn Zalo, hoặc điền form bên dưới</li><li>Buổi đầu: xem tư thế, chốt mục tiêu, nói rõ chi phí</li><li>Hợp thì tập tiếp, không hợp thì thôi</li></ol>
+      <ol class="cta-steps"><li>Nhắn Zalo, hoặc chọn sẵn vài ý bên dưới</li><li>Buổi đầu: xem tư thế, chốt mục tiêu, nói rõ chi phí</li><li>Hợp thì tập tiếp, không hợp thì thôi</li></ol>
       <form id="lead" class="cta-form" novalidate>
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-        <input type="hidden" name="note" value="">
-        <label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
-        <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        {SITE.sheetEndpoint && <><label class="num"><span>Họ tên</span><input name="name" autocomplete="name" required></label>
+        <label class="num"><span>SĐT / Zalo</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label></>}
         <label class="num"><span>Hình thức</span><select name="mode"><option>Kèm 1-1 tại phòng gym</option><option>Coaching online</option><option>Chưa biết, cần tư vấn</option></select></label>
         <label class="num"><span>Mục tiêu</span><select name="goal"><option>Giảm mỡ</option><option>Tăng cơ</option><option>Khỏe lưng, đẹp tư thế</option><option>Khỏe tổng thể</option></select></label>
+        <label class="num rong"><span>Giờ rảnh, khu bạn ở (không bắt buộc)</span><input name="note" autocomplete="off" maxlength="200" placeholder="Ví dụ: sau 19h, Gò Vấp"></label>
         <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi cho mình' : 'Soạn tin gửi Zalo'}</button>
         <p class="form-err" id="leadErr" role="alert"></p><p class="form-ok" id="leadOk" role="status"></p>
         <p class="form-note">{SITE.sheetEndpoint ? 'Mình gọi lại trong ngày.' : 'Web soạn sẵn tin nhắn, bạn dán vào Zalo rồi gửi.'} Thông tin chỉ dùng để tư vấn, xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>

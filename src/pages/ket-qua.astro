@@ -13,12 +13,12 @@ const me = KQ.banThan;
 const real = KQ.hocVien.filter((h) => h.dongY); // chỉ đăng khi học viên đã đồng ý
 // Chưa có học viên thật: không hiện thẻ mẫu "—", thay bằng cách đo kết quả (trang có nội dung thật, không trông như đang làm dở)
 const DO = [
-  { t: 'Cân nặng trung bình tuần', s: 'Cân mỗi sáng, lấy trung bình 7 ngày. Lệch một hôm vì nước không sao.' },
-  { t: 'Vòng eo, vòng mông', s: 'Đo cùng giờ, cùng chỗ mỗi tuần. Thước dây thường nói thật hơn cái cân.' },
-  { t: 'Ảnh 4 góc mỗi tháng', s: 'Cùng góc, cùng ánh sáng. Đặt hai tấm cạnh nhau mới thấy rõ.' },
-  { t: 'Mức tạ bài chính', s: 'Ghi tạ và rep từng buổi. Tạ tăng đều là dấu hiệu chắc nhất cơ đang khỏe lên.' },
-  { t: 'Mức đau 0–10', s: 'Ai đau lưng, cổ vai gáy tự chấm mỗi tuần, biết đang đỡ thật hay chưa.' },
-  { t: 'Giấc ngủ, năng lượng', s: 'Ngủ mấy tiếng, 3 giờ chiều còn tỉnh không. Thay đổi này thường đến sớm nhất.' },
+  { t: 'Cân nặng trung bình tuần', k: 'Mỗi sáng', s: 'Cân lúc vừa dậy, lấy trung bình 7 ngày. Lệch một hôm vì nước không sao.' },
+  { t: 'Vòng eo, vòng mông', k: 'Mỗi tuần', s: 'Đo cùng giờ, cùng chỗ. Thước dây thường nói thật hơn cái cân.' },
+  { t: 'Ảnh 4 góc', k: 'Mỗi tháng', s: 'Cùng góc, cùng ánh sáng. Đặt hai tấm cạnh nhau mới thấy rõ.' },
+  { t: 'Mức tạ bài chính', k: 'Mỗi buổi', s: 'Ghi tạ và rep. Tạ tăng đều là dấu hiệu chắc nhất cơ đang khỏe lên.' },
+  { t: 'Mức đau 0–10', k: 'Mỗi tuần', s: 'Ai đau lưng, cổ vai gáy tự chấm, biết đang đỡ thật hay chưa.' },
+  { t: 'Giấc ngủ, năng lượng', k: 'Mỗi tuần', s: 'Ngủ mấy tiếng, 3 giờ chiều còn tỉnh không. Thay đổi này thường đến sớm nhất.' },
 ];
 ---
 <Base page="ket-qua" title="Kết quả: cách Nghĩa PT đo tiến bộ" description="Cách Nghĩa PT đo kết quả: cân trung bình tuần, vòng eo, mức tạ, giấc ngủ. Lộ trình mẫu từng tuần; học viên thật chỉ đăng khi có số đo và đồng ý.">
@@ -29,7 +29,8 @@ const DO = [
 
   <section class="wrap">
     <h2 class="sr-only">Sáu thứ mình đo</h2>
-    <div class="kq-do vach">{DO.map((d) => <article><h3>{d.t}</h3><p>{d.s}</p></article>)}</div>
+    <table class="kq-phieu"><thead><tr><th scope="col">Đo gì</th><th scope="col">Đo thế nào</th><th scope="col">Bao lâu một lần</th></tr></thead>
+      <tbody>{DO.map((d) => <tr><th scope="row">{d.t}</th><td>{d.s}</td><td>{d.k}</td></tr>)}</tbody></table>
     <a class="btn btn-ghost kq-do-cta" href="/bang-gia/#cam-ket">Xem cam kết kết quả</a>
   </section>
 

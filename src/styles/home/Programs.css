@@ -14,7 +14,7 @@
 .pg li .icon{color:var(--ok);flex:none;margin-top:3px}
 .pg-price{margin:auto 0 18px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}
 .pg-price b{font:700 clamp(30px,3vw,40px)/1 var(--display);letter-spacing:-.03em;color:var(--text);margin:0 .12em 0 0}.pg-price small{display:block;margin-top:8px;font-size:15px}
-.pg-act{display:flex;gap:10px;flex-wrap:wrap}.pg-act .btn{flex:1;white-space:nowrap}
+.pg-act{display:flex;gap:10px;flex-wrap:wrap}.pg-act .btn{flex:1;white-space:nowrap}.pg-gia{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;color:var(--text);font-weight:600;text-underline-offset:4px}
 .pg-free{display:grid;grid-template-columns:200px 1fr auto;gap:28px;align-items:center;margin-top:20px;padding:16px 28px 16px 16px;border:1px solid var(--line);border-radius:var(--r-lg)}
 .pg-free img{border-radius:12px;aspect-ratio:16/10;object-fit:cover}
 .pg-free h3{font-size:22px;margin:0 0 6px}.pg-free p{margin:0;color:var(--muted);font-size:16px}

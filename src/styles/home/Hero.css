@@ -3,6 +3,7 @@
 .hero-in{position:relative;height:clamp(640px,calc(100svh - 72px),840px);display:flex;flex-direction:column;padding:26px 0 40px}
 .hero-line{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-weight:600;font-size:18px}
 .hero-line p{margin:0}
+@media (min-width:1001px){.hero-line p{font-size:clamp(19px,1.7vw,24px);font-weight:700}}
 .hero-line button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);background:transparent;color:#fff;font:600 15.5px/1 var(--body);cursor:pointer;transition:background .2s}
 .hero-line button:hover{background:rgba(255,255,255,.14)}
 .clk{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--display);font-weight:700;font-feature-settings:"tnum"}
@@ -13,7 +14,7 @@
 .hero-man{position:absolute;z-index:2;left:50%;bottom:0;height:calc(100% - 14px);margin:0;transform:translateX(-51.5%)}
 .hero-man img{display:block;height:100%;width:auto;max-width:none}
 .hero-txt{position:relative;z-index:3;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32%}
-.hero-h{flex:1;font-size:clamp(34px,4.3vw,62px);margin:0;text-wrap:balance}
+.hero-h{flex:1;font-size:clamp(34px,4.6vw,66px);margin:0;text-wrap:balance}
 .hero-act{flex:1}
 .hero-act .lead{font-size:17px;line-height:1.6;color:#fff;margin:0 0 20px}
 .hero-act .hero-cta{flex-wrap:nowrap}

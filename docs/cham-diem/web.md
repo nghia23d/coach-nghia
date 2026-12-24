@@ -49,6 +49,17 @@ Mỗi vòng hai người chấm độc lập, chưa từng thấy web, không bi
 
 Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viết đúng cách form đang chạy, nguồn Fisher đổi sang bản đã bình duyệt, giá online thống nhất, nhãn lỗi ở mục cuộn biến mất dần, giãn khoảng cách trang giá.
 
+**24/12/2026, sau khi hạ độ chói khoảng 8%.** Ba người chấm lạ mỗi vòng, xem ảnh chụp 1440 và 390 px cùng bảng số đo, không biết mục tiêu.
+
+| Vòng | Ba phiếu | Trần dính |
+|---|---|---|
+| 1 | 8,52 · 8,20 · 8,26 | 6,0 (một nhãn đè lên hình, đã sửa) |
+| 2 | 8,79 · 8,12 · 8,26 | không |
+
+Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
+
+Sau vòng 2 đã sửa: ảnh động tác trong bài về tông xanh và có chữ thật; bìa bài viết đặt tiêu đề lên ảnh; thẻ giá có số buổi, tổng tiền, giá một buổi; form bỏ ô tên và số điện thoại vì khách tự gửi bằng Zalo của mình; kết quả đo thành bảng; ảnh nhỏ ở danh sách blog hết bị đen nửa khung.
+
 ### Trang công cụ 3D: bản mới so với bản cũ (23/12/2026)
 
 Chấm mù: mỗi người nhận ảnh máy tính và điện thoại của hai bản, đặt tên A và B, không biết bản nào mới. Bản mới: nhân vật hoạt hình có tóc, quần áo, số đo theo ANSUR II; nền xanh đêm, chữ Inter và Noto Serif Display.

@@ -1,5 +1,5 @@
 /* "10 năm tích tụ": khung ảnh dính màn hình, cuộn để đổi năm */
-.scan{height:480vh;position:relative}
+.scan{height:400vh;position:relative}
 .scan-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;}
 .scan-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
 .scan-h{font:600 18px/1.4 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 18px}
@@ -27,7 +27,7 @@
 /* Viền đỏ dày dần theo năm */
 .scan-frame::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(75% 75% at 40% 45%,transparent 45%,rgba(255,40,70,.75));opacity:var(--danger,0)}
 /* Tia quét xanh lúc "quyết định": đi qua chỗ nào, lỗi chỗ đó chuyển xanh */
-.scan-beam{position:absolute;left:0;right:0;top:var(--beam,-10%);height:3px;z-index:20;background:var(--accent-ink);opacity:0;transition:opacity .2s}
+.scan-beam{position:absolute;left:0;right:0;top:var(--beam,-10%);height:96px;margin-top:-94px;z-index:20;background:linear-gradient(transparent,color-mix(in srgb,var(--accent-ink) 20%,transparent) 97%,var(--accent-ink) 98%);opacity:0;transition:opacity .2s}
 .scan.beaming .scan-beam{opacity:1}
 /* Lỗi trên người */
 .scan-bugs{position:absolute;inset:0;z-index:21;pointer-events:none}

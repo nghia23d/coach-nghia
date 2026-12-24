@@ -12,7 +12,7 @@
 .cta-form .num input,.cta-form .num select{background-color:#fff;color:var(--ink);border-color:transparent}
 .cta-form .num select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23172678' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
 .cta-form .num input:focus,.cta-form .num select:focus{outline:3px solid var(--warm);outline-offset:2px}
-.cta-form .btn{grid-column:1/-1;justify-self:start;min-width:220px}
+.cta-form .rong{grid-column:1/-1}.cta-form .btn{grid-column:1/-1;justify-self:start;min-width:220px}
 .cta-form .form-err,.cta-form .form-ok,.cta-form .form-note{grid-column:1/-1;margin:0}
 .cta-form .form-note{color:#fff;font-size:14.5px;line-height:1.6}.cta-form .form-note a{color:#fff;padding:0;margin:0;display:inline}
 .form-err{color:var(--bad);min-height:1.2em;font-size:15px}.form-ok{color:var(--accent-ink)}.form-ok .btn{display:flex;width:max-content;margin-top:14px}

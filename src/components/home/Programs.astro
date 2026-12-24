@@ -1,6 +1,7 @@
 ---
 import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
+import { SITE } from '../../config.mjs';
 import { G, vnd, gon, tinh } from '../../data/gia.js';
 // Nêu đúng một gói cụ thể kèm điều kiện, không dùng "giá từ" của gói dài nhất
 const g1 = G.kem11.mucTieu[0], r1 = tinh(g1.buoi, g1.thang), [o1, o2] = G.online.goi;
@@ -23,7 +24,8 @@ import '../../styles/home/Programs.css';
             <ul>{p.items.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
             <p class="pg-price"><b>{GIA[p.id][0]}</b>{GIA[p.id][1]}<small>{GIA[p.id][2]}</small></p>
             <div class="pg-act">
-              <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
+              <a class:list={['btn', i ? 'btn-ghost' : 'btn-main']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />{i ? 'Hỏi gói online' : 'Hỏi lịch kèm 1-1'}</a>
+              <a class="pg-gia" href={`/bang-gia/#${p.id === 'online' ? 'online' : 'kem-1-1'}`}>Xem bảng giá</a>
             </div>
           </div>
         </article>

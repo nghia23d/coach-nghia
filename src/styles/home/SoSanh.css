@@ -6,8 +6,9 @@
 .ss tbody td:nth-child(2){color:var(--muted);width:36%}
 .ss thead th:nth-child(2){color:var(--muted)}
 .ss tr>:nth-child(3){background:var(--block);color:#fff;font-weight:600;border-top-color:rgba(255,255,255,.22)}
-.ss thead tr>:nth-child(3){border-radius:var(--r-lg) var(--r-lg) 0 0;padding-top:26px}
-.ss tbody tr:last-child>:nth-child(3){border-radius:0 0 var(--r-lg) var(--r-lg);padding-bottom:28px}
+.ss thead tr>:nth-child(3){border-radius:var(--r-lg) var(--r-lg) 0 0}
+.ss tbody tr:last-child>:nth-child(3){border-radius:0 0 var(--r-lg) var(--r-lg)}
+@media (min-width:761px){.ss thead tr>*{padding-top:26px}.ss tbody tr:last-child>*{padding-bottom:28px}}
 .ss-end{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:28px}
 .ss-end p{margin:0;color:var(--muted);font-size:15.5px;max-width:44em}
 @media (max-width:760px){

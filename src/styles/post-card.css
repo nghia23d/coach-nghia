@@ -25,3 +25,4 @@
 .art-cover .cover-art img{width:auto;border:0;border-radius:0}
 .art-cover .cover-art .cover-art-t{display:none} /* tiêu đề đã có ở h1 ngay trên */
 .art-cover .cover-art .cover-art-b{font-size:14px}
+@media (max-width:600px){.cover-art .mh{top:auto;bottom:10px;right:10px}}

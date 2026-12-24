@@ -1,4 +1,4 @@
-.blog-list{padding-bottom:120px}
+.blog-list{padding-bottom:120px}.blog-list:has(.moi){padding-bottom:24px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 28px;margin-bottom:12px}
 .chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);transition:.25s}
 .chips a:hover{color:var(--text);border-color:var(--text)}
@@ -33,6 +33,12 @@
 .prose img{width:100%;border-radius:var(--r);border:1px solid var(--line);margin:1.8em 0}
 .prose .khung{margin:2em 0}
 .prose .khung img{margin:0;border:0;border-radius:0}
+.dt-2{display:grid;grid-template-columns:1fr 1fr;gap:2px}.dt-2>div{position:relative}.dt-2 img{display:block;width:100%;height:auto}
+.dt-2 b{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:6px;background:rgba(10,13,18,.78);color:#fff;font:600 13.5px/1.45 var(--body)}
+.khung.dt figcaption{display:block;padding:16px 18px;font-size:15.5px;line-height:1.5}.dt figcaption>b{display:block;font-size:18px;color:var(--text)}
+.prose .dt ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 8px;padding:0}.prose .dt li{margin:0;display:flex;gap:8px;color:#DDE3EE}.dt li::before{content:"";flex:none;width:12px;height:7px;margin-top:7px;border:solid var(--accent-ink);border-width:0 0 2px 2px;rotate:-45deg}
+.dt small{font-size:13px}
+@media (max-width:560px){.dt:not(:has(img[height="900"])) .dt-2{grid-template-columns:1fr}.prose .dt ul{display:grid}}
 .prose table{width:100%;border-collapse:collapse;margin:1.6em 0;font-size:16px;display:block;overflow-x:auto}
 .prose th{text-align:left;color:var(--accent-ink);font-size:13px;padding:12px 14px;border-bottom:1px solid var(--line-2);white-space:nowrap}
 .prose td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}.prose td.so{white-space:nowrap}
@@ -53,7 +59,12 @@
 .rel-h{font-size:40px;margin-bottom:24px}
 @media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.pgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>div{padding-bottom:0}.author{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.author img{width:64px;height:64px}}
-@media (min-width:1000px){.art-hd,.art-end{max-width:none}.art-hd h1{max-width:900px}.art-grid{justify-content:start}} /* cả bài chung một mép trái */
+@media (min-width:1000px){.art-end{max-width:none}.art-grid{justify-content:start}
+  .art-top{display:grid;padding-top:104px}.art-top>*{grid-area:1/1;min-width:0}
+  .art-hd{position:relative;z-index:1;display:flex;flex-direction:column;padding:32px 44px 36px;max-width:60%}.art-hd h1{font-size:clamp(34px,3.7vw,54px);margin:auto 0 20px;padding-top:28px}
+  .art-cover .cover-art{height:100%;min-height:470px;aspect-ratio:auto}.art-cover .cover-art-b{display:none}
+  .art-cover .cover-art.photo img.cover-bg{object-position:50% 20%}
+  .art-cover .cover-art.photo::after{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 42%,transparent 72%)}} /* cả bài chung một mép trái */
 .lp{min-height:100vh}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
 .pager>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);text-decoration:none;font-weight:600}
@@ -97,6 +108,7 @@
 .prow-img{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
 .prow-img .cover-art{aspect-ratio:auto;height:100%}.prow-img .cover-art-b{display:none}
 .prow-img .cover-art img{-webkit-mask-image:none;mask-image:none;left:50%;right:auto;translate:-50% 0}
+.prow-img .cover-art.photo img.cover-bg{left:0;translate:none;object-position:68% 50%}.prow-img .cover-art.photo::after{content:none} /* ảnh chụp: phủ kín khung, không cần lớp tối vì không có chữ đè */
 .prow-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .prow-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
 .prow-meta b{color:var(--pop);font-weight:700}

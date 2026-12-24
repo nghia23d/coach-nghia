@@ -43,7 +43,7 @@
 .calc>.num{margin-bottom:12px}
 .num input,.num select{min-height:52px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--text);padding:0 16px;font:600 18px var(--body);width:100%}
 .num select{appearance:none;-webkit-appearance:none;padding-right:44px;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23A9B9EC' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-.num input:focus,.num select:focus{outline:none;border-color:var(--accent)}
+.num input:not([type=range]):focus,.num select:focus{outline:none;border-color:var(--hl);box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 55%,transparent)}
 .ga-top{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-weight:700;color:var(--muted);font-size:14px}
 .ga-bar{flex:1;height:6px;border-radius:9px;background:var(--surface-2);overflow:hidden}.ga-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s var(--ease)}
 .ga-step{border:0;padding:0;margin:0;animation:stepIn .45s var(--ease)}

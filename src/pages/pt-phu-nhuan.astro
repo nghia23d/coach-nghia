@@ -28,7 +28,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 <Base page="pt-phu-nhuan" title="PT kèm 1-1 Phú Nhuận, Tân Bình, Bình Thạnh, Quận 3" description="Thuê PT kèm 1-1 tại Phú Nhuận và quận lân cận: Tân Bình, Bình Thạnh, Gò Vấp, Quận 3, Quận 1. PT từng là dân văn phòng, giáo án theo giờ làm. Nhắn Zalo tư vấn." crumbs={[{ name: 'PT Phú Nhuận', url: '/pt-phu-nhuan/' }]}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
-    <h1>PT kèm 1&#8288;-&#8288;1 Phú&nbsp;Nhuận</h1>
+    <h1><span class="cum">PT kèm 1&#8288;-&#8288;1</span> <span class="cum">Phú&nbsp;Nhuận</span></h1>
     <p class="lead">Dân văn phòng ở Phú Nhuận và 5 quận lân cận: tập sau giờ làm, có người đứng cạnh sửa từng động tác.</p>
     <div class="hero-cta">
       <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
@@ -38,9 +38,8 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec wrap">
     <h2 class="h2">Phú Nhuận và <span class="hl">các quận giáp ranh</span></h2>
-    <div class="area-grid">
-      {NEAR.map((n) => <article class="card area"><h3>PT {n.d}</h3><p>{n.s}</p></article>)}
-    </div>
+    <dl class="khu">{NEAR.map((n) => <div><dt>PT {n.d}</dt><dd>{n.s}</dd></div>)}</dl>
+    <p class="khu-chu">Mình đến phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Giá chưa gồm vé phòng gym.</p>
   </section>
 
   <section class="sec wrap">

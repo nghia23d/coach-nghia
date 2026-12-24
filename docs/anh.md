@@ -5,9 +5,10 @@ Mọi lệnh tạo ảnh cần Chrome. Playwright chưa có trình duyệt thì 
 | Ảnh | Nằm ở | Nguồn, lệnh |
 |---|---|---|
 | Nhân vật Nghĩa PT (ảnh AI theo ảnh thật, nền trong suốt) | `public/assets/nhan-vat/` | gốc `brand/nhan-vat-ai/`, đã tách nền ở `brand/nhan-vat-cat/`; `npm run nap-anh` |
-| Cảnh "10 năm tích tụ" (7 khung) | `public/assets/anh/tich-tu-0..6.webp` | gốc `brand/tich-tu/f0..f6.png`; `npm run nap-anh` |
+| Cảnh "10 năm tích tụ" (7 khung) | `public/assets/anh/tich-tu-0..6.webp` | gốc `brand/tich-tu/f0..f6.png`; `python3 tools/anh/canh-tich-tu.py` (tóc về nâu, nền xanh đêm). `npm run nap-anh` nạp màu gốc, chạy xong phải chạy lại lệnh này |
 | Ảnh bìa bài blog | web tự ghép lúc build | `components/CoverArt.astro` + `pose` trong bài + `src/data/nhan-vat.json` |
 | Ảnh trong bài blog (bảng, cột, các bước, động tác) | `public/assets/blog/<slug>/` | `tools/anh/specs/<slug>.json`; `npm run anh` |
+| Ảnh động tác trong bài (bắt đầu, kết thúc) | `public/assets/dong-tac/<mã bài>-1.webp`, `-2.webp` | `python3 tools/anh/dong-tac.py`; mã bài lấy từ spec `type: "exercise"`. Lúc build, `khungAnh` trong `astro.config.mjs` thay ảnh ghép sẵn chữ bằng hai ảnh này và chữ thật. Ảnh ghép trong `blog/<slug>/` chỉ còn cho CMS xem trước |
 | Ảnh chụp minh họa trong bài (ảnh AI) | như trên | `node tools/anh/gan-anh-that.mjs <thư mục PNG> <manifest.jsonl>`; trong spec ghi `type: "photo"` để `npm run anh` không vẽ đè |
 | Ảnh và clip động tác | `public/assets/bai-tap/` | `npm run bai-tap` (cần ffmpeg); nguồn free-exercise-db (Unlicense) hoặc video CC0 trong bảng `VIDEO`, `CUT` của `tools/anh/bai-tap.mjs` |
 | Banner mạng xã hội | `brand/banner/` | chữ ở mảng `BANNERS` trong `tools/banner/tao-banner.mjs`; `npm run banner`. Ảnh `public/assets/banner/web-*.webp` là bản cũ, web không dùng |

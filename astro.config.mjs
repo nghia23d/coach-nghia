@@ -12,11 +12,12 @@ await writeFile('public/assets/favicon.svg', faviconSvg(tokens));
 // (chỉ với ảnh có mô tả bắt đầu bằng "Ảnh minh họa"; mô tả chi tiết vẫn nằm trong alt cho Google và trình đọc màn hình).
 // Khung vẽ bằng CSS (blog.css .khung) theo màu web, logo lấy từ logo.mjs: đổi logo hay tông màu không cần tạo lại ảnh.
 // Làm sau khi build (HTML tĩnh) vì bộ markdown mặc định của Astro 7 không nhận rehype plugin.
-// Ảnh động tác lấy từ free-exercise-db (tools/anh/specs, type exercise) thì chân khung ghi rõ nguồn.
+// Ảnh động tác (tools/anh/specs, type exercise): thay ảnh in sẵn chữ bằng hai ảnh sạch ở assets/dong-tac (tools/anh/dong-tac.py), tên bài và lưu ý là chữ thật, ghi rõ nguồn.
 const SPEC = 'tools/anh/specs';
-const dongTac = new Set((await Promise.all((await readdir(SPEC)).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(join(SPEC, f), 'utf8')).filter((x) => x.type === 'exercise').map((x) => `/assets/blog/${f.slice(0, -5)}/${x.file}`)))).flat());
+const dongTac = new Map((await Promise.all((await readdir(SPEC)).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(join(SPEC, f), 'utf8')).filter((x) => x.type === 'exercise').map((x) => [`/assets/blog/${f.slice(0, -5)}/${x.file}`, x])))).flat());
 const khungAnh = (html) => html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img) => {
-  if (dongTac.has(img.match(/\bsrc="([^"?]+)/)?.[1])) return `<figure class="khung">${img}<figcaption><span>Động tác mẫu, ảnh: free-exercise-db</span></figcaption></figure>`;
+  const dt = dongTac.get(img.match(/\bsrc="([^"?]+)/)?.[1]);
+  if (dt) return `<figure class="khung dt"><div class="dt-2">${['Bắt đầu', 'Kết thúc'].map((t, i) => `<div><img src="/assets/dong-tac/${dt.id}-${i + 1}.webp" alt="${dt.label}: ${t.toLowerCase()}"><b>${t}</b></div>`).join('')}</div><figcaption><b>${dt.label}</b><ul>${(dt.cues || []).map((c) => `<li>${c}</li>`).join('')}</ul><small>Ảnh: free-exercise-db</small></figcaption></figure>`;
   if (!/\balt="Ảnh minh họa/.test(img)) return `<figure class="khung">${img}</figure>`; // bảng, biểu đồ, hình các bước: không cần chân khung
   return `<figure class="khung">${img}<figcaption aria-hidden="true">${logoSvg(20, 'khung-logo')}<span>Ảnh minh họa</span></figcaption></figure>`;
 }).replace(/<td>(\d[^<]{0,11})<\/td>/g, '<td class="so">$1</td>'); // ô số ngắn ("3 x 8–10", "2 phút"): không gãy dòng

@@ -39,7 +39,7 @@
       "hien": true,
       "minhHoa": true,
       "ten": "Nữ mới tập tạ",
-      "moTa": "lộ trình mẫu, 20 tuần",
+      "moTa": "mẫu 20 tuần",
       "anh": "/assets/nhan-vat/nu-ta-don.webp",
       "slides": [
         {
@@ -72,7 +72,7 @@
       "hien": true,
       "minhHoa": true,
       "ten": "Bận, ngủ ít",
-      "moTa": "lộ trình mẫu, 20 tuần",
+      "moTa": "mẫu 20 tuần",
       "anh": "/assets/nhan-vat/ban-lam-viec.webp",
       "slides": [
         {
@@ -105,7 +105,7 @@
       "hien": true,
       "minhHoa": true,
       "ten": "Gầy, khó lên cân",
-      "moTa": "lộ trình mẫu, 24 tuần",
+      "moTa": "mẫu 24 tuần",
       "anh": "/assets/nhan-vat/bua-sang.webp",
       "slides": [
         {
@@ -134,7 +134,7 @@
       "hien": true,
       "minhHoa": true,
       "ten": "Hay bỏ giữa chừng",
-      "moTa": "lộ trình mẫu, 14 tuần",
+      "moTa": "mẫu 14 tuần",
       "anh": "/assets/nhan-vat/dien-thoai.webp",
       "slides": [
         {

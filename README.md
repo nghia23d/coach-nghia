@@ -91,7 +91,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 3. Hàm tính trả về `{ nodes, summary }`, thêm vào `{ body, orm }` trong `src/scripts/tools.js`; công thức thuần đặt ở `calc.js`.
 4. Hình trên thẻ: một nhánh theo `id` trong `components/ToolCard.astro` và `.is-<id>` trong `styles/cong-cu.css`.
 
-Tên dễ nhầm: `src/data/tools.js` là danh sách công cụ, `src/scripts/tools.js` là phần tính toán; `styles/tools.css` cho trang từng công cụ, `cong-cu.css` cho trang danh sách.
+Tên dễ nhầm: `src/data/tools.js` là danh sách công cụ, `src/scripts/tools.js` là phần tính toán; `styles/tools.css` cho trang từng công cụ, `cong-cu.css` cho trang danh sách; `styles/moi.css` là dải mời liên hệ (dưới kết quả công cụ, cuối trang blog, cuối trang PT Phú Nhuận).
 
 ### Ngoài `src/`
 `tools/` lệnh tạo ảnh và kiểm tra · `scripts/` deploy · `brand/` ảnh gốc · `public/assets/` ảnh web dùng · `integrations/` Google Apps Script · `.pages.yml` cấu hình CMS.

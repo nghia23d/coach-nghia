@@ -19,3 +19,4 @@
   .ss tbody td{padding:12px 14px 12px 0;border-top:0}.ss tbody td:nth-child(3){padding-left:14px;border-radius:var(--r)}.ss thead th:nth-child(2){padding-left:0}
   .ss thead tr>:nth-child(3),.ss tbody tr:last-child>:nth-child(3){border-radius:var(--r)}.ss thead tr>:nth-child(3){background:none}
 }
+@media (max-width:760px){.ss tbody tr:is(:nth-child(2),:nth-child(3)){display:none}.ss tbody tr{padding-bottom:14px}} /* điện thoại giữ hai dòng đáng so nhất */

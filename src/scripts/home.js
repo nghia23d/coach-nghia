@@ -21,7 +21,7 @@ function sitClock() {
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
     if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
     const t = p - START - Math.min(60, Math.max(0, p - TRUA));
-    return t >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Từ 8:30, trừ giờ trưa, bạn ngồi' : 'Vào làm 8:30 thì bạn đã ngồi'];
+    return t >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Nếu vào làm lúc 8:30, trừ giờ trưa, bạn đã ngồi' : 'Nếu vào làm lúc 8:30, bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;

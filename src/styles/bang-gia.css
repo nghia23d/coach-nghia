@@ -70,7 +70,7 @@
 /* Gợi ý dưới thanh kéo */
 /* Kế hoạch theo mục tiêu (đổi khi chọn mục tiêu) */
 .bg-plans{margin-top:18px}
-.bg-plan{padding:26px 28px}
+.bg-plan{padding:24px 0 0}
 .bg-plan-tx{display:grid;grid-template-columns:1.15fr .85fr;gap:20px 32px;align-items:start;margin-bottom:14px}
 .bg-plan-hook{margin:0;font-size:18px;line-height:1.6;color:var(--text)}
 .bg-plan[hidden]{display:none}
@@ -82,7 +82,8 @@
 .bg-plan-nhip{display:flex;gap:10px;margin:0;padding:14px 16px;border-radius:12px;background:var(--surface-2);font-size:16px;line-height:1.55}.bg-plan-nhip .icon{color:var(--accent-ink);flex:none;margin-top:2px}
 /* Một buổi tập */
 .bg-h3{font-size:clamp(28px,3.4vw,42px);margin:72px 0 22px}
-#cam-ket{padding-top:88px}
+/* Cam kết: dải xanh tràn hai mép, hai cột chữ không khung, là chỗ nghỉ mắt giữa các thẻ */
+#cam-ket{margin-top:88px;padding:72px 0 76px}
 .bg-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.1fr 2.2fr 1.3fr 1fr;gap:28px}.bg-flow>li:nth-child(2){border-color:var(--accent)} /* bề ngang theo số phút từng phần */
 .bg-flow span{display:inline-block;font:700 15px var(--display);color:var(--accent-ink);margin-bottom:8px}
 .bg-flow b{display:block;font-size:17px;margin-bottom:6px}
@@ -176,3 +177,5 @@
   /* ba thẻ đã có giá: bảng tự tính để đóng, bấm "Xem chi tiết gói" hoặc nút này mới mở */
   #kem-1-1.dong :is(.bg-calc,.bg-plans){display:none}#kem-1-1.dong .bg-mo{display:flex;margin-top:18px}.bg-out-gom{margin-top:28px}
 }
+.bg-cam .bg-promises{gap:36px 64px;margin-top:32px}.bg-cam .bg-promise{padding:26px 0 0;border:0;border-top:2px solid rgba(255,255,255,.5);border-radius:0;background:none}
+.bg-card .btn{white-space:nowrap}

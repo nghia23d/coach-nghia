@@ -1,5 +1,5 @@
 ---
-// Đầu trang: "hôm nay bạn đã ngồi mấy giờ, mấy phút" cỡ khổng lồ, Nghĩa đứng ngay chỗ dấu hai chấm.
+// Đầu trang: bên trái là lời giới thiệu rồi tới "hôm nay bạn đã ngồi mấy tiếng, mấy phút" cỡ lớn, đọc liền một mạch; bên phải là Nghĩa.
 // Số chạy theo giờ thật (scripts/home.js, sitClock). Không có JS thì vẫn đúng: một ngày làm việc 8 giờ 00 phút.
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
@@ -9,27 +9,25 @@ const g1 = G.kem11.mucTieu[0]; // nêu đúng một gói cụ thể như Program
 ---
 <section class="hero blue">
   <div class="wrap hero-in">
-    <div class="hero-line">
-      <p id="sitNote" aria-live="polite">Mỗi ngày đi làm, bạn ngồi khoảng</p>
-      <button type="button" id="sitReset" hidden><span>Vừa đứng dậy? </span>Đếm lại</button>
-    </div>
-    <p class="sr-only" id="sitSr">8 tiếng 0 phút</p>
-    <div class="clk" aria-hidden="true">
-      <div><b id="sitH">8</b><span>tiếng</span></div>
-      <div><b id="sitM">00</b><span>phút</span></div>
-    </div>
-    <figure class="hero-man"><img src="/assets/nhan-vat/hero-ta.webp" alt="Hình minh họa Nghĩa PT khoanh tay, cười" width="1000" height="1282" fetchpriority="high"></figure>
-    <div class="hero-txt">
+    <div class="hero-trai">
       <h1 class="hero-h">PT cho người ngồi <span class="hl">8&nbsp;tiếng</span> một&nbsp;ngày.</h1>
       <div class="hero-act">
-        <p class="lead">Mình cũng từng vậy: <b>hơn 10 năm code AI</b>, rồi thành PT. Kèm 1-1 <b>quanh Phú Nhuận hoặc online</b>, tập theo giờ làm của bạn.</p>
+        <p class="lead">Mình cũng từng vậy: <b>hơn 10 năm code AI</b>, rồi thành PT. <br class="br-pc">Kèm 1-1 <b>quanh Phú Nhuận hoặc online</b>, tập theo giờ làm của bạn.</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a>
           <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
         </div>
         <p class="hero-gia"><a href="/bang-gia/">Kèm 1-1 gói {g1.thang} tháng: {gon(tinh(g1.buoi, g1.thang).giaThang)}/tháng</a></p>
-        <small>Hình minh họa</small>
+      </div>
+      <div class="hero-gio">
+        <div class="hero-line">
+          <p id="sitNote" aria-live="polite">Mỗi ngày đi làm, bạn ngồi khoảng</p>
+          <button type="button" id="sitReset" hidden><span>Vừa đứng dậy? </span>Đếm lại</button>
+        </div>
+        <p class="sr-only" id="sitSr">8 tiếng 0 phút</p>
+        <div class="clk" aria-hidden="true"><b id="sitH">8</b><span>tiếng</span><b id="sitM">00</b><span>phút</span></div>
       </div>
     </div>
+    <figure class="hero-man"><img src="/assets/nhan-vat/hero-ta.webp" alt="Hình minh họa Nghĩa PT khoanh tay, cười" width="1000" height="1282" fetchpriority="high"><figcaption class="mh">Minh họa</figcaption></figure>
   </div>
 </section>

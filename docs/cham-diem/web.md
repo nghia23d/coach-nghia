@@ -60,6 +60,7 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 5 | 8,93 · 8,35 · 8,48 | không |
 | 6 | 8,86 · 8,49 · 8,54 | không |
 | 7 | 8,74 · 8,11 · 8,21, tính trần còn 7,5 cả ba | da người ngả tím ở ảnh động tác |
+| 8 | 8,77 · 8,62 · 8,28, không ai tính trần | đồng hồ đầu trang tách hai góc, trang chủ dài 15 màn trên điện thoại, form phải tự dán |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -82,6 +83,8 @@ Sau vòng 6 đã sửa: đồng hồ đầu trang trừ một tiếng nghỉ tr�
 Vòng 7 tụt là do đợt sửa sau vòng 6: phủ lớp xanh lên ảnh động tác cho hợp tông làm da ngả tím, ảnh bìa bài trên điện thoại cắt mất đầu, dòng chữ cạnh đồng hồ dài quá chạm tóc. Từ nay ảnh có người thì chỉ hạ màu, không phủ màu, và xem ảnh chụp 390, 1280, 1440 trước khi đưa đi chấm.
 
 Sau vòng 7 đã sửa: ba lỗi trên; thẻ bài viết khai sai chiều cao ảnh nên xén phẳng tóc; nhãn trên người ở cảnh cuộn không che tay, mặt; trang Kết quả có biểu đồ mẫu ghi rõ "Số liệu mẫu"; thẻ giá có nút Zalo riêng, máy tính giá mở sẵn đúng gói đang tô nổi, giá online ghi trọn gói; ảnh phòng tập đầu trang đủ sáng để nhận ra, điện thoại thì bỏ; form có lối gửi SMS trên điện thoại, máy tính dặn Ctrl+V; công cụ cơ thể trên điện thoại cất hình khi chọn mục tiêu, hiện lại khi kéo thời gian; đoạn chat trên điện thoại hiện hai tình huống trước.
+
+Sau vòng 8 đã sửa: đầu trang gom đồng hồ thành một dòng lớn dưới tiêu đề, người đứng trọn bên phải; trang chủ điện thoại bớt mục phụ, ngắn đi một màn rưỡi; form hiện lại tin đã chép và chỉ cách dán; bảng giá ghi thêm giá đóng lẻ, mục cam kết thành mảng xanh; "Nhật ký cơ thể" còn hai ảnh lớn; công cụ cơ thể trên điện thoại giữ nửa người trên khi chọn mục tiêu, kèm BMI và mỡ cạnh hình.
 
 Niềm tin là mục kéo điểm cả bảy vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 

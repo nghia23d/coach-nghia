@@ -30,7 +30,9 @@ export function initLead() {
     // Một lần bấm: chép xong thì mở Zalo luôn. Lời dặn và nút vẫn nằm lại ở đây, phòng khi trình duyệt chặn mở tab hoặc khách quay lại
     const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở lại Zalo' });
     (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => {
-      ok.replaceChildren(`Đã chép. Trong Zalo, ${matchMedia('(hover:hover) and (pointer:fine)').matches ? 'bấm vào ô chat, nhấn Ctrl+V' : 'nhấn giữ ô chat, chọn Dán'} rồi bấm Gửi.`, nut);
+      const cach = matchMedia('(hover:hover) and (pointer:fine)').matches ? `bấm vào ô chat, nhấn ${/Mac/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'}` : 'nhấn giữ ô chat, chọn Dán';
+      const xem = Object.assign(document.createElement('p'), { className: 'form-xem', textContent: msg });
+      ok.replaceChildren(`Đã chép tin này. Trong Zalo, ${cach} rồi bấm Gửi.`, xem, nut);
       const w = window.open(SITE.zalo, '_blank'); if (w) w.opener = null; else { nut.textContent = 'Mở Zalo để dán'; nut.focus(); }
     }, () => { nut.textContent = 'Mở Zalo'; ok.replaceChildren(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`, nut); });
   });

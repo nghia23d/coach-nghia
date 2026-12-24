@@ -9,6 +9,7 @@ import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
 import KQ from '../data/ket-qua.json';
 import '../styles/pages.css';
+import '../styles/moi.css';
 // Dữ liệu ở src/data/ket-qua.json (sửa trong Pages CMS). Chưa có dữ liệu thật thì hiện mẫu ghi "Minh họa".
 const me = KQ.banThan;
 const real = KQ.hocVien.filter((h) => h.dongY); // chỉ đăng khi học viên đã đồng ý
@@ -44,12 +45,11 @@ const DO = [
     <StoryReel id="reelKq" />
   </section>
 
+  {me.truoc && me.sau ? (
   <section class="wrap kq">
     <div class="kq-me">
       {/* Thanh kéo trước/sau chỉ hiện khi có ảnh chụp thật của Nghĩa (ket-qua.json: banThan) */}
-      {me.truoc && me.sau
-        ? <Khung caption="Ảnh của Nghĩa"><Compare before={me.truoc} after={me.sau} alt="hành trình của Nghĩa" /></Khung>
-        : <figure class="nv-o kq-hinh"><img src="/assets/nhan-vat/ban-lam-viec.webp" alt="Nhân vật minh họa Nghĩa ngồi trước laptop" width="700" height="788" loading="lazy"><figcaption class="mh">Hình minh họa</figcaption></figure>}
+      <Khung caption="Ảnh của Nghĩa"><Compare before={me.truoc} after={me.sau} alt="hành trình của Nghĩa" /></Khung>
       <div>
         <h2 class="h2">Người đầu tiên mình kèm là chính mình</h2>
         <p class="lead">{me.moTa || 'Ngồi code 8 tiếng, lưng mỏi, bụng to dần. Rồi sửa từng thói quen nhỏ, đo lại rồi mới đi tiếp. Giờ mình kèm học viên cũng vậy.'}</p>
@@ -58,6 +58,12 @@ const DO = [
       </div>
     </div>
   </section>
+  ) : (
+  <section class="wrap moi"><div class="calc-cta card blue">
+    <div><b>Muốn biết lộ trình của bạn ra sao?</b><p>Nhắn mục tiêu và giờ rảnh, mình trả lời trong ngày.</p></div>
+    <div class="calc-cta-btns"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo hỏi lộ trình</a><a class="btn btn-ghost" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a></div>
+  </div></section>
+  )}
 
   {real.length > 0 ? (
     <section class="sec wrap">

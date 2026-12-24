@@ -42,7 +42,7 @@ export function initScan() {
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
       const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.28 + j * 0.03, fixed = raw >= 5.2 || (b.dang && s >= 4) || (beaming && beam * 105 - 3 > y);
-      el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
+      el.classList.toggle('on', on); el.classList.toggle('fixed', fixed); el.classList.toggle('het', !!b.dang && s > 4);
     });
     put(hours, fmt(yrs * 2000));
     put(snack, `${fmt(yrs * 250)} lần`, f > 0.5 && f < 4 ? 'bad' : '');

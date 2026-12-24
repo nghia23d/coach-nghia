@@ -54,26 +54,26 @@ const ld = {
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
           <p class="pr-goi">{g.thang} tháng, <span>{g.buoi} buổi/tuần</span></p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
-          <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi</p>
+          <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi{r.tietKiem > 0 && <><br />Đóng lẻ từng tháng: {gon(tinh(g.buoi, 1).giaThang)}/tháng</>}</p>
           <ul class="pr-list">
-            <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
-            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đóng từng tháng: {gon(tinh(g.buoi, 1).giaThang)}. Cả gói rẻ hơn {gon(r.tietKiem)}</li>}
+            <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng</li>
+            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Cả gói rẻ hơn đóng lẻ {gon(r.tietKiem)}</li>}
           </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói này</a>
           <a class="pr-ct" href="#kem-1-1" data-chon={i}>Xem chi tiết gói</a>
         </article>
       ); })}
     </div>
-    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói. Giá chưa gồm vé phòng gym.</span></p>
+    <p class="pr-chung"><Icon name="shield-check" size={20} /><span>Cả ba gói: mỗi buổi 60–75 phút, giáo án và thực đơn món Việt riêng, <a href="#cam-ket">cam kết kết quả sau 3 tháng</a>, bảo hành 1 tháng sau khi hết gói. Giá chưa gồm vé phòng gym.</span></p>
     <div class="pr-strip">
-      <p><Icon name="scan-search" size={20} /><span>Chỉ cần sửa tư thế? <b>Buổi lẻ {vnd(K.buoiLe)}</b></span></p>
+      <p><Icon name="scan-search" size={20} /><span>Muốn thử trước? <a href={SITE.zalo} target="_blank" rel="noopener">Đặt một buổi lẻ {vnd(K.buoiLe)}</a></span></p>
       <p><Icon name="smartphone" size={20} /><span>Tập ở nhà? <a href="#online">Coaching online {gon(O.goi[0].gia)} cho {O.goi[0].thang} tháng</a></span></p>
     </div>
   </section>
 
   <section class="wrap bg-sec" id="kem-1-1">
     <div class="bg-hd">
-      <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay. Mỗi buổi 60–75 phút ở phòng gym gần nhà hoặc chỗ làm.</p></div>
+      <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay. Tập ở phòng gym gần nhà hoặc chỗ làm.</p></div>
       <button type="button" class="btn btn-ghost bg-mo" id="bgMo" aria-controls="bgCalc" aria-expanded="false">Mở bảng tự tính giá</button>
     </div>
     <div class="bg-calc" id="bgCalc">
@@ -114,7 +114,7 @@ const ld = {
 
     <div class="bg-plans" id="bgPlans">
       {K.mucTieu.map((g, i) => (
-        <article class="bg-plan card" data-i={i} hidden={i !== CHINH}>
+        <article class="bg-plan" data-i={i} hidden={i !== CHINH}>
           <div class="bg-plan-tx">
             <h3 class="sr-only">{g.ten}</h3>
             <p class="bg-plan-hook">{g.moDau.split(/(?<=\.)\s/).slice(1).join(' ') || g.moDau}</p>
@@ -137,7 +137,7 @@ const ld = {
     <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
   </section>
 
-  <section class="wrap bg-sec" id="cam-ket">
+  <section class="bg-sec bg-cam blue" id="cam-ket"><div class="wrap">
     <h2 class="h2">Cam kết và bảo hành</h2>
     <p class="lead">{K.camKet.moDau}</p>
     <div class="bg-promises">
@@ -163,7 +163,7 @@ const ld = {
         </div>
       )}
     </div>
-  </section>
+  </div></section>
 
   <section class="wrap bg-sec" id="online">
     <div class="bg-on-hd">
@@ -187,7 +187,7 @@ const ld = {
             <h3>{g.ten}{g.nhan && <span class="bg-tag">{g.nhan}</span>}</h3>
             <p class="bg-price"><b>{gon(g.gia)}</b></p>
             <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
-            <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói {g.ten}</a>
+            <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi gói {g.ten}</a>
           </article>
         ))}
         <p class="bg-on-why"><Icon name="info" size={16} /><span>{O.viSao6Thang}</span></p>

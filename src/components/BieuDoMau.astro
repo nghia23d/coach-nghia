@@ -14,7 +14,7 @@ const n1 = (v) => v.toLocaleString('vi-VN', { minimumFractionDigits: 1 });
 const x = (t) => L + (t / TUAN) * (W - L - P);
 ---
 <figure class="bdm">
-  <figcaption><b>Cân đứng yên 3 tuần, eo vẫn giảm 2&nbsp;cm.</b> Chỉ nhìn cân thì tuần 7 dễ bỏ cuộc.</figcaption>
+  <figcaption><span class="bdm-nhan">Số liệu mẫu</span><b>Ví dụ: cân đứng yên 3 tuần, eo vẫn giảm 2&nbsp;cm.</b> Chỉ nhìn cân thì tuần 7 dễ bỏ cuộc.</figcaption>
   {HANG.map((h) => (
     <div class="bdm-o">
       <p>{h.t} <span>({h.u})</span></p>
@@ -28,5 +28,5 @@ const x = (t) => L + (t / TUAN) * (W - L - P);
     </div>
   ))}
   <div class="bdm-truc" aria-hidden="true">{[0, 4, 7, 12].map((t) => <span style={`left:${(x(t) / W) * 100}%`}>{t ? `Tuần ${t}` : 'Bắt đầu'}</span>)}</div>
-  <p class="bdm-mau">Số liệu mẫu để dễ hình dung, không phải kết quả của ai.</p>
+  <p class="bdm-mau">Số tự đặt để dễ hình dung, không phải kết quả của ai.</p>
 </figure>

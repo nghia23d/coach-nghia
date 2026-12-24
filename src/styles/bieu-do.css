@@ -1,6 +1,7 @@
 /* Biểu đồ mẫu đầu trang Kết quả (components/BieuDoMau.astro) */
 .bdm{margin:0;padding:26px 28px 22px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line)}
 .bdm figcaption{margin:0 0 20px;font-size:16px;line-height:1.5;color:var(--muted)}.bdm figcaption b{display:block;font:700 21px/1.35 var(--display);letter-spacing:-.015em;color:var(--text)}
+.bdm-nhan{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:8px;background:var(--surface-2);color:var(--text);font-size:14px;font-weight:600;line-height:1.3}
 .bdm-o p{margin:0 0 6px;font-weight:600;font-size:15px}.bdm-o span{color:var(--muted);font-weight:400}.bdm-o+.bdm-o{margin-top:18px}
 .bdm svg{display:block;width:100%;height:auto;overflow:visible}
 .bdm-ky{fill:var(--tint)}

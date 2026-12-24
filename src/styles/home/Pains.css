@@ -1,3 +1,4 @@
+@media (min-width:901px){html .pains{padding-top:36px}} /* cảnh cuộn ở trên đã có sẵn khoảng trống */
 /* Bảng tự chấm triệu chứng: mỗi vấn đề một dòng, bấm để tích */
 .pain-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
 .pain-hd{position:sticky;top:104px}

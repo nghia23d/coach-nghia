@@ -11,7 +11,7 @@ export function initBodyFig() {
   const $ = (id) => document.getElementById(id), f = $('calc'), box = $('bfHinh'); if (!f || !box) return;
   const tl = $('bfT'), play = $('bfPlay'), now = $('bfNow'), end = $('bfEnd'), src = $('bfSrc'), title = $('bfTitle'), row = $('bfMau'), card = box.closest('.bf-card');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bars = [...f.querySelectorAll('.truot')], nv = mount2D(box);
-  // Điện thoại: hình dính ở trên lúc kéo số; tới phần chọn mục tiêu thì trượt lên, trả lại nửa màn cho form (CSS: .bd-top.qua). Tới thanh thời gian, hoặc bấm vào nó, thì hiện lại vì thanh đó làm hình đổi dáng
+  // Điện thoại: hình dính ở trên lúc kéo số; tới phần chọn mục tiêu thì chỉ còn nửa trên, nhường chỗ cho form (CSS: .bd-top.qua). Tới thanh thời gian, hoặc bấm vào nó, thì hiện đủ người vì thanh đó làm hình đổi dáng
   const top = box.closest('.bd-top'), ctl = play.closest('.bf-ctl'), qua = new Map(); let xem = false;
   const xet = () => top.classList.toggle('qua', !!qua.get($('goal-label')) && !qua.get(ctl) && !xem);
   const io = new IntersectionObserver((xs) => { for (const x of xs) qua.set(x.target, x.isIntersecting); xet(); }, { rootMargin: '9999px 0px -48% 0px' }); // đã lên quá giữa màn
@@ -30,6 +30,7 @@ export function initBodyFig() {
     const t = +tl.value / 100, M = mix(P.M, P.G, t), w = Math.round(t * P.weeks); fill(tl); nv.at(t);
     const so = [t === 0 ? 'Hôm nay' : t === 1 ? `Mục tiêu${P.weeks ? `, tuần ${P.weeks}` : ''}` : `Tuần ${w}`, `${n1(M.kg)} kg`, `${n1(M.bf)}% mỡ`, `BMI ${n1(bmi(M.kg, M.cm))}`];
     now.innerHTML = so.map((x, i) => (i ? `<span>${x}</span>` : `<b>${x}</b>`)).join(' '); tl.setAttribute('aria-valuetext', so.join(', '));
+    $('bfTom').innerHTML = `<span>BMI<b>${n1(bmi(M.kg, M.cm))}</b></span><span>Mỡ<b>${n1(M.bf)}%</b></span>`; // điện thoại: số đổi ngay cạnh hình khi đang kéo
   };
   const chips = () => {
     const sex = f.sex.value || 'nam'; if (row.dataset.sex !== sex) { row.dataset.sex = sex; row.innerHTML = ['Dáng của bạn', ...MAU[sex].flatMap(([, t]) => t || [])].map((t, i) => `<button type="button" data-i="${i - 1}">${t}</button>`).join(''); }

@@ -28,7 +28,7 @@
 /* Góc dưới: phía trên là chỗ của các nhãn lỗi */
 .scan-frame .mh{top:auto;bottom:14px;z-index:21}
 /* Viền đỏ dày dần theo năm */
-.scan-frame::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(75% 75% at 40% 45%,transparent 45%,rgba(255,40,70,.75));opacity:var(--danger,0)}
+.scan-frame::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(82% 82% at 40% 48%,transparent 62%,rgba(255,40,70,.8));opacity:var(--danger,0)}
 /* Lỗi trên người */
 .scan-bugs{position:absolute;inset:0;z-index:21;pointer-events:none}
 .bug{position:absolute;display:flex;align-items:center;gap:5px;transform:translate(-5px,-50%) scale(.3);opacity:0;transition:opacity .12s,left .35s,top .35s,transform .45s cubic-bezier(.3,1.6,.5,1);font:700 13px/1 var(--body);color:#fff;white-space:nowrap}
@@ -39,12 +39,13 @@
 .bug i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #E5566B}
 .bug b{font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(120,24,42,.9)}
 .bug.on.fixed{opacity:0;transition:opacity .3s .4s} /* gạch xong thì mờ đi, trên người chỉ còn lỗi chưa sửa */
+.bug.het{visibility:hidden}
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--block);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.75)}
 /* Điện thoại: lối tắt cho người muốn xem giá trước */
 .scan-bo{display:none}
-@media (max-width:900px){.scan-bo{position:absolute;left:10px;bottom:12px;z-index:22;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(8,13,42,.72);color:#fff;font:600 14px/1 var(--body);text-decoration:none}.scan.done .scan-bo{visibility:hidden}.bug.on.fixed{transition:opacity .2s}}
+@media (max-width:900px){.scan{height:330vh}.scan-bo{position:absolute;left:10px;bottom:12px;z-index:22;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(8,13,42,.72);color:#fff;font:600 14px/1 var(--body);text-decoration:none}.scan.done .scan-bo{visibility:hidden}.bug.on.fixed{transition:opacity .2s}}
 .scan-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:23;background:rgba(255,255,255,.08)}
 .scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}
 .scan.bad .scan-bar i{background:#FF5C7A}

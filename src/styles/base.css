@@ -76,3 +76,5 @@ html{scroll-padding-top:88px}
 /* Clip động tác phủ lên ảnh tĩnh (scripts/clip.js): trang chủ, giáo án, thư viện bài tập */
 .clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
 @media print{.clip video{display:none!important}}
+.card.blue{background:var(--block)}
+img[src*="/nhan-vat/"]{filter:saturate(.86)} /* da trong ảnh gốc ngả cam, đặt trên nền xanh càng gắt */

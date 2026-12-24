@@ -12,20 +12,20 @@ const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', c
     <div class="pain-hd">
       <h2 class="h2">Bạn đang gặp cái nào?</h2>
       <p class="lead">Bấm chọn, xem luôn động tác nên thử.</p>
-      <div class="pain-fix" id="painFix">
+      <div class="pain-fix mo" id="painFix">
         {D.pains.map((p, i) => { const f = FIX[p.id][0]; return (
           <figure data-id={p.id} hidden={i > 0}>
             <span class="clip"><img src={`/assets/bai-tap/${f.img}.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${f.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video></span>
             <figcaption><span class="pf-t">{p.title}</span><b>{f.vi[0].toUpperCase() + f.vi.slice(1)}</b><span>{f.d}</span>{KHAM[p.id] && <small>{KHAM[p.id]}</small>}</figcaption>
           </figure>); })}
       </div>
-      <div class="pain-out" id="painOut" hidden>
-        <a class="btn btn-main" id="painGo" href="/cong-cu/giao-an/">Lên giáo án cho <b id="painN">0</b> vấn đề này</a>
+      <div class="pain-out" id="painOut">
+        <a class="btn btn-main" id="painGo" href={`/cong-cu/giao-an/?van-de=${D.pains[0].id}`}>Lên giáo án cho <b id="painN">1</b> vấn đề này</a>
       </div>
     </div>
     <div class="pain-list" id="painGrid">
-      {D.pains.map((p) => (
-        <button class="pain" type="button" aria-pressed="false" data-id={p.id}>
+      {D.pains.map((p, i) => (
+        <button class="pain" type="button" aria-pressed={i === 0} data-id={p.id}>
           <span class="pain-t">{p.title}</span>
           <span class="pain-ck" aria-hidden="true"><Icon name="check" size={18} strokeWidth={3} /></span>
         </button>

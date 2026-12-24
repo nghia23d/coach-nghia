@@ -40,6 +40,12 @@ export function initBangGia() {
     const r = box.querySelector(`input[name=muc][value="${a.dataset.chon}"]`);
     if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
   }));
+  // Điện thoại: chỉ hiện phần 1-1 hoặc online (CSS theo body[data-phan], màn rộng không đổi gì). Liên kết trong trang tới phần đang ẩn thì mở phần đó
+  const chia = $('bgChia'), PHAN = { '#online': 'online', '#goi': 'kem', '#kem-1-1': 'kem', '#cam-ket': 'kem' };
+  const mo = (h) => { if (!PHAN[h]) return; document.body.dataset.phan = PHAN[h]; for (const a of chia.children) a.setAttribute('aria-current', PHAN[a.hash] === PHAN[h]); };
+  mo(PHAN[location.hash] ? location.hash : '#goi');
+  if (PHAN[location.hash] === 'online') $('online').scrollIntoView();
+  document.addEventListener('click', (e) => { const h = e.target.closest('a[href^="#"]')?.hash; if (h) mo(h); }, true);
   rB.addEventListener('input', ve);
   rT.addEventListener('input', ve);
   // Trình duyệt (nhất là Safari) có thể trả lại vị trí thanh kéo cũ sau khi script đã vẽ (F5, quay lại trang): vẽ lại theo giá trị thật

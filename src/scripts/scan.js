@@ -1,5 +1,5 @@
 // "10 năm tích tụ": cuộn trong #quet-tu-the → đổi ảnh (0..6), lỗi mọc trên người, đếm giờ ngồi.
-// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (tia xanh quét qua, lỗi đổi sang xanh = đang sửa); 5: đang tập, lỗi bớt dần; 6: bây giờ.
+// Ảnh 0–3: tích tụ (viền đỏ dày dần, ảnh hòa mượt sang nhau); 4: quyết định (đứng thẳng, chỉ hết lỗi dáng); 5: đang tập (tia xanh quét qua, lỗi còn lại đổi sang xanh = đã sửa); 6: bây giờ, sạch lỗi.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
@@ -35,14 +35,14 @@ export function initScan() {
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);
     sec.classList.toggle('done', s === N);
-    // Tia quét lúc ảnh "quyết định" đứng yên (raw 3.8 → 4.35): đi tới đâu lỗi xanh tới đó
-    const beam = clamp((raw - 3.8) / 0.55), beaming = beam > 0 && beam < 1;
+    // Tia quét lúc ảnh "đang tập" đứng yên (raw 4.62 → 5.2): đi tới đâu lỗi xanh tới đó. Quét ở ngày quyết định thì như vừa đứng dậy đã hết hết triệu chứng
+    const beam = clamp((raw - 4.62) / 0.58), beaming = beam > 0 && beam < 1;
     sec.classList.toggle('beaming', beaming); frame.style.setProperty('--beam', `${(beam * 105 - 3).toFixed(2)}%`);
     BUGS.forEach((b, j) => {
       const el = tags[j], [x, y] = b.pos[s], L = `${x}%`, T = `${y}%`;
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
-      const on = f >= b.from - 0.45 + j * 0.05 && raw < 4.5 + j * 0.16, fixed = raw >= 4.35 || (b.dang && s >= 4) || (beaming && beam * 105 - 3 > y);
+      const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.28 + j * 0.03, fixed = raw >= 5.2 || (b.dang && s >= 4) || (beaming && beam * 105 - 3 > y);
       el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
     });
     put(hours, fmt(yrs * 2000));

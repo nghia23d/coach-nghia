@@ -37,13 +37,13 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
   </section>
 
   <section class="sec wrap">
-    <h2 class="h2">Phú Nhuận và <span class="hl">các quận giáp ranh</span></h2>
+    <h2 class="h2">Phú Nhuận và các quận giáp ranh</h2>
     <dl class="khu">{NEAR.map((n) => <div><dt>PT {n.d}</dt><dd>{n.s}</dd></div>)}</dl>
     <p class="khu-chu">Mình đến phòng gym gần nhà hoặc chỗ làm của bạn, trong khoảng 8km quanh Phú Nhuận. Giá chưa gồm vé phòng gym.</p>
   </section>
 
   <section class="sec wrap">
-    <h2 class="h2">Một buổi <span class="hl">60–75 phút</span>, đi cùng từng tuần</h2>
+    <h2 class="h2">Một buổi 60–75 phút, đi cùng từng tuần</h2>
     <div class="area-grid vach">
       <article class="area"><h3>Đánh giá buổi đầu</h3><p>Tư thế, vận động, giờ làm, chỗ đau, món hay ăn.</p></article>
       <article class="area"><h3>Tập cùng tại phòng gym</h3><p>Sửa kỹ thuật từng rep, tăng tạ có kế hoạch.</p></article>
@@ -55,10 +55,10 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
   <section class="sec faq">
     <div class="wrap faq-grid">
       <div><h2 class="h2">PT Phú Nhuận: hỏi nhanh</h2></div>
-      <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
+      <div class="faq-list">{FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>
-  <section class="wrap moi"><div class="calc-cta card">
+  <section class="wrap moi"><div class="calc-cta card blue">
     <div><b>Bạn ở quận nào, rảnh giờ nào?</b><p>Nhắn mình hai điều đó, mình trả lời trong ngày.</p></div>
     <div class="calc-cta-btns"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a><a class="btn btn-ghost" href="/bang-gia/">Xem bảng giá</a></div>
   </div></section>

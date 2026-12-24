@@ -27,7 +27,7 @@
 .bg-in{padding:26px 26px 22px;display:grid;gap:26px;align-content:start}
 .bg-goals{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px}
 .bg-goals legend{font-weight:700;margin-bottom:12px;padding:0}
-.bg-goal{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.bg-goal{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);cursor:pointer;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
 .bg-goal input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
 .bg-goal .icon{color:var(--accent-ink)}
 .bg-goal:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.bg-goal:has(input:checked) .icon{color:var(--on-accent)}
@@ -55,8 +55,8 @@
 .bg-out .btn{margin-top:auto}
 .bg-out-gom{display:none}.bg-in-gom{padding-top:22px;border-top:1px solid var(--line)}.bg-in-gom .bg-gom{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.bg-in-gom .bg-gom li{font-size:15px}
 /* Dòng cam kết trong khung giá: xanh khi ≥ 3 tháng, mờ khi dưới */
-.bg-ck{display:flex;gap:8px;align-items:center;margin:0 0 18px;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14.5px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink)}
-.bg-ck[data-co="0"]{background:rgba(255,255,255,.04);color:var(--muted);font-weight:600}
+.bg-ck{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-weight:600;font-size:15px;color:var(--text)}
+.bg-ck[data-co="0"]{color:var(--muted)}
 .bg-bh{margin-top:-10px}
 /* Vì sao nên đi từ 3 tháng + cam kết kết quả */
 .bg-promise{margin-top:18px;padding:30px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface)}
@@ -150,5 +150,15 @@
 .pr-strip p{display:flex;align-items:center;gap:10px;margin:0;font-size:16px}.pr-strip .icon{color:var(--accent-ink);flex:none}
 .pr-strip a{display:inline-block;padding:10px 0;color:var(--accent-ink);font-weight:700}
 @media (max-width:960px){.pr-grid{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
-/* điện thoại: ảnh thu thành ô nhỏ góc phải, chữ chảy quanh, để thấy hai giá trong một màn */
-@media (max-width:560px){.pr-card{display:block;padding:20px 20px 22px}.pr-img{float:right;width:92px;height:92px;margin:0 0 8px 16px;border-radius:14px;overflow:hidden}.pr-img .mh{inset:auto 0 0;padding:1px 0;border-radius:0;font-size:13px;text-align:center}.pr-strip{padding:16px 20px}.pr-strip p{align-items:flex-start}.pr-strip a{display:inline;padding:0}}
+/* điện thoại: bỏ ảnh trên thẻ, để tên gói trọn dòng và thấy hai giá trong một màn */
+@media (max-width:560px){.pr-card{padding:22px 20px}.pr-img{display:none}.pr-strip{padding:16px 20px}.pr-strip p{align-items:flex-start}.pr-strip a{display:inline;padding:0}}
+.bg-ck+.bg-gom-t{margin-top:18px}
+/* Điện thoại: thanh chọn 1-1 hay online, dính dưới menu */
+.bg-chia{display:none}
+@media (max-width:760px){
+  html:has(.bg-chia){scroll-padding-top:152px}
+  .bg-chia{position:sticky;top:80px;z-index:8;display:grid;grid-template-columns:1fr 1fr;gap:4px;width:calc(100% - 64px);margin:0 auto 20px;padding:4px;border:1px solid var(--line-2);border-radius:99px;background:var(--bg-2);box-shadow:0 10px 30px rgba(3,8,30,.7)}
+  .bg-chia a{display:grid;place-items:center;min-height:46px;border-radius:99px;color:var(--muted);font-weight:700;font-size:15.5px;text-decoration:none}
+  .bg-chia a[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
+  [data-phan="kem"] #online,[data-phan="online"] :is(#goi,#kem-1-1,#cam-ket){display:none}
+}

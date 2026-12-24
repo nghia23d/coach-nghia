@@ -17,7 +17,6 @@ const phut = (p) => Math.max(3, Math.round((p.body || '').split(/\s+/).length / 
     <span class="prow-tx">
       <span class="prow-meta">{catName[p.data.category] && <b>{catName[p.data.category]}</b>}<span>{phut(p)} phút đọc</span></span>
       <span class="prow-t">{p.data.title}</span>
-      {p.data.description && <span class="prow-x">{p.data.description}</span>}
     </span>
   </a>
 ))}</div>

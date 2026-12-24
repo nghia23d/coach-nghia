@@ -13,16 +13,16 @@ function sitClock() {
   const now = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }, today = () => new Date().toDateString();
   let up = null, shown = -1, raf = 0;
   try { const [d, t] = (localStorage.getItem(KEY) || '').split('|'); if (d === today() && +t <= now()) up = +t; } catch {}
-  const put = (t) => { h.textContent = String(Math.floor(t / 60)).padStart(2, '0'); m.textContent = String(Math.floor(t % 60)).padStart(2, '0'); };
+  const put = (t) => { h.textContent = Math.floor(t / 60); m.textContent = String(Math.floor(t % 60)).padStart(2, '0'); };
   const read = () => {
     const p = now(), off = [0, 6].includes(new Date().getDay()) || p < START;
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
     if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
-    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Nếu vào làm 8:30, giờ này bạn đã ngồi'];
+    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Vào làm 8:30 thì bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;
-    $('sitSr').textContent = `${Math.floor(t / 60)} giờ ${t % 60} phút`;
+    $('sitSr').textContent = `${Math.floor(t / 60)} tiếng ${t % 60} phút`;
     if (t === shown) return;
     const from = shown < 0 ? 0 : shown, t0 = performance.now(); shown = t; cancelAnimationFrame(raf);
     if (!run || calm) return put(t);
@@ -40,8 +40,11 @@ function pains() {
   if (!grid) return;
   const go = document.getElementById('painGo'), n = document.getElementById('painN'), fix = document.getElementById('painFix'), hd = fix.parentNode, nho = matchMedia('(max-width:900px)');
   initClips(fix);
+  // Dòng đầu chọn sẵn làm mẫu: khách bấm dòng khác thì bỏ chọn mẫu, khỏi phải tự gỡ
+  let mau = grid.querySelector('.pain'); if (nho.matches) mau.after(fix);
   grid.addEventListener('click', (e) => {
     const b = e.target.closest('.pain'); if (!b) return;
+    if (mau && b !== mau) mau.setAttribute('aria-pressed', 'false'); mau = null;
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
     const chon = [...grid.querySelectorAll('[aria-pressed=true]')], ids = chon.map((x) => x.dataset.id);
     // Động tác của mục vừa bấm; bỏ chọn thì về mục còn lại. Điện thoại: hiện ngay dưới dòng vừa bấm

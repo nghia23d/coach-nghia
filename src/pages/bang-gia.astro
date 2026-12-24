@@ -36,12 +36,13 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
-    <h1>Biết trước giá.<br><span class="hl">Biết rõ mình được&nbsp;gì</span>.</h1>
+    <h1>Biết trước giá.<br>Biết rõ mình <span class="hl">được&nbsp;gì</span>.</h1>
     <p class="lead">Không phí ẩn, không ép gói. Cùng số buổi, gói càng dài giá mỗi tháng càng giảm.</p>
   </section>
+  {/* Điện thoại: trang dài, chia hai phần để người xem gói online khỏi cuộn qua hết phần 1-1 (scripts/bang-gia.js) */}
+  <nav class="bg-chia wrap" id="bgChia" aria-label="Chọn hình thức tập"><a href="#goi" aria-current="true">Kèm 1-1</a><a href="#online">Coaching online</a></nav>
 
-
-  <section class="wrap pr" aria-label="Ba gói kèm 1-1">
+  <section class="wrap pr" id="goi" aria-label="Ba gói kèm 1-1">
     <div class="pr-grid">
       {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === 1; return (
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
@@ -93,7 +94,7 @@ const ld = {
           <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         </div>
       </div>
-      <div class="bg-out card" aria-live="polite">
+      <div class="bg-out card blue" aria-live="polite">
         <span class="bg-tag" id="oMoc">{R0.moc.ten}</span>
         <p class="bg-price"><b id="oGia">{gon(R0.giaThang)}</b><span>/tháng</span></p>
         <p class="bg-sub">khoảng <b id="oGiaBuoi">{vnd(R0.giaBuoi)}</b>/buổi, <span id="oSo">{R0.soBuoi}</span> buổi mỗi tháng</p>
@@ -106,7 +107,7 @@ const ld = {
         <p class="bg-ck bg-bh"><Icon name="info" size={18} /><span>Chưa gồm vé phòng gym</span></p>
         <p class="bg-gom-t bg-out-gom">Gói nào cũng có</p>
         <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
-        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo giữ giá này</a>
+        <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói này</a>
       </div>
     </div>
 
@@ -201,7 +202,7 @@ const ld = {
 
   <section class="wrap bg-sec bg-faq">
     <h2 class="h2">Hỏi nhanh</h2>
-    <div class="faq-list">{K.hoiDap.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
+    <div class="faq-list">{K.hoiDap.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </section>
 
   <section class="wrap bg-cta">

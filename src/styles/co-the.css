@@ -18,7 +18,7 @@
   .bf-card{display:contents} /* bỏ khung để hình, thanh thời gian, dáng mẫu xếp xen với form: tiêu đề → hình → form → thanh thời gian → dáng mẫu */
   .bd-form{order:1;margin-top:10px}.bf-ctl{order:2;margin-top:14px}.bf-mau{order:3}
   .bd-top .bf-hd{height:0;padding:0;z-index:6;justify-content:flex-end}.bd-top .bf-hd h2{margin:12px 4px 0;font-size:14px;color:var(--accent-ink)}.bf-src{display:none}
-  .bd-top{--san:clamp(300px,46svh,560px)}.bd-top .bf-hd{margin-bottom:var(--san)} /* nhãn chiếm chỗ đúng bằng khung hình rồi hình kéo ngược lên, để hai thứ thôi dính cùng lúc khi cuộn; không thì nhãn đè lên số đo */
+  .bd-top{--san:clamp(300px,41svh,560px)}.bd-top .bf-hd{margin-bottom:var(--san)} /* nhãn chiếm chỗ đúng bằng khung hình rồi hình kéo ngược lên, để hai thứ thôi dính cùng lúc khi cuộn; không thì nhãn đè lên số đo */
   .bf-stage{--nen:var(--bg);margin-top:calc(-1*var(--san));height:var(--san);margin-inline:-16px;z-index:5}
   .bd-top .bf-hinh{inset-inline:10px}
   body:has(.bd-top)::before{background:url(/assets/sao.svg)}
@@ -98,3 +98,4 @@
 @media (pointer:coarse){.bf-mau button{min-height:44px}}
 @media (min-width:1000px){.bf-ctl{min-height:101px}.bf-mau{min-height:66px}} /* chừa chỗ cho chữ và nút dáng mẫu do script thêm vào, không thì hình co lại lúc tải (CLS 0,07) */
 @media (max-width:560px){.bd-form{padding:18px 16px 20px}.bd-form .opt span{padding:8px 11px;font-size:14.5px;letter-spacing:-.01em}.bf-ctl{padding:10px 14px 8px 10px;gap:12px}.bf-play{width:46px;height:46px}.bf-now{font-size:14.5px;gap:0 12px}.bf-now b{width:100%}.bf-so button{font-size:13px;padding:0 8px}.bf-so b{font-size:16px}.bf-mau{margin-inline:-16px;padding:10px 16px 4px;justify-content:flex-start}.bd-tape{grid-template-columns:repeat(2,1fr)}}
+.bf-so b::after{content:"cm";margin-left:3px;font-weight:500;font-size:.74em;color:var(--muted)}

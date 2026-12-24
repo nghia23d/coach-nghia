@@ -10,7 +10,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: H
       <h2 class="h2">Mấy câu ai cũng hỏi</h2>
     </div>
     <div class="faq-list">
-      {H.faq.map((f, i) => <details style={`--d:${i % 3}`}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
+      {H.faq.map((f, i) => <details style={`--d:${i % 3}`} open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}
     </div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />

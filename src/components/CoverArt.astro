@@ -1,16 +1,17 @@
 ---
 // Ảnh bìa dựng bằng HTML/CSS, không in sẵn chữ vào ảnh: ảnh nền + tiêu đề + logo, màu theo tokens.css.
 // Đổi logo (src/data/logo.mjs) hay tông màu (tokens.css) thì mọi ảnh bìa đổi theo, không cần tạo lại ảnh.
-// Ảnh nền: public/assets/blog/<slug>/nen.webp nếu có (ảnh chụp, không chữ), không thì ghép ảnh nhân vật (pose).
+// Ảnh nền: public/assets/blog/<slug>/nen.webp nếu có (ảnh chụp, không chữ), không thì ghép ảnh nhân vật (pose). Bài có trong tools/anh/bia-do-vat.txt là ảnh đồ vật (lớp .vat): vật nằm bên phải, phía dưới.
 // Ảnh chia sẻ Facebook/Zalo (og) vẫn là file cover.webp in sẵn chữ: đổi tông thì chạy lại `npm run anh -- --force`.
 import { existsSync } from 'node:fs';
+import DO_VAT from '../../tools/anh/bia-do-vat.txt?raw';
 import { poseOf } from '../data/pose.js';
 import { logoSvg } from '../data/logo.mjs';
 const { post, big = false, title = true } = Astro.props;
 const nen = `/assets/blog/${post.id}/nen.webp`, photo = existsSync(`public${nen}`);
 const ten = post.data.title.replace(/ (là gì|gì)(?=[\s?,:]|$)/g, (m) => '\u00a0' + m.trim().replace(' ', '\u00a0')).replace(/(\d+) (?=\p{L})/gu, '$1\u00a0'); // khỏi gãy dòng ở "là gì", "5 việc"
 ---
-<span class:list={['cover-art', { big, photo }]}>
+<span class:list={['cover-art', { big, photo, vat: photo && DO_VAT.includes(`${post.id}|`) }]}>
   {photo
     ? <img class="cover-bg" src={nen} alt="" loading={big ? 'eager' : 'lazy'} width="1200" height="675">
     : <img src={`/assets/nhan-vat/${poseOf(post)}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="889">}

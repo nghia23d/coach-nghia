@@ -115,7 +115,7 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .prow-img{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
 .prow-img .cover-art{aspect-ratio:auto;height:100%}.prow-img .cover-art-b{display:none}
 .prow-img .cover-art img{-webkit-mask-image:none;mask-image:none;left:50%;right:auto;translate:-50% 0}
-.prow-img .cover-art.photo img.cover-bg{left:0;translate:none;object-position:68% 50%}@media (min-width:521px){.prow-img .cover-art.photo img.cover-bg{object-position:100% 50%;transform:scale(1.25);transform-origin:79% 12%}}.prow-img .cover-art.photo::after{content:none} /* ảnh chụp: phủ kín khung, không cần lớp tối vì không có chữ đè */
+.prow-img .cover-art.photo img.cover-bg{left:0;translate:none;object-position:68% 50%}@media (min-width:521px){.prow-img .cover-art.photo img.cover-bg{object-position:100% 50%;transform:scale(1.25);transform-origin:79% 12%}}.prow-img .cover-art.photo.vat img.cover-bg{object-position:100% 50%;transform:scale(1.18);transform-origin:78% 78%}@media (max-width:520px){.prow-img .cover-art.photo.vat img.cover-bg{object-position:88% 50%;transform:none}}.prow-img .cover-art.photo::after{content:none} /* ảnh chụp: phủ kín khung, không cần lớp tối vì không có chữ đè */
 .prow-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .prow-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
 .prow-meta b{color:var(--pop);font-weight:700}

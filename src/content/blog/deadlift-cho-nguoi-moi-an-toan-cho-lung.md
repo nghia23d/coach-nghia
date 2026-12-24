@@ -24,8 +24,6 @@ Deadlift là động tác nhấc vật từ sàn lên bằng cách duỗi hông 
 
 Lưng hay bị đổ lỗi vì người mới thường kéo bằng lưng: đòn xa người, lưng cong khi rời sàn. Khi đó lưng dưới chịu lực nhiều hơn khả năng. Nguyên tắc của giáo sư Stuart McGill (nghiên cứu cột sống) là giữ cột sống ở tư thế trung tính khi chịu tải, siết cơ bụng và lõi để cứng người. Bạn không cần đọc luận văn, chỉ cần nhớ hai điều: lưng thẳng, bụng cứng.
 
-Về biến thể, Escamilla và cộng sự (2000, Med Sci Sports Exerc) phân tích 12 người kéo sumo và 12 người kéo truyền thống ở một giải powerlifting. Sumo đứng chân rộng hơn nhiều, thân và đùi dựng đứng hơn 5–10 độ, quãng kéo ngắn hơn (công cơ học ít hơn khoảng 25–40%). Mômen hông không khác nhau, mômen gối và cổ chân thì khác. Nghiên cứu không đo thẳng lực lên lưng dưới, nên đừng nói sumo "an toàn cho lưng hơn". Chọn sumo khi cấu trúc hông của bạn hợp, không phải vì sợ lưng.
-
 ## Học hip hinge trước khi cầm đòn
 
 Hip hinge là nền tảng của deadlift và RDL. Bài tập đơn giản để học:
@@ -86,7 +84,7 @@ Deadlift nặng và mỏi, nên khối lượng thường thấp hơn squat. G�
 
 Ví dụ người nam 70 kg, mới tập: bắt đầu bằng RDL hoặc rack pull với đòn 20 kg cộng đĩa nhẹ (khoảng 40 kg) 3 x 8, rồi tăng 2,5–5 kg mỗi tuần nếu mọi rep vẫn sạch và còn dư 2–3 reps. Chỉ kéo từ sàn khi RDL đã vững. Tránh tập deadlift nặng hai ngày liền, 1–2 buổi mỗi tuần là đủ. Nếu bạn muốn xem cách ghép với squat và các bài chân khác, thử [công cụ lịch tập](/cong-cu/giao-an/) hoặc xem bài [squat đúng kỹ thuật](/blog/squat-dung-ky-thuat-tung-buoc/).
 
-Về khối lượng, meta-regression của Schoenfeld, Ogborn và Krieger (2017, J Sports Sci) cho thấy thêm hiệp mỗi tuần đi cùng tăng cơ nhiều hơn một chút. Với bài nặng như deadlift, giữ ít hiệp, rep sạch. Đừng đổi chất lượng lấy số lượng.
+Thêm hiệp mỗi tuần thì cơ lên nhiều hơn một chút (Schoenfeld và cộng sự, 2017). Nhưng deadlift là bài nặng: giữ ít hiệp, rep nào cũng sạch.
 
 ## Lùi bước và nâng cấp
 
@@ -101,6 +99,8 @@ Về khối lượng, meta-regression của Schoenfeld, Ogborn và Krieger (2017
 - Chuyển sang sumo nếu hợp cấu trúc hông.
 - Deadlift có dừng ở đầu gối 2 giây.
 - Deadlift một chân kiểu RDL (chân sau nâng lên) để cải thiện thăng bằng.
+
+**Sumo có an toàn cho lưng hơn không?** Chưa có cơ sở để nói vậy. Escamilla và cộng sự (2000) so 12 người kéo sumo với 12 người kéo truyền thống: sumo giữ thân đứng hơn, quãng kéo ngắn hơn, nhưng nghiên cứu không đo lực lên lưng dưới. Chọn sumo khi hông bạn thấy thuận, đừng chọn vì sợ đau lưng.
 
 Nếu bạn từng bị thoát vị đĩa đệm, đau thần kinh tọa hoặc đau lưng kéo dài, hãy hỏi bác sĩ trước khi tập deadlift. Nếu đau lan xuống chân, tê chân hoặc đau nhói khi kéo, dừng ngay và đi khám. Bài viết này không thay thế tư vấn y tế.
 

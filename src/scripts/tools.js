@@ -127,10 +127,19 @@ function body(d) {
   say.push(`Chỉ số khối nạc (FFMI) ${n1(ffmi)}, mức ${fc[mi][1]}${mi <= 1 ? ': tập tạ 3 buổi/tuần để thêm cơ.' : '.'}`);
   say.push(g.fatLoss > 0.3 ? `Mục tiêu: ${n1(g.kg)} kg, ${n1(g.bf)}% mỡ, bớt ~${n1(g.fatLoss)} kg mỡ${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.`
     : g.leanGain > 0.3 ? `Mục tiêu: thêm ~${n1(g.leanGain)} kg khối nạc, lên ${n1(g.kg)} kg${P.weeks === null ? ', chưa ước tính được số tuần' : ` trong khoảng ${P.weeks} tuần`}.` : 'Mức mỡ đã tốt, tập đều để giữ dáng.');
+  // Một câu chốt cho cả bảng: BMI, % mỡ, vòng eo có thể nói ba kiểu, người mới cần biết nên làm gì trước
+  const chot = i === 0 ? 'Mỡ đang rất thấp. Ăn đủ lại trước, đừng giảm thêm.'
+    : b < 18.5 ? 'Bạn đang thiếu cân. Ăn dư một chút và tập tạ để lên cơ trước.'
+    : i >= 4 && b < 23 ? 'Cân bình thường nhưng mỡ nhiều, cơ ít. Tập tạ và ăn đủ đạm trước, đừng ép cân.'
+    : b >= 25 && i <= 2 ? 'Cân cao phần lớn nhờ cơ. Cứ tập tiếp, theo dõi vòng eo thay vì nhìn cân.'
+    : i >= 4 || whtr >= 0.5 ? 'Nên bớt mỡ trước, nhất là vòng eo. Eo nhỏ lại là đúng hướng, dù cân xuống chậm.'
+    : b >= 23 ? 'Cân hơi cao theo chuẩn châu Á, nhưng mỡ và vòng eo vẫn ổn. Tập tạ, bớt mỡ từ từ là đủ, không cần nhịn ăn.'
+    : mi <= 1 ? 'Chỉ số đang ổn. Thêm cơ là chỗ bạn sẽ thấy khác nhất.' : 'Chỉ số đang tốt. Tập đều để giữ dáng.';
   const ul = el('ul', 'bd-say'); say.forEach((t) => ul.append(el('li', '', t)));
 
   const bmiS = stat('BMI chuẩn châu Á', n1(b), bc); bmiS.append(scale(b, 15, [[18.5, 'Thiếu', Z.lo], [23, 'Ổn', Z.ok], [25, 'Thừa', Z.mid], [32, 'Béo phì', Z.hi]]));
   const nodes = [
+    el('p', 'bd-chot', chot),
     hero('% mỡ cơ thể', `${n1(bf)}%`, `Mức ${lvl} theo bảng ACE cho ${nu ? 'nữ' : 'nam'}, ${srcT}.`, '', scale(bf, nu ? 8 : 2, cuts.map(([m, t], k) => [k === cuts.length - 1 ? (nu ? 45 : 40) : m, t, tone[k]]))),
     ul,
     grid(bmiS, stat('Mỡ · nạc', `${n1(fat)} · ${n1(lean)} kg`, 'nạc là cơ, xương, nước'),

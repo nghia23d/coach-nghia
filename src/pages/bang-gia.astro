@@ -59,7 +59,7 @@ const ld = {
             <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
             {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đóng từng tháng: {gon(tinh(g.buoi, 1).giaThang)}. Cả gói rẻ hơn {gon(r.tietKiem)}</li>}
           </ul>
-          <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Chọn gói này</a>
+          <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Xem chi tiết gói</a>
         </article>
       ); })}
     </div>
@@ -73,6 +73,7 @@ const ld = {
   <section class="wrap bg-sec" id="kem-1-1">
     <div class="bg-hd">
       <div><h2>Tự chỉnh theo lịch của bạn</h2><p>Kéo số buổi và số tháng, giá đổi ngay. Mỗi buổi 60–75 phút ở phòng gym gần nhà hoặc chỗ làm.</p></div>
+      <button type="button" class="btn btn-ghost bg-mo" id="bgMo" aria-controls="bgCalc" aria-expanded="false">Mở bảng tự tính giá</button>
     </div>
     <div class="bg-calc" id="bgCalc">
       <div class="bg-in card">
@@ -90,7 +91,7 @@ const ld = {
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
           <div class="bg-ticks">{[...new Set([...K.moc.map((m) => m.tuThang), ...K.mucTieu.map((g) => g.thang)])].sort((a, b) => a - b).map((t) => <span style={`--x:${pos(t)}`}>{t}</span>)}</div>
         </div>
-        {/* Máy tính: nằm cuối khung trái. Điện thoại: nằm trong khung giá, kéo thanh trượt vẫn thấy giá ngay bên dưới */}
+        {/* Máy tính: nằm cuối khung trái. Điện thoại, máy bảng: nằm dưới bảng tính, luôn hiện */}
         <div class="bg-in-gom">
           <p class="bg-gom-t">Gói nào cũng có</p>
           <ul class="bg-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
@@ -106,8 +107,6 @@ const ld = {
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
         <p class="bg-ck bg-bh"><Icon name="info" size={18} /><span>Chưa gồm vé phòng gym</span></p>
-        <p class="bg-gom-t bg-out-gom">Gói nào cũng có</p>
-        <ul class="bg-gom bg-gom-col bg-out-gom">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói này</a>
       </div>
     </div>
@@ -124,7 +123,10 @@ const ld = {
         </article>
       ))}
     </div>
-
+    <div class="bg-out-gom">
+      <p class="bg-gom-t">Gói nào cũng có</p>
+      <ul class="bg-gom bg-gom-col">{K.gom.map((x) => <li><Icon name="check" size={18} strokeWidth={3} />{x}</li>)}</ul>
+    </div>
   </section>
   </div>
 
@@ -168,21 +170,20 @@ const ld = {
         <h2>{O.ten}</h2>
         <p class="bg-on-lead">{O.moTa}</p>
         <ol class="bg-week">{O.moiTuan.map((w) => <li><span class="bg-week-ic"><Icon name={w.icon} size={20} /></span><div><b>{w.ten}</b><p>{w.noiDung}</p></div></li>)}</ol>
-        <div class="bg-chat" aria-label="Tin nhắn mẫu, minh họa">
-          <p class="bg-chat-t"><Icon name="message-circle" size={16} />Tin nhắn sửa form mẫu <span>Minh họa</span></p>
-          {O.tinMau.map((m) => <p class:list={['bg-chat-m', { me: m.ai !== 'Nghĩa' }]}><b>{m.ai}</b>{m.noiDung}</p>)}
-        </div>
       </div>
       <div class="bg-on-side">
         <Khung class="bg-plan-img bg-on-img" caption="Ảnh minh họa"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"></Khung>
+        <div class="bg-chat" aria-label="Tin nhắn mẫu, minh họa">
+          <p class="bg-chat-t"><Icon name="message-circle" size={16} />Tin nhắn sửa tư thế <span>Minh họa</span></p>
+          {O.tinMau.map((m) => <p class:list={['bg-chat-m', { me: m.ai !== 'Nghĩa' }]}><b>{m.ai}</b>{m.noiDung}</p>)}
+        </div>
       </div>
     </div>
     <div class="bg-on">
       <div class="bg-grid bg-2">
         {O.goi.map((g, i) => (
           <article class:list={['bg-card card', { hot: i === O.goi.length - 1 }]}>
-            {g.nhan && <span class="bg-tag">{g.nhan}</span>}
-            <h3>{g.ten}</h3>
+            <h3>{g.ten}{g.nhan && <span class="bg-tag">{g.nhan}</span>}</h3>
             <p class="bg-price"><b>{gon(g.gia)}</b></p>
             <p class="bg-sub">Khoảng <b>{vnd(g.gia / g.thang)}</b>/tháng{g.gia / g.thang < K.buoiLe && <>, chưa bằng 1 buổi tập lẻ</>}. Tính ra khoảng {vnd(Math.ceil(g.gia / (g.thang * 30) / 1000) * 1000)} mỗi ngày.</p>
             <a class:list={['btn', i === O.goi.length - 1 ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Chọn gói {g.ten}</a>

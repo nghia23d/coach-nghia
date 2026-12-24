@@ -74,7 +74,8 @@ html{scroll-padding-top:88px}
 /* Nhãn cho mọi hình không phải ảnh chụp thật; cha cần position:relative */
 .mh{position:absolute;right:12px;top:12px;z-index:1;font:600 13px/1.4 var(--body);padding:3px 9px;border-radius:6px;background:rgba(10,13,18,.72);color:#fff}
 /* Clip động tác phủ lên ảnh tĩnh (scripts/clip.js): trang chủ, giáo án, thư viện bài tập */
-.clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
+/* Ảnh, clip động tác chụp ở nhiều phòng tập khác màu: hạ màu rồi phủ một lớp xanh đêm cho cùng tông */
+.clip{position:relative;display:block;line-height:0;border-radius:12px;overflow:hidden;isolation:isolate}.clip :is(img,video){filter:saturate(.5)}.clip::after{content:"";position:absolute;inset:0;background:#47569B;mix-blend-mode:color;opacity:.45;pointer-events:none}.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;background:#fff}.clip video.on{opacity:1}
 @media print{.clip video{display:none!important}}
 .card.blue{background:var(--block)}
 img[src*="/nhan-vat/"]{filter:saturate(.86)} /* da trong ảnh gốc ngả cam, đặt trên nền xanh càng gắt */

@@ -58,6 +58,7 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 3 | 8,71 · 8,55 · 8,29 | không |
 | 4 | 8,78 · 8,26 · 8,44 | không |
 | 5 | 8,93 · 8,35 · 8,48 | không |
+| 6 | 8,86 · 8,49 · 8,54 | không |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -72,6 +73,10 @@ Trung bình từng tiêu chí ở vòng 4: ấn tượng 8,7 · màu 8,7 · ch�
 Sau vòng 4 đã sửa: thanh tab trang giá thành dải đặc, chỉ dính trong khu gói tập; form gửi lời nhắn còn một bước (bấm là chép tin và mở Zalo); nhãn lỗi ở mục cuộn mờ hẳn sau khi sửa xong; nút ở mục "đau mỏi" nói tên chỗ đau vừa chọn; bài blog trên điện thoại có mục lục gập; mọi nút giáo án chung một tên "Nhận giáo án miễn phí"; cuối mỗi mục hỏi đáp có chỗ hỏi thêm qua Zalo. Đầu trang chủ trên máy tính: thử đưa tiêu đề lên trên cùng, bốn người chấm mù đều chọn bố cục đang có, nên giữ và chỉ đặt chữ "tiếng", "phút" cạnh con số cho đọc liền.
 
 Sau vòng 5 đã sửa: cảnh "Bây giờ" không còn nhãn tí hon, hết số thì hiện nút nhận giáo án; bỏ tia quét ở cảnh tập; ba thẻ giá trên điện thoại gọn lại để so được trong một màn, ghi rõ giá đóng từng tháng; "rep", "check form" ở chỗ bán hàng đổi thành "lần nâng", "sửa tư thế"; Về Nghĩa có nút nhắn Zalo trước mạng xã hội; trang công cụ canh trái; tóc nhân vật hết viền vàng (`tools/anh/toc-nau.py`); ảnh kho hạ màu. Có thử gom đồng hồ đầu trang về một bên: bốn người chấm mù, tổng điểm vẫn nghiêng về bản số nằm hai bên đầu, nên giữ.
+
+Trung bình từng tiêu chí ở vòng 6: ấn tượng 8,8 · màu 8,7 · chữ và bố cục 8,6 · điểm nhấn 9,0 · nội dung 8,4 · niềm tin 7,6 · hành động 8,7 · điện thoại 8,6 · kỹ thuật 9,5.
+
+Sau vòng 6 đã sửa: đồng hồ đầu trang trừ một tiếng nghỉ trưa; cảnh "Bây giờ" ẩn hẳn nhãn, cả khi nhảy thẳng tới; cảnh cuộn trên điện thoại có nút "Bỏ qua"; mỗi màn chỉ một nút đặc (nút trên thanh để viền mảnh khi còn thấy nút của trang, `scripts/nav.js`); trang PT Phú Nhuận có bản đồ khu vực 8km thật; hai thẻ giá online ngang hàng; bảng tự tính giá trên điện thoại đóng sẵn, mục "Gói nào cũng có" luôn hiện; ảnh và clip động tác phủ cùng một tông xanh đêm; công cụ cơ thể mở đầu kết quả bằng một câu nên làm gì trước; Về Nghĩa có mục "Mình nói trước mấy điều"; bài deadlift dời phần nghiên cứu xuống cuối; bảng so sánh trên điện thoại thành hai cột.
 
 Niềm tin là mục kéo điểm cả năm vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 

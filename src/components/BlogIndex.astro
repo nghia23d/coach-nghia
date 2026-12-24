@@ -27,7 +27,7 @@ const suffix = page > 1 ? ` (trang ${page})` : '';
 <Base page="blog" title={`Blog tập gym, dinh dưỡng cho dân văn phòng${suffix}`} description={`Bài viết về lịch tập, dinh dưỡng, thực phẩm bổ sung, đau lưng mỏi cổ và dùng AI để tập. Có nguồn, có số liệu, làm theo được ngay${suffix}.`} crumbs={[{ name: 'Blog', url: '/blog/' }, ...(page > 1 ? [{ name: `Trang ${page}`, url: pageUrl(page) }] : [])]} prev={page > 1 ? pageUrl(page - 1) : undefined} next={page < pages ? pageUrl(page + 1) : undefined}>
   <div class="lp"><section class="page-hd page-ph wrap">
     <h1>{page > 1 ? <>Blog <span class="hl">trang {page}</span></> : <>Đọc lúc nghỉ trưa,<br>tối <span class="hl">tập&nbsp;luôn</span></>}</h1>
-    {page === 1 && <p class="lead">Bài ngắn cho dân văn phòng, đọc xong làm được liền. Hình trong bài là minh họa.</p>}
+    {page === 1 && <p class="lead">Viết cho dân văn phòng. Bài nào cũng mở đầu bằng phần Tóm nhanh, một phút là nắm được ý chính. Hình trong bài là minh họa.</p>}
     
   </section>
   <section class="wrap blog-list">

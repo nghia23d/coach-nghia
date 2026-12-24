@@ -30,7 +30,7 @@
 /* Thư viện: ảnh động tác phủ một màu xanh */
 .is-bai-tap .k{position:absolute;width:47%;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:var(--surface);outline:3px solid var(--bg-2)}
 .is-bai-tap .k:nth-child(1){left:4%;top:9%;transform:rotate(-4deg)}.is-bai-tap .k:nth-child(3){right:4%;top:9%;transform:rotate(4deg)}.is-bai-tap .k:nth-child(2){z-index:1;left:26.5%;bottom:7%}
-.is-bai-tap img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.is-bai-tap img{width:100%;height:100%;object-fit:cover;filter:saturate(.45)}
 /* 1RM: thanh đòn và ba cặp đĩa */
 .is-1rm svg{width:88%;height:auto}.is-1rm .b{fill:#CAD6FB}.is-1rm .p0{fill:var(--accent)}.is-1rm .p1{fill:#7399F6}.is-1rm .p2{fill:#ABC0F9}
 @media (max-width:900px){.tc-grid{grid-template-columns:1fr;gap:14px;margin-top:14px}.tc-v{height:176px}}

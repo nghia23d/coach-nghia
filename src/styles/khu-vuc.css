@@ -1,0 +1,12 @@
+/* Bản đồ khu vực kèm 1-1 (components/KhuVuc.astro) */
+.kv{margin:0;width:100%;max-width:520px;justify-self:end}
+.kv svg{display:block;width:100%;height:auto}
+.kv-nen{fill:var(--bg-2)}
+.kv-quanh{fill:var(--surface);stroke:var(--bg);stroke-width:3;stroke-linejoin:round}
+.kv-q{fill:var(--block);stroke:var(--bg);stroke-width:3;stroke-linejoin:round}
+.kv-q.chinh{fill:var(--accent)}
+.kv-vien{fill:none;stroke:var(--accent-ink);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round;opacity:.7}
+.kv text{fill:var(--text);font:600 18px var(--body);text-anchor:middle}
+.kv text.chinh{font-weight:700;font-size:19px}
+.kv figcaption{margin-top:12px;text-align:center;color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.kv{justify-self:center;max-width:420px}.kv text{font-size:23px}.kv text.chinh{font-size:24px}}

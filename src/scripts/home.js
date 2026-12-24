@@ -4,12 +4,12 @@ export function initHome() {
   sitClock(); pains();
 }
 
-// Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
+// Đồng hồ ngồi ở đầu trang. Giờ làm: tính từ 8:30, trừ một tiếng nghỉ trưa (12–13 giờ đứng yên), đủ 8 tiếng thì dừng. Cuối tuần hoặc ngoài giờ: hiện một ngày làm việc 8 giờ.
 // Bấm "Vừa đứng dậy": đếm lại từ lúc bấm, nhớ tới hết ngày (localStorage).
 function sitClock() {
   const $ = (id) => document.getElementById(id), h = $('sitH'), m = $('sitM'), note = $('sitNote'), btn = $('sitReset');
   if (!h) return;
-  const START = 8.5 * 60, DAY = 8 * 60, KEY = 'dung-day', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const START = 8.5 * 60, DAY = 8 * 60, TRUA = 12 * 60, KEY = 'dung-day', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const now = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }, today = () => new Date().toDateString();
   let up = null, shown = -1, raf = 0;
   try { const [d, t] = (localStorage.getItem(KEY) || '').split('|'); if (d === today() && +t <= now()) up = +t; } catch {}
@@ -18,7 +18,8 @@ function sitClock() {
     const p = now(), off = [0, 6].includes(new Date().getDay()) || p < START;
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
     if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
-    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Vào làm 8:30 thì bạn đã ngồi'];
+    const t = p - START - Math.min(60, Math.max(0, p - TRUA));
+    return t >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [t, p > TRUA ? 'Vào làm 8:30, trừ nghỉ trưa, bạn đã ngồi' : 'Vào làm 8:30 thì bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;

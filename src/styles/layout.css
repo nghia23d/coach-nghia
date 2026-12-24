@@ -39,5 +39,7 @@ html.menu-open{overflow:hidden}
 .burger .i-dong,.burger[aria-expanded=true] .i-mo{display:none}.burger[aria-expanded=true] .i-dong{display:block}
 /* Lớp tối phủ phần trang dưới menu điện thoại đang mở (header z-index 50 nằm trên) */
 html.menu-open body::after{content:"";position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.6)}
+/* Còn thấy nút chính của trang thì nút trên thanh để viền mảnh (scripts/nav.js) */
+.hd :is(.hd-cta,.hd-zalo){border:1px solid transparent;transition:background .25s,border-color .25s,color .25s}.hd.vien :is(.hd-cta,.hd-zalo){background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--text)}.hd.vien .hd-cta:hover{border-color:var(--text)}
 .hd-zalo{display:none;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
 

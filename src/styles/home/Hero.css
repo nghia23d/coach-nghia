@@ -29,7 +29,7 @@
   .hero-line button span{display:none}
   .clk{margin-top:6px}
   .clk b{font-size:24vw;letter-spacing:-.03em}.clk span{margin-top:6px;font-size:clamp(19px,5vw,30px)}
-  .hero-man{position:relative;left:auto;bottom:auto;transform:none;width:min(74vw,560px);height:auto;margin:-17vw auto 0}
+  .hero-man{position:relative;left:auto;bottom:auto;transform:none;width:min(74vw,560px,34svh);height:auto;margin:-17vw auto 0} /* máy thấp: hình nhỏ lại để nút nằm trong màn đầu */
   .hero-man img{width:100%;height:auto;aspect-ratio:1000/1010;object-fit:cover;object-position:top;mask-image:linear-gradient(#000 84%,transparent)}
   .hero-txt{display:contents}
   .hero-h{order:-1;flex:none;font-size:clamp(29px,8.6vw,60px);margin:6px 0 10px}

@@ -7,7 +7,7 @@
 .faq-list summary i::after{rotate:90deg}
 .faq-list details[open] summary i{background:var(--accent);border-color:var(--accent);rotate:180deg}
 .faq-list details[open] summary i::after{rotate:0deg}
-.faq-list details p{color:var(--muted);padding:0 50px 24px 0;margin:0}
+.faq-list details p{color:var(--muted);padding:0 50px 24px 0;margin:0;white-space:pre-line}
 .hoi-them{margin-top:28px}.hoi-them p{margin:0 0 12px;color:var(--muted)}
 @media (min-width:901px){.faq-grid>div:first-child,.bg-faq>div:first-child{position:sticky;top:110px;align-self:start}}
 @media (max-width:900px){.hoi-them{display:none}}

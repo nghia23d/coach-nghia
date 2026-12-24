@@ -7,7 +7,7 @@
 .bg-card{position:relative;padding:26px 24px;display:flex;flex-direction:column}
 .bg-card.hot{border:2px solid var(--accent)}
 .bg-tag{align-self:flex-start;margin-bottom:10px;color:var(--accent-ink);font-size:15px;font-weight:700}
-.bg-card h3{font-size:22px;margin:0 0 14px;display:flex;flex-direction:column;gap:2px}
+.bg-card h3{font-size:22px;margin:0 0 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.bg-card h3 .bg-tag{margin:0;align-self:auto;font-family:var(--body);letter-spacing:0}
 .bg-card h3 small{font:600 14px var(--body);color:var(--gold)}
 .bg-price{margin:0;display:flex;align-items:baseline;gap:4px}.bg-price b{font:700 34px/1 var(--display);color:var(--text)}.bg-price span{color:var(--muted);font-weight:600}
 .bg-sub{margin:10px 0 0;color:var(--muted);font-size:14.5px;line-height:1.5}
@@ -54,7 +54,7 @@
 .bg-save dd{color:var(--accent-ink)}
 .bg-gom-t{margin:0 0 4px;font-weight:700;font-size:14.5px}.bg-out .bg-gom{margin:6px 0 24px;gap:9px}.bg-out .bg-gom li{font-size:15px}
 .bg-out .btn{margin-top:14px}
-.bg-out-gom{display:none}.bg-in-gom{padding-top:22px;border-top:1px solid var(--line)}.bg-in-gom .bg-gom{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.bg-in-gom .bg-gom li{font-size:15px}
+.bg-out-gom,.bg-mo{display:none}.bg-in-gom{padding-top:22px;border-top:1px solid var(--line)}.bg-in-gom .bg-gom{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.bg-in-gom .bg-gom li{font-size:15px}
 /* Dòng cam kết trong khung giá: xanh khi ≥ 3 tháng, mờ khi dưới */
 .bg-ck{display:flex;gap:10px;align-items:center;margin:0 0 10px;font-weight:600;font-size:15px;color:var(--text)}
 .bg-ck[data-co="0"]{color:var(--muted)}
@@ -91,17 +91,17 @@
 .bg-on-hd{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start;margin-bottom:32px}
 .bg-on-hd .bg-hd{margin-bottom:14px}.bg-on-hd .bg-hd h2{margin:0}
 .bg-on-lead{margin:0 0 22px;font-size:18px;line-height:1.6}
-.bg-on-img img{aspect-ratio:9/7}
+.bg-on-img img{aspect-ratio:16/10}
 .bg-week{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .bg-week li{display:flex;gap:14px;align-items:flex-start}
 .bg-week-ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink)}
 .bg-week b{display:block;margin-bottom:2px}.bg-week p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.bg-card .btn{margin-top:18px;justify-content:center}
+.bg-card .btn{margin-top:auto;justify-content:center}.bg-card .bg-sub{margin-bottom:18px}
 .bg-sub b{color:var(--text)}
 .bg-on-gom{grid-column:1/-1;margin-top:8px}.bg-on-gom .bg-gom{margin-top:8px}
 .bg-fit-x li{font-weight:500;color:var(--muted)}.bg-fit .bg-fit-x .icon{color:var(--bad)}
 .bg-cta{flex-direction:column;align-items:center;text-align:center;gap:16px}.bg-cta p{margin:0;max-width:560px;text-wrap:balance;color:var(--muted)}
-.bg-on-side{display:grid;gap:14px}.bg-week+.bg-chat{margin-top:26px}
+.bg-on-side{display:grid;gap:14px}
 .bg-chat{padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);display:grid;gap:10px}
 .bg-chat-t{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14px}.bg-chat-t .icon{color:var(--accent-ink)}
 .bg-chat-t span{margin-left:auto;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);font-size:13px;font-weight:600}
@@ -125,11 +125,12 @@
 .bg-phases span{font-weight:600;color:var(--accent-ink)}
 .bg-phases b{display:block;font:700 20px/1.3 var(--display);color:var(--text);margin:4px 0 8px}
 .bg-phases p{margin:0}
+@media (min-width:961px){.page-hd:has(+.bg-khu){padding:124px 0 32px}.page-hd:has(+.bg-khu) .lead{max-width:none}}
 /* Ba thẻ gói đầu trang. Thẻ giữa: viền xanh, badge đào nhỏ ngay cạnh tên */
 .pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .pr-card{position:relative;display:flex;flex-direction:column;padding:0 28px 28px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .pr-hot{border:2px solid var(--accent)}
-.pr-img{position:relative;margin:0 -28px 20px;height:150px}
+.pr-img{position:relative;margin:0 -28px 20px;height:184px}
 .pr-img img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .pr-loai{display:flex;align-items:center;min-height:30px;margin:0 0 6px;color:var(--accent-ink);font-weight:600}
 .pr-ten{margin:0 0 8px;font:700 25px/1.36 var(--display);text-wrap:balance}
@@ -170,5 +171,7 @@
   .bg-chia a[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
   [data-phan="kem"] #online,[data-phan="online"] :is(#goi,#kem-1-1,#mot-buoi,#cam-ket){display:none}
   /* tab online: giá lên trước, cách làm mỗi tuần theo sau */
-  [data-phan="online"] #online{display:flex;flex-direction:column}[data-phan="online"] :is(.bg-on-hd,.bg-on-hd>div:first-child){display:contents}#online .bg-on{order:1}#online .bg-week{order:2;margin-top:28px}#online .bg-chat{order:3;margin-top:20px}#online .bg-on-side{order:4;margin-top:20px}
+  [data-phan="online"] #online{display:flex;flex-direction:column}[data-phan="online"] :is(.bg-on-hd,.bg-on-hd>div:first-child){display:contents}#online .bg-on{order:1}#online .bg-week{order:2;margin-top:28px}#online .bg-on-side{order:3;margin-top:20px}#online .bg-chat{order:-1}
+  /* ba thẻ đã có giá: bảng tự tính để đóng, bấm "Xem chi tiết gói" hoặc nút này mới mở */
+  #kem-1-1.dong :is(.bg-calc,.bg-plans){display:none}#kem-1-1.dong .bg-mo{display:flex;margin-top:18px}.bg-out-gom{margin-top:28px}
 }

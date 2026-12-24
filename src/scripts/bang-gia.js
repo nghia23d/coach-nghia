@@ -35,8 +35,13 @@ export function initBangGia() {
     rT.value = m.thang;
     ve();
   }));
-  // Nút "Chọn gói này" ở ba thẻ đầu trang: chọn sẵn gói trong máy tính giá rồi cuộn xuống
+  // Điện thoại: bảng tự tính đóng sẵn (CSS ẩn theo .dong), mở khi bấm nút, bấm một thẻ gói hoặc vào thẳng #kem-1-1
+  const khu = $('kem-1-1'), nutMo = $('bgMo'), moTinh = () => { khu.classList.remove('dong'); nutMo.setAttribute('aria-expanded', 'true'); };
+  if (location.hash !== '#kem-1-1') khu.classList.add('dong');
+  nutMo.addEventListener('click', () => { moTinh(); box.querySelector('input:checked')?.focus({ preventScroll: true }); });
+  // Nút "Xem chi tiết gói" ở ba thẻ đầu trang: chọn sẵn gói trong máy tính giá rồi cuộn xuống
   document.querySelectorAll('[data-chon]').forEach((a) => a.addEventListener('click', () => {
+    moTinh();
     const r = box.querySelector(`input[name=muc][value="${a.dataset.chon}"]`);
     if (r) { r.checked = true; r.dispatchEvent(new Event('change')); }
   }));

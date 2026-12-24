@@ -195,7 +195,6 @@
 .ga-chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);cursor:pointer;min-height:44px;padding-top:4px}.ga-chk input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:2px 0 0}
 .go-sent{padding:32px;max-width:720px;display:grid;gap:14px}.go-sent h2{font-size:clamp(26px,3vw,36px);margin:0}.go-sent h2 b{color:var(--accent-ink);word-break:break-all}.go-sent p{margin:0;color:var(--muted)}.go-sent .go-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .go-sent .go-mail-to{color:var(--accent-ink);font-weight:700;font-size:18px;word-break:break-all}
-.bt-card .clip{filter:saturate(.62)} /* ảnh kho phòng gym tường đỏ: hạ màu cho hợp nền xanh đêm */
 @media (max-width:560px){.res-main{padding:22px 20px}.calc-out .go-stats{gap:10px}.calc-out .go-stats>div{padding:14px}.calc-out .go-stats b{font-size:22px}.scale-lab{font-size:13px}.calc-h{font-size:16px}}
 /* Thẻ bài: cả thẻ bấm được (nút ở tên bài phủ lên thẻ), mở hộp thoại phóng to kèm cách tập */
 .bt-card{position:relative;cursor:pointer}.bt-open{all:unset;cursor:pointer}.bt-open::after{content:'';position:absolute;inset:0;z-index:1}
@@ -215,6 +214,7 @@ html:has(.bt-dlg[open]){overflow:hidden}
 @keyframes btIn{from{opacity:0;transform:translateY(14px) scale(.98)}}@keyframes btFade{from{opacity:0}}
 /* Mục tiêu có 4 lựa chọn: xếp 2×2 cho cân */
 .opt-row[aria-labelledby="goal-label"]{display:grid;grid-template-columns:1fr 1fr}
+.bd-chot{margin:6px 0 18px;max-width:46ch;font:700 clamp(20px,2vw,26px)/1.4 var(--display);letter-spacing:-.015em;text-wrap:pretty}
 .bd-say{list-style:none;margin:14px 0 8px;padding:8px 18px;display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .bd-say li{position:relative;padding:10px 8px 10px 26px;font-size:15.5px;line-height:1.55}.bd-say li+li{border-top:1px solid var(--line)}
 .bd-say li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent)}

@@ -16,8 +16,8 @@ const STAGES = [
 ];
 // Lỗi trên người: from = hiện từ ảnh nào; pos[i] = [x%, y%] trên ảnh thứ i
 const BUGS = [
-  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [39, 22], [46, 28], [50, 28], [37, 8], [39, 24], [38, 11]] },
-  { t: 'Cổ chúi', from: 1, pos: [[35, 29], [37, 30], [44, 34], [47, 37], [36, 15], [38, 31], [37, 18]] },
+  { t: 'Sáng dậy vẫn mệt', from: 1, pos: [[36, 21], [42, 16], [49, 19], [53, 20], [38, 3.6], [39, 24], [38, 11]] },
+  { t: 'Cổ chúi', from: 1, pos: [[35, 29], [38, 36], [44, 40], [47, 38], [37, 18.5], [38, 31], [37, 18]] },
   { t: 'Bụng to', from: 2, pos: [[38, 55], [40, 57], [42, 58], [44, 56], [44, 46], [38, 55], [37, 38]] },
   { t: 'Cổ cứng', side: 'l', from: 3, pos: [[29, 29], [31, 30], [37, 30], [38, 25], [29, 14], [32, 29], [31, 14]] },
   { t: 'Vai cuộn', side: 'l', from: 2, pos: [[32, 36], [31, 38], [33, 40], [33, 40], [29, 22], [31, 37], [31, 22]] },
@@ -37,7 +37,7 @@ const BUGS = [
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
-          <div><span>Cổ gánh khi cúi*</span><b id="scLoad">5 kg</b></div>
+          <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
         </div>
       </div>
       <div class="scan-vis">
@@ -54,7 +54,7 @@ const BUGS = [
           <small class="mh">Minh họa</small>
           <div class="scan-bar" aria-hidden="true"><i id="scBar"></i></div>
         </div>
-        <p class="hud-note">*Ước tính theo 250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>.</p>
+        <p class="hud-note">*Ước tính theo 250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình, không cộng dồn theo năm: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>.</p>
       </div>
     </div>
   </div>

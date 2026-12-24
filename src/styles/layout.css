@@ -19,7 +19,7 @@
 .ft-id p{margin-top:18px;font:700 24px/1.32 var(--display);color:var(--text)}
 .ft-links{display:grid;grid-template-columns:auto auto;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:4px 48px}
 .ft-links a{display:flex;align-items:center;min-height:40px;color:var(--text);font-weight:600}
-.ft-tel{display:block;font:700 26px/1.2 var(--display);color:var(--text);white-space:nowrap}
+.ft-tel{display:inline-flex;align-items:center;min-height:44px;font:700 26px/1.2 var(--display);color:var(--text);white-space:nowrap}
 .ft-lh p{margin:8px 0 18px}.ft-lh p a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
 .ft-contact{display:flex;gap:8px}
 .ft-contact a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line-2);color:var(--text);font-weight:600;transition:border-color .2s}
@@ -31,7 +31,7 @@
 .ft-yt{margin-left:auto}
 /* Thanh liên hệ dưới đáy trên điện thoại */
 
-.hd-tel{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--text);white-space:nowrap}.hd-tel .icon{color:var(--accent-ink)}
+.hd-tel{display:inline-flex;min-height:44px;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--text);white-space:nowrap}.hd-tel .icon{color:var(--accent-ink)}
 @media (max-width:1360px){.hd-tel{display:none}}
 
 /* Menu điện thoại đang mở: khóa cuộn trang, nút menu đổi thành X */

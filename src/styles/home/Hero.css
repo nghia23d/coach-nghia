@@ -7,29 +7,31 @@
 .hero-line button:hover{background:rgba(255,255,255,.14)}
 .clk{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--display);font-weight:700;font-feature-settings:"tnum"}
 .clk div:last-child{text-align:right}
-.clk b{display:block;font-size:min(22.4vw,322px);line-height:.82;letter-spacing:-.045em}
-.clk div:first-child b{margin-left:-.045em}
-.clk span{display:block;font-size:clamp(20px,2vw,28px);line-height:1.2;margin-top:14px}
+.clk b{display:block;font-size:min(20vw,288px);line-height:.82;letter-spacing:-.02em}
+.clk div:first-child b{margin-left:-.02em}
+.clk span{display:block;font-size:clamp(24px,2.4vw,34px);line-height:1.2;margin-top:8px}
 .hero-man{position:absolute;z-index:2;left:50%;bottom:0;height:calc(100% - 14px);margin:0;transform:translateX(-51.5%)}
 .hero-man img{display:block;height:100%;width:auto;max-width:none}
 .hero-txt{position:relative;z-index:3;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:32%}
-.hero-h{flex:1;font-size:clamp(28px,3.3vw,50px);margin:0;text-wrap:balance}
+.hero-h{flex:1;font-size:clamp(34px,4.3vw,62px);margin:0;text-wrap:balance}
 .hero-act{flex:1}
 .hero-act .lead{font-size:17px;line-height:1.6;color:#fff;margin:0 0 20px}
 .hero-act .hero-cta{flex-wrap:nowrap}
 .hero-act .btn{padding:0 22px;white-space:nowrap}
+.hero-act .lead b{font-weight:700}.hero-gia{display:none}
 .hero-act small{display:block;height:0;translate:0 10px;font-size:13px;line-height:1.4;opacity:.8}
 /* Điện thoại, máy bảng: hai cặp số nép hai bên đầu, chữ và nút xếp dưới người */
 @media (max-width:1000px){
-  .hero-in{height:auto;padding:12px 0 28px}
+  .hero-in{height:auto;min-height:calc(100svh - 72px);padding:12px 0 28px}
   .hero-line{font-size:15.5px;line-height:1.35}.hero-line button{flex:none;font-size:14.5px;padding:0 16px}
   .hero-line button span{display:none}
   .clk{margin-top:10px}
-  .clk b{font-size:29.5vw;letter-spacing:-.06em}.clk span{margin-top:8px;font-size:clamp(17px,4.4vw,30px)}
+  .clk b{font-size:28vw;letter-spacing:-.03em}.clk span{margin-top:6px;font-size:clamp(19px,5vw,30px)}
   .hero-man{position:relative;left:auto;bottom:auto;transform:none;width:min(74vw,560px);height:auto;margin:-17vw auto 0}
   .hero-man img{width:100%;height:auto;aspect-ratio:1000/1010;object-fit:cover;object-position:top;mask-image:linear-gradient(#000 84%,transparent)}
   .hero-txt{display:block;margin:0 calc(50% - 50vw);padding:24px calc(50vw - 50%) 0;background:var(--block)}
-  .hero-h{font-size:clamp(29px,7.7vw,52px);margin-bottom:12px}
+  .hero-h{font-size:clamp(29px,8.2vw,54px);margin-bottom:12px}
   .hero-act .lead{font-size:16.5px}
+  .hero-gia{display:block;margin:6px 0 0;font-size:16px}.hero-gia a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
 }
 @media (max-width:560px){.hero-act .btn-ghost{display:none}.hero-act .btn-main{flex:1}} /* nút Zalo trên đầu trang luôn hiện, khỏi lặp */

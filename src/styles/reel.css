@@ -47,3 +47,4 @@
 @media (prefers-reduced-motion:reduce){.reel-slide img{animation:none}}
 
 .reel-tap{position:absolute;left:50%;top:84px;translate:-50% 0;z-index:3;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.6);font-size:13px;color:#fff;margin:0;white-space:nowrap}
+@media (max-width:560px){.reel-row{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}} /* điện thoại: hàng thẻ chạy tới mép màn hình */

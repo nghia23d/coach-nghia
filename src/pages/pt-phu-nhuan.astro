@@ -6,6 +6,7 @@ import { SITE } from '../config.mjs';
 import { G, vnd, gon, tuBuoi } from '../data/gia.js';
 import '../styles/pages.css';
 import '../styles/home/Faq.css';
+import '../styles/moi.css';
 const NEAR = [
   { d: 'Phú Nhuận', s: 'Khu chính. Quanh Phan Xích Long, Phan Đăng Lưu, Hoàng Văn Thụ, Nguyễn Văn Trỗi.' },
   { d: 'Tân Bình', s: 'Giáp Phú Nhuận phía tây, gần khu văn phòng Cộng Hòa, Trường Sơn.' },
@@ -58,4 +59,8 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>
+  <section class="wrap moi"><div class="calc-cta card">
+    <div><b>Bạn ở quận nào, rảnh giờ nào?</b><p>Nhắn mình hai điều đó, mình trả lời trong ngày.</p></div>
+    <div class="calc-cta-btns"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a><a class="btn btn-ghost" href="/bang-gia/">Xem bảng giá</a></div>
+  </div></section>
 </Base>

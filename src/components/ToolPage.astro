@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { SITE } from '../config.mjs';
 import { TOOLS } from '../data/tools.js';
+import '../styles/moi.css';
 import '../styles/tools.css';
 // Không truyền h1 thì công cụ tự lo tiêu đề (BodyTool đặt tiêu đề ngay trên form, cạnh hình)
 const { title, seoTitle, h1, lead, description, src, id, image, page = 'cong-cu' } = Astro.props;
@@ -21,6 +22,7 @@ const { title, seoTitle, h1, lead, description, src, id, image, page = 'cong-cu'
       <div><b>Muốn Nghĩa chỉnh theo cơ thể bạn?</b><p>Nhắn mình qua kênh bạn hay dùng, kèm ảnh chụp kết quả. Mình xem và trả lời trong ngày.</p></div>
       <div class="calc-cta-btns">
         <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" size={18} />Nhắn Zalo</a>
+        {id === 'co-the' && <a class="btn btn-ghost" href="/cong-cu/giao-an/">Lấy giáo án theo số này</a>}
         {SITE.facebook && <a class="btn btn-ghost" href={SITE.facebook} target="_blank" rel="noopener"><Icon name="brand:facebook" size={18} />Facebook</a>}
         {SITE.instagram && <a class="btn btn-ghost" href={SITE.instagram} target="_blank" rel="noopener"><Icon name="brand:instagram" size={18} />Instagram</a>}
         <a class="btn btn-ghost" href={`tel:${SITE.phone}`}><Icon name="phone" size={18} />Gọi {SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</a>

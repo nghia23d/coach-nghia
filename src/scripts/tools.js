@@ -19,17 +19,24 @@ export function initCalc() {
   const run = () => {
     // Ô bắt buộc còn trống: thay kết quả bằng lời nhắc. Số đang gõ dở (ngoài khoảng) thì giữ kết quả cũ, tránh nháy.
     const miss = req.filter((x) => x.validity.valueMissing);
-    if (miss.length) {
+    const mau = tool === 'body' && miss.length > 0; // công cụ cơ thể: ô trống thì tính theo số gợi ý như hình đang vẽ, ghi rõ là ví dụ
+    if (miss.length && !mau) {
       out.replaceChildren(el('p', 'calc-empty', `Nhập đủ ${new Intl.ListFormat('vi', { type: 'conjunction' }).format(miss.map(name))} để xem kết quả.`));
       out.hidden = false; out.dataset.summary = ''; document.getElementById('calcCta')?.setAttribute('hidden', ''); return;
     }
-    const bad = req.find((x) => !x.checkValidity());
+    const bad = req.find((x) => !x.validity.valueMissing && !x.checkValidity());
     if (bad) { if (!out.dataset.summary) out.replaceChildren(el('p', 'calc-empty', `${name(bad)[0].toUpperCase()}${name(bad).slice(1)}: nhập từ ${bad.min} đến ${bad.max}.`)), (out.hidden = false); return; }
     const d = Object.fromEntries(new FormData(f));
     for (const k in d) if (d[k] !== '' && !isNaN(+d[k]) && k !== 'sex') d[k] = +d[k];
+    if (mau) miss.forEach((x) => { d[x.name] = +x.placeholder; });
     d.invalid = []; f.querySelectorAll('input[type=number]:not([required])').forEach((x) => { if (!x.checkValidity()) { d.invalid.push(x.name); d[x.name] = ''; } }); // số ngoài khoảng ở ô không bắt buộc: bỏ qua
-    try { const p = JSON.parse(localStorage.getItem(PROFILE) || '{}'); KEYS.forEach((k) => d[k] !== undefined && d[k] !== '' && (p[k] = d[k])); localStorage.setItem(PROFILE, JSON.stringify(p)); } catch {}
+    if (!mau) try { const p = JSON.parse(localStorage.getItem(PROFILE) || '{}'); KEYS.forEach((k) => d[k] !== undefined && d[k] !== '' && (p[k] = d[k])); localStorage.setItem(PROFILE, JSON.stringify(p)); } catch {}
     const res = { body, orm }[tool](d);
+    if (mau) {
+      const U = { age: 'tuổi', cm: 'cm', kg: 'kg' }, so = miss.map((x) => `${x.placeholder} ${U[x.name]}`).join(', ');
+      res.nodes.unshift(el('p', 'calc-vd', miss.length === KEYS.length - 1 ? `Ví dụ: ${d.sex === 'nu' ? 'nữ' : 'nam'} ${so}. Kéo thanh hoặc gõ số của bạn, kết quả đổi theo.` : `Đang tạm tính với ${so}. Nhập thêm ${new Intl.ListFormat('vi', { type: 'conjunction' }).format(miss.map(name))} để ra đúng số của bạn.`));
+      res.summary = '';
+    }
     out.replaceChildren(...res.nodes); out.hidden = false;
     document.getElementById('calcCta')?.toggleAttribute('hidden', !res.summary);
     out.dataset.summary = res.summary;

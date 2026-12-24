@@ -3,7 +3,9 @@
 // Số chạy theo giờ thật (scripts/home.js, sitClock). Không có JS thì vẫn đúng: một ngày làm việc 8 giờ 00 phút.
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
+import { G, gon, tinh } from '../../data/gia.js';
 import '../../styles/home/Hero.css';
+const g1 = G.kem11.mucTieu[0]; // nêu đúng một gói cụ thể như Programs.astro, không dùng "giá từ"
 ---
 <section class="hero blue">
   <div class="wrap hero-in">
@@ -20,11 +22,12 @@ import '../../styles/home/Hero.css';
     <div class="hero-txt">
       <h1 class="hero-h">PT cho người ngồi <span class="hl">8&nbsp;tiếng</span> một&nbsp;ngày.</h1>
       <div class="hero-act">
-        <p class="lead">Mình cũng từng vậy: 10 năm code AI, rồi thành PT. Kèm 1-1 quanh Phú Nhuận hoặc online, tập theo giờ làm của bạn.</p>
+        <p class="lead">Mình cũng từng vậy: <b>10 năm code AI</b>, rồi thành PT. Kèm 1-1 <b>quanh Phú Nhuận hoặc online</b>, tập theo giờ làm của bạn.</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a>
           <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
         </div>
+        <p class="hero-gia"><a href="/bang-gia/">Kèm 1-1 gói {g1.thang} tháng: {gon(tinh(g1.buoi, g1.thang).giaThang)}/tháng</a></p>
         <small>Hình minh họa</small>
       </div>
     </div>

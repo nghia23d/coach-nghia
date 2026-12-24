@@ -43,7 +43,7 @@ p{margin:0 0 1em}
 .page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,rgba(6,10,30,.42),var(--bg) 96%),linear-gradient(90deg,var(--bg) 22%,rgba(6,10,30,.2)),linear-gradient(rgba(20,42,150,.34),rgba(20,42,150,.34)),url(/assets/anh/phong-tap.webp) center/cover}
 /* Đầu trang con (dùng chung mọi trang) */
 .page-hd{padding:150px 0 40px}
-.page-hd h1{font-size:clamp(38px,5vw,66px)}
+.page-hd h1{font-size:clamp(38px,5vw,66px);line-height:1.18}
 .page-hd .eyebrow a{text-decoration:none}
 /* Icon Phosphor Duotone: lớp màu nhạt mặc định .2 hơi chìm trên nền tối */
 .icon [opacity="0.2"]{opacity:.35}

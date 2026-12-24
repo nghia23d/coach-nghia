@@ -12,10 +12,14 @@ await writeFile('public/assets/favicon.svg', faviconSvg(tokens));
 // (chỉ với ảnh có mô tả bắt đầu bằng "Ảnh minh họa"; mô tả chi tiết vẫn nằm trong alt cho Google và trình đọc màn hình).
 // Khung vẽ bằng CSS (blog.css .khung) theo màu web, logo lấy từ logo.mjs: đổi logo hay tông màu không cần tạo lại ảnh.
 // Làm sau khi build (HTML tĩnh) vì bộ markdown mặc định của Astro 7 không nhận rehype plugin.
+// Ảnh động tác lấy từ free-exercise-db (tools/anh/specs, type exercise) thì chân khung ghi rõ nguồn.
+const SPEC = 'tools/anh/specs';
+const dongTac = new Set((await Promise.all((await readdir(SPEC)).filter((f) => f.endsWith('.json')).map(async (f) => JSON.parse(await readFile(join(SPEC, f), 'utf8')).filter((x) => x.type === 'exercise').map((x) => `/assets/blog/${f.slice(0, -5)}/${x.file}`)))).flat());
 const khungAnh = (html) => html.replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, (m, img) => {
-  const mh = /\balt="Ảnh minh họa/.test(img);
-  return `<figure class="khung">${img}<figcaption aria-hidden="true">${logoSvg(20, 'khung-logo')}<span>${mh ? 'Ảnh minh họa' : ''}</span></figcaption></figure>`;
-});
+  if (dongTac.has(img.match(/\bsrc="([^"?]+)/)?.[1])) return `<figure class="khung">${img}<figcaption><span>Động tác mẫu, ảnh: free-exercise-db</span></figcaption></figure>`;
+  if (!/\balt="Ảnh minh họa/.test(img)) return `<figure class="khung">${img}</figure>`; // bảng, biểu đồ, hình các bước: không cần chân khung
+  return `<figure class="khung">${img}<figcaption aria-hidden="true">${logoSvg(20, 'khung-logo')}<span>Ảnh minh họa</span></figcaption></figure>`;
+}).replace(/<td>(\d[^<]{0,11})<\/td>/g, '<td class="so">$1</td>'); // ô số ngắn ("3 x 8–10", "2 phút"): không gãy dòng
 // lastmod cho sitemap: ngày cập nhật (updated) hoặc ngày đăng (date) trong frontmatter từng bài blog
 const BLOG = 'src/content/blog';
 const blogDates = Object.fromEntries(await Promise.all((await readdir(BLOG)).filter((f) => f.endsWith('.md')).map(async (f) => {

@@ -33,7 +33,7 @@ export function initBodyFig() {
     mau = -1; chips();
     P = plan(read());
     for (const b of bars) { const k = b.dataset.for; b.value = f.elements[k].value || DEF[k] || P.M.bf; fill(b); }
-    f.elements.bf.placeholder = Math.round(P.M.bf); $('bfClear').hidden = !f.elements.bf.value; $('bfAuto').hidden = !!f.elements.bf.value;
+    f.elements.bf.placeholder = n1(P.M.bf); $('bfClear').hidden = !f.elements.bf.value; $('bfAuto').hidden = !!f.elements.bf.value;
     const an = `${Math.round(P.e.kcal).toLocaleString('vi-VN')} kcal/ngày`; end.textContent = P.weeks ? `Mục tiêu sau ~${P.weeks} tuần, ăn ${an}` : `Ăn ${an}`;
     const trong = [...f.querySelectorAll('input[type=number][required]')].some((x) => x.value === '');
     title.textContent = trong ? 'Hình ví dụ' : 'Dáng của bạn';

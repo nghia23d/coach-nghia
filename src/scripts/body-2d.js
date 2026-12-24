@@ -75,7 +75,7 @@ export function mount2D(box) {
     const cu = gan; gan = 0; const K = khung(); gan = cu; const cm = M.cm, y = (h) => K.y(chieu(h / cm)[1]), x0 = Math.max(12, K.x(chieu(0, -62 / cm)[0]) - 26); let o = `<path d="M${f1(x0)} ${f1(y(cm))}V${f1(y(0))}"/>`;
     for (let h = 0; h <= cm - 3; h += 10) { const b = h % 50 === 0; o += `<path d="M${f1(x0)} ${f1(y(h))}h${b ? 9 : 5}"/>${b && h && cm - h > 7 ? `<text x="${f1(x0 + 14)}" y="${f1(y(h) + 4)}">${h}</text>` : ''}`; }
     axis.innerHTML = o + `<path class="top" d="M${f1(x0 - 5)} ${f1(y(cm))}h20"/><text class="top" x="${f1(x0 + 20)}" y="${f1(y(cm) + 5)}">${n1(cm)} cm</text>`;
-    const dau = matchMedia('(max-width: 999px)').matches ? 55 : 18, gap = Math.min(matchMedia('(pointer: coarse)').matches ? 42 : 36, (hh - dau - 16) / (LAB.length - 1)), Y = LAB.map(([k]) => { const v = vong(e, 0, k, d0); return K.y(v.reduce((s, p) => s + p[1], 0) / v.length); });
+    const dau = matchMedia('(max-width: 999px)').matches ? 55 : 18, gap = Math.min(matchMedia('(pointer: coarse)').matches ? 44 : 36, (hh - dau - 16) / (LAB.length - 1)), Y = LAB.map(([k]) => { const v = vong(e, 0, k, d0); return K.y(v.reduce((s, p) => s + p[1], 0) / v.length); });
     xepNhan(Y, gap, dau, hh - 16).forEach((v, i) => { const n = tag[LAB[i][0]]; n.y = v; n.w = n.btn.offsetWidth; n.btn.style.transform = `translateY(${f1(v)}px) translateY(-50%)`; }); // màn nhỏ: chừa chỗ cho tiêu đề ở góc trên phải
   };
   // Chấm đo: cánh tay che ngang vòng thì vòng đứt thành nhiều đoạn, chấm vào giữa đoạn bên phải đủ dài để không rơi trúng bàn tay

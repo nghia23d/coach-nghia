@@ -23,9 +23,9 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
       <p class="form-err" id="leadErr" role="alert"></p>
-      <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép và mở Zalo'}</button>
+      <button class="btn btn-main" type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Soạn tin gửi Zalo'}</button>
       <p class="form-ok" id="leadOk" role="status"></p>
-      <p class="form-note">{!SITE.sheetEndpoint && 'Web soạn sẵn tin nhắn và mở Zalo, bạn dán vào rồi gửi. '}Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
+      <p class="form-note">{!SITE.sheetEndpoint && 'Web soạn sẵn tin nhắn, bạn dán vào Zalo rồi gửi. '}Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
     </form>
     <aside class="contact-side">
       <a class="card c-item" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" /><span><b>Zalo</b>{phone}</span></a>

@@ -1,0 +1,6 @@
+/* Dải mời liên hệ: dưới kết quả công cụ, cuối trang blog, cuối trang PT Phú Nhuận */
+.calc-cta{max-width:820px;margin-top:24px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.calc-cta b{font-size:18px}.calc-cta p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.calc-cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.moi{padding-top:24px;padding-bottom:88px}.moi .calc-cta{max-width:none;padding:28px 32px}
+@media (max-width:560px){.moi .calc-cta{padding:22px}.moi .calc-cta-btns{width:100%}.moi .calc-cta-btns .btn{flex:1 1 auto}}

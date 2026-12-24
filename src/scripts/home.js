@@ -18,7 +18,7 @@ function sitClock() {
     const p = now(), off = [0, 6].includes(new Date().getDay()) || p < START;
     if (up !== null) return [p - up, 'Bạn đã ngồi liền một mạch'];
     if (off) return [DAY, 'Mỗi ngày đi làm, bạn ngồi khoảng'];
-    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Vào làm 8:30, bạn đã ngồi'];
+    return p - START >= DAY ? [DAY, 'Hôm nay bạn đã ngồi đủ'] : [p - START, 'Nếu vào làm 8:30, giờ này bạn đã ngồi'];
   };
   const tick = (run) => {
     const [t, k] = read(); if (note.textContent !== k) note.textContent = k;

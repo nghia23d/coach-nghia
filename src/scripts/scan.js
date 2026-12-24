@@ -29,7 +29,8 @@ export function initScan() {
     put(clock, nhan, 'scan-clock' + (s >= 4 ? ' good' : s ? ' bad' : '') + (nhan.length > 7 ? ' long' : ''));
     // Năm càng lâu: ảnh càng sát vào người, viền đỏ càng dày; quyết định xong thì trả lại
     const heavy = f < 3.6 ? clamp(f / 3) : clamp(1 - (raw - 3.6) / 0.4);
-    zoom.style.transform = `scale(${(1 + 0.07 * ease(heavy)).toFixed(4)})`;
+    const phong = Math.min(clamp(f / 3), clamp((3.5 - f) / 0.25)); // ảnh "quyết định" người đứng cao: thu phóng về 1 trước khi nó hiện, đầu khỏi bị cắt
+    zoom.style.transform = `scale(${(1 + 0.07 * ease(phong)).toFixed(4)})`;
     frame.style.setProperty('--danger', (0.42 * heavy).toFixed(3));
     sec.classList.toggle('crit', f > 2.6 && raw < 3.7);
     sec.classList.toggle('bad', f > 0.5 && raw < 3.8);

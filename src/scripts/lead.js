@@ -24,8 +24,10 @@ export function initLead() {
         .finally(() => (btn.disabled = false));
       return;
     }
-    const open = () => window.open(SITE.zalo, '_blank', 'noopener');
-    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => { ok.textContent = 'Đã chép tin nhắn. Trong Zalo: giữ vào ô chat, chọn Dán, rồi bấm Gửi.'; open(); }, () => { ok.textContent = `Zalo đang mở, gửi nội dung: ${msg}`; open(); });
+    // Chép xong mới đưa nút mở Zalo: mở luôn thì tab này bị che, khách không kịp đọc cách dán
+    const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở Zalo để dán' });
+    const xong = (t) => { ok.replaceChildren(t, nut); nut.focus(); };
+    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => xong('Đã chép tin nhắn. Vào Zalo, nhấn giữ ô chat, chọn Dán rồi bấm Gửi.'), () => xong(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`));
   });
 }
 

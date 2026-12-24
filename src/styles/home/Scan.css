@@ -27,7 +27,7 @@
 /* Viền đỏ dày dần theo năm */
 .scan-frame::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(75% 75% at 40% 45%,transparent 45%,rgba(255,40,70,.75));opacity:var(--danger,0)}
 /* Tia quét xanh lúc "quyết định": đi qua chỗ nào, lỗi chỗ đó chuyển xanh */
-.scan-beam{position:absolute;left:0;right:0;top:var(--beam,-10%);height:3px;z-index:22;background:var(--accent-ink);opacity:0;transition:opacity .2s}
+.scan-beam{position:absolute;left:0;right:0;top:var(--beam,-10%);height:3px;z-index:20;background:var(--accent-ink);opacity:0;transition:opacity .2s}
 .scan.beaming .scan-beam{opacity:1}
 /* Lỗi trên người */
 .scan-bugs{position:absolute;inset:0;z-index:21;pointer-events:none}
@@ -40,7 +40,7 @@
 .bug b{font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(120,24,42,.9)}
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
-.bug.fixed b{background:var(--block)}
+.bug.fixed b{background:var(--block);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.75)}
 .scan-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:23;background:rgba(255,255,255,.08)}
 .scan-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:background .4s}
 .scan.bad .scan-bar i{background:#FF5C7A}

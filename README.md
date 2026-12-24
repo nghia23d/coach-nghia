@@ -48,6 +48,7 @@ Bản mới bị hỏng: `git revert <commit>` trên `main` rồi `npm run deplo
 | CSS | `src/styles/`: `base`, `layout`, `pages`, `blog`, `tools`, `home/<Section>`; breakpoint chung ở `responsive.css` |
 | JS | `src/scripts/main.js` gọi từng module; module tự thoát nếu trang không có phần tử của nó |
 | Icon | `src/components/Icon.astro` |
+| Khối "Chưa thấy câu của bạn?" cạnh mục hỏi đáp | `src/components/HoiThem.astro` |
 
 ### Trang chủ, theo thứ tự từ trên xuống
 Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/home/<Tên>.astro` và CSS `src/styles/home/<Tên>.css`.

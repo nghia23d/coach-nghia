@@ -107,7 +107,7 @@ function body(d) {
   const nu = d.sex === 'nu', P = plan(d), { bf, g } = P, b = bmi(d.kg, d.cm), [bc] = bmiClass(b);
   const fat = (d.kg * bf) / 100, lean = d.kg - fat, ffmi = lean / (d.cm / 100) ** 2, whtr = P.M.waist / d.cm;
   const cuts = nu ? [[14, 'Rất thấp'], [21, 'Vận động viên'], [25, 'Săn chắc'], [32, 'Trung bình'], [99, 'Cao']] : [[6, 'Rất thấp'], [14, 'Vận động viên'], [18, 'Săn chắc'], [25, 'Trung bình'], [99, 'Cao']];
-  const i = cuts.findIndex(([m]) => bf < m), lvl = cuts[i][1].toLowerCase(), tone = [Z.lo, Z.ok, Z.ok2, Z.mid, Z.hi];
+  const i = cuts.findIndex(([m]) => bf < m), lvl = cuts[i][1].toLowerCase(), tone = [Z.lo, Z.ok, Z.ok2, '#7C86B8', Z.hi] /* "Trung bình" là bình thường, không tô màu cảnh báo */;
   // FFMI: nam theo Kouri 1995; nữ là ngưỡng tham khảo thường dùng
   const fc = nu ? [[14, 'thấp'], [16, 'trung bình'], [18, 'khá'], [99, 'rất tốt']] : [[18, 'thấp'], [20, 'trung bình'], [22, 'khá'], [99, 'rất tốt']], mi = fc.findIndex(([m]) => ffmi < m);
   const T = tdee({ ...d, goal: P.goal, bf: P.src === 'bmi' ? '' : bf, target: '' });

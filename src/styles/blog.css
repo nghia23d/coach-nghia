@@ -15,6 +15,7 @@
 .art-meta b{color:var(--text)}
 .art-cover img{width:100%;border-radius:var(--r-lg);border:1px solid var(--line)}
 .art-grid{display:grid;grid-template-columns:240px minmax(0,720px);gap:64px;justify-content:center;padding:56px 0 40px}
+.toc-nho{display:none}
 .toc{position:sticky;top:100px;align-self:start;font-size:14px}
 .toc p{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:10px}
 .toc nav{display:grid;gap:2px;border-left:1px solid var(--line);margin-bottom:22px}
@@ -57,7 +58,7 @@
 .author img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top;background:var(--accent);flex:none}
 .author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:var(--accent-ink);white-space:nowrap}
 .rel-h{font-size:40px;margin-bottom:24px}
-@media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.toc-nho{display:block;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}.toc-nho summary{display:flex;align-items:center;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}.toc-nho summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--accent-ink);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}.toc-nho[open] summary::after{rotate:225deg;translate:0 2px}.toc-nho nav{display:grid;padding:0 18px 12px}.toc-nho a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-top:1px solid var(--line)}.pgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>.mh{left:auto;right:16px}.promo>div{padding-bottom:0}.author{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.author img{width:64px;height:64px}}
 @media (min-width:1000px){.art-end{max-width:none}.art-grid{justify-content:start}
   .art-top{display:grid;padding-top:104px}.art-top>*{grid-area:1/1;min-width:0}

@@ -27,7 +27,7 @@
 /* Viền đỏ dày dần theo năm */
 .scan-frame::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;background:radial-gradient(75% 75% at 40% 45%,transparent 45%,rgba(255,40,70,.75));opacity:var(--danger,0)}
 /* Tia quét xanh lúc "quyết định": đi qua chỗ nào, lỗi chỗ đó chuyển xanh */
-.scan-beam{position:absolute;inset:0;translate:0 calc(var(--beam,-10%) - 100% + 2px);z-index:20;background:linear-gradient(transparent,color-mix(in srgb,var(--accent-ink) 20%,transparent) 97%,var(--accent-ink) 98%) bottom/100% 96px no-repeat;opacity:0;transition:opacity .2s}
+.scan-beam{position:absolute;inset:0;translate:0 calc(var(--beam,-10%) - 100% + 2px);z-index:20;background:linear-gradient(transparent,color-mix(in srgb,var(--accent-ink) 34%,transparent) 88%,transparent) bottom/100% 150px no-repeat;opacity:0;transition:opacity .2s}
 .scan.beaming .scan-beam{opacity:1}
 /* Lỗi trên người */
 .scan-bugs{position:absolute;inset:0;z-index:21;pointer-events:none}
@@ -38,6 +38,7 @@
 .bug i{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:#E5566B}
 .bug i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #E5566B}
 .bug b{font-weight:700;padding:4px 8px;border-radius:99px;background:rgba(120,24,42,.9)}
+.bug.on.fixed{opacity:0;transition:opacity .5s .7s} /* gạch xong thì mờ đi, trên người chỉ còn lỗi chưa sửa */
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--block);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(255,255,255,.75)}

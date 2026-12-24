@@ -56,6 +56,7 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 1 | 8,52 · 8,20 · 8,26 | 6,0 (một nhãn đè lên hình, đã sửa) |
 | 2 | 8,79 · 8,12 · 8,26 | không |
 | 3 | 8,71 · 8,55 · 8,29 | không |
+| 4 | 8,78 · 8,26 · 8,44 | không |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -65,7 +66,11 @@ Trung bình từng tiêu chí ở vòng 3: ấn tượng 8,6 · màu 8,6 · ch�
 
 Sau vòng 3 đã sửa: trên điện thoại câu "PT cho người ngồi 8 tiếng một ngày" lên trước đồng hồ; trang giá có hai tab Kèm 1-1 và Coaching online (điện thoại); trang liên hệ để nút Zalo trên cùng; mỗi tiêu đề chỉ một cụm chữ nghiêng; câu hỏi đầu của mục hỏi đáp mở sẵn; tia quét ở mục cuộn hết làm nhảy bố cục (CLS trang chủ 0,046 xuống 0,011). Thêm 15 việc nhỏ từ người đối chiếu code: tab Coaching online đưa giá lên trước, nút form ghi đúng việc nó làm ("Chép sẵn tin nhắn"), bảng so sánh dùng chi tiết riêng của Nghĩa, công cụ cơ thể nói "đốt mỗi ngày" trước rồi mới ghi TDEE, nút Instagram lên đầu trang Về Nghĩa.
 
-Niềm tin là mục kéo điểm cả ba vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
+Trung bình từng tiêu chí ở vòng 4: ấn tượng 8,7 · màu 8,7 · chữ và bố cục 8,4 · điểm nhấn 8,9 · nội dung 8,4 · niềm tin 7,4 · hành động 8,4 · điện thoại 7,9 · kỹ thuật 9,7. Điện thoại tụt vì thanh tab nổi ở trang giá đè lên chữ.
+
+Sau vòng 4 đã sửa: thanh tab trang giá thành dải đặc, chỉ dính trong khu gói tập; form gửi lời nhắn còn một bước (bấm là chép tin và mở Zalo); nhãn lỗi ở mục cuộn mờ hẳn sau khi sửa xong; nút ở mục "đau mỏi" nói tên chỗ đau vừa chọn; bài blog trên điện thoại có mục lục gập; mọi nút giáo án chung một tên "Nhận giáo án miễn phí"; cuối mỗi mục hỏi đáp có chỗ hỏi thêm qua Zalo. Đầu trang chủ trên máy tính: thử đưa tiêu đề lên trên cùng, bốn người chấm mù đều chọn bố cục đang có, nên giữ và chỉ đặt chữ "tiếng", "phút" cạnh con số cho đọc liền.
+
+Niềm tin là mục kéo điểm cả bốn vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 
 ### Trang công cụ 3D: bản mới so với bản cũ (23/12/2026)
 

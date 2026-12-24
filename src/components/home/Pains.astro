@@ -20,7 +20,7 @@ const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', c
           </figure>); })}
       </div>
       <div class="pain-out" id="painOut">
-        <a class="btn btn-main" id="painGo" href={`/cong-cu/giao-an/?van-de=${D.pains[0].id}`}>Lên giáo án cho <b id="painN">1</b> vấn đề này</a>
+        <a class="btn btn-main" id="painGo" href={`/cong-cu/giao-an/?van-de=${D.pains[0].id}`}>Lên giáo án cho <span id="painN">{D.pains[0].title.toLowerCase()}</span></a>
       </div>
     </div>
     <div class="pain-list" id="painGrid">

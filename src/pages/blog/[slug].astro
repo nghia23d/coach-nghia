@@ -62,6 +62,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
           <nav aria-label="Mục lục">{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
           <a class="toc-cta" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Giáo án miễn phí</a>
         </aside>
+        <details class="toc-nho"><summary>Trong bài ({headings.filter((h) => h.depth === 2).length} mục)</summary><nav aria-label="Mục lục">{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav></details>
         <div class="art-body prose"><Content /></div>
       </div>
       <div class="wrap art-end">
@@ -73,7 +74,7 @@ const fmt = (d) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-dig
             <h2>Muốn có lịch tập và thực đơn cho riêng bạn?</h2>
             <p>Trả lời 8 câu, nhận giáo án 3, 6 hoặc 9 tháng kèm calo, đạm và thực đơn mẫu. Miễn phí, tải PDF được.</p>
             <div class="hero-cta">
-              <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Tạo giáo án miễn phí</a>
+              <a class="btn btn-main" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
               <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi Nghĩa qua Zalo</a>
             </div>
           </div>

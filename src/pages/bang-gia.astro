@@ -1,5 +1,6 @@
 ---
 // Bảng giá. Giá và quyền lợi ở src/data/bang-gia.json (sửa trong Pages CMS), định dạng ở src/data/gia.js.
+import HoiThem from '../components/HoiThem.astro';
 import Khung from '../components/Khung.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -40,7 +41,8 @@ const ld = {
     <p class="lead">Không phí ẩn, không ép gói. Cùng số buổi, gói càng dài giá mỗi tháng càng giảm.</p>
   </section>
   {/* Điện thoại: trang dài, chia hai phần để người xem gói online khỏi cuộn qua hết phần 1-1 (scripts/bang-gia.js) */}
-  <nav class="bg-chia wrap" id="bgChia" aria-label="Chọn hình thức tập"><a href="#goi" aria-current="true">Kèm 1-1</a><a href="#online">Coaching online</a></nav>
+  <div class="bg-khu">
+  <nav class="bg-chia" id="bgChia" aria-label="Chọn hình thức tập"><div class="wrap"><a href="#goi" aria-current="true">Kèm 1-1</a><a href="#online">Coaching online</a></div></nav>
 
   <section class="wrap pr" id="goi" aria-label="Ba gói kèm 1-1">
     <div class="pr-grid">
@@ -55,7 +57,7 @@ const ld = {
           <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi</p>
           <ul class="pr-list">
             <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng, 60–75 phút/buổi</li>
-            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Đăng ký từng tháng là {gon(r.giaThang + r.tietKiem / g.thang)}/tháng</li>}
+            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Rẻ hơn đóng từng tháng {gon(r.tietKiem)}</li>}
           </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href="#kem-1-1" data-chon={i}>Chọn gói này</a>
         </article>
@@ -86,7 +88,7 @@ const ld = {
         <div class="bg-range">
           <label for="rThang">Độ dài gói <output id="oThang">{M0.thang} tháng</output></label>
           <input type="range" id="rThang" autocomplete="off" min="1" max={K.thangToiDa} step="1" value={M0.thang} style={`--p:${pos(M0.thang)}`}>
-          <div class="bg-ticks">{K.moc.map((m) => <span style={`--x:${pos(m.tuThang)}`}>{m.tuThang}</span>)}</div>
+          <div class="bg-ticks">{[...new Set([...K.moc.map((m) => m.tuThang), ...K.mucTieu.map((g) => g.thang)])].sort((a, b) => a - b).map((t) => <span style={`--x:${pos(t)}`}>{t}</span>)}</div>
         </div>
         {/* Máy tính: nằm cuối khung trái. Điện thoại: nằm trong khung giá, kéo thanh trượt vẫn thấy giá ngay bên dưới */}
         <div class="bg-in-gom">
@@ -124,7 +126,11 @@ const ld = {
       ))}
     </div>
 
-    <h3 class="bg-h3">Một buổi tập với mình</h3>
+  </section>
+  </div>
+
+  <section class="wrap bg-buoi" id="mot-buoi">
+    <h2 class="bg-h3">Một buổi tập với mình</h2>
     <ol class="bg-flow vach">{K.motBuoi.map((b) => <li><span>{b.phut}</span><b>{b.ten}</b><p>{b.noiDung}</p></li>)}</ol>
     <ul class="bg-note">{K.luuY.map((x) => <li><Icon name="info" size={15} />{x}</li>)}</ul>
   </section>
@@ -163,13 +169,13 @@ const ld = {
         <h2>{O.ten}</h2>
         <p class="bg-on-lead">{O.moTa}</p>
         <ol class="bg-week">{O.moiTuan.map((w) => <li><span class="bg-week-ic"><Icon name={w.icon} size={20} /></span><div><b>{w.ten}</b><p>{w.noiDung}</p></div></li>)}</ol>
-      </div>
-      <div class="bg-on-side">
-        <Khung class="bg-plan-img bg-on-img" caption="Ảnh minh họa"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"></Khung>
         <div class="bg-chat" aria-label="Tin nhắn mẫu, minh họa">
           <p class="bg-chat-t"><Icon name="message-circle" size={16} />Tin nhắn sửa form mẫu <span>Minh họa</span></p>
           {O.tinMau.map((m) => <p class:list={['bg-chat-m', { me: m.ai !== 'Nghĩa' }]}><b>{m.ai}</b>{m.noiDung}</p>)}
         </div>
+      </div>
+      <div class="bg-on-side">
+        <Khung class="bg-plan-img bg-on-img" caption="Ảnh minh họa"><img src={O.anh} alt="Minh họa: tập tại nhà theo giáo án online" width="900" height="560"></Khung>
       </div>
     </div>
     <div class="bg-on">
@@ -195,13 +201,13 @@ const ld = {
         <h3>Chưa hợp nếu</h3>
         <ul class="bg-fit-x">{O.chuaHop.map((x) => <li><Icon name="circle-x" size={20} />{x}</li>)}</ul>
         <p>{O.kyLuat}</p>
-        <a class="bg-link" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Thử giáo án miễn phí trước</a>
+        <a class="bg-link" href="/cong-cu/giao-an/"><Icon name="sparkles" size={18} />Nhận giáo án miễn phí trước</a>
       </aside>
     </div>
   </section>
 
   <section class="wrap bg-sec bg-faq">
-    <h2 class="h2">Hỏi nhanh</h2>
+    <div><h2 class="h2">Hỏi nhanh</h2><HoiThem /></div>
     <div class="faq-list">{K.hoiDap.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </section>
 

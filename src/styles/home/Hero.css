@@ -38,3 +38,9 @@
   .hero-act small{translate:none}
 }
 @media (max-width:560px){.hero-act .btn-ghost{display:none}.hero-act .btn-main{flex:1}} /* nút Zalo trên đầu trang luôn hiện, khỏi lặp */
+/* Máy tính: đơn vị nằm cạnh số để đọc liền "7 tiếng … 18 phút", nút đếm lại ngay dưới đồng hồ */
+@media (min-width:1001px){
+  .clk div{display:flex;align-items:flex-end;gap:14px}
+  .clk div:first-child{gap:2px}.clk span{margin:0 0 .1em;line-height:1}
+  .hero-line button{position:absolute;right:0;top:calc(44px + min(16.4vw,236px)*.82 + 30px)}
+}

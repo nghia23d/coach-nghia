@@ -110,7 +110,7 @@
 .calc-out .go-stats b{font-size:26px}
 .calc-out .go-stats .scale{margin-top:10px}
 .go-stats .dot>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:var(--c)}
-.m-p,.m-l{--c:var(--accent)}.m-c{--c:var(--gold)}.m-f{--c:var(--warn)}
+.m-p,.m-l{--c:var(--accent)}.m-c{--c:var(--gold)}.m-f{--c:#6F7FC4}
 /* Thanh chia phần (macro, mỡ và nạc) */
 .mac-bar{display:flex;gap:2px;margin-top:16px;height:34px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700}
 .mac-bar i{flex-basis:0;min-width:max-content;display:flex;align-items:center;justify-content:center;padding:0 10px;font-style:normal;white-space:nowrap;background:var(--c);color:var(--on-accent)}

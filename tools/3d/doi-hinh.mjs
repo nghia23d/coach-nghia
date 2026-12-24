@@ -3,12 +3,12 @@
 import sharp from 'sharp';
 const A = new URL('../../public/assets/nguoi/', import.meta.url).pathname, PM = 500, H = 990, SAN = 930; // PM: điểm ảnh mỗi mét; SAN: mặt sàn ở hàng nào
 const CAO = 1436, GIUA = 340, CHAN = 1519; // trong mỗi tranh: người cao bao nhiêu điểm ảnh, đứng ở cột nào, gót chân ở hàng nào
-// Mỗi người: [tranh, cao (m), chỗ đứng (m), 1 = hàng sau]. Hàng sau lùi lên 7 cm, nhỏ hơn chút, ngả màu trời đêm. Người bên phải lấy góc chếch trái để quay mặt vào giữa
+// Mỗi người: [tranh, cao (m), chỗ đứng (m), 1 = hàng sau]. Hàng sau lùi lên 7 cm, nhỏ hơn chút, tối hơn chút. Người bên phải lấy góc chếch trái để quay mặt vào giữa
 async function doiHinh(ten, rong, L) {
   const W = Math.round(rong * PM), lop = [];
   for (const [tranh, cao, px, sau] of L.sort((a, b) => (b[3] || 0) - (a[3] || 0))) {
     const k = ((PM * cao) / CAO) * (sau ? 0.95 : 1), w = Math.round(680 * k), x = Math.round(px * PM - GIUA * k), y = Math.round(SAN - (sau ? 0.07 * PM : 0) - CHAN * k), trai = Math.max(0, -x), tren = Math.max(0, -y);
-    const nho = await sharp(`${A}${tranh}.webp`).resize(w).linear(sau ? [0.8, 0.8, 0.84, 1] : [1, 1, 1, 1], sau ? [2, 5, 16, 0] : [0, 0, 0, 0]).png().toBuffer({ resolveWithObject: true });
+    const nho = await sharp(`${A}${tranh}.webp`).resize(w).linear(sau ? [0.8, 0.79, 0.79, 1] : [1, 1, 1, 1], sau ? [0, 0, 0, 0] : [0, 0, 0, 0]).png().toBuffer({ resolveWithObject: true });
     lop.push({ input: await sharp(nho.data).extract({ left: trai, top: tren, width: Math.min(w - trai, W - Math.max(0, x)), height: Math.min(nho.info.height - tren, H - Math.max(0, y)) }).toBuffer(), left: Math.max(0, x), top: Math.max(0, y) });
   }
   await sharp({ create: { width: W, height: H, channels: 4, background: '#0000' } }).composite(lop).webp({ quality: 80, alphaQuality: 90 }).toFile(`${A}${ten}.webp`); console.log(ten, W, 'x', H);

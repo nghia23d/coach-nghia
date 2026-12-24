@@ -42,9 +42,10 @@ export function initBangGia() {
   }));
   // Điện thoại: chỉ hiện phần 1-1 hoặc online (CSS theo body[data-phan], màn rộng không đổi gì). Liên kết trong trang tới phần đang ẩn thì mở phần đó
   const chia = $('bgChia'), PHAN = { '#online': 'online', '#goi': 'kem', '#kem-1-1': 'kem', '#cam-ket': 'kem' };
-  const mo = (h) => { if (!PHAN[h]) return; document.body.dataset.phan = PHAN[h]; for (const a of chia.children) a.setAttribute('aria-current', PHAN[a.hash] === PHAN[h]); };
+  const mo = (h) => { if (!PHAN[h]) return; document.body.dataset.phan = PHAN[h]; for (const a of chia.querySelectorAll('a')) a.setAttribute('aria-current', PHAN[a.hash] === PHAN[h]); };
   mo(PHAN[location.hash] ? location.hash : '#goi');
-  if (PHAN[location.hash] === 'online') $('online').scrollIntoView();
+  const toi = () => { mo(location.hash || '#goi'); if (PHAN[location.hash] === 'online') $('online').scrollIntoView(); };
+  toi(); addEventListener('hashchange', toi);
   document.addEventListener('click', (e) => { const h = e.target.closest('a[href^="#"]')?.hash; if (h) mo(h); }, true);
   rB.addEventListener('input', ve);
   rT.addEventListener('input', ve);

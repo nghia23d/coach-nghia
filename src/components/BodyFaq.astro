@@ -1,5 +1,6 @@
 ---
 // Hỏi đáp + dữ liệu có cấu trúc (WebApplication, FAQPage) cho công cụ phân tích cơ thể. Đặt dưới công cụ (slot "after" của ToolPage).
+import HoiThem from './HoiThem.astro';
 import { SITE } from '../config.mjs';
 import '../styles/home/Faq.css';
 const FAQ = [
@@ -18,7 +19,7 @@ const ld = [
 ---
 <section class="sec faq bd-faq">
   <div class="wrap faq-grid">
-    <div><h2 class="h2">Hỏi nhanh về công&nbsp;cụ</h2></div>
+    <div><h2 class="h2">Hỏi nhanh về công&nbsp;cụ</h2><HoiThem /></div>
     <div class="faq-list">{FAQ.map((f) => <details><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
   </div>
 </section>

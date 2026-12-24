@@ -25,7 +25,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       </div>
       <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="4"></textarea></label>
       <p class="form-err" id="leadErr" role="alert"></p>
-      <button class:list={['btn', SITE.sheetEndpoint ? 'btn-main' : 'btn-ghost']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép sẵn tin nhắn'}</button>
+      <button class:list={['btn', 'btn-main']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép tin và mở Zalo'}</button>
       <p class="form-ok" id="leadOk" role="status"></p>
       <p class="form-note">{!SITE.sheetEndpoint && 'Web chép sẵn tin nhắn, bạn mở Zalo, dán vào rồi gửi. '}Mình chỉ dùng thông tin này để tư vấn. Xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
     </form>

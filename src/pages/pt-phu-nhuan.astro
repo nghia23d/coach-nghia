@@ -1,5 +1,6 @@
 ---
 // Trang SEO địa phương: PT kèm 1-1 tại Phú Nhuận và các quận giáp ranh (tên quận cũ, khách vẫn tìm theo tên này).
+import HoiThem from '../components/HoiThem.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../config.mjs';
@@ -32,7 +33,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
     <p class="lead">Dân văn phòng ở Phú Nhuận và 5 quận lân cận: tập sau giờ làm, có người đứng cạnh sửa từng động tác.</p>
     <div class="hero-cta">
       <a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo {phone}</a>
-      <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Thử giáo án miễn phí</a>
+      <a class="btn btn-ghost" href="/cong-cu/giao-an/"><Icon name="sparkles" />Nhận giáo án miễn phí</a>
     </div>
   </section>
 
@@ -54,7 +55,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
 
   <section class="sec faq">
     <div class="wrap faq-grid">
-      <div><h2 class="h2">Hỏi nhanh</h2></div>
+      <div><h2 class="h2">Hỏi nhanh</h2><HoiThem /></div>
       <div class="faq-list">{FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>

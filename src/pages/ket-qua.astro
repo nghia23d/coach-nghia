@@ -36,7 +36,7 @@ const DO = [
 
   <section class="sec wrap">
     <h2 class="h2">Năm lộ trình mẫu</h2>
-    <p class="lead">Bấm để xem từng tuần bạn sẽ đi qua những gì.</p>
+    <p class="lead">Hình minh họa. Bấm để xem từng tuần bạn sẽ đi qua những gì.</p>
     <StoryReel id="reelKq" />
   </section>
 
@@ -50,7 +50,7 @@ const DO = [
         <h2 class="h2">Người đầu tiên mình kèm là chính mình</h2>
         <p class="lead">{me.moTa || 'Ngồi code 8 tiếng, lưng mỏi, bụng to dần. Rồi sửa từng thói quen nhỏ, đo lại rồi mới đi tiếp. Giờ mình kèm học viên cũng vậy.'}</p>
         {me.chiSo.length > 0 && <ul class="kq-stats">{me.chiSo.map((c) => <li><b>{c.giaTri}</b><span>{c.ten}</span></li>)}</ul>}
-        <div class="kq-act"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi lộ trình</a><a class="btn btn-ghost" href="/cong-cu/giao-an/">Lấy giáo án miễn phí</a></div>
+        <div class="kq-act"><a class="btn btn-main" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi lộ trình</a><a class="btn btn-ghost" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a></div>
       </div>
     </div>
   </section>

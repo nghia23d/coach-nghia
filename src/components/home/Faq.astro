@@ -1,4 +1,5 @@
 ---
+import HoiThem from '../HoiThem.astro';
 import D from '../../data/trang-chu.json';
 import H from '../../data/hoi-dap.json';
 import '../../styles/home/Faq.css';
@@ -8,6 +9,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: H
   <div class="wrap faq-grid">
     <div>
       <h2 class="h2">Mấy câu ai cũng hỏi</h2>
+      <HoiThem />
     </div>
     <div class="faq-list">
       {H.faq.map((f, i) => <details style={`--d:${i % 3}`} open={i === 0}><summary>{f.q}<i aria-hidden="true"></i></summary><p>{f.a}</p></details>)}

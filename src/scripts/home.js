@@ -52,7 +52,7 @@ function pains() {
     fix.querySelectorAll('figure').forEach((f) => { f.hidden = f.dataset.id !== xem.dataset.id; });
     fix.classList.toggle('mo', ids.length > 0);
     if (nho.matches) xem.after(fix); else if (fix.parentNode !== hd) hd.insertBefore(fix, out);
-    out.hidden = !ids.length; n.textContent = ids.length;
+    out.hidden = !ids.length; n.textContent = ids.length > 1 ? `${ids.length} vấn đề đã chọn` : chon[0]?.querySelector('.pain-t').textContent.toLowerCase();
     go.href = go.href.split('?')[0] + (ids.length ? `?van-de=${ids.join(',')}` : '');
   });
 }

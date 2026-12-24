@@ -24,10 +24,12 @@ export function initLead() {
         .finally(() => (btn.disabled = false));
       return;
     }
-    // Chép xong mới đưa nút mở Zalo: mở luôn thì tab này bị che, khách không kịp đọc cách dán
-    const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở Zalo để dán' });
-    const xong = (t) => { ok.replaceChildren(t, nut); nut.focus(); };
-    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => xong('Đã chép tin nhắn. Vào Zalo, nhấn giữ ô chat, chọn Dán rồi bấm Gửi.'), () => xong(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`));
+    // Một lần bấm: chép xong thì mở Zalo luôn. Lời dặn và nút vẫn nằm lại ở đây, phòng khi trình duyệt chặn mở tab hoặc khách quay lại
+    const nut = Object.assign(document.createElement('a'), { href: SITE.zalo, target: '_blank', rel: 'noopener', className: 'btn btn-main', textContent: 'Mở lại Zalo' });
+    (navigator.clipboard?.writeText(msg) || Promise.reject()).then(() => {
+      ok.replaceChildren('Đã chép. Trong Zalo, nhấn giữ ô chat, chọn Dán rồi bấm Gửi.', nut);
+      const w = window.open(SITE.zalo, '_blank'); if (w) w.opener = null; else { nut.textContent = 'Mở Zalo để dán'; nut.focus(); }
+    }, () => { nut.textContent = 'Mở Zalo'; ok.replaceChildren(`Chép giúp mình đoạn này rồi gửi qua Zalo: ${msg}`, nut); });
   });
 }
 

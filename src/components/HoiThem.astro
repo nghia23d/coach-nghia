@@ -1,0 +1,6 @@
+---
+// Dưới tiêu đề mục Hỏi đáp trên máy tính: chưa thấy câu của mình thì hỏi thẳng. Điện thoại ẩn vì nút Zalo luôn ở đầu trang.
+import Icon from './Icon.astro';
+import { SITE } from '../config.mjs';
+---
+<div class="hoi-them"><p>Chưa thấy câu của bạn?</p><a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Hỏi qua Zalo</a></div>

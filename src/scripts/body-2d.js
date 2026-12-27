@@ -1,6 +1,6 @@
 // Nhân vật trong công cụ phân tích cơ thể: tranh phẳng, không phải 3D. Mỗi dáng mẫu (MAU ở body-figure.js) có sáu tranh quanh người ở public/assets/nguoi/, làm bằng tools/3d/ve/.
 // Người xem ít khi trùng dáng mẫu: lấy tranh của dáng gần nhất rồi kéo giãn theo bảng số đi kèm (<mã>.json), nên cổ, tay, eo, đùi to nhỏ đúng tỉ lệ số đo. WebGL chỉ để kéo giãn tấm ảnh; máy không có thì hiện ảnh nguyên.
-import { xepNhan, MAU, ANH, DO, dangMau, mix } from './body-figure.js';
+import { xepNhan, MAU, ANH, DO, dangMau, measures, mix } from './body-figure.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const { W, H, cot, hang } = ANH, NUT = cot * hang, TAI = `${(document.documentElement.dataset.base || '').replace(/\/$/, '')}/assets/nguoi/`, V = `?v=${import.meta.env.PUBLIC_BUILD}`; // ảnh và bảng số phải cùng bản với code này
@@ -34,8 +34,14 @@ function hoaSi(cv, lai) {
 
 // Các dáng mẫu của một giới. cho: chỗ của dáng trên mặt phẳng khối mỡ – khối nạc, để tìm dáng gần nhất; người từ 57 tuổi dùng bộ tranh tóc bạc
 const cho = (M) => { const h = (M.cm / 100) ** 2, mo = (M.kg * M.bf) / 100 / h; return [Math.log(mo + 3) * 8, M.kg / h - mo]; }, bo = {};
-const dang = (nu) => { const sex = nu ? 'nu' : 'nam'; return (bo[sex] ||= MAU[sex].map((m) => { const M = dangMau(sex, m, ANH.cm[sex]); return { ma: `${sex}-${m[0]}`, M, cho: cho(M), gia: M.age > 57, tranh: [] }; })); };
+const dang = (nu) => { const sex = nu ? 'nu' : 'nam'; return (bo[sex] ||= MAU[sex].map((m) => { const M = dangMau(sex, m, ANH.cm[sex]); return { ma: `${sex}-${m[0]}`, x: m[4] || {}, M, cho: cho(M), gia: M.age > 57, tranh: [] }; })); };
 const chon = (M, cu) => { const [x, y] = cho(M), xa = (e) => Math.hypot(e.cho[0] - x, e.cho[1] - y) - (e === cu ? 0.3 : 0); return dang(M.nu).filter((e) => e.gia === M.age > 57).reduce((m, e) => (xa(e) < xa(m) ? e : m)); }; // cu: tranh đang hiện, hơn hẳn mới đổi để kéo thanh không nhấp nháy
+// Vòng chỉ ước tính thì hình theo nét của các dáng mẫu ở gần: ít mỡ, nhiều cơ thì vai rộng, tay to như dáng V-shape, không bị kéo về mức trung bình. Vòng đã đo (that) thì hình đúng theo số. Chữ số bên cạnh luôn lấy từ measures(), không qua đây
+const net = (M, that) => {
+  if (M.mau) return M; const [x, y] = cho(M), U = measures({ sex: M.nu ? 'nu' : 'nam', age: M.age, cm: M.cm, kg: M.kg, bf: M.bf }, 0), T = {}, o = { ...M }; let s = 0;
+  for (const e of dang(M.nu)) if (e.gia === M.age > 57 && e.ma !== 'nu-dongho') { const w = ((e.cho[0] - x) ** 2 + (e.cho[1] - y) ** 2 + 0.3) ** -2; s += w; for (const k in e.x) T[k] = (T[k] || 0) + w * (e.x[k] - 1); } // đồng hồ cát là nét riêng, không suy ra từ cân nặng, % mỡ
+  for (const k of DO.slice(0, 8)) if (!that[k]) o[k] = U[k] * (1 + (T[k] || 0) / s); o.cangTay = U.cangTay * (o.arm / U.arm) ** 0.6; return o;
+};
 const lay = (url) => fetch(TAI + url + V).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r; });
 const taiSo = (e) => (e.taiSo ||= lay(`${e.ma}.json`).then((r) => r.json()).then((L) => { e.so = L.map(({ s, d, v }) => ({ s, v, d: Int8Array.from(atob(d), (c) => c.charCodeAt(0)) })); }).catch((x) => { e.taiSo = null; throw x; }));
 const anhMoi = async (ten) => { const i = new Image(); i.src = `${TAI}${ten}.webp${V}`; await i.decode(); return i; };
@@ -59,7 +65,7 @@ export function mount2D(box) {
   // Lớp chữ trên hình: thước chiều cao bên trái, số đo từng vòng bên phải (bấm vào thì thước dây quấn đúng chỗ đo)
   rule.innerHTML = `<svg aria-hidden="true"><defs><linearGradient id="bfDay" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8B9BD6"/><stop offset=".28" stop-color="#fff"/><stop offset=".68" stop-color="#F3F5FF"/><stop offset="1" stop-color="#7C8CC9"/></linearGradient><mask id="bfQuan" maskUnits="userSpaceOnUse" x="-999" y="-999" width="9999" height="9999"><path stroke="#fff" fill="none"/></mask></defs><g class="ax"></g><g class="day" mask="url(#bfQuan)"><path class="b"/><path class="n"/><path class="v"/><path class="v5"/></g>${LAB.map(([k]) => `<g class="ld" data-k="${k}"><path/><circle r="3"/></g>`).join('')}</svg><div class="bf-so" role="group" aria-label="Số đo các vòng, đơn vị cm">${LAB.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="false"><span>${t}</span><b></b></button>`).join('')}</div><button type="button" class="bf-xoay" aria-label="Xoay người"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5C20.5 9 16.7 7 12 7s-8.5 2-8.5 4.5S7.3 16 12 16h2M11.5 13l3 3-3 3"/></svg></button>`;
   const $ = (q) => rule.querySelector(q), axis = $('.ax'), svg = rule.firstChild, day = $('.day'), tag = Object.fromEntries(LAB.map(([k]) => { const btn = $(`button[data-k=${k}]`), g = $(`.ld[data-k=${k}]`); return [k, { btn, num: btn.lastChild, g, line: g.firstChild, dot: g.lastChild, y: 0 }]; }));
-  let A = null, C = null, t = 0, M0 = null, k0 = 1, g = 0, lop = [], buc = null, ww = 0, hh = 0, gan = 0, ganToi = 0, tamY = H / 2, sel = '', wrap = 0, keo = null, moved = 0, raf = 0, last = 0, vis = true, xep = true, seq = 0;
+  let A = null, C = null, soA = null, soC = null, t = 0, M0 = null, k0 = 1, g = 0, lop = [], buc = null, ww = 0, hh = 0, gan = 0, ganToi = 0, tamY = H / 2, sel = '', wrap = 0, keo = null, moved = 0, raf = 0, last = 0, vis = true, xep = true, seq = 0;
 
   // M0 → dáng mới trong 0,42 giây khi vừa nhập số; còn lại là dáng ở vị trí t trên thanh hôm nay → mục tiêu
   const dich = () => mix(A, C, t), hien = () => (M0 && k0 < 1 ? mix(M0, dich(), 1 - (1 - k0) ** 3) : dich());
@@ -89,7 +95,7 @@ export function mount2D(box) {
     G.setAttribute('x1', f1(K.x(Q[0][0]))); G.setAttribute('x2', f1(K.x(Q.at(-1)[0]))); m.setAttribute('d', s); m.setAttribute('pathLength', 1); m.style.cssText = `stroke:#fff;stroke-width:${f1(r + 6)};stroke-dasharray:${wrap} 2`;
     [...day.children].forEach((p, i) => { p.setAttribute('d', s); p.setAttribute('pathLength', dai); p.style.strokeWidth = f1(r * [1, 0.86, 0.42, 0.7][i]); });
   };
-  const numbers = () => { const M = dich(); for (const [k] of LAB) tag[k].num.textContent = A.real[k] && !t ? n1(M[k]) : `~${Math.round(M[k])}`; };
+  const numbers = () => { const M = mix(soA, soC, t); for (const [k] of LAB) tag[k].num.textContent = soA.real[k] && !t ? n1(M[k]) : `~${Math.round(M[k])}`; };
   const ten = () => cv.setAttribute('aria-label', `Người theo chỉ số đã nhập, nhìn ${g === 0 || g === 3 ? '' : 'từ '}${GOC[g][2]}. Bấm phím mũi tên trái, phải để xoay`);
 
   const pick = (k) => { if (k === sel) return; sel = k || ''; wrap = still ? 1 : 0; rule.classList.toggle('sel', !!sel); for (const [q] of LAB) { tag[q].btn.setAttribute('aria-pressed', q === sel); tag[q].g.classList.toggle('on', q === sel); }
@@ -113,13 +119,13 @@ export function mount2D(box) {
     const L = lop.map((l, i) => ({ anh: l.e.tranh[l.g].anh, d: D[i], a: l.a, o })), q = clamp(t * 4, 0, 1) * (M0 && k0 < 1 ? 0 : T.a);
     if (q > 0) { const h = chon(A, T.e.tranh[T.g]?.anh && T.e); if (h.tranh[T.g]?.anh) L.push({ anh: h.tranh[T.g].anh, d: doi(h, T.g, A), a: q, o, sau: 1, quang: 1 }); else them([tai(h, T.g)]); }
     if (buc) L.push({ anh: buc, a: 1, o: K.o(0, ANH.buc[0], W, ANH.buc[1]), sau: 1 }); but.ve(L); box.classList.add('co');
-    if (xep) { place(M, T.e, T.g === 0 ? d : doi(T.e, 0, M)); xep = false; } rule.classList.toggle('quay', T.a < 1); lines(T.e, T.g, d, K); if (sel) wrap = Math.min(1, wrap + dt / 0.6); quan(T.e, T.g, d, K, M);
+    if (xep) { place(M, T.e, T.g === 0 ? d : doi(T.e, 0, M)); xep = false; } rule.classList.toggle('quay', T.a < 1); lines(T.e, T.g, d, K); if (sel) wrap = Math.min(1, wrap + dt / 0.6); quan(T.e, T.g, d, K, mix(soA, soC, t));
     if (vis && (T.a < 1 || k0 < 1 || gan !== ganToi || (sel && wrap < 1))) raf = requestAnimationFrame(frame);
   }
   ten(); anhMoi('buc').then((i) => { buc = i; kick(); }, () => {});
   return {
     // Dáng hôm nay M và mục tiêu G. Tranh của hôm nay phải tải xong mới đổi hình; các tranh trên đường tới mục tiêu tải sau
-    set(M, G) { const lan = ++seq, e = chon(M, lop.at(-1)?.e); return tai(e, g).then(() => { if (lan !== seq) return; if (A && !!A.nu === !!M.nu) { M0 = hien(); k0 = 0; } else { M0 = null; k0 = 1; } A = M; C = G || M; numbers(); xep = true; taiQuanh(); if (!navigator.connection?.saveData) setTimeout(() => { if (lan === seq) for (const d of [1, 5]) them([tai(chon(dich()), (g + d) % 6)]); }, 1500); kick(); }); }, // chỉ giữ lần nhập mới nhất; rảnh thì tải sẵn hai góc kề bên
+    set(M, G) { const lan = ++seq, e = chon(M, lop.at(-1)?.e); return tai(e, g).then(() => { if (lan !== seq) return; if (A && !!A.nu === !!M.nu) { M0 = hien(); k0 = 0; } else { M0 = null; k0 = 1; } soA = M; soC = G || M; A = net(M, M.real); C = G ? net(G, M.real) : A; numbers(); xep = true; taiQuanh(); if (!navigator.connection?.saveData) setTimeout(() => { if (lan === seq) for (const d of [1, 5]) them([tai(chon(dich()), (g + d) % 6)]); }, 1500); kick(); }); }, // chỉ giữ lần nhập mới nhất; rảnh thì tải sẵn hai góc kề bên
     at(v) { if (v === t) return; t = v; k0 = 1; if (A) { numbers(); xep = true; } kick(); },
     ring: pick, xoay,
   };

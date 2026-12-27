@@ -27,12 +27,14 @@ const VONG = {
   nam: { waist: [1.8896, -0.8175, 0.7002, 0.6957, 0.0202, 0, 0], hip: [2.8208, -0.2226, 0.4346, 0.2579, -0.0089, 0.0025, 0.1446], chest: [2.7457, -0.4527, 0.4892, 0.0625, 0.0119, -0.003, 0], arm: [1.2058, -0.7612, 0.6217, -0.3586, -0.0016, -0.0026, -0.1541], thigh: [1.6633, -0.6819, 0.6442, 0.0876, -0.0151, 0, -0.1819], calf: [1.9526, -0.3471, 0.4305, -0.2233, -0.0085, 0, 0], neck: [2.3716, -0.3529, 0.3399, -0.4966, 0.0063, 0, 0], cangTay: [1.8204, -0.1941, 0.3805, -0.7199, -0.0016, -0.0026, 0], vai: [2.4507, -0.2122, 0.3612, -0.1441, 0.0023, -0.0037, 0] },
   nu: { waist: [1.9669, -0.7166, 0.65, 0.2069, 0.0194, 0.0012, 0], hip: [2.7305, -0.3149, 0.4846, 0.2567, -0.0007, 0.0011, 0.0877], chest: [2.6883, -0.5352, 0.505, 0.1805, 0.0143, -0.0025, 0], arm: [1.0233, -0.8545, 0.664, 0.102, 0.0024, -0.0011, -0.0871], thigh: [1.8737, -0.5904, 0.6021, 0.0807, -0.0165, 0, -0.103], calf: [1.9705, -0.2602, 0.4216, -0.1538, -0.0073, 0, 0], neck: [2.3563, -0.2155, 0.2958, -0.4459, 0.006, 0, 0], cangTay: [1.6812, -0.218, 0.3972, -0.5023, 0, 0, 0], vai: [2.3366, -0.2439, 0.3779, -0.0298, -0.001, -0.0012, 0] },
 };
-// Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck…) ghi đè.
-export function measures({ sex, age = 30, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf, vai }) {
+// Nam tập lâu năm: ít mỡ hơn mức thường gặp ở cùng cân nặng từ 6 tới 15 điểm thì ngực, đùi, tay to dần và eo nhỏ dần so với bảng VONG, nhiều nhất là chừng này (đo trên 53 người thi đấu thể hình, nguồn ở docs/cong-cu-co-the.md)
+const NAC = { arm: 0.036, chest: 0.05, waist: -0.036, hip: 0.044, thigh: 0.06, calf: 0.019 };
+// Số đo ước tính (cm) từ giới, chiều cao, cân nặng, % mỡ; số đo thật (waist, hip, neck…) ghi đè. tap = 0: không tính phần NAC (dáng mẫu đã có tỉ lệ chỉnh riêng)
+export function measures({ sex, age = 30, cm, kg, bf, waist, hip, neck, chest, arm, thigh, calf, vai }, tap = 1) {
   const nu = sex === 'nu', m2 = (cm / 100) ** 2, fat = (kg * bf) / 100;
   const FMI = clamp(fat / m2, 1, 22), FFMI = clamp((kg - fat) / m2, 11, 27); // tổ hợp phi thực tế (vd 130 cm, 200 kg, 4% mỡ) không làm hình vỡ
   const B = FMI + FFMI, t = (age - 30) / 10, lech = clamp(bf - estBf({ sex, cm, kg, age }), -15, 15) / 100, e = {}, V = VONG[nu ? 'nu' : 'nam'];
-  for (const k in V) { const [a, b, c, d, u, v, g] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log(B * m2) + d * lech + u * t + v * t * t + g * Math.log(B / 25) ** 2); }
+  for (const k in V) { const [a, b, c, d, u, v, g] = V[k]; e[k] = Math.exp(a + b * Math.log(cm / 100) + c * Math.log(B * m2) + d * lech + u * t + v * t * t + g * Math.log(B / 25) ** 2) * (1 + (nu ? 0 : tap * (NAC[k] || 0) * clamp((-lech * 100 - 6) / 9, 0, 1))); }
   const got = { waist, hip, neck, chest, arm, thigh, calf, vai }, real = {}, tay = e.arm;
   for (const k in got) if ((real[k] = !!got[k])) e[k] = got[k];
   e.sh = e.vai / 2; e.cangTay *= 0.93 * (e.arm / tay) ** 0.6; // cẳng tay: chỉ để dựng hình, theo bắp tay; thon hơn thống kê một chút, không thì tay nhìn như tay Popeye
@@ -64,7 +66,7 @@ export const MAU = {
 };
 // Ảnh nhân vật: mỗi ảnh là khung x, y, w, h cắt từ khung hình 1164 × 1745 của máy quay (cả người cao chừng 1.436 điểm). cot × hang: lưới nút của bảng co giãn. DO: các số đo làm ảnh co giãn, đúng thứ tự trong bảng. buc: ảnh cái bục nằm từ dòng nào, cao bao nhiêu; cm: chiều cao của dáng mẫu lúc vẽ
 export const ANH = { W: 1164, H: 1745, x: 242, y: 14, w: 680, h: 1696, cot: 13, hang: 29, buc: [1425, 320], cm: { nam: 172, nu: 160 } }, DO = ['neck', 'arm', 'chest', 'waist', 'hip', 'thigh', 'calf', 'vai', 'cangTay', 'cm', 'FMI', 'FFMI'];
-export const dangMau = (sex, [, , b, bf, x, age = 30], cm) => { const d = { sex, cm, age, kg: b * (cm / 100) ** 2 }, M = measures({ ...d, bf: bf || estBf(d) }); return Object.assign(x ? measures({ ...d, bf: M.bf, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, M[k] * v])) }) : M, { real: {} }); };
+export const dangMau = (sex, [, , b, bf, x, age = 30], cm) => { const d = { sex, cm, age, kg: b * (cm / 100) ** 2 }, M = measures({ ...d, bf: bf || estBf(d) }, 0); return Object.assign(x ? measures({ ...d, bf: M.bf, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, M[k] * v])) }, 0) : M, { real: {}, mau: 1 }); };
 
 // Trộn 2 bộ số đo (để chuyển dần hình)
 export const mix = (A, B, t) => { const o = { ...A }; for (const k in A) if (typeof A[k] === 'number' && typeof B[k] === 'number') o[k] = lerp(A[k], B[k], t); return o; };
@@ -113,6 +115,8 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('body-figure.j
   ok(it.goal === 'giu' && Math.abs(it.e.kcal - it.e.td) < 1, 'đã ít mỡ thì ăn duy trì');
   const lech = plan({ sex: 'nu', age: 80, cm: 130, kg: 35, act: 1.2, goal: 'giam' });
   ok(lech.weeks === null || lech.e.kcal < lech.e.td, 'không bịa số tuần khi không thâm hụt');
+  const tap = measures({ sex: 'nam', age: 27, cm: 173, kg: 80, bf: 6.65 }), thuong = measures({ sex: 'nam', cm: 172, kg: 70, bf: 15 });
+  ok(Math.abs(tap.waist - 78.5) < 1.5 && tap.arm > 36 && tap.chest > 106 && Math.abs(thuong.arm - measures({ sex: 'nam', cm: 172, kg: 70, bf: 15 }, 0).arm) < 0.1, 'nam thi đấu thể hình 173 cm, 80 kg: eo đo được 78,5; người thường không đổi');
   const cuc = measures({ sex: 'nam', cm: 130, kg: 200, bf: 4 });
   ok(cuc.sh < 40, 'tổ hợp cực đoan không làm vai vượt khung');
   ok(String(xepNhan([10, 100, 100, 200], 40, 0, 240)) === '10,80,120,200' && String(xepNhan([0, 0, 0], 40, 48, 200)) === '48,88,128', 'nhãn dồn đều hai phía, không vượt mép');

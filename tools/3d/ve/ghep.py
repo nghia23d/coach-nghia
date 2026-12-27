@@ -9,11 +9,9 @@ def loangmem(o,m): # ra ngoài chỗ có người thì lấy theo chỗ gần nh
     r=mo(o,60)/np.maximum(mo(m,60),1e-4)[...,None]
     for s in (24,9,4): k=np.clip(mo(m,s)*4,0,1)[...,None]; r=r*(1-k)+k*mo(o,s)/np.maximum(mo(m,s),1e-4)[...,None]
     return r
-def mayquan(c,a,k,vai,ma): # vải: phía trước quần phẳng, mép bớt viền xanh AI vẽ (nhìn như cắt dán). c: 0..1, BGR
-    x,z,h=k[...,0],k[...,1],k[...,2]; W_=lambda s:np.maximum(mo(vai,s),1e-3)[...,None]; nen=mo(c*vai[...,None],15)/W_(15)
-    t=(vai*np.exp(-(x/6.5)**2)*em(h,.415,.44)*(1-em(h,.50,.525))*(z>-4))[...,None]*(.8 if ma.startswith('nam') else .5); c=c*(1-t)+nen*t
-    e=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5); l=c@np.float32([.11,.59,.3]); ln=np.maximum(nen@np.float32([.11,.59,.3]),.01); t=(vai*np.clip((8-e)/4,0,1)*em(l/ln,1.1,1.5)*(ln<.3))[...,None]*.7
-    return c*(1-t)+nen*np.clip(l/ln,.7,1.15)[...,None]*t
+def mayquan(c,k,vai,ma): # phía trước quần phẳng. c: 0..1, BGR
+    x,z,h=k[...,0],k[...,1],k[...,2]; nen=mo(c*vai[...,None],15)/np.maximum(mo(vai,15),1e-3)[...,None]
+    t=mo((vai*np.exp(-(x/6.5)**2)*em(h,.41,.445)*(1-em(h,.50,.525))*(z>-4)).astype(np.float32),2)[...,None]*.75; return c*(1-t)+nen*t
 def ghep(ma,q,L):
     J,F,nhom,n2,ng,goc=L; duoi=J['khung']['duoi'][q]; im=anhve(ma+duoi); a=em(im[...,3]/255,.04,.96); c=loang(im[...,:3],a) # độ trong AI vẽ lấm tấm gần 0, gần 1: đưa về đúng 0, 1, file còn nhẹ hơn
     dy=J['khung']['y'][q]-Y0; dx=X0-J['khung']['x'] # tranh 1024 × 1536 (thêm DU hàng trên đầu) → khung ảnh W × H
@@ -22,20 +20,18 @@ def ghep(ma,q,L):
     A=ng[:,6+q*4:10+q*4]; P=np.stack([A[:,0]*J['khung']['RONG']+J['khung']['X0']-dx,A[:,1]*J['khung']['H']+dy],1); s=n2[:,2+q*5:7+q*5]; cao0=n2[:,1]*.72
     k,vai=ve(P,F,A[:,2],np.c_[goc[:,0],goc[:,2],cao0,nhom==1],H,W); vai=vai*(k[...,3]>.98)*(c[...,0]>c[...,2]*1.05) # chỗ là vải, kèm toạ độ trên người (cm)
     g,m=ve(P,F,A[:,2],np.c_[s[:,:2],n2[:,:2]],H,W); g=loangmem(g,m); sang,vien,vr,cao=[g[...,k] for k in range(4)]; yy=np.arange(H)[:,None]
-    sang=(sang+(np.maximum(sang,.6)-sang)*np.clip(4*vr*(1-vr),0,1)).clip(0,1) # cổ nằm dưới cằm nên lưới cho tối quá, nâng lên
-    # Nét khối: chỗ sáng sáng thêm, chỗ tối tối thêm quanh mức trung bình của vùng 1 cm, để múi cơ rõ hơn một chút. Mặt và tóc giữ nguyên
-    lum=np.float32([.11,.59,.3]); l=c@lum/255; x=np.log2((l+.03)/(mo(l*a,9.5)/np.maximum(mo(a,9.5),1e-3)+.03)); c=c/255*np.exp2(x*(.75 if duoi=='-sau' else .55)*np.exp(-7*x*x)*np.clip(vr,0,1))[...,None]
-    c=mayquan(c,a,k,vai,ma); g=dy+1350; giay=em(yy.astype(np.float32),g-14,g)*(1-em(c[...,2]-c[...,0],.05,.14)); v=np.maximum(mo(vai,1.5),mo(giay.astype(np.float32),1.2))[...,None] # giày, tất trắng: vào bóng thì ngả xanh như vải, không ngả nâu như da
-    x=(em(c[...,0]-c[...,2],.45,.7)*em(c[...,0],.55,.75))[...,None]; c=c*(1-x*.45)+(c@lum)[...,None]*x*.12+np.float32([.72,.36,.20])*x*.33 # xanh ở cạp quần, viền áo dịu bớt cho khỏi chói
-    # Da vào bóng thì ngả nâu ấm (mặt nhẹ hơn thân), vải vào bóng thì ngả xanh; càng gần sàn càng tối
-    tron=lambda p,r,t:np.float32(p[::-1])*(1-t[...,None])+np.float32(r[::-1])*t[...,None]; tran=tron((.88,.87,.90),(1,1,1),em(cao,0,.62)); den=lambda toi:toi*(1-sang[...,None])+np.float32([1.0,1.03,1.06])*sang[...,None]; w=np.clip(vr,0,1)[...,None]
-    c=(c*(den(np.float32([.62,.48,.46]))*v+den(np.float32([.82,.81,.865])*(1-w)+np.float32([.52,.50,.64])*w)*(1-v))+np.float32([.55,.25,.14])*np.clip(vien,0,1)[...,None])*tran+np.float32([.03,.008,0])*(1-em(cao,0,.16))[...,None]
+    # Khối sáng tối đã có trong tranh. Ở đây đậm thêm nét khối quanh mức trung bình của vùng 1 cm, da vào bóng ngả đỏ ấm theo hướng đèn của lưới, thêm viền xanh của quầng sáng sau lưng và cho chân tối dần xuống sàn
+    sang=(sang+(np.maximum(sang,.6)-sang)*np.clip(4*vr*(1-vr),0,1)).clip(0,1); lum=np.float32([.11,.59,.3]); w=np.clip(vr,0,1); l=c@lum/255; x=np.log2((l+.03)/(mo(l*a,9.5)/np.maximum(mo(a,9.5),1e-3)+.03)); c=c*np.exp2(x*.35*np.exp(-7*x*x)*w)[...,None]
+    da=np.clip((c[...,2]-c[...,0])/40,0,1)*(1-vai)*w; t=((1-sang)*da)[...,None]*.45; c=c*(1-t+np.float32([.52,.50,.66])*t)*(1+(np.float32([1.02,1.02,1.065])-1)*da[...,None]) # đèn .45: mạnh hơn thì thành người đất sét
+    c=mayquan(c/255,k,vai,ma); tron=lambda p,r,t:np.float32(p[::-1])*(1-t[...,None])+np.float32(r[::-1])*t[...,None]
+    vien=vien*(1-(1-em(c.max(-1),.15,.5))*em(yy,300,330)*(1-em(yy,660,700))*(vai<.5)) # bóng tối ở nách không hắt xanh, kẻo thành vệt đen xanh như cắt dán
+    c=(c+np.float32([.55,.25,.14])*.5*np.clip(vien,0,1)[...,None])*tron((.88,.87,.90),(1,1,1),em(cao,0,.62))
     # Hình soi trên mặt bục: cẳng chân lật ngược, tối và ngả xanh, mờ dần theo độ cao; bóng tối ngay dưới bàn chân
     Pm=s[:,2:4]; Fm=F[(ng[F,1].max(1)<.34)]; u,k=ve(Pm,Fm,s[:,4],np.c_[P,ng[:,1:2]],H,W); soi=cv2.remap(c,u[...,0]-.5,u[...,1]-.5,cv2.INTER_LINEAR); sa=mo(k*.40*(1-em(u[...,2],0,.3))*(1-em(yy,H-150,H-112)),1.2); soi=soi*.55+np.float32([.62,.24,.14])*.45
     d=(yy>H*.80)*a; day=np.nonzero(a.max(1)>.5)[0].max(); chan=d*em(yy.astype(np.float32),day-75,day-20); b=np.clip(mo(np.roll(chan,10,0),15)*1.15,0,1)*.62+cv2.GaussianBlur(np.roll(chan,8,0),(0,0),52,sigmaY=16)*.45
     na=1-(1-sa)*(1-b.clip(0,.9)); nen=(soi*sa[...,None]+np.float32([.12,.02,0])*(b.clip(0,.9)*(1-sa))[...,None])/np.maximum(na,1e-3)[...,None]
     ra=a+na*(1-a); o=(c*a[...,None]+nen*(na*(1-a))[...,None])/np.maximum(ra,1e-3)[...,None]; o=np.where(ra[...,None]<.004,mo(o*ra[...,None],3)/np.maximum(mo(ra,3),1e-3)[...,None],o)
-    f=f'{RA}/{ma}{duoi}.webp'; cv2.imwrite(f,np.clip(np.dstack([o,ra])*255+.5,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,84]); return os.path.getsize(f)//1024
+    f=f'{RA}/{ma}{duoi}.webp'; cv2.imwrite(f,np.clip(np.dstack([o,ra])*255+.5,0,255).astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,90]); return os.path.getsize(f)//1024
 def buc(): # bục tròn có vành sáng, nhìn từ máy quay của KHUNG: mỗi điểm ảnh bắn một tia xuống mặt bục (đơn vị: chiều cao người)
     k=3; w,h,y0=1164,320,1425; X,Y=np.meshgrid((np.arange(w*k)+.5)/k-582,872.5-y0-(np.arange(h*k)+.5)/k); t=.17633/872.5; dx,dy,dz=X*t,.99967*Y*t-.02553,-.02553*Y*t-.99967
     def mat(cao): s=(cao-.55)/np.minimum(dy,-1e-4); return dx*s*1.72,(3.4454+dz*s)*1.72

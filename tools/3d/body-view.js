@@ -3,9 +3,10 @@ import { PerspectiveCamera, Vector3 } from 'three';
 
 // Khung hình w × h, ảnh vẽ cắt ra từ (x, y) cao H, ảnh lưu chỉ giữ cột X0 … X0 + RONG. Mỗi dáng sáu ảnh quanh người: goc là người xoay bao nhiêu ở từng ảnh, duoi là đuôi tên file
 export const KHUNG = {
-  w: 1164, h: 1745, x: 70, y: [53, 35, 35, 35, 35, 35], H: 1536, X0: 190, RONG: 624, cm: { nam: 172, nu: 160 },
+  w: 1164, h: 1745, x: 70, y: [53, 21, 28, 28, 33, 33], H: 1536, X0: 190, RONG: 624, cm: { nam: 172, nu: 160 },
   goc: [0, Math.PI, -Math.PI / 2, Math.PI / 2, -Math.PI / 4, Math.PI / 4],
   duoi: ['', '-sau', '-ben', '-phai', '-cheo', '-cheophai'], // trước, sau lưng, ngang quay mặt sang trái, sang phải, chếch sang trái, sang phải
+  chan: [22, 1040, 1330], // ảnh web nhìn ngang: cẳng chân dời ra trước 22 điểm ảnh, tăng dần từ gối (hàng 1040) tới giữa cẳng chân (hàng 1330). Khung gốc cẳng chân lùi sau đùi, nhìn như ưỡn gối
 };
 export const datMay = (c, H, ar) => { const need = (H * 1.215) / (2 * Math.tan((c.fov * Math.PI) / 360)), z = Math.max(need, (need / ar) * 0.62); c.aspect = ar; c.position.set(0, H * 0.55, z); c.lookAt(0, H * 0.462, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); return z; };
 export const vungCo = (H, [y, z]) => [y - 0.06 * H, y - 0.008 * H, z]; // cổ từ độ cao nào tới độ cao nào, trục cổ ở z nào

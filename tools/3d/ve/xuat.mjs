@@ -51,7 +51,7 @@ function dauDeu(L, X, Y, dau, ds) {
   }
   return L;
 }
-const cho = (C, q) => { const n = C.sau.length, o = [new Float32Array(n), new Float32Array(n)]; for (let i = 0; i < n; i++) { o[0][i] = C.u[i * 2] * KHUNG.RONG + KHUNG.x + KHUNG.X0 - X0; o[1][i] = C.u[i * 2 + 1] * KHUNG.H + KHUNG.y[q] - Y0; } return o; };
+const cho = (C, q) => { const n = C.sau.length, o = [new Float32Array(n), new Float32Array(n)]; for (let i = 0; i < n; i++) { o[0][i] = C.u[i * 2] * KHUNG.RONG + KHUNG.x + KHUNG.X0 - X0; o[1][i] = C.u[i * 2 + 1] * KHUNG.H + KHUNG.y[q] - Y0; if (q === 2 || q === 3) o[0][i] += (q === 2 ? -1 : 1) * KHUNG.chan[0] * ss(o[1][i], KHUNG.chan[1], KHUNG.chan[2]); } return o; }; // nhìn ngang: cẳng chân dời y như ghep.py
 
 for (const sex of ['nam', 'nu']) {
   const b = body(unpack(new Uint8Array(gunzipSync(readFileSync(`${G}nguoi-${sex}.bin.gz`))))), { nhom } = b.nen(), n = nhom.length;

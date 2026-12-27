@@ -17,16 +17,18 @@ AI vẽ bốn góc: trước, sau (`-sau`), ngang (`-ben`), chếch (`-cheo`). H
 | Muốn đổi | Làm |
 |---|---|
 | Sáng tối, viền xanh, bóng chân, bục | sửa `toSang()` trong `xuat.mjs` hoặc `ghep()`, `buc()` trong `ghep.py`, chạy 4, 6 |
-| Màu da cả bộ | `DA` trong `khop.py`, chạy `khop.py --xuat` rồi 6. Da sáng, tối gắt hay dịu: ba bộ số ở dòng `den(...)` trong `ghep.py` |
+| Màu da cả bộ | `DA_L`, `DA_A`, `DA_B` trong `khop.py` (màu ở từng độ sáng), chạy 6. Da vào bóng đậm nhạt, thân và mặt lệch tông: hai bộ số nhân ở dòng `da=np.clip(` trong `ghep.py` |
 | Mặt, tóc, đồ, độ nổi cơ của một dáng | sửa câu tả trong `lenh.py`, chạy 3, 5, 6 |
 | Một tấm vẽ hỏng (tay, mặt) | `bash ve.sh <mã> "câu dặn thêm"`, rồi 5, 6 |
-| Tranh gần được, chỉ vướng vệt sườn, nếp nhăn, hàm vuông, dây rút chói | thêm vào `tia()`, `MIN` trong `khop.py`, chạy 5, 6. Khỏi vẽ lại |
 | Cổ chân mảnh, bắp chân phồng; gấu quần xoè; khuỷu tay người già có vạch | `cang()`, `gau()`, `khuyu()` trong `khop.py`, chạy 5, 6. `cang()` lấy bề ngang cẳng chân theo khung nên khớp số đo |
-| Rốn vẽ xấu, nhìn như vết rách | thêm mã người vào `RON` trong `khop.py` (mượn rốn của người khác), chạy 5, 6 |
-| Muốn người có khối hơn hay dịu hơn | ba bộ số ở dòng `c=(c*(den(` trong `ghep.py`: chỗ tối, chỗ sáng, viền xanh; chạy 6 |
+| Đầu ngực đậm quá, quần phía trước nhăn | dòng `đầu ngực`, `mayquan()` trong `ghep.py`, chạy 6 |
+| Bóng soi dưới giày | dòng `Hình soi trên mặt bục` trong `ghep.py`, chạy 6 |
+| Búi tóc, bàn chân bị xén ở mép ảnh | `y` trong `KHUNG` (`tools/3d/body-view.js`: số nhỏ hơn là chừa thêm phía trên), `phong()` trong `khop.py` |
+| Muốn người có khối hơn hay dịu hơn | dòng `sang=(sang+` trong `ghep.py`: `.35` là độ rõ của nét cơ; `.45` ở dòng dưới là đèn của lưới; chạy 6 |
 | Thêm dáng mẫu | thêm vào `MAU`, tả dáng trong `lenh.py`, chạy từ 1 tới 6 |
 | Thế đứng, vai, chân | `theDung()`, `canDoi()`, `tiLe()`, `khepChan()`, `coChan()` trong `tools/3d/body-shape.js` |
-| Tay, ngón, khoảng hở giữa tay với quần | `buongTay()`, `congNgon()`, `khep()` (cùng file) |
+| Tay, ngón, khoảng hở giữa tay với quần | `buongTay()` (số ở `TAY`: `ban` là bàn tay xoay ra cho ngón chỉ xuống đất), `congNgon()`, `khep()` (cùng file) |
+| Đầu to nhỏ so với người vạm vỡ | `dauTo()` (cùng file) |
 | Ngực, lưng, nách, cạp quần, người già, mỡ mềm | `tronNguc()`, `lungNguc()`, `minNach()`, `canCap()`, `giaNu()`, `lamXo()` (cùng file) |
 | Quần nam rộng hay ôm | `quanRong()` và `QUAN` (cùng file), câu tả đồ trong `lenh.py` |
 | Máy quay | `KHUNG` trong `tools/3d/body-view.js` |
@@ -40,7 +42,7 @@ Chạy ở thư mục gốc của repo. `PY` là `tools/3d/.cache/mhr/venv/bin/p
 2. **Xuất lưới**: `node tools/3d/ve/luoi.mjs` (3 giây). Phải chạy trước bước 4.
 3. **Vẽ**: `bash tools/3d/ve/ve.sh nam-gay,nu-gay` (Codex CLI, tối đa 3 hình một lệnh, 1–2 phút, chạy song song được). Người mẫu gốc (`GOC` trong `lenh.py`: `nam-vshape`, `nu-candoi`) vẽ trước, hình trước rồi ba góc kia; các dáng khác lấy đó làm mẫu. **Mở từng ảnh ra xem** trước khi đi tiếp: đúng người, đúng dáng, đủ năm ngón, đồ kín đáo.
 4. **Bảng kéo giãn, chỗ quấn thước dây, sáng tối**: `node tools/3d/ve/xuat.mjs [mã,mã…]`, 7 giây cho cả 20 dáng nếu chia năm phần chạy song song. Phải chạy trước bước 5, vì bước 5 đọc chỗ quấn thước dây.
-5. **Canh vào khung**: `$PY tools/3d/ve/khop.py [mã…]`. Chỉ khớp chặt ở các vòng đo, bàn chân và đầu (`chat()`), chỗ khác giữ nét vẽ, nên lệch trung bình 2–5 điểm ảnh là bình thường. Bước này cũng tỉa tranh (`tia()`) và đưa da mọi tranh về một màu.
+5. **Canh vào khung**: `$PY tools/3d/ve/khop.py [mã…]`. Chỉ khớp chặt ở các vòng đo, bàn chân và đầu (`chat()`), chỗ khác giữ nét vẽ, nên lệch trung bình 2–5 điểm ảnh là bình thường. Bước này cũng đưa da, vải mọi tranh về một màu (`mau()`).
 6. **Tô sáng, ra ảnh web**: `cd tools/3d/ve && $PY ghep.py [mã…]`, 6 giây một dáng.
 
 Xong: `npm run kiem-tra`, mở `/cong-cu/co-the/` xoay đủ sáu góc ở 390px và 1440px, bấm từng chỉ số xem thước dây, rồi `node tools/3d/doi-hinh.mjs` và `tools/anh/og.mjs` để làm lại ảnh đội hình, ảnh chia sẻ.
@@ -55,10 +57,13 @@ Xong: `npm run kiem-tra`, mở `/cong-cu/co-the/` xoay đủ sáu góc ở 390px
 - **Tay thả lỏng và hở khỏi quần.** Tay áp vào đùi thì đứng như ma-nơ-canh, kéo giãn là ngón cắt vào quần.
 - **Người béo, người già phải tả rõ cả mặt lẫn thân** trong `lenh.py`, không thì AI gắn mặt gầy, thân trẻ lên người béo, người già.
 - **Da ngả cam, sáng gắt là ra nhựa.** `DA` để màu be nhạt, đèn đừng chênh nhiều.
+- **Sửa khung và câu lệnh trước, chỉnh màu sau.** Hai vòng chỉ tô lại da điểm đứng yên; sửa thế tay, cổ, gối trong `body-shape.js` rồi vẽ lại thì chấm mù thắng 12, thua 1.
+- **Đừng lấp khe nách.** Lấp là ra mảng nâu lem, ai chấm cũng thấy.
 - **Khung có lỗi gì thì tranh có lỗi đó.** Tóc sau của lưới khuyết một mẩu là AI vẽ tóc khuyết y vậy; `khung.mjs` soi nửa đầu bên trái sang phải cho tròn.
-- **Mỗi lần vẽ AI ra một tông da.** Không đưa về một màu (`tongda()` trong `khop.py`) thì xoay người là da đổi màu.
+- **Mỗi lần vẽ AI ra một tông da.** Không đưa về một màu (`mau()` trong `khop.py`) thì xoay người là da đổi màu.
 - **Lưới kéo giãn phải cứng** (`EM` trong `xuat.mjs`): mềm quá thì khớp từng chỗ nhưng ảnh gợn, ngón tay cắt vào đùi. Số đo gõ nhầm thì bị chặn ở `doi()` trong `body-2d.js`.
 - **Không cho người thở, không bóp hình lúc xoay**: nhìn thành méo. Đổi góc chỉ chuyển mờ 0,24 giây.
 - **Đẹp hay phẳng là ở đèn.** Tranh AI phải sáng đều, ít bóng; khối sáng tối, viền xanh tính theo mặt lưới rồi mới tô lên. Đầu chiếu sáng như quả cầu, theo đúng mặt lưới thì mũi, má lổn nhổn.
 - **Bàn tay bên kia ló ra** ở góc ngang làm bàn tay gần bị kéo to, nhìn như sáu ngón: `khop.py` bỏ nó khỏi khung và xoá ngón thừa.
 - Tóc búi AI vẽ hay cao hơn khung: `khop.py` chừa thêm 40 hàng (`DU`) trên đầu ảnh, đừng cắt đi.
+- **Nhìn ngang phải đứng thẳng.** Khung gốc cẳng chân lùi sau đùi, ai xem cũng chê "ưỡn gối". `KHUNG.chan` trong `body-view.js` dời cẳng chân ra trước lúc ghép ảnh và lúc tính chỗ quấn thước dây; đổi số thì chạy lại `luoi.mjs`, `xuat.mjs`, `ghep.py`, không phải vẽ lại.

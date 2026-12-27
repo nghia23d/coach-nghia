@@ -66,7 +66,7 @@ MOC,DA_A,DA_B=np.float32([20,32,44,56,68,80]),np.float32([22,21,19.5,18.5,17,14]
 DA_L,VAI,CAP=69.5,(18.5,6.,-21.),(37.5,25.,-63.) # độ sáng giữa của da; màu giữa của vải xanh đậm; của cạp quần
 TOI,TOI_A,TOI_B=(0,14,26,40,56,80),(0,9,16,19.5,18.5,14),(0,10,19,27,29,20.5) # màu da từ bóng tối tới sáng
 def mau(c,a):
-    # Mỗi tấm máy tô ra một tông (nền xanh lá hắt vào người): đo màu của da ở từng độ sáng rồi dời về màu chung. Khối sáng tối, má hồng, môi giữ nguyên
+    # Mỗi lần vẽ AI ra một tông: đo màu của da ở từng độ sáng rồi dời về màu chung. Khối sáng tối, má hồng, môi giữ nguyên
     b,g,r=[c[...,k] for k in range(3)]; y=np.arange(len(a))[:,None]; L=cv2.cvtColor((c/255).astype(np.float32),cv2.COLOR_BGR2Lab); da=(em(r-b,12,34)*em(r/np.maximum(b,1),1.08,1.22)).astype(np.float32); vai=(em(b/np.maximum(r,1),1.08,1.3)*(1-em(b-np.maximum(r,g),45,75)*em(b,95,125))).astype(np.float32)
     lay=lambda w,o,k=7:cv2.erode(((a>.98)&(w>.98)&o).astype(np.uint8),np.ones((k,k),np.uint8))>0; d=lay(da,(y>300+DU)&(y<1400+DU))
     if d.sum()>800:
@@ -99,13 +99,15 @@ def canhchung(c,a,ak):
     p=cv2.warpAffine(np.dstack([c*a[...,None],a]),M,(w,h)); return np.clip(p[...,:3]/np.maximum(p[...,3:],1e-3),0,255),p[...,3],(int(x-m),int(y-m))
 def phong(c,a,ak): # AI hay vẽ người thấp hoặc cao hơn khung vài phần trăm: dò xem kéo dọc bao nhiêu thì từ vai xuống chân chồng khít khung nhất (chỉ dời thôi thì bàn chân hụt, búi tóc lòi khỏi mép trên)
     h,w=a.shape; f=8; K=cv2.resize(ak,(w//f,h//f),interpolation=cv2.INTER_AREA); hay=(-1,1.,0); c0=230/f
+    day=lambda m:np.nonzero((m>.5).any(1))[0][-1]; dv,dk=day(a),day(ak)
     for k in np.arange(.94,1.101,.01):
         A0=cv2.resize(a,(w//f,h//f),interpolation=cv2.INTER_AREA)
         for d in np.arange(-10,10.1,1.): # hàng y của khung lấy từ hàng (y-d)/k của ảnh vẽ
+            if abs((dv-h/2)*k+h/2+d*f-dk)>10: continue # đế giày phải rơi đúng sàn của khung; không chặn thì có tấm bị kéo quá, cắt mất bàn chân
             A=cv2.warpAffine(A0,np.float32([[1,0,0],[0,k,d+(1-k)*h/f/2]]),(w//f,h//f)); s=int(c0); t=np.minimum(A[s:],K[s:]).sum()/np.maximum(A[s:],K[s:]).sum()
             if t>hay[0]: hay=(t,k,d)
-    k=hay[1]; Y=np.arange(h,dtype=np.float32); co=(np.nonzero((a>.5).any(1))[0][0]+235-h/2)*k+h/2; y=(Y-h/2)/k+h/2; m=(co-h/2)/k+h/2; y=np.where(Y<co,m-(co-Y),y); X=np.repeat(np.arange(w,dtype=np.float32)[None],h,0); r=cv2.remap(np.dstack([c*a[...,None],a]),X,np.repeat(y[:,None],w,1).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT); # đầu (235 hàng đầu) giữ nguyên cỡ, chỉ dời theo cổ
-    A=np.clip(r[...,3],0,1); tren=np.nonzero((a>.5).any(1))[0][0]; print('  kéo dọc %.2f, khít %.3f, đỉnh ảnh vẽ ở hàng %d'%(k,hay[0],tren)); return np.clip(r[...,:3]/np.maximum(A,1e-3)[...,None],0,255),A.astype(np.float32)
+    k=hay[1]; Y=np.arange(h,dtype=np.float32); co=(np.nonzero((a>.5).any(1))[0][0]+235-h/2)*k+h/2; y=(Y-h/2)/k+h/2; m=(co-h/2)/k+h/2; tren=np.nonzero((a>.5).any(1))[0][0]; z=max(1,(m-tren)/(co-22)); y=np.where(Y<co,m-(co-Y)*z,y); X=np.repeat(np.arange(w,dtype=np.float32)[None],h,0); cx=np.nonzero((a[:int(co)-60]>.5).any(0))[0].mean(); X=(cx+(X-cx)*(1+(z-1)*em(co-Y,0,70))[:,None]).astype(np.float32); r=cv2.remap(np.dstack([c*a[...,None],a]),X,np.repeat(y[:,None],w,1).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT); # đầu (235 hàng đầu) giữ nguyên cỡ, chỉ dời theo cổ; dời lên mà búi tóc chạm mép trên ảnh thì thu cả đầu lại cho vừa
+    A=np.clip(r[...,3],0,1); print('  kéo dọc %.2f, khít %.3f, đỉnh ảnh vẽ ở hàng %d'%(k,hay[0],tren)); return np.clip(r[...,:3]/np.maximum(A,1e-3)[...,None],0,255),A.astype(np.float32)
 def to(q,h,w,thu): # vẽ số thứ tự tam giác (theo thứ tự `thu`, sau đè trước)
     im=np.full((h,w),-1,np.int32); z=np.round(q*16-8).astype(np.int32)
     for t in thu: cv2.fillConvexPoly(im,z[t],int(t),cv2.LINE_8,4)
@@ -146,8 +148,14 @@ def tayxa(c,a): # nhìn ngang: ngón của bàn tay bên kia ló ra trước qu�
     m=np.array([np.nonzero(v[r])[0][0] for r in range(r0,r1)],np.float32); m=np.minimum(cv2.medianBlur(m[:,None],5)[:,0],cv2.GaussianBlur(m[:,None],(1,41),0,sigmaY=9)[:,0]+3); x=np.arange(a.shape[1])[None]; w=np.clip((x-m[:,None]+2.2)/1.6,0,1); q=em(np.arange(r0,r1),r0,r0+10)[:,None]
     Z=((a[r0:r1]>.08)&(x<m[:,None]-.5)).astype(np.uint8); _,l=cv2.connectedComponents(Z); bung=[k for k in np.unique(l[:3]) if k]; Z=cv2.dilate((Z&~np.isin(l,bung)).astype(np.uint8),np.ones((3,5),np.uint8)) # mảng chạm hàng trên cùng là bụng xệ xuống trước quần: để yên
     a=a.copy(); a[r0:r1]=np.where(Z>0,np.minimum(a[r0:r1],1-(1-w)*q),a[r0:r1]); return a.astype(np.float32)
+def khuyu(c,a): # khuỷu tay người già nhìn từ sau AI vẽ như khớp búp bê: xoá bớt nếp và mảng đỏ
+    L=cv2.cvtColor((c/255).astype(np.float32),cv2.COLOR_BGR2Lab); h,w=a.shape; y,x=np.mgrid[0:h,0:w].astype(np.float32); t=np.zeros((h,w),np.float32); rong=min(b-a_ for a_,b in (lambda r:(r[0],r[-1]))(doan(a,660+DU)))
+    for r in range(480+DU,640+DU):
+        d=doan(a,r)
+        if d: X=np.arange(w); t[r]=np.maximum(em(X,d[0][0]+4,d[0][0]+13)*(1-em(X,d[0][0]+rong-14,d[0][0]+rong-2)),em(X,d[-1][1]-rong+2,d[-1][1]-rong+14)*(1-em(X,d[-1][1]-13,d[-1][1]-4)))
+    t=cv2.GaussianBlur(t*np.exp(-((y-555-DU)/30)**2/2),(0,0),4); da=((c[...,2]>c[...,0]+14)&(a>.9)).astype(np.float32); tb=lambda q:cv2.GaussianBlur(L*da[...,None],(0,0),q)/np.maximum(cv2.GaussianBlur(da,(0,0),q),1e-3)[...,None]; n=tb(24); n[...,0]=tb(8)[...,0]; return np.clip(cv2.cvtColor((L+(n-L)*(t*.75*da)[...,None]).astype(np.float32),cv2.COLOR_Lab2BGR),0,1)*255
 def lam(i):
-    sex=i.split('-')[0]; ck,ak=tai(f'{C}/k/{i}.png'); c0,a0=tai(f'{C}/s/{i}.png' if os.path.exists(f'{C}/s/{i}.png') else f'{C}/v/{i}.png'); xa=cv2.dilate(taygan(i,*ak.shape,True).astype(np.uint8),np.ones((5,5),np.uint8)) if i.endswith('-ben') else 0*ak; ak=ak*(1-xa) # nhìn ngang thì bỏ bàn tay bên kia ló ra: để lại thì bàn tay gần bị kéo to cho vừa, nhìn như sáu ngón
+    sex=i.split('-')[0]; ck,ak=tai(f'{C}/k/{i}.png'); c0,a0=tai(f'{C}/v/{i}.png'); xa=cv2.dilate(taygan(i,*ak.shape,True).astype(np.uint8),np.ones((5,5),np.uint8)) if i.endswith('-ben') else 0*ak; ak=ak*(1-xa) # nhìn ngang thì bỏ bàn tay bên kia ló ra: để lại thì bàn tay gần bị kéo to cho vừa, nhìn như sáu ngón
     a0=don(a0); c0,a0=phong(c0,a0,ak); c,a,dc=canhchung(c0,a0,ak); T=daunguyen(khop(nhan(ck,ak,sex),nhan(c,a,sex),chat(i,ak.shape[0])),i,ak,np.nonzero((a0>.5).any(1))[0][0]+dc[1]); c,a=nan(c0,a0,T,dc,DU)
     if xa.any(): # AI vẽ ngón của bàn tay bên kia thì xoá: mảng da nhỏ nằm ở chỗ đó mà không dính bàn tay gần
         them=lambda m:cv2.copyMakeBorder(m.astype(np.uint8),DU,0,0,0,cv2.BORDER_CONSTANT,value=0)>0; _,l=cv2.connectedComponents(((a>.1)&(c[...,2]>c[...,0]+12)).astype(np.uint8)); gan=np.unique(l[them(taygan(i,*ak.shape))]); du=[k for k in np.unique(l[them(xa)]) if k and k not in gan and (l==k).sum()<3000]
@@ -156,7 +164,8 @@ def lam(i):
     if not i.endswith('-ben'):
         c,a=cang(c,a,ak,sex=='nu')
         if sex=='nam' and not i.endswith('-cheo'): c,a=gau(c,a)
-    y=np.arange(len(a))[:,None]; t=em(y,300+DU,340+DU)*(1-em(y,1230+DU,1260+DU)); a=a.astype(np.float32); c=np.where(a[...,None]>.95,c,loang(c,a)); E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); n=em(y,380+DU,420+DU)*(1-em(y,540+DU,580+DU)); lap=np.maximum(cv2.morphologyEx(a,cv2.MORPH_CLOSE,E(9))-a,0)*n; a=a+lap; c=c*(1-.5*lap)[...,None]; a=a*(1-t)+cv2.morphologyEx(a,cv2.MORPH_OPEN,E(9))*t # kẽ nách: lấp khe hẹp, bỏ gai nhọn vài điểm ảnh
+        if '-gia' in i and i.endswith('-sau'): c=khuyu(c,a)
+    y=np.arange(len(a))[:,None]; t=em(y,300+DU,340+DU)*(1-em(y,1230+DU,1260+DU)); a=a.astype(np.float32); c=np.where(a[...,None]>.95,c,loang(c,a)); E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)); a=a*(1-t)+cv2.morphologyEx(a,cv2.MORPH_OPEN,E(9))*t # bỏ gai nhọn vài điểm ảnh; đừng lấp khe nách, lấp là ra mảng nâu lem
     d=np.hypot(T[...,0],T[...,1])[a[DU:]>.5]
     print(f'{i}: viền lệch tb/90/max  %.1f/%.1f/%.1f  →  %.1f/%.1f/%.1f px, dời chung %d,%d, dời riêng tối đa %.0f'%(*lech(a0,ak),*lech(a[DU:],ak),*dc,d.max()))
     for ma,c,a in [(i,c,a)]+[(i[:-len(q)]+l,c[:,::-1],a[:,::-1]) for q,l in (('-ben','-phai'),('-cheo','-cheophai')) if i.endswith(q)]: cv2.imwrite(f'{C}/g/{ma}.png',np.dstack([c,a*255]).astype(np.uint8)); xuat(ma,c,a) # người cân hai bên nên góc quay sang phải là ảnh lật của góc quay sang trái

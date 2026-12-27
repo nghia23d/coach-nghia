@@ -36,10 +36,10 @@
       "minhHoa": true,
       "ten": "Giảm mỡ bụng",
       "moTa": "mẫu 16 tuần",
-      "anh": "/assets/nhan-vat/truoc.webp",
+      "anh": "/assets/anh/mau-bung-tron.webp",
       "slides": [
         {
-          "anh": "/assets/nhan-vat/truoc.webp",
+          "anh": "/assets/anh/mau-bung.webp",
           "caption": "Tuần 1 · đo eo, cân trung bình, xem tư thế"
         },
         {
@@ -59,7 +59,7 @@
           "caption": "Tuần 10 · đo lại, chỉnh calo theo số mới"
         },
         {
-          "anh": "/assets/nhan-vat/sau.webp",
+          "anh": "/assets/nhan-vat/do-eo.webp",
           "caption": "Tuần 16 · chốt số đo, chuyển sang giữ dáng"
         }
       ]
@@ -102,10 +102,10 @@
       "minhHoa": true,
       "ten": "Bận, ngủ ít",
       "moTa": "mẫu 20 tuần",
-      "anh": "/assets/nhan-vat/ban-lam-viec.webp",
+      "anh": "/assets/anh/mau-ban-tron.webp",
       "slides": [
         {
-          "anh": "/assets/nhan-vat/can-nang.webp",
+          "anh": "/assets/anh/mau-ban.webp",
           "caption": "Tuần 1 · cân mỗi sáng, lấy trung bình tuần"
         },
         {
@@ -135,10 +135,10 @@
       "minhHoa": true,
       "ten": "Gầy, khó lên cân",
       "moTa": "mẫu 24 tuần",
-      "anh": "/assets/nhan-vat/bua-sang.webp",
+      "anh": "/assets/anh/mau-gay-tron.webp",
       "slides": [
         {
-          "anh": "/assets/nhan-vat/suy-nghi.webp",
+          "anh": "/assets/anh/mau-gay.webp",
           "caption": "Tuần 1 · ghi lại xem thật ra ăn bao nhiêu"
         },
         {
@@ -164,10 +164,10 @@
       "minhHoa": true,
       "ten": "Hay bỏ giữa chừng",
       "moTa": "mẫu 14 tuần",
-      "anh": "/assets/nhan-vat/dien-thoai.webp",
+      "anh": "/assets/anh/mau-bo-tron.webp",
       "slides": [
         {
-          "anh": "/assets/nhan-vat/ban-lam-viec.webp",
+          "anh": "/assets/anh/mau-bo.webp",
           "caption": "Tuần 1 · xếp lịch theo tuần bận nhất"
         },
         {

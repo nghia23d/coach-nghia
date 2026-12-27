@@ -40,7 +40,8 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){#scrollBar{display:none}}
 /* Đầu trang con có ảnh nền phòng tập (thêm class .page-ph vào .page-hd) */
 .page-ph{position:relative;isolation:isolate}
-@media (min-width:901px){.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,var(--bg) 60px,transparent 40%,transparent 58%,var(--bg) 97%),linear-gradient(90deg,var(--bg) 34%,transparent 74%),url(/assets/anh/phong-tap.webp) right center/auto 128% no-repeat;filter:brightness(1.12)}} /* chỉ nửa phải trên máy tính, đủ sáng để nhận ra phòng tập; điện thoại thì nằm sau chữ nên bỏ */
+@media (min-width:901px){.page-ph::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:linear-gradient(180deg,var(--bg) 60px,transparent 40%,transparent 58%,var(--bg) 97%),linear-gradient(90deg,var(--bg) 34%,transparent 74%),var(--ph,url(/assets/anh/phong-tap.webp)) right center/auto 128% no-repeat;filter:brightness(1.12)}} /* chỉ nửa phải trên máy tính, đủ sáng để nhận ra phòng tập; điện thoại thì nằm sau chữ nên bỏ */
+.ph-trua{--ph:url(/assets/anh/ban-trua.webp)} /* trang blog: hộp cơm trưa, laptop, cục tạ */
 /* Đầu trang con (dùng chung mọi trang) */
 .page-hd{padding:150px 0 40px}
 .page-hd h1{font-size:clamp(38px,5vw,66px);line-height:1.18}

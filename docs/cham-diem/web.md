@@ -196,6 +196,7 @@ Chiều 23/12 chủ web quyết bỏ 3D trên web, chuyển sang **tranh phẳng
 | 24 | V8: vẽ lại cả bộ, quần thể thao rộng, giày, tay thả lỏng | 6,3 · 5,5 · 5,8 · 6,5 | 5,3 · 6,0 · 6,2 (V6), 2 trên 3 người chọn V6: **không đưa lên** | canh tranh ép sát lưới làm vai gãy góc, hàm nam béo phình, ông già hằn sườn |
 | 25 | V9: tranh như V8, chỉ khớp chặt ở chỗ quấn thước dây, tỉa sườn và hàm | 6,8 · 6,7 · 6,4 · 7,0 | 5,4 · 5,9 · 5,8 (V6), cả 3 người chọn V9: **đưa lên** | bắp chân phình rồi thắt ở cổ chân, khuỷu ông già có vạch ngang, một kiểu đứng |
 | 26 | V10: cổ chân, bắp chân theo tỉ lệ người thật, gấu quần gọn, khuỷu tay ông bà già mịn, sáng tối có khối hơn, chấm đo ngực dời ra bên sườn | 6,5 · 7,3 · 6,7 · 7,0 | 6,4 · 7,3 · 6,5 (V9), 2 trên 3 người chọn V10, đều nói hai bản gần giống nhau: **đưa lên** | người trẻ người già một khuôn mặt, ngón tay cong, múi bụng đều như đúc |
+| 27 | V11: da mịn kiểu nhân vật 3D, bớt lấm tấm; ở nhánh `v11-nguoi-sua` | lượt 1: 7,2; sửa tai, má đỏ, vệt đen ở nách rồi lượt 2: 7,2 | 7,4 và 7,25 (V10); trong 12 cặp V10 thắng 8 rồi 6, V11 thắng 2 rồi 4, còn lại hoà: **không đưa lên** | da như nhựa, mặt người già trẻ quá; cả hai bản: người đô con đầu nhỏ, cổ chúi khi nhìn ngang, ngón tay cong |
 
 Từ lần 24 chấm mù cùng lúc với bản đang trên web, thua thì không đưa lên.
 

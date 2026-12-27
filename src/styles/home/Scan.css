@@ -4,7 +4,7 @@
 .scan-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:center}
 .scan-h{font:600 18px/1.4 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 18px}
 .scan-clock{font:700 clamp(52px,7vw,100px)/1 var(--display);letter-spacing:-.035em;margin:0 0 20px;font-variant-numeric:tabular-nums;transition:color .3s}
-.scan-clock.long{font-size:clamp(36px,3.7vw,54px)}
+.scan-clock.long{font-size:clamp(30px,3.1vw,46px);white-space:nowrap}
 .scan-clock.bad{color:#FF8595}
 .scan-clock.good{color:var(--accent-ink)}
 .scan-stages{list-style:none;margin:0;padding:0;display:grid}
@@ -45,7 +45,7 @@
 .bug.fixed b{background:var(--accent)}.bug.fixed b::before{content:"✓ "}
 /* Lối tắt cho người không muốn xem hết, ngang hàng tên năm */
 .scan-nam{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.scan-nam .scan-clock{margin:0}
-.scan-bo{flex:none;display:flex;align-items:center;min-height:44px;color:var(--muted);font-size:15px;text-underline-offset:4px;transition:color .2s}.scan-bo:hover{color:var(--text)}.scan.done .scan-bo{visibility:hidden}
+.scan-bo{flex:none;display:flex;align-items:center;min-height:44px;color:var(--text);font-weight:600;font-size:15px;text-underline-offset:4px}.scan.done .scan-bo{visibility:hidden}
 /* Bảy mốc bấm được: vạch sáng tới đâu là đang ở đó */
 .scan-moc{display:flex;gap:6px;max-width:calc(100vh - 190px);margin:8px auto 0}
 .scan-moc button{flex:1 1 auto;min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:600 13.5px/1 var(--body);white-space:nowrap;cursor:pointer;display:grid;align-content:center;gap:9px;transition:color .2s}

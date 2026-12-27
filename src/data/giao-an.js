@@ -78,7 +78,7 @@ export const EX = {
 
 // Bài sửa tư thế đưa vào phần khởi động, theo vấn đề khách chọn
 export const FIX = {
-  lung: [{ n: 'Dead Bug', vi: 'nằm ngửa duỗi tay chân đối bên', img: 'Dead_Bug', d: '2 × 8 mỗi bên' }, { n: 'Cat-Cow', vi: 'mèo bò, uốn lưng nhẹ', img: 'Cat_Stretch', d: '1 × 10 nhịp chậm' }],
+  lung: [{ n: 'Cat-Cow', vi: 'mèo bò, uốn lưng nhẹ', img: 'Cat_Stretch', d: '1 × 10 nhịp chậm' }, { n: 'Dead Bug', vi: 'nằm ngửa duỗi tay chân đối bên', img: 'Dead_Bug', d: '2 × 8 mỗi bên' }],
   co: [{ n: 'Isometric Neck Hold', vi: 'siết cổ tĩnh trước sau', img: 'Isometric_Neck_Exercise_-_Front_And_Back', d: '2 × 10 giây mỗi hướng' }, { n: 'Side Neck Stretch', vi: 'giãn cổ nghiêng', img: 'Side_Neck_Stretch', d: '2 × 20 giây mỗi bên' }],
   vai: [{ n: 'Band Pull-Apart', vi: 'kéo dây kháng lực mở vai', img: 'Band_Pull_Apart', d: '2 × 15' }, { n: 'Reverse Fly', vi: 'bay vai sau tạ đơn', img: 'Reverse_Flyes', d: '2 × 12' }],
   bung: [{ n: 'Plank', vi: 'giữ thẳng người trên khuỷu tay', img: 'Plank', d: '2 × 30 giây' }],

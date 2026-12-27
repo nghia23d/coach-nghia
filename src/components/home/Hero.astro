@@ -1,6 +1,6 @@
 ---
-// Đầu trang: bên trái là tiêu đề, lời giới thiệu, nút, rồi một dòng "bạn đã ngồi mấy tiếng, mấy phút" (nhỏ hơn hoặc bằng tiêu đề, đừng phóng to lại); bên phải là Nghĩa.
-// Số chạy theo giờ thật (scripts/home.js, sitClock). Không có JS thì vẫn đúng: một ngày làm việc 8 giờ 00 phút.
+// Đầu trang: bên trái là tiêu đề, lời giới thiệu, nút; bên phải là Nghĩa.
+// Từng có đồng hồ "bạn đã ngồi mấy tiếng" ở đây: vòng 14 cả ba người chấm đều không hiểu nó đếm gì và nó tranh chỗ với cảnh cuộn ngay dưới, nên bỏ (27/12). Đừng thêm lại.
 import Icon from '../Icon.astro';
 import { SITE } from '../../config.mjs';
 import { G, gon, tinh } from '../../data/gia.js';
@@ -18,12 +18,6 @@ const g1 = G.kem11.mucTieu[0]; // nêu đúng một gói cụ thể như Program
           <a class="btn btn-ghost" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>
         </div>
         <p class="hero-gia"><a href="/bang-gia/">Kèm 1-1 gói {g1.thang} tháng: {gon(tinh(g1.buoi, g1.thang).giaThang)}/tháng</a></p>
-      </div>
-      <div class="hero-gio">
-        <p class="hero-note" id="sitNote" aria-live="polite">Mỗi ngày đi làm, bạn ngồi khoảng</p>
-        <p class="sr-only" id="sitSr">8 tiếng 0 phút</p>
-        <div class="clk" aria-hidden="true"><b id="sitH">8</b><span>tiếng</span><b id="sitM">00</b><span>phút</span></div>
-        <button type="button" id="sitReset" hidden><span>Vừa đứng dậy?</span> Đếm lại</button>
       </div>
     </div>
     <figure class="hero-man"><img src="/assets/nhan-vat/hero-ta.webp" alt="Hình minh họa Nghĩa PT khoanh tay, cười" width="1000" height="1282" fetchpriority="high"><figcaption class="mh">Minh họa</figcaption></figure>

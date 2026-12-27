@@ -27,8 +27,8 @@ const BUGS = [
   <div class="scan-pin">
     <div class="wrap scan-grid">
       <div class="scan-txt">
-        <h2 class="scan-h">Một ngày là vậy. Mười năm ngồi ghế thì sao?</h2>
-        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#van-de">Bỏ qua</a></div>
+        <h2 class="scan-h">Ngồi một ngày chưa sao. Mười năm thì sao?</h2>
+        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#goi-tap">Xem gói và giá</a></div>
         <ol class="scan-stages" id="scStages">
           {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
         </ol>
@@ -54,7 +54,7 @@ const BUGS = [
           <small class="mh">Minh họa</small>
         </div>
         <nav class="scan-moc" id="scMoc" aria-label="Các mốc trong mười năm">{MOC.map((m, i) => <button type="button" aria-current={i ? undefined : 'step'}>{m}</button>)}</nav>
-        <details class="hud-note"><summary>*Ước tính, không cộng dồn theo năm. <u>Cách tính</u></summary><p>250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>. <a href="/blog/cui-dien-thoai-co-ganh-27-kg/">Con số này đúng tới đâu?</a></p></details>
+        <details class="hud-note"><summary>*Ước tính. <u>Cách tính</u></summary><p>250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>. <a href="/blog/cui-dien-thoai-co-ganh-27-kg/">Con số này đúng tới đâu?</a></p></details>
       </div>
     </div>
   </div>

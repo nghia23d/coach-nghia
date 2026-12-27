@@ -21,7 +21,7 @@ const phone = SITE.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
       </div>}
       <fieldset class="chon"><legend>Mục tiêu</legend><div class="opt-row"><label class="opt"><input type="radio" name="goal" value="Bớt đau lưng, mỏi cổ"><span>Đau lưng, mỏi cổ</span></label><label class="opt"><input type="radio" name="goal" value="Giảm mỡ"><span>Giảm mỡ</span></label><label class="opt"><input type="radio" name="goal" value="Tăng cơ"><span>Tăng cơ</span></label><label class="opt"><input type="radio" name="goal" value="Khỏe tổng thể"><span>Khỏe hơn</span></label></div></fieldset>
       <fieldset class="chon"><legend>Hình thức</legend><div class="opt-row"><label class="opt"><input type="radio" name="mode" value="Kèm 1-1 tại phòng gym"><span>Kèm 1-1</span></label><label class="opt"><input type="radio" name="mode" value="Coaching online"><span>Online</span></label><label class="opt"><input type="radio" name="mode" value="Chưa biết, cần tư vấn"><span>Chưa biết</span></label></div></fieldset>
-      <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="3"></textarea></label>
+      <label class="num"><span>Ghi chú (giờ rảnh, chỗ đau, chiều cao cân nặng…)</span><textarea name="note" rows="2"></textarea></label>
       {!SITE.sheetEndpoint && <div class="form-tin"><p>Tin soạn sẵn, qua Zalo chỉ cần dán:</p><p class="form-xem" id="leadXem">{"Chào Nghĩa, mình ngồi văn phòng cả ngày, muốn hỏi lịch tập."}</p></div>}
       <p class="form-err" id="leadErr" role="alert"></p>
       <button class:list={['btn', 'btn-main']} type="submit"><Icon name="send" />{SITE.sheetEndpoint ? 'Gửi để mình tư vấn' : 'Chép tin và mở Zalo'}</button>

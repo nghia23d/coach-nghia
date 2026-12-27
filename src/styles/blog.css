@@ -23,6 +23,7 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .toc nav{display:grid;gap:2px;border-left:1px solid var(--line);margin-bottom:22px}
 .toc nav a{padding:6px 0 6px 14px;text-decoration:none;color:var(--muted);line-height:1.4;border-left:2px solid transparent;margin-left:-1px}
 .toc nav a:hover,.toc nav a.on{color:var(--text);border-color:var(--accent)}
+.moi-giua{display:none}
 .toc-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink);text-decoration:none;font-weight:700}
 .prose{font-size:18px;line-height:1.8;color:#DDE3EE;overflow-wrap:break-word}
 .prose a{overflow-wrap:anywhere}
@@ -64,7 +65,7 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .author img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top;background:var(--accent);flex:none}
 .author p{margin:4px 0 0;color:var(--muted);font-size:15.5px}.author a{color:var(--accent-ink);white-space:nowrap}
 .rel-h{font-size:40px;margin-bottom:24px}
-@media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.toc-nho{display:block;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}.toc-nho summary{display:flex;align-items:center;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}.toc-nho summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--accent-ink);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}.toc-nho[open] summary::after{rotate:225deg;translate:0 2px}.toc-nho nav{display:grid;padding:0 18px 12px}.toc-nho a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-top:1px solid var(--line)}.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:1024px){.art-grid{grid-template-columns:minmax(0,1fr)}.toc{display:none}.moi-giua{display:block;margin:28px 0;padding:16px 0;border-block:1px solid var(--line)}.moi-giua .toc-cta{min-height:44px;margin-top:10px}.toc-nho{display:block;border:1px solid var(--line-2);border-radius:14px;background:var(--surface)}.toc-nho summary{display:flex;align-items:center;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}.toc-nho summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--accent-ink);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}.toc-nho[open] summary::after{rotate:225deg;translate:0 2px}.toc-nho nav{display:grid;padding:0 18px 12px}.toc-nho a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;border-top:1px solid var(--line)}.pgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.page-hd,.art-hd{padding-top:110px}.pgrid{grid-template-columns:1fr}.prose{font-size:17px}.promo{grid-template-columns:1fr;padding:28px 22px 0}.promo img{width:180px;order:2;margin:0 auto}.promo>.mh{left:auto;right:16px}.promo>div{padding-bottom:0}.author{flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.author img{width:64px;height:64px}}
 @media (min-width:1000px){.art-end{max-width:none}.art-grid{justify-content:start}
   .art-top{display:grid;padding-top:104px}.art-top>*{grid-area:1/1;min-width:0}
@@ -116,6 +117,8 @@ body:has(.prose)::before{background:radial-gradient(52vw 60vh at 88% 6%,rgba(32,
 .prow-img .cover-art{aspect-ratio:auto;height:100%}.prow-img .cover-art-b{display:none}
 .prow-img .cover-art img{-webkit-mask-image:none;mask-image:none;left:50%;right:auto;translate:-50% 0}
 .prow-img .cover-art.photo img.cover-bg{left:0;translate:none;object-position:68% 50%}@media (min-width:521px){.prow-img .cover-art.photo img.cover-bg{object-position:100% 50%;transform:scale(1.25);transform-origin:79% 12%}}.prow-img .cover-art.photo.vat img.cover-bg{object-position:100% 50%;transform:scale(1.18);transform-origin:78% 78%}@media (max-width:520px){.prow-img .cover-art.photo.vat img.cover-bg{object-position:88% 50%;transform:none}}.prow-img .cover-art.photo::after{content:none} /* ảnh chụp: phủ kín khung, không cần lớp tối vì không có chữ đè */
+/* Ảnh đồ vật chụp nền tối: ở khung nhỏ phải sáng lên mới nhận ra vật gì */
+:is(.prow-img,.art-end) .cover-art.vat img.cover-bg{filter:brightness(1.55) contrast(.96)}
 .prow-tx{display:flex;flex-direction:column;gap:6px;min-width:0}
 .prow-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
 .prow-meta b{color:var(--pop);font-weight:700}

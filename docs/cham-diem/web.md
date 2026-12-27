@@ -66,6 +66,7 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 11 | 8,94 · 8,58 · 8,84, không ai tính trần | nhãn "tải lên cổ" đọc như con số cộng dồn theo năm; trang Giá, Liên hệ còn chung chung; thiếu ảnh thật |
 | 12 | 6 · 6 · 6 vì dính trần (trước khi áp trần: 8,58 · 8,42 · 8,38) | cả ba: thẻ "Đọc tiếp" cuối bài mất tên bài trên điện thoại, lỗi do lần sửa sau vòng 11; nút cuối trang chủ bắt chọn form trước rồi mới nhắn được |
 | 13 | 9,03 · 8,74 · 8,57, không ai tính trần | cả ba: chưa có ảnh thật, chưa ghi năm vào nghề và chứng chỉ (niềm tin 8,4 · 7,4 · 7,4); ảnh nhỏ ở danh sách blog bài nào cũng một người; nút Zalo mang nhiều tên; chấm "cổ" trong cảnh cuộn chỉ vào cằm |
+| 14 | 9,08 · 8,81 · 8,58 (trung bình 8,82) | cả ba: đồng hồ "đã ngồi" ở đầu trang không ai hiểu đếm gì; ảnh động tác chồng mờ thành bốn chiếc giày; ảnh nhỏ trên blog gần như đen; không có ảnh và năng lực thật của Nghĩa |
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -100,6 +101,10 @@ Sau vòng 12 đã sửa: tên bài trở lại ở thẻ "Đọc tiếp". Trang 
 Trung bình từng tiêu chí ở vòng 13: ấn tượng 8,9 · màu 8,7 · chữ và bố cục 8,7 · điểm nhấn 9,2 · nội dung 8,7 · niềm tin 7,7 · hành động 9,0 · điện thoại 8,8 · kỹ thuật 9,7.
 
 Sau vòng 13 đã sửa: cảnh cuộn có hàng mốc bấm được và chữ "Bỏ qua", chấm cổ đặt đúng gáy, chú thích gập lại một dòng; đồng hồ đầu trang ngoài giờ làm thì đếm ngược tới lần vào ghế kế tiếp; nút chỉ còn hai tên "Nhắn Zalo" và "Nhận giáo án"; bỏ bảng "Tự tập, Tập cùng mình"; hai giá ở trang chủ ngang hàng; bốn bước ở trang Về Nghĩa viết theo tuần của người đi làm; 0,5–1% và bảng mỡ cơ thể có nguồn bấm được; ảnh bìa bài trên điện thoại kín khung.
+
+Trung bình từng tiêu chí ở vòng 14: ấn tượng 8,9 · màu 8,8 · chữ và bố cục 8,7 · điểm nhấn 9,0 · nội dung 8,7 · niềm tin 7,8 · hành động 9,1 · điện thoại 8,8 · kỹ thuật 9,8.
+
+Sau vòng 14 đã sửa: bỏ đồng hồ đầu trang; clip động tác đổi khung dứt khoát, đau lưng dưới lấy bài mèo bò (ảnh sáng); ảnh nhỏ của blog sáng lên; "Bỏ qua" thành "Xem gói và giá"; nhãn mốc 13px; tổng tiền gói đứng đầu dòng dưới giá; lời mời giáo án giữa bài viết trên điện thoại; dải hình người dính còn khoảng 130px; nút chính trang liên hệ nằm trọn màn đầu; mấy tiêu đề chung chung đổi thành tên đúng việc. Chưa chấm lại.
 
 Niềm tin là mục kéo điểm cả bảy vòng. Code không sửa được mục này, cần Nghĩa đưa thật: một ảnh ở phòng gym, năm bắt đầu làm PT, chứng chỉ (nếu có), tên phòng gym hay kèm, giá buổi đầu, mức số đo tính là "có tiến bộ" trong cam kết. Không có thì để trống, không viết đại.
 

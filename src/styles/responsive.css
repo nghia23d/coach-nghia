@@ -41,7 +41,7 @@
   html .scan-stages span{font-size:16px;line-height:1.5;min-height:3em}
   html .hud{margin-top:4px;gap:8px 22px}html .hud span{font-size:13px}
   html .hud b{font-size:24px}html .hud .hud-cuoi b{font-size:20px}html .hud-cuoi{gap:8px 22px}html .scan-cta{top:calc(100% + 12px)}
-  html .hud-note{order:1;margin:0;max-width:none}html .scan-moc{order:-1;width:100%;max-width:none;margin:0;gap:4px}html .scan-moc button{font-size:12.5px}
+  html .hud-note{order:1;margin:0;max-width:none}html .scan-moc{order:-1;width:100%;max-width:none;margin:0;gap:4px}html .scan-moc button{font-size:13px;letter-spacing:-.02em}
   html .bug{font-size:13px;gap:4px}html .bug b{padding:3px 6px}
 }
 @media (max-width:900px) and (max-height:740px){html .scan-frame{max-height:38vh;max-width:38vh}html .bug{font-size:11px;gap:4px}html .bug b{padding:3px 6px}html .scan-cta a:last-child{display:none}}
@@ -51,7 +51,7 @@
 /* Thư viện bài tập: 2 cột trên điện thoại */
 @media (max-width:560px){html .bt-grid{grid-template-columns:1fr 1fr;gap:10px}html .bt-body{padding:10px 10px 12px}html .bt-body h3{font-size:14.5px}html .bt-vi{font-size:13px}html .bt-cue{display:none}html .bt-tags span{font-size:13px;padding:2px 8px}html .sao{font-size:13px}html .sao small{display:none}}
 /* Trang liên hệ: form lên sớm hơn */
-html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){html body:has(.contact) .page-hd{padding-top:120px}}
+html body:has(.contact) .page-hd{padding-bottom:12px}@media (min-width:901px){html body:has(.contact) .page-hd{padding-top:100px}}
 @media (max-width:560px){html .bt-nav,html .bt-loc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}html .bt-nav button,html .bt-loc button{flex:none}html .bt-loc>span{flex:none}}
 
 /* Bảng giá */

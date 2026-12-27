@@ -1,4 +1,4 @@
-/* Đầu trang: mảng xanh đặc. Trái: tiêu đề, lời, nút, một dòng đồng hồ ngồi. Phải: người */
+/* Đầu trang: mảng xanh đặc. Trái: tiêu đề, lời, nút. Phải: người */
 .hero{position:relative;margin-top:72px;overflow:hidden;color:#fff}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:clamp(600px,calc(100svh - 72px),800px)}
 .hero-trai{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4svh,48px) 0}
@@ -7,23 +7,15 @@
 .hero-act .lead b{font-weight:700}
 .hero-act .btn{padding:0 24px;white-space:nowrap}
 .hero-gia{margin:4px 0 0;font-size:16px}.hero-gia a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px}
-/* Đồng hồ: ngăn bằng một vạch mảnh, số bằng cỡ tiêu đề để tiêu đề vẫn được đọc trước */
-.hero-gio{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 26px;margin-top:clamp(20px,4.6svh,48px);padding-top:clamp(14px,2.4svh,24px);border-top:1px solid var(--line);max-width:640px}
-.hero-note{grid-column:1/-1;margin:0;font-weight:600;font-size:17px;line-height:1.4}
-.hero-gio button{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 15.5px/1 var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.clk{display:flex;align-items:baseline;gap:.1em;margin:0 0 0 -.03em;font:700 clamp(54px,min(6vw,10.6svh),88px)/1.12 var(--display);font-feature-settings:"tnum";letter-spacing:-.04em;white-space:nowrap}
-.clk b{font-weight:700}.clk span{font-size:.3em;letter-spacing:-.01em;margin-right:.7em}.clk span:last-child{margin-right:0}
 .hero-man{position:relative;margin:0}
 .hero-man img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(100% - 18px);width:auto;max-width:none}
-/* Điện thoại, máy bảng: tiêu đề, lời, nút, người, rồi đồng hồ (nối vào câu "Một ngày là vậy" của cảnh cuộn) */
+/* Điện thoại, máy bảng: tiêu đề, lời, nút, rồi người */
 @media (max-width:900px){
   .hero-in{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 72px);padding:18px 0 0}
   .hero-trai{display:contents}
   .hero .br-pc{display:none}
   .hero-h{font-size:clamp(34px,10.2vw,68px);margin:0 0 12px;max-width:none}
   .hero-act .lead{font-size:16.5px;line-height:1.55;margin-bottom:16px}
-  .hero-gio{order:3;gap:0 18px;margin:0;padding:16px 0 22px;max-width:none}.hero-note{font-size:15px}
-  .clk{font-size:clamp(44px,12.6vw,84px)}.hero-gio button{justify-self:end;margin-bottom:8px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;font-size:14.5px;text-decoration:none}.hero-gio button span{display:none}
   .hero-man{flex:1 0 auto;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 0}
   .hero-man img{position:static;transform:none;height:clamp(280px,calc(100svh - 404px),560px);object-fit:cover;object-position:top}
   .hero-man .mh{top:10px;right:0}

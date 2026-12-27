@@ -55,7 +55,7 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 
 | Mục | Component | Dữ liệu |
 |---|---|---|
-| Đầu trang, đồng hồ "đã ngồi" | `Hero` + `scripts/home.js` | |
+| Đầu trang | `Hero` | |
 | Cảnh cuộn "10 năm tích tụ" | `Scan` + `scripts/scan.js` | chữ viết trong component |
 | Chọn chỗ đang khó chịu → bài sửa | `Pains` + `scripts/home.js` | `trang-chu.json` → `pains`; bài tập: `FIX` trong `giao-an.js` |
 | Gói tập | `Programs` | `trang-chu.json` → `programs`; giá: `bang-gia.json` |

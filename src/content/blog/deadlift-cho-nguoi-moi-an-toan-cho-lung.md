@@ -78,7 +78,7 @@ Deadlift nặng và mỏi, nên khối lượng thường thấp hơn squat. G�
 
 | Bài | Hiệp x reps | Nghỉ | Ghi chú |
 |---|---|---|---|
-| RDL | 3 x 8–10 | 2 phút | Tay đòn, hạ chậm 2–3 giây |
+| RDL | 3 x 8–10 | 2 phút | Dùng tạ đòn, hạ chậm 2–3 giây |
 | Rack pull hoặc deadlift từ bục | 3 x 5–8 | 2–3 phút | Đòn đặt ngang đầu gối |
 | Deadlift từ sàn | 2–3 x 3–6 | 3 phút | Chỉ khi tư thế vững |
 

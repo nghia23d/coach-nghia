@@ -10,6 +10,7 @@
     "kiem-tra": "node tools/kiem-tra-dang.mjs && node tools/kiem-tra.mjs",
     "anh": "node tools/anh/tao-anh.mjs",
     "bai-tap": "node tools/anh/bai-tap.mjs",
+    "bia-nho": "node tools/anh/bia-nho.mjs",
     "banner": "node tools/banner/tao-banner.mjs",
     "seo": "node tools/seo-check.mjs",
     "nap-anh": "node tools/nhan-vat/nap-anh-ai.mjs",

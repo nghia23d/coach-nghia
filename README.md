@@ -58,10 +58,11 @@ Ghép ở `src/pages/index.astro`. Mỗi mục có component `src/components/hom
 | Đầu trang | `Hero` | |
 | Cảnh cuộn "10 năm tích tụ" | `Scan` + `scripts/scan.js` | chữ viết trong component |
 | Chọn chỗ đang khó chịu → bài sửa | `Pains` + `scripts/home.js` | `trang-chu.json` → `pains`; bài tập: `FIX` trong `giao-an.js` |
+| Tuần đầu, bạn cầm ba tờ này | `TuanDau` | chữ nằm ngay trong component; số liệu chép từ bản giáo án mẫu của `/cong-cu/giao-an/` (link ở cuối mục), đổi công thức giáo án thì sửa theo |
 | Gói tập | `Programs` | `trang-chu.json` → `programs`; giá: `bang-gia.json` |
 | Bảng "Tự tập / Tập cùng mình" | `SoSanh` | chữ viết trong component |
 | Về Nghĩa | `Coach` | `trang-chu.json` → `coach` |
-| Kết quả | `KetQua` | `story.json` (lộ trình mẫu, có ghi minh họa) |
+| Kết quả | `KetQua` | chỉ hiện khi có học viên thật hoặc giải thưởng thật; sáu lộ trình mẫu nằm ở `/ket-qua/` (`story.json`, có ghi minh họa) |
 | Bài viết mới | `Posts` + `scripts/track.js` | `src/content/blog/` |
 | Hỏi đáp | `Faq` | `hoi-dap.json` |
 | Lời mời cuối trang, form | `Cta` | |

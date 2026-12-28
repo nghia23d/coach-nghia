@@ -13,7 +13,7 @@ const phut = (p) => Math.max(3, Math.round((p.body || '').split(/\s+/).length / 
 </nav>
 <div class="prows">{posts.map((p) => (
   <a class="prow" href={`/blog/${p.id}/`}>
-    <span class="prow-img"><CoverArt post={p} title={false} /></span>
+    <span class="prow-img"><CoverArt post={p} title={false} nho /></span>
     <span class="prow-tx">
       <span class="prow-meta">{catName[p.data.category] && <b>{catName[p.data.category]}</b>}<span>{phut(p)} phút đọc</span></span>
       <span class="prow-t">{p.data.title}</span>

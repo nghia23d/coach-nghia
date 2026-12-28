@@ -1,5 +1,4 @@
 // Trang chủ: chọn vấn đề, mở thêm tin nhắn mẫu.
-import { initClips } from './clip.js';
 export function initHome() {
   pains();
   const them = document.getElementById('chatThem');
@@ -10,7 +9,6 @@ function pains() {
   const grid = document.getElementById('painGrid'), out = document.getElementById('painOut');
   if (!grid) return;
   const go = document.getElementById('painGo'), n = document.getElementById('painN'), fix = document.getElementById('painFix'), hd = fix.parentNode, nho = matchMedia('(max-width:900px)');
-  initClips(fix);
   // Dòng đầu chọn sẵn làm mẫu: khách bấm dòng khác thì bỏ chọn mẫu, khỏi phải tự gỡ
   let mau = grid.querySelector('.pain'); if (nho.matches) mau.after(fix);
   grid.addEventListener('click', (e) => {

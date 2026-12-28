@@ -1,0 +1,40 @@
+---
+// "Tuần đầu bạn nhận được gì": cho xem sản phẩm thay cho học viên (chưa có học viên thật được phép đăng). Mọi tờ đều ghi Mẫu.
+// Lịch tập, thực đơn chép từ công cụ giáo án của web với mã MA bên dưới, bấm link ra đúng bản đầy đủ. Đổi bài trong data/giao-an.js thì mở link đó rồi chép lại.
+import Icon from '../Icon.astro';
+import '../../styles/home/TuanDau.css';
+const MA = 'giam_nam_30_170_68_ngoi_moi_lung_gym_3_60_3';
+const KHOI = [['Mèo bò, uốn lưng nhẹ', '10 nhịp'], ['Nằm ngửa duỗi tay chân', '2 × 8']];
+const BAI = [['Squat ôm tạ đơn', '2 × 10–12'], ['Đẩy ngực trên máy', '2 × 10–12'], ['Chèo cáp ngồi', '2 × 12–15'], ['Gập hông với tạ đơn', '2 × 12–15'], ['Nâng tạ sang ngang', '2 × 12–15']];
+const AN = [['Sáng', '2 trứng và 1 lòng trắng, ổ bánh mì, ly sữa tươi không đường'], ['Trưa', '1,5 chén cơm, 150 g thịt bò xào hoặc cá, rau, canh'], ['Xế', 'Hũ sữa chua, một nắm đậu phộng'], ['Tối', '1 chén cơm, 150 g ức gà áp chảo, rau luộc, đậu hũ']];
+const SO = [['Đi tập', '3/3 buổi'], ['Cân trung bình', '67,6 kg'], ['Vòng eo', '82 cm'], ['Ngủ', '6,2 tiếng']];
+---
+<section class="sec tuan" id="tuan-dau">
+  <div class="wrap">
+    <div class="tuan-hd">
+      <h2 class="h2">Tuần đầu, bạn cầm ba tờ này</h2>
+      <p class="lead">Bản mẫu cho một người 30 tuổi, 170 cm, 68 kg, ngồi văn phòng, hay đau lưng. Bản của bạn làm theo số của bạn.</p>
+    </div>
+    <div class="tuan-to" role="group" tabindex="0" aria-label="Ba tờ mẫu của tuần đầu">
+      <article class="to">
+        <header><h3>Lịch tập</h3><small>Mẫu</small></header>
+        <p class="to-ph">Thứ 2, toàn thân</p>
+        <dl>{KHOI.map(([a, b]) => <div class="to-nhe"><dt>{a}</dt><dd>{b}</dd></div>)}{BAI.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p class="to-c">Thứ 4 và thứ 6 đổi bài khác. Dừng khi còn sức làm thêm 3 lần.</p>
+      </article>
+      <article class="to">
+        <header><h3>Một ngày ăn</h3><small>Mẫu</small></header>
+        <p class="to-ph">1.800 kcal, 125 g đạm</p>
+        <dl class="to-an">{AN.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <p class="to-c">Hôm nào ăn ngoài, gửi mình thực đơn quán, mình chọn món giúp.</p>
+      </article>
+      <article class="to">
+        <header><h3>Phiếu cuối tuần</h3><small>Mẫu</small></header>
+        <p class="to-ph">Bạn gửi số, mình đọc và sửa</p>
+        <dl>{SO.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <blockquote><p>Eo chưa đổi là bình thường, mới một tuần. Squat còn nhấc gót, thứ 2 mình kê đĩa tạ nhỏ dưới gót. Ngủ hơi ít, tối nay tắt máy trước 11 giờ nha.</p><footer>Nghĩa ghi</footer></blockquote>
+      </article>
+    </div>
+    <p class="tuan-nut"><a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a><a href={`/cong-cu/giao-an/?g=${MA}`}>Mở bản mẫu đầy đủ</a><a href="/ket-qua/">Xem sáu lộ trình mẫu</a></p>
+  </div>
+</section>

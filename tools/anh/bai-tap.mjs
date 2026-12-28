@@ -4,7 +4,7 @@
 // Nguồn (đều miễn phí bản quyền):
 // - free-exercise-db (Unlicense): ảnh 0.jpg + 1.jpg, ghép thành clip chuyển động mượt.
 // - gymatlas-media (CC0 1.0): video thật cho các bài trùng khớp (bảng VIDEO bên dưới). Ghim theo tag v1.1.0.
-// Cần ffmpeg. Bài mới: thêm vào src/data/giao-an.js là script tự tải; có video CC0 khớp thì thêm vào VIDEO.
+// Cần ffmpeg. Dựng lại mọi clip ghép từ hai ảnh: npm run bai-tap -- --lam-lai. Bài mới: thêm vào src/data/giao-an.js là script tự tải; có video CC0 khớp thì thêm vào VIDEO.
 import { mkdirSync, existsSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
@@ -36,18 +36,17 @@ for (const id of ids) {
     const still = `public/assets/bai-tap/${id}.webp`;
     if (!existsSync(still)) { await sharp(f0).resize(360).webp({ quality: 72 }).toFile(still); n++; }
     const clip = `public/assets/bai-tap/dong/${id}.mp4`;
-    if (existsSync(clip)) continue;
+    if (existsSync(clip) && (VIDEO[id] || !process.argv.includes('--lam-lai'))) continue;
     if (VIDEO[id]) {
       const src = await get(`${GA}${VIDEO[id]}.mp4`, `${CACHE}/${id}.mp4`);
       const [a, z] = CUT[id] || [0, 6];
       ff(['-ss', String(a), '-i', src, '-t', String(z - a), '-vf', 'scale=480:-2,fps=24', '-crf', '30', ...H264, clip]);
     } else {
-      // Ghép 2 tư thế: giữ khoảng 1 giây, đổi trong 0,08 giây (chuyển mờ chậm nhìn ra hai người chồng nhau), quay về tư thế đầu để lặp không giật.
+      // Ghép 2 tư thế, cắt thẳng: chuyển mờ dù chỉ 2 khung hình vẫn có lúc nhìn ra hai người chồng nhau. Quay về tư thế đầu để lặp không giật.
       const f1 = await get(`${FDB}${id}/1.jpg`, `${CACHE}/${id}-1.jpg`);
       const sc = 'scale=480:320:force_original_aspect_ratio=increase,crop=480:320,setsar=1,fps=24,format=yuv420p';
-      ff(['-loop', '1', '-t', '1.15', '-i', f0, '-loop', '1', '-t', '1.6', '-i', f1, '-loop', '1', '-t', '1.15', '-i', f0,
-        '-filter_complex', `[0]${sc}[a];[1]${sc}[b];[2]${sc}[c];[a][b]xfade=transition=fade:duration=0.08:offset=1.0[ab];[ab][c]xfade=transition=fade:duration=0.08:offset=2.4`,
-        '-crf', '28', ...H264, clip]);
+      ff(['-loop', '1', '-t', '1', '-i', f0, '-loop', '1', '-t', '1.4', '-i', f1, '-loop', '1', '-t', '0.6', '-i', f0,
+        '-filter_complex', `[0]${sc}[a];[1]${sc}[b];[2]${sc}[c];[a][b][c]concat=n=3:v=1`, '-crf', '28', ...H264, clip]);
     }
     v++;
   } catch (e) { console.log(`✗ ${id}: ${e.message}`); process.exitCode = 1; }

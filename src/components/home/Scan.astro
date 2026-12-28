@@ -9,10 +9,10 @@ const STAGES = [
   { t: 'Năm 1', h: 'Năm đầu đi làm.', p: 'Ngồi code 8 tiếng, ba giờ chiều gọi ly trà sữa cho tỉnh. Lưng còn thẳng, chưa thấy gì.', load: 5 },
   { t: 'Năm 3', h: 'Tan làm là nằm.', p: 'Tối snack với mì gói, lướt TikTok tới khuya. Sáng dậy vẫn mệt.', load: 12 },
   { t: 'Năm 6', h: 'Bụng ra, vai cuộn.', p: 'Đói hay không cũng ăn. Áo cũ chật dần, đi vài bước đã ngại.', load: 18 },
-  { t: 'Năm 10', h: 'Cơ thể báo lỗi khắp nơi.', p: 'Lưng mỏi, cổ cứng, bụng to. Ngồi lâu, đứng dậy phải vịn lưng.', load: 22 },
+  { t: 'Năm 10', h: 'Chỗ nào cũng mỏi.', p: 'Lưng đau, cổ cứng, bụng to. Ngồi lâu, đứng dậy phải vịn lưng.', load: 22 },
   { t: 'Ngày quyết định', h: 'Gập laptop. Đứng dậy.', p: 'Không đợi xong dự án, không đợi đầu tuần. Bắt đầu từ buổi tập đầu tiên.', load: 5 },
-  { t: 'Những tháng sau', h: 'Sửa từng dòng nhỏ.', p: 'Trà sữa để dành cuối tuần, ăn vặt đổi sang trái cây. Tập đúng trước, tạ nặng tính sau.', load: 5 },
-  { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Con đường bạn đang đi, mình đi rồi. Giờ mình đi cùng để bạn khỏi mất 10 năm.', load: 5 },
+  { t: 'Những tháng sau', h: 'Sửa từng thói quen nhỏ.', p: 'Trà sữa để dành cuối tuần, ăn vặt đổi sang trái cây. Tập đúng trước, tạ nặng tính sau.', load: 5 },
+  { t: 'Bây giờ', h: 'Rời bàn phím, làm PT.', p: 'Mình ngồi 10 năm mới chịu đi tập. Bạn đừng đợi lâu vậy.', load: 5 },
 ];
 const MOC = ['Năm 1', 'Năm 3', 'Năm 6', 'Năm 10', 'Đứng dậy', 'Tập', 'Nay']; // hàng mốc bấm được dưới ảnh, khớp STAGES
 // Lỗi trên người: from = hiện từ ảnh nào; kg = nhãn ghi số kg cổ đang gánh; sua = chữ ở ảnh "Những tháng sau" (nhãn xanh, đang đỡ); dang = lỗi dáng, hết ngay khi người đứng thẳng (ảnh 4); pos[i] = [x%, y%] trên ảnh thứ i
@@ -28,14 +28,14 @@ const BUGS = [
     <div class="wrap scan-grid">
       <div class="scan-txt">
         <h2 class="scan-h">Ngồi một ngày chưa sao. Mười năm thì sao?</h2>
-        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo" href="#goi-tap">Xem gói và giá</a></div>
+        <div class="scan-nam"><p class="scan-clock" id="scClock">{STAGES[0].t}</p><a class="scan-bo dt" href="#goi-tap">Xem gói và giá</a></div>
         <ol class="scan-stages" id="scStages">
           {STAGES.map((s, i) => <li class:list={{ on: i === 0, bad: i > 0 && i < 4, good: i >= 4 }}><b>{s.h}</b><span>{s.p}</span></li>)}
         </ol>
         <div class="hud">
           <div><span>Giờ đã ngồi*</span><b id="scHours">2.000</b></div>
           <div><span>Trà sữa, snack*</span><b id="scSnack">250 lần</b></div>
-          <div><span>Cúi vậy, cổ gánh*</span><b id="scLoad">5 kg</b></div>
+          <div><span>Cổ đang gánh*</span><b id="scLoad">5 kg</b></div>
           <div class="hud-cuoi hud-sau"><p><span>Tập</span><b>3 buổi/tuần</b></p><p><span>Trà sữa, snack</span><b>cuối tuần</b></p><p><span>Cổ còn gánh*</span><b>5 kg</b></p></div>
           <div class="hud-cuoi hud-gio"><p><span>Mỗi tuần</span><b>3 buổi</b></p><p><span>Mỗi buổi</span><b>60–75 phút</b></p><p><span>Tuần bận</span><b>bản 20 phút</b></p></div>
           <p class="scan-cta"><a class="btn btn-main" href="/cong-cu/giao-an/">Nhận giáo án miễn phí</a><a href={SITE.zalo} target="_blank" rel="noopener">hoặc nhắn Zalo hỏi mình</a></p>
@@ -54,6 +54,7 @@ const BUGS = [
           <small class="mh">Minh họa</small>
         </div>
         <nav class="scan-moc" id="scMoc" aria-label="Các mốc trong mười năm">{MOC.map((m, i) => <button type="button" aria-current={i ? undefined : 'step'}>{m}</button>)}</nav>
+        <a class="scan-bo pc" href="#goi-tap">Xem gói và giá</a>
         <details class="hud-note"><summary>*Ước tính. <u>Cách tính</u></summary><p>250 ngày làm mỗi năm, mỗi ngày 8 tiếng và 1 lần ăn vặt. Tải lên cổ tính theo góc cúi trong hình: <a href="https://pubmed.ncbi.nlm.nih.gov/25393825/" target="_blank" rel="noopener">Hansraj 2014</a>. <a href="/blog/cui-dien-thoai-co-ganh-27-kg/">Con số này đúng tới đâu?</a></p></details>
       </div>
     </div>

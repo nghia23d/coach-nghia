@@ -7,12 +7,14 @@ import { existsSync } from 'node:fs';
 import DO_VAT from '../../tools/anh/bia-do-vat.txt?raw';
 import { poseOf } from '../data/pose.js';
 import { logoSvg } from '../data/logo.mjs';
-const { post, big = false, title = true } = Astro.props;
+const { post, big = false, title = true, nho = false } = Astro.props; // nho = khung nhỏ ở danh sách bài: dùng nho.webp đã cắt sát vật (npm run bia-nho)
 const nen = `/assets/blog/${post.id}/nen.webp`, photo = existsSync(`public${nen}`);
+const anhNho = nen.replace('nen.webp', 'nho.webp'), dungNho = nho && existsSync(`public${anhNho}`);
 const ten = post.data.title.replace(/ (là gì|gì)(?=[\s?,:]|$)/g, (m) => '\u00a0' + m.trim().replace(' ', '\u00a0')).replace(/(\d+) (?=\p{L})/gu, '$1\u00a0'); // khỏi gãy dòng ở "là gì", "5 việc"
 ---
-<span class:list={['cover-art', { big, photo, vat: photo && DO_VAT.includes(`${post.id}|`) }]}>
-  {photo
+<span class:list={['cover-art', { big, photo, nho: dungNho, vat: photo && DO_VAT.includes(`${post.id}|`) }]}>
+  {dungNho ? <img class="cover-bg" src={anhNho} alt="" loading="lazy" width="480" height="360">
+    : photo
     ? <img class="cover-bg" src={nen} alt="" loading={big ? 'eager' : 'lazy'} width="1200" height="675">
     : <img src={`/assets/nhan-vat/${poseOf(post)}.webp`} alt="" loading={big ? 'eager' : 'lazy'} width="700" height="889">}
   {big && <small class="mh">Minh họa</small>}

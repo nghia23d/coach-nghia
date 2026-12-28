@@ -43,7 +43,7 @@
 .bug.fixed i{background:var(--accent)}
 .bug.fixed i::after{border-color:var(--accent)}
 .bug.fixed b{background:var(--accent)}.bug.fixed b::before{content:"✓ "}
-/* Lối tắt cho người không muốn xem hết, ngang hàng tên năm */
+/* Lối tắt cho người không muốn xem hết: điện thoại nằm ngang hàng tên năm, máy tính nằm cuối hàng mốc cho khỏi chạy theo độ dài tên năm */
 .scan-nam{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.scan-nam .scan-clock{margin:0}
 .scan-bo{flex:none;display:flex;align-items:center;min-height:44px;color:var(--text);font-weight:600;font-size:15px;text-underline-offset:4px}.scan.done .scan-bo{visibility:hidden}
 /* Bảy mốc bấm được: vạch sáng tới đâu là đang ở đó */
@@ -54,3 +54,4 @@
 .scan-moc :is(button:hover,[aria-current]){color:var(--text)}
 .hud-note{font-size:13.5px;line-height:1.55;color:var(--muted);margin:2px auto 0;max-width:calc(100vh - 190px)}.hud-note a{color:inherit}.hud-note summary{cursor:pointer;list-style:none;padding:10px 0}.hud-note summary::-webkit-details-marker{display:none}.hud-note p{margin:0}
 @media (prefers-reduced-motion:reduce){.scan-stages li.on{animation:none}.scan-frame img{transition:none}.bug{transition:opacity .2s}}
+@media (min-width:901px){.scan-bo.dt{display:none}.scan-bo.pc{position:absolute;right:max(0px,calc((100% - (100vh - 190px))/2));bottom:0;z-index:1}.scan-vis .hud-note{padding-right:150px}}@media (max-width:900px){.scan-bo.pc{display:none}}

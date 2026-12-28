@@ -3,9 +3,9 @@ import Icon from '../Icon.astro';
 import D from '../../data/trang-chu.json';
 import { FIX } from '../../data/giao-an.js';
 import '../../styles/home/Pains.css';
-const B = import.meta.env.BASE_URL.replace(/\/$/, '');
 const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', co: 'Đau lan xuống tay hoặc tê: đi khám trước.' };
-// Bấm vấn đề nào thì hiện động tác sửa của vấn đề đó (bài đầu tiên trong FIX, cũng là bài sẽ vào phần khởi động của giáo án)
+// Bấm vấn đề nào thì hiện động tác sửa của vấn đề đó (bài đầu tiên trong FIX, cũng là bài sẽ vào phần khởi động của giáo án).
+// Tranh vẽ riêng cho mục này (public/assets/bai-tap/ve, cách làm ở docs/anh.md): hai tư thế thay nhau bằng CSS; plank chỉ có một tư thế
 ---
 <section class="sec pains" id="van-de">
   <div class="wrap pain-wrap">
@@ -15,7 +15,7 @@ const KHAM = { lung: 'Đau lan xuống chân hoặc tê: đi khám trước.', c
       <div class="pain-fix mo" id="painFix">
         {D.pains.map((p, i) => { const f = FIX[p.id][0]; return (
           <figure data-id={p.id} hidden={i > 0}>
-            <span class="clip"><img src={`/assets/bai-tap/${f.img}.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="360" height="240" loading="lazy" /><video data-src={`${B}/assets/bai-tap/dong/${f.img}.mp4`} muted loop playsinline preload="none" aria-hidden="true"></video><small class="mh">Minh họa</small></span>
+            <span class:list={['pf-a', { hai: p.id !== 'bung' }]}><img src={`/assets/bai-tap/ve/${p.id}-1.webp`} alt={`Động tác ${f.n}: ${f.vi}`} width="720" height="480" loading="lazy" />{p.id !== 'bung' && <img src={`/assets/bai-tap/ve/${p.id}-2.webp`} alt="" width="720" height="480" loading="lazy" />}<small class="mh">Minh họa</small></span>
             <figcaption><span class="pf-t">{p.title}</span><b>{f.vi[0].toUpperCase() + f.vi.slice(1)}</b><span>{f.d}</span>{KHAM[p.id] && <small>{KHAM[p.id]}</small>}</figcaption>
           </figure>); })}
       </div>

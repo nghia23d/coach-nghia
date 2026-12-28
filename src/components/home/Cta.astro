@@ -10,7 +10,7 @@ const { gon = false } = Astro.props; // trang Về Nghĩa: vừa đọc bốn b�
   <div class="wrap cta-in">
     <div class="cta-tx">
       {gon ? <h2>Bạn ngồi mấy năm&nbsp;rồi? <span class="hl">Kể&nbsp;mình&nbsp;nghe</span>.</h2> : <h2>Đứng dậy khỏi&nbsp;ghế. <span class="hl">Nhắn mình</span>.</h2>}
-      {gon ? <p class="cta-gon">Đang mỏi chỗ nào, tan làm lúc mấy giờ, muốn bớt gì hay thêm gì. Mình trả lời trong ngày.</p> : <ol class="cta-steps"><li>Nhắn Zalo, kể mục tiêu và giờ rảnh</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>}
+      {gon ? <p class="cta-gon">Đang mỏi chỗ nào, tan làm lúc mấy giờ, muốn bớt gì hay thêm gì. Mình trả lời trong ngày. Muốn thử trước thì tập một buổi {vnd(G.kem11.buoiLe)}, hợp mới đăng ký.</p> : <ol class="cta-steps"><li>Nhắn Zalo, kể mục tiêu và giờ rảnh</li><li>Tập thử một buổi lẻ, {vnd(G.kem11.buoiLe)}: xem tư thế, chốt mục tiêu</li><li>Hợp thì đăng ký gói, không hợp thì thôi</li></ol>}
       {!SITE.sheetEndpoint && <a class="btn btn-main cta-zalo" href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo</a>}
       <details class="cta-mo" open={!!SITE.sheetEndpoint}><summary>Chưa biết nhắn gì? Chọn vài ý, web soạn sẵn</summary>
       <form id="lead" class="cta-form" data-sms={SITE.phone} novalidate>
@@ -27,6 +27,6 @@ const { gon = false } = Astro.props; // trang Về Nghĩa: vừa đọc bốn b�
         <p class="form-note">{SITE.sheetEndpoint && 'Mình gọi lại trong ngày. '}Thông tin chỉ dùng để tư vấn, xem <a href="/quyen-rieng-tu/">quyền riêng tư</a>.</p>
       </form></details>
     </div>
-    <figure class="cta-anh"><img src="/assets/nhan-vat/chi-tay.webp" alt="" width="700" height="889" loading="lazy" class="cta-peep"><small class="mh">Minh họa</small></figure>
+    <figure class="cta-anh"><img src={`/assets/nhan-vat/${gon ? 'ca-phe' : 'chi-tay'}.webp`} alt="" width="700" height="889" loading="lazy" class="cta-peep"><small class="mh">Minh họa</small></figure>
   </div>
 </section>

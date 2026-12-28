@@ -22,7 +22,7 @@ export function initScan() {
     const buoc = () => {
       if (luot !== dem) return;
       const k = still ? 1 : clamp((performance.now() - t0) / 400), e = ease(k); so.y = a.y + (y - a.y) * e; so.l = a.l + (l - a.l) * e;
-      put(hours, fmt(so.y * 2000)); put(snack, `${fmt(so.y * 250)} lần`, s > 0 && s < 4 ? 'bad' : ''); put(load, `${Math.round(so.l)} kg`, l > 10 ? 'bad' : '');
+      put(hours, `~${fmt(so.y * 2000)}`); put(snack, `~${fmt(so.y * 250)} lần`, s > 0 && s < 4 ? 'bad' : ''); put(load, `~${Math.round(so.l)} kg`, l > 10 ? 'bad' : '');
       if (k < 1) requestAnimationFrame(buoc);
     }; buoc();
   };
@@ -54,7 +54,7 @@ export function initScan() {
       if (el.style.left !== L) el.style.left = L; if (el.style.top !== T) el.style.top = T;
       el.classList.toggle('l', b.side === 'l' && x > 19); // sát mép trái thì lật nhãn sang phải cho khỏi bị cắt
       const on = f >= b.from - 0.45 + j * 0.05 && raw < 5.45, fixed = s > 4 || (!!b.dang && s === 4); // !!: toggle(…, undefined) sẽ tự đảo lớp
-      put(el.lastElementChild, b.kg && s < 4 ? `Cổ ${LOAD[s]} kg` : s > 4 && b.sua ? b.sua : b.t);
+      put(el.lastElementChild, b.kg && s < 4 ? `Cổ ~${LOAD[s]} kg` : s > 4 && b.sua ? b.sua : b.t);
       el.classList.toggle('on', on); el.classList.toggle('fixed', fixed);
     });
   };

@@ -15,7 +15,8 @@ const SO = [['Đi tập', '3/3 buổi'], ['Cân trung bình', '67,6 kg'], ['Vòn
       <h2 class="h2">Tuần đầu, bạn cầm ba tờ này</h2>
       <p class="lead">Bản mẫu cho một người 30 tuổi, 170 cm, 68 kg, ngồi văn phòng, hay đau lưng. Bản của bạn làm theo số của bạn.</p>
     </div>
-    <div class="tuan-to" role="group" tabindex="0" aria-label="Ba tờ mẫu của tuần đầu">
+    <div class="tuan-chon" id="tuanChon" role="group" aria-label="Chọn tờ">{['Lịch tập', 'Ngày ăn', 'Phiếu tuần'].map((t, i) => <button type="button" aria-pressed={i === 0}>{t}</button>)}</div>
+    <div class="tuan-to" id="tuanTo" role="group" tabindex="0" aria-label="Ba tờ mẫu của tuần đầu">
       <article class="to">
         <header><h3>Lịch tập</h3><small>Mẫu</small></header>
         <p class="to-ph">Thứ 2, toàn thân</p>

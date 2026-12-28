@@ -70,7 +70,7 @@ a.c-item:hover{border-color:var(--accent)}
 @media (max-width:900px){.khu{columns:1}}@media (max-width:560px){.khu div{grid-template-columns:1fr;gap:2px;padding:14px 0}}
 .kq-do-cta{margin-top:28px}
 @media (max-width:560px){.kq-do-cta{width:100%;justify-content:center}}
-.about-hd .hero-cta{margin-top:26px}.ab-mxh{margin:14px 0 0;color:var(--muted);font-size:15.5px}.ab-mxh a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px}
+.about-hd .hero-cta{margin-top:26px}.ab-mxh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:20px 0 0;color:var(--text);font-size:16px}.ab-mxh span{margin-right:4px}@media (max-width:560px){.ab-mxh span{flex-basis:100%}}.ab-mxh a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;color:var(--text);font-weight:600;text-decoration:none;transition:border-color .2s}.ab-mxh a:hover{border-color:var(--text)}
 /* Một buổi tập theo phút (trang PT Phú Nhuận): bề ngang cột theo số phút */
 .buoi{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .buoi h3{font-size:20px;margin:6px 0}.buoi p{margin:0;color:var(--muted);font-size:16px;line-height:1.55}

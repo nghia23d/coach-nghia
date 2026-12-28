@@ -25,3 +25,12 @@ function pains() {
     go.href = go.href.split('?')[0] + (ids.length ? `?van-de=${ids.join(',')}` : '');
   });
 }
+
+// Mục "Tuần đầu, bạn cầm ba tờ này" (TuanDau.astro), điện thoại: ba nút chọn tờ, sáng theo tờ đang xem khi vuốt
+const to = document.getElementById('tuanTo'), nut = [...(document.getElementById('tuanChon')?.children ?? [])];
+if (to && nut.length) {
+  const vi = (i) => to.children[i].offsetLeft - to.children[0].offsetLeft;
+  const sang = () => { const cuoi = to.scrollLeft + to.clientWidth >= to.scrollWidth - 4; const k = cuoi ? nut.length - 1 : nut.reduce((g, _, i) => (Math.abs(vi(i) - to.scrollLeft) < Math.abs(vi(g) - to.scrollLeft) ? i : g), 0); nut.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); };
+  nut.forEach((b, i) => b.addEventListener('click', () => to.scrollTo({ left: vi(i), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })));
+  to.addEventListener('scroll', sang, { passive: true });
+}

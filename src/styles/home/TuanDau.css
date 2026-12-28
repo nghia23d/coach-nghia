@@ -13,10 +13,12 @@
 .to-c{margin:0;padding-top:14px;border-top:1px solid var(--ke);font-size:14.5px;line-height:1.5;color:var(--nhat)}
 .to blockquote{margin:12px 0 0;padding:16px 18px;border-radius:12px 12px 12px 3px;background:#fff}.to blockquote p{margin:0;font-size:15.5px;line-height:1.5}.to blockquote footer{margin-top:6px;font-size:14px;font-weight:600;color:#2450BE}
 .tuan-nut{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin:0}.tuan-nut a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-underline-offset:4px}
+.tuan-chon{display:none}
 @media (max-width:900px){
+  .tuan-chon{display:flex;gap:8px;margin-top:22px}.tuan-chon button{flex:1;min-height:44px;padding:0 6px;border:1px solid var(--line-2);border-radius:99px;background:none;color:var(--text);font:600 15px/1 var(--body);white-space:nowrap}.tuan-chon button[aria-pressed=true]{background:#E6EAF8;border-color:#E6EAF8;color:#111A48}
   .tuan-hd{grid-template-columns:1fr}
   /* vuốt ngang, tờ sau ló ra mép phải cho biết là còn */
-  .tuan-to{display:flex;gap:14px;margin:28px calc(var(--gut,16px)*-1) 20px;padding:4px var(--gut,16px) 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut,16px);scrollbar-width:none}.tuan-to::-webkit-scrollbar{display:none}
+  .tuan-to{display:flex;gap:14px;margin:16px calc(var(--gut,16px)*-1) 20px;padding:4px var(--gut,16px) 24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut,16px);scrollbar-width:none}.tuan-to::-webkit-scrollbar{display:none}
   .to,.to:nth-child(n){flex:0 0 min(86%,340px);transform:none;scroll-snap-align:start;align-self:stretch;min-height:0;padding:22px 20px 20px}
   .to-c,.to blockquote{margin-top:auto}
   .tuan-nut .btn{width:100%}

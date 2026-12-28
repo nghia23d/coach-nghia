@@ -67,6 +67,20 @@ Sau vòng 3 có sửa thêm (chưa chấm lại): trang quyền riêng tư viế
 | 12 | 6 · 6 · 6 vì dính trần (trước khi áp trần: 8,58 · 8,42 · 8,38) | cả ba: thẻ "Đọc tiếp" cuối bài mất tên bài trên điện thoại, lỗi do lần sửa sau vòng 11; nút cuối trang chủ bắt chọn form trước rồi mới nhắn được |
 | 13 | 9,03 · 8,74 · 8,57, không ai tính trần | cả ba: chưa có ảnh thật, chưa ghi năm vào nghề và chứng chỉ (niềm tin 8,4 · 7,4 · 7,4); ảnh nhỏ ở danh sách blog bài nào cũng một người; nút Zalo mang nhiều tên; chấm "cổ" trong cảnh cuộn chỉ vào cằm |
 | 14 | 9,08 · 8,81 · 8,58 (trung bình 8,82) | cả ba: đồng hồ "đã ngồi" ở đầu trang không ai hiểu đếm gì; ảnh động tác chồng mờ thành bốn chiếc giày; ảnh nhỏ trên blog gần như đen; không có ảnh và năng lực thật của Nghĩa |
+| 15 (28/12, hai người) | 8,87 · 8,44 (trung bình 8,66) | hai mái tóc khác nhau giữa đầu trang và cảnh cuộn; ảnh động tác nền trắng lạc tông; trang chủ không cho xem khách nhận được gì; ảnh nhỏ blog tối; trang Về Nghĩa kết giống hệt trang chủ |
+| 16 (28/12, hai người, sau khi sửa vòng 15) | 8,62 · 8,38 (trung bình 8,50) | cam kết và bảo hành đều ghi "thêm 1 tháng" nên dễ lẫn; "đóng lẻ từng tháng" khó hiểu; ba tờ mẫu trên điện thoại không báo còn tờ khác; nhãn "Minh họa" ở thẻ giá mất nền; vẫn thiếu ảnh thật và ngưỡng của cam kết |
+
+Điểm tuyệt đối mỗi vòng do người mới chấm nên lên xuống khoảng 0,3 là bình thường. Vì vậy sau vòng 16 (đã sửa các lỗi của vòng này) có thêm một lượt **so mù bản cũ với bản mới**, một người chấm, tráo A/B:
+
+| Trang | Bản cũ | Bản mới |
+|---|---|---|
+| Trang chủ, điện thoại | 7,2 | 7,9 |
+| Trang chủ, máy tính | 7,4 | 8,0 |
+| Bảng giá, máy tính | 7,6 | 7,8 |
+| Về Nghĩa, điện thoại | 7,3 | 7,6 |
+| Blog, điện thoại | 7,2 | 7,4 |
+
+Bản mới thắng cả năm cặp. Lượt này bắt được số "~22 kg" chui dưới khung hình ở máy tính, đã sửa và đo lại ở chín cỡ màn hình; **chưa chấm lại sau lần sửa cuối**.
 
 Trung bình từng tiêu chí ở vòng 2: ấn tượng 8,8 · màu 8,4 · chữ và bố cục 8,3 · điểm nhấn 9,0 · nội dung 8,3 · niềm tin 7,1 · hành động 8,2 · điện thoại 8,4 · kỹ thuật 9,3.
 
@@ -199,6 +213,7 @@ Chiều 23/12 chủ web quyết bỏ 3D trên web, chuyển sang **tranh phẳng
 | 27 | V11: da mịn kiểu nhân vật 3D, bớt lấm tấm; ở nhánh `v11-nguoi-sua` (chỉ có trên máy Nghĩa, chưa đẩy lên) | lượt 1: 7,2; sửa tai, má đỏ, vệt đen ở nách rồi lượt 2: 7,2 | 7,4 và 7,25 (V10); trong 12 cặp V10 thắng 8 rồi 6, V11 thắng 2 rồi 4, còn lại hoà: **không đưa lên** | da như nhựa, mặt người già trẻ quá; cả hai bản: người đô con đầu nhỏ, cổ chúi khi nhìn ngang, ngón tay cong |
 | 28 | V12: sửa khung dáng (đầu to hơn, cổ thẳng, cẳng tay thon, ngón tay gần thẳng) rồi vẽ lại; mới thử MỘT dáng nam đô con, 4 góc; ở nhánh `khung-moi` (chỉ có trên máy Nghĩa) | 7,7 (mặt 7,6; thân 7,4; da 8,0) | 7,1; V12 thắng cả 4 góc, nhưng **chưa đưa lên** vì mới có một dáng và chưa tới 9. Lượt này bản cũ đều nằm bên A | vai, bắp tay còn phồng, ngực nhô khi nhìn ngang, cẳng chân nhỏ, ngón tay cong ở góc sau |
 | 29 | V13: sửa khung dáng thêm một lần (vai, tay, ngực, cổ), Codex vẽ lại cả 20 dáng, bốn góc mỗi dáng (80 tranh). Một người chấm mù tám dáng, bốn góc | 7,9 (dáng 7,8; mặt 7,8; liền khối 8; đúng dáng 8,1) | 7,4 (V10); V13 thắng cả 8 dáng: **đưa lên** | chưa ai cho 9: bà lớn tuổi mặt còn trẻ, vai nhìn ngang có đường hằn. Cẳng chân lùi sau đùi khi nhìn ngang đã nắn lại sau lượt chấm, **chưa chấm lại** |
+| 30 | Vẽ lại hai dáng bà lớn tuổi (`nu-gia`, `nu-giabeo`), bốn góc: tóc bạc búi, mặt đúng tuổi | tự xem, chưa đem chấm riêng | | |
 
 Từ lần 24 chấm mù cùng lúc với bản đang trên web, thua thì không đưa lên.
 

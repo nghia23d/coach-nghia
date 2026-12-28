@@ -38,7 +38,7 @@ const ld = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <section class="page-hd page-ph wrap">
     <h1>Biết trước giá.<br>Biết rõ mình <span class="hl">được&nbsp;gì</span>.</h1>
-    <p class="lead">Giá chưa gồm vé phòng gym, ngoài ra không thu gì thêm. Đăng ký từ 6 tháng là được mức giá tốt nhất.</p>
+    <p class="lead">Giá chưa gồm vé phòng gym, ngoài ra không thu gì thêm. Đăng ký từ 6 tháng thì mỗi buổi rẻ nhất.</p>
   </section>
   {/* Điện thoại: trang dài, chia hai phần để người xem gói online khỏi cuộn qua hết phần 1-1 (scripts/bang-gia.js) */}
   <div class="bg-khu">
@@ -48,16 +48,16 @@ const ld = {
     <div class="pr-grid">
       {K.mucTieu.map((g, i) => { const r = tinh(g.buoi, g.thang); const hot = i === CHINH; return (
         <article class:list={['pr-card', { 'pr-hot': hot }]}>
-          <div class="pr-img"><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
+          <div class:list={['pr-img', { doc: i < 2 }]}><img src={g.anh} alt={`Minh họa: ${g.ten.toLowerCase()}`} width="900" height="1100" /><small class="mh">Minh họa</small></div>
           <p class="pr-loai">{hot ? <span class="pr-nhan"><i aria-hidden="true"></i>{NHAN[i]}</span> : NHAN[i]}</p>
           <div class="pr-ten"><h2 class="pr-name">{g.ten.replace(/ (\S+)$/, '\u00a0$1').replace(' –', '\u00a0–')}</h2></div>
           <p class="pr-hook">{g.moDau.split(/(?<=\.)\s/)[0]}</p>
           <p class="pr-goi">{g.thang} tháng, <span>{g.buoi} buổi/tuần</span></p>
           <p class="pr-price"><b>{gon(r.giaThang)}</b><span>/tháng</span></p>
-          <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi{r.tietKiem > 0 && <><br />Đóng lẻ từng tháng: {gon(tinh(g.buoi, 1).giaThang)}/tháng</>}</p>
+          <p class="pr-sub">Tổng <b>{gon(r.tong)}</b>, khoảng {vnd(r.giaBuoi)}/buổi{r.tietKiem > 0 && <><br />Đăng ký từng tháng: {gon(tinh(g.buoi, 1).giaThang)}/tháng</>}</p>
           <ul class="pr-list">
             <li><Icon name="check" size={16} strokeWidth={3} />{r.soBuoi} buổi mỗi tháng</li>
-            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Cả gói rẻ hơn đóng lẻ {gon(r.tietKiem)}</li>}
+            {r.tietKiem > 0 && <li><Icon name="check" size={16} strokeWidth={3} />Rẻ hơn {gon(r.tietKiem)} cho cả gói</li>}
           </ul>
           <a class:list={['btn', hot ? 'btn-main' : 'btn-ghost']} href={SITE.zalo} target="_blank" rel="noopener"><Icon name="message-circle" />Nhắn Zalo hỏi gói này</a>
           <a class="pr-ct" href="#kem-1-1" data-chon={i}>Xem chi tiết gói</a>
@@ -106,7 +106,7 @@ const ld = {
         <p class="bg-sub">khoảng <b id="oGiaBuoi">{vnd(R0.giaBuoi)}</b>/buổi, <span id="oSo">{R0.soBuoi}</span> buổi mỗi tháng</p>
         <dl class="bg-sum">
           <div><dt>Tổng <span id="oThang2">{M0.thang}</span> tháng</dt><dd id="oTong">{gon(R0.tong)}</dd></div>
-          <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đóng từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
+          <div class="bg-save" hidden={!R0.tietKiem}><dt>Rẻ hơn đăng ký từng tháng</dt><dd id="oSave">{gon(R0.tietKiem)}</dd></div>
         </dl>
         <p class="bg-ck" id="oCk" data-co={M0.thang >= 3 ? '1' : '0'}><Icon name="shield-check" size={18} /><span>{M0.thang >= 3 ? 'Có cam kết kết quả sau 3 tháng' : 'Dưới 3 tháng chưa có cam kết kết quả'}</span></p>
         <p class="bg-ck bg-bh"><Icon name="info" size={18} /><span>Chưa gồm vé phòng gym</span></p>
@@ -140,6 +140,7 @@ const ld = {
     <div class="bg-promises">
       <div class="bg-promise">
         <div>
+          <p class="bg-khi">Cam kết: nếu số đo không tiến bộ</p>
           <h3>{K.camKet.tieuDe}</h3>
           <p>{K.camKet.noiDung}</p>
           <p class="bg-promise-k">Chỉ số theo dõi:</p>
@@ -151,6 +152,7 @@ const ld = {
       {K.baoHanh && (
         <div class="bg-promise" id="bao-hanh">
           <div>
+            <p class="bg-khi">Bảo hành: gói tháng nào cũng có</p>
             <h3>{K.baoHanh.tieuDe}</h3>
             <p>{K.baoHanh.noiDung}</p>
             <p class="bg-promise-k">Trong tháng bảo hành:</p>

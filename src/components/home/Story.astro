@@ -6,7 +6,7 @@ const LOAI = { init: 'Năm 1', feat: 'Năm 3', bug: 'Năm 10', fix: 'Ngày quy�
 ---
 <section class="sec story" id="cau-chuyen">
   <div class="wrap">
-    <h2 class="h2">Mười năm ngồi ghế dạy mình cách kèm bạn</h2>
+    <h2 class="h2">Ngồi bàn mười năm, mình biết bạn vướng ở đâu</h2>
     <div class="nk-khung">
       <figure class="nk-anh"><img src="/assets/anh/tich-tu-4.webp" alt="Minh họa: ngày quyết định, đứng dậy gập laptop" width="900" height="900" loading="lazy"><figcaption class="mh">Minh họa</figcaption></figure>
       <div><p class="nk-dau" aria-hidden="true"><span>Mình từng</span><span>Nên khi kèm bạn</span></p><ol class="nk">{D.story.map((s) => <li><p class="nk-cu"><b>{LOAI[s.type]}</b>{s.title}</p><p class="nk-day">{s.day}</p></li>)}</ol></div>

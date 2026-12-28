@@ -1,6 +1,6 @@
 /* Đầu trang: mảng xanh đặc. Trái: tiêu đề, lời, nút. Phải: người */
 .hero{position:relative;margin-top:72px;overflow:hidden;color:#fff}
-.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:clamp(600px,calc(100svh - 72px),800px)}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);height:clamp(600px,calc(100svh - 72px),880px)}
 .hero-trai{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4svh,48px) 0}
 .hero-h{font-size:clamp(42px,min(5.6vw,10.2svh),79px);margin:0 0 .34em;max-width:9.4em;text-wrap:balance}
 .hero-act .lead{max-width:35em;font-size:18px;line-height:1.6;color:#fff;margin:0 0 22px}

@@ -15,6 +15,7 @@ Ghi công nằm ở `public/assets/nguoi/GIAY-PHEP.txt` và trang `/ban-quyen/`.
 - `quaternius/ubc/`: giải nén gói Quaternius, giữ nguyên tên thư mục bên trong (`Base Characters/`, `Hairstyles/`).
 - `mhr/assets/`: giải nén hai file `mhr-assets-v1-common.zip`, `mhr-assets-v1-lod1.zip` ở trang Releases của MHR.
 - `mhr/venv/`: Python 3.12, `pip install mhr numpy scipy torch trimesh embreex opencv-python-headless`.
+- 29/12/2026 dọn ổ: máy này chỉ còn `mhr/venv/` (không có torch) và lưới người đã dựng, đủ cho mọi bước trong `ve/README.md`. Muốn chạy lại các bước 1 tới 5 bên dưới thì tải lại `mhr/assets/`, cài lại torch.
 
 ## Chạy theo thứ tự
 
